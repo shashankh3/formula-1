@@ -1,0 +1,448 @@
+import React, { useMemo, useState } from 'react';
+import { FlatList, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
+import * as Haptics from 'expo-haptics';
+import { AlertTriangle, ArrowRight, Search, Star, X, Zap } from 'lucide-react-native';
+import { ASHISH_ARORA_TIPS } from '../../../shared/ashishAroraTips';
+import { ConceptLesson, ConceptSubject } from '../../../shared/conceptsTypes';
+import { Colors, Radii } from '../../theme/colors';
+import { makeRuleKey } from '../../utils/conceptStorage';
+import { splitRuleDetail } from './conceptThemes';
+
+type SheetMode = 'formulas' | 'starred' | 'traps';
+
+interface SheetRow {
+  key: string;
+  kind: 'rule' | 'shortcut_trap';
+  lesson: ConceptLesson;
+  ruleIndex?: number;
+  heading: string;
+  detail: string;
+  extra?: string;
+  tipMethod?: string;
+}
+
+interface Props {
+  lessons: ConceptLesson[];
+  subject: 'all' | ConceptSubject;
+  starredRuleSet: Set<string>;
+  onToggleStarRule: (ruleKey: string) => void;
+  onOpenLesson: (lesson: ConceptLesson) => void;
+  bottomInset: number;
+}
+
+function ConceptQuickSheet({
+  lessons,
+  subject,
+  starredRuleSet,
+  onToggleStarRule,
+  onOpenLesson,
+  bottomInset,
+}: Props) {
+  const [mode, setMode] = useState<SheetMode>('formulas');
+  const [query, setQuery] = useState('');
+
+  const rows = useMemo<SheetRow[]>(() => {
+    const q = query.trim().toLowerCase();
+    const scoped =
+      subject === 'all' ? lessons : lessons.filter((l) => l.subject === subject);
+    const out: SheetRow[] = [];
+
+    for (const lesson of scoped) {
+      const tip = ASHISH_ARORA_TIPS[lesson.id];
+      if (mode === 'traps') {
+        const match =
+          !q ||
+          lesson.title.toLowerCase().includes(q) ||
+          lesson.shortcut.toLowerCase().includes(q) ||
+          lesson.commonTrap.toLowerCase().includes(q) ||
+          lesson.remember.toLowerCase().includes(q) ||
+          (tip?.coreTrick.toLowerCase().includes(q) ?? false);
+        if (match) {
+          out.push({
+            key: `trap:${lesson.id}`,
+            kind: 'shortcut_trap',
+            lesson,
+            heading: lesson.shortcut,
+            detail: lesson.commonTrap,
+            extra: lesson.remember,
+            tipMethod: tip?.methodName,
+          });
+        }
+        continue;
+      }
+
+      lesson.rules.forEach((rule, idx) => {
+        const ruleKey = makeRuleKey(lesson.id, idx);
+        if (mode === 'starred' && !starredRuleSet.has(ruleKey)) return;
+        const match =
+          !q ||
+          lesson.title.toLowerCase().includes(q) ||
+          lesson.unit.toLowerCase().includes(q) ||
+          rule.heading.toLowerCase().includes(q) ||
+          rule.detail.toLowerCase().includes(q);
+        if (match) {
+          out.push({
+            key: ruleKey,
+            kind: 'rule',
+            lesson,
+            ruleIndex: idx,
+            heading: rule.heading,
+            detail: rule.detail,
+          });
+        }
+      });
+    }
+
+    return out;
+  }, [lessons, subject, mode, query, starredRuleSet]);
+
+  const starredTotal = starredRuleSet.size;
+
+  return (
+    <View style={styles.root}>
+      <View style={styles.topControls}>
+        <View style={styles.searchBox}>
+          <Search size={15} color="#5A6472" />
+          <TextInput
+            value={query}
+            onChangeText={setQuery}
+            placeholder="Search any formula, shortcut, or trap…"
+            placeholderTextColor="#94A3B8"
+            style={styles.searchInput}
+          />
+          {query.length > 0 ? (
+            <Pressable onPress={() => setQuery('')} hitSlop={8}>
+              <X size={15} color="#5A6472" />
+            </Pressable>
+          ) : null}
+        </View>
+
+        <View style={styles.modeRow}>
+          {(
+            [
+              { id: 'formulas', label: 'All Formulas' },
+              { id: 'starred', label: `Starred (${starredTotal})` },
+              { id: 'traps', label: 'Shortcuts & Traps' },
+            ] as const
+          ).map((m) => {
+            const active = mode === m.id;
+            return (
+              <Pressable
+                key={m.id}
+                onPress={() => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+                  setMode(m.id);
+                }}
+                style={[styles.modePill, active && styles.modePillActive]}
+              >
+                <Text style={[styles.modeTxt, active && styles.modeTxtActive]}>
+                  {m.label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+      </View>
+
+      <FlatList
+        data={rows}
+        keyExtractor={(item) => item.key}
+        contentContainerStyle={{
+          paddingHorizontal: 16,
+          paddingTop: 4,
+          paddingBottom: 92 + bottomInset,
+          gap: 10,
+        }}
+        initialNumToRender={10}
+        maxToRenderPerBatch={12}
+        windowSize={7}
+        removeClippedSubviews
+        showsVerticalScrollIndicator={false}
+        ListEmptyComponent={
+          <View style={styles.emptyBox}>
+            <Text style={styles.emptyTitle}>
+              {mode === 'starred' ? 'No starred formulas yet' : 'No matches found'}
+            </Text>
+            <Text style={styles.emptySub}>
+              {mode === 'starred'
+                ? 'Tap ☆ on any rule inside a chapter or here to build your exam-eve formula deck.'
+                : 'Try a shorter keyword like "ratio", "LCM", "only a few", or "25".'}
+            </Text>
+          </View>
+        }
+        renderItem={({ item }) => {
+          if (item.kind === 'shortcut_trap') {
+            return (
+              <View style={styles.card}>
+                <Pressable
+                  onPress={() => onOpenLesson(item.lesson)}
+                  style={styles.cardChapterRow}
+                >
+                  <Text style={styles.chapterChipTxt} numberOfLines={1}>
+                    {item.lesson.subject === 'quant' ? 'Quant' : 'Reasoning'} · Ch. {item.lesson.order} · {item.lesson.title}
+                  </Text>
+                  <ArrowRight size={13} color={Colors.navyMid} />
+                </Pressable>
+                {item.tipMethod ? (
+                  <Text style={styles.methodKicker}>Method: {item.tipMethod}</Text>
+                ) : null}
+                <View style={styles.shortcutBand}>
+                  <Zap size={13} color="#14532D" fill="#14532D" style={{ marginTop: 2 }} />
+                  <Text style={styles.shortcutTxt}>{item.heading}</Text>
+                </View>
+                <View style={styles.trapBand}>
+                  <AlertTriangle size={13} color="#991B1B" style={{ marginTop: 2 }} />
+                  <Text style={styles.trapTxt}>{item.detail}</Text>
+                </View>
+                {item.extra ? (
+                  <Text style={styles.rememberTxt}>Remember: {item.extra}</Text>
+                ) : null}
+              </View>
+            );
+          }
+
+          const isStarred = starredRuleSet.has(item.key);
+          const formatted = splitRuleDetail(item.detail);
+          return (
+            <View style={styles.card}>
+              <View style={styles.ruleTopRow}>
+                <Pressable
+                  onPress={() => onOpenLesson(item.lesson)}
+                  style={styles.chapterPill}
+                >
+                  <Text style={styles.chapterPillTxt} numberOfLines={1}>
+                    Ch. {item.lesson.order} · {item.lesson.title}
+                  </Text>
+                </Pressable>
+                <Pressable
+                  onPress={() => {
+                    Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+                    onToggleStarRule(item.key);
+                  }}
+                  hitSlop={10}
+                  accessibilityLabel={isStarred ? 'Unstar formula' : 'Star formula'}
+                >
+                  <Star
+                    size={17}
+                    color={isStarred ? '#D97706' : '#CBD5E1'}
+                    fill={isStarred ? '#F5B700' : 'transparent'}
+                  />
+                </Pressable>
+              </View>
+              <Text style={styles.ruleHeading}>{item.heading}</Text>
+              {formatted.mode === 'chips' ? (
+                <View style={styles.chipWrap}>
+                  {formatted.parts.map((p, i) => (
+                    <View key={i} style={styles.chip}>
+                      <Text style={styles.chipTxt}>{p}</Text>
+                    </View>
+                  ))}
+                </View>
+              ) : (
+                <Text style={styles.ruleDetail}>{item.detail}</Text>
+              )}
+            </View>
+          );
+        }}
+      />
+    </View>
+  );
+}
+
+export default React.memo(ConceptQuickSheet);
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+  topControls: {
+    width: '100%',
+    maxWidth: 720,
+    alignSelf: 'center',
+    paddingHorizontal: 16,
+    paddingTop: 14,
+    paddingBottom: 10,
+    gap: 10,
+  },
+  searchBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 9,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#E8E1D6',
+    borderRadius: 12,
+    paddingHorizontal: 13,
+    paddingVertical: 10,
+  },
+  searchInput: {
+    flex: 1,
+    color: '#1F242B',
+    fontSize: 14,
+    fontWeight: '500',
+  },
+  modeRow: {
+    flexDirection: 'row',
+    gap: 7,
+  },
+  modePill: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#E8E1D6',
+    borderRadius: Radii.pill,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+  modePillActive: {
+    backgroundColor: Colors.navyDeep,
+    borderColor: Colors.navyDeep,
+  },
+  modeTxt: {
+    color: '#5A6472',
+    fontSize: 12,
+    fontWeight: '700',
+  },
+  modeTxtActive: {
+    color: '#FFFFFF',
+  },
+  card: {
+    width: '100%',
+    maxWidth: 720,
+    alignSelf: 'center',
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#E8E1D6',
+    borderRadius: 14,
+    padding: 14,
+    gap: 8,
+  },
+  ruleTopRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+  },
+  chapterPill: {
+    flex: 1,
+    alignSelf: 'flex-start',
+    backgroundColor: '#F3EFE8',
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+  },
+  chapterPillTxt: {
+    color: '#475569',
+    fontSize: 11,
+    fontWeight: '700',
+  },
+  ruleHeading: {
+    color: Colors.navyDeep,
+    fontSize: 14.5,
+    fontWeight: '800',
+    lineHeight: 20,
+  },
+  ruleDetail: {
+    color: '#1F242B',
+    fontSize: 13.5,
+    fontWeight: '400',
+    lineHeight: 20.5,
+    fontVariant: ['tabular-nums'],
+  },
+  chipWrap: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 6,
+  },
+  chip: {
+    backgroundColor: '#FAF7F2',
+    borderWidth: 1,
+    borderColor: '#E8E1D6',
+    borderRadius: 7,
+    paddingHorizontal: 8,
+    paddingVertical: 4,
+  },
+  chipTxt: {
+    color: '#1F242B',
+    fontSize: 12.5,
+    fontWeight: '600',
+    fontVariant: ['tabular-nums'],
+  },
+  cardChapterRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+    paddingBottom: 6,
+    borderBottomWidth: 1,
+    borderBottomColor: '#EFE9DE',
+  },
+  chapterChipTxt: {
+    flex: 1,
+    color: Colors.navyDeep,
+    fontSize: 13,
+    fontWeight: '800',
+  },
+  methodKicker: {
+    color: '#B45309',
+    fontSize: 11.5,
+    fontWeight: '700',
+  },
+  shortcutBand: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 7,
+    backgroundColor: '#F1F9F5',
+    borderRadius: 9,
+    padding: 9,
+  },
+  shortcutTxt: {
+    flex: 1,
+    color: '#14532D',
+    fontSize: 13,
+    fontWeight: '500',
+    lineHeight: 19,
+  },
+  trapBand: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 7,
+    backgroundColor: '#FDF3F2',
+    borderRadius: 9,
+    padding: 9,
+  },
+  trapTxt: {
+    flex: 1,
+    color: '#7F1D1D',
+    fontSize: 13,
+    fontWeight: '500',
+    lineHeight: 19,
+  },
+  rememberTxt: {
+    color: '#475569',
+    fontSize: 12.5,
+    fontWeight: '700',
+    lineHeight: 18,
+  },
+  emptyBox: {
+    marginTop: 28,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#E8E1D6',
+    borderRadius: 14,
+    padding: 24,
+    alignItems: 'center',
+    gap: 6,
+  },
+  emptyTitle: {
+    color: '#1F242B',
+    fontSize: 15,
+    fontWeight: '800',
+  },
+  emptySub: {
+    color: '#5A6472',
+    fontSize: 13,
+    fontWeight: '500',
+    textAlign: 'center',
+    lineHeight: 19,
+  },
+});

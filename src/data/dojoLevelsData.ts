@@ -1,12 +1,15 @@
-// High-yield calculation decks for SSC CGL Quant Dojo
-// Levels: Fractions, Squares 10-20, Squares 21-50, Cubes 1-30, Prime Tables <= 50, and Level 5: A to Z Alphabet Codes (1-26).
+// High-yield calculation & formula decks for RBI Grade A & SBI PO (Prelims + Mains) Quant & Reasoning
+// Levels: Fractions, Squares 10-20, Squares 21-50, Cubes 1-30, Prime Tables <= 50,
+// A to Z Alphabet Codes (1-26), Boats & Streams, SI & CI, Profit & Loss, and Formula Mix.
 
 export interface DojoCardItem {
   id: string;
-  front: string; // e.g. "17²", "14³", "19 × 7", "1/7"
-  primary: string; // e.g. "289", "2,744", "133", "14²/₇%"
-  secondary?: string; // e.g. "0.1428", "Ends in 9", "Base-50: 25-3=22"
+  front: string; // e.g. "17²", "14³", "19 × 7", "1/7", or "Stream Speed (given D, U)"
+  primary: string; // e.g. "289", "2,744", "(D − U) / 2"
+  secondary?: string; // e.g. "0.1428", "Half the gap between D & U"
   detail?: string; // e.g. "2/7=28⁴/₇%, 3/7=42⁶/₇%"
+  trap?: string; // optional exam-trap callout for formula cards
+  category?: string; // optional sub-filter tag
   primeBase?: number; // for prime tables filter
 }
 
@@ -17,8 +20,74 @@ export interface DojoLevelData {
   icon: string;
   badge: string;
   description: string;
+  cardLayout?: 'compact3' | 'formula2';
+  subFilters?: string[];
+  sandboxKind?: 'boats' | 'si-ci' | 'profit-loss';
   cards: DojoCardItem[];
   blitzPairs: { left: string; right: string }[];
+}
+
+const PRIME_BASES = [13, 17, 19, 23, 29, 31, 37, 41, 43, 47] as const;
+
+const PRIME_CARD_OVERRIDES: Record<string, { secondary?: string; detail?: string }> = {
+  'pr-13-7': { detail: '13 Table • 7 × 13 = 91' },
+  'pr-17-7': { detail: '17 Table • 7 × 17 = 119' },
+  'pr-17-8': { detail: '17 Table • 8 × 17 = 136' },
+  'pr-19-7': { detail: '19 Table • 7 × 19 = 133' },
+  'pr-19-8': { detail: '19 Table • 8 × 19 = 152' },
+  'pr-23-6': { detail: '23 Table • 6 × 23 = 138' },
+  'pr-23-7': { detail: '23 Table • 7 × 23 = 161' },
+  'pr-23-8': { detail: '23 Table • 8 × 23 = 184' },
+  'pr-29-4': { detail: '29 Table • 4 × 29 = 116' },
+  'pr-29-7': { detail: '29 Table • 7 × 29 = 203' },
+  'pr-31-7': { detail: '31 Table • 7 × 31 = 217' },
+  'pr-37-3': { secondary: 'Trio 111!', detail: '37 Table • 3 × 37 = 111' },
+  'pr-37-6': { secondary: 'Trio 222!', detail: '37 Table • 6 × 37 = 222' },
+  'pr-37-9': { secondary: 'Trio 333!', detail: '37 Table • 9 × 37 = 333' },
+  'pr-43-7': { detail: '43 Table • 7 × 43 = 301' },
+  'pr-47-3': { detail: '47 Table • 3 × 47 = 141' },
+  'pr-47-7': { detail: '47 Table • 7 × 47 = 329' },
+};
+
+function buildPrimeTableCards(): DojoCardItem[] {
+  const cards: DojoCardItem[] = [];
+  for (const p of PRIME_BASES) {
+    const tens = Math.floor(p / 10) * 10;
+    const ones = p % 10;
+    const roundUp = Math.ceil(p / 10) * 10;
+    const subDiff = roundUp - p;
+
+    for (let m = 1; m <= 10; m++) {
+      const id = `pr-${p}-${m}`;
+      const override = PRIME_CARD_OVERRIDES[id];
+      let secondary: string;
+      if (override?.secondary) {
+        secondary = override.secondary;
+      } else if (m === 1) {
+        secondary = 'Base × 1';
+      } else if (m === 2) {
+        secondary = `Double ${p}`;
+      } else if (m === 5) {
+        secondary = `Half of ${p * 10}`;
+      } else if (m === 10) {
+        secondary = 'Add a 0';
+      } else if (ones === 9 || p === 47) {
+        secondary = `${roundUp * m} − ${subDiff * m}`;
+      } else {
+        secondary = `${tens * m} + ${ones * m}`;
+      }
+
+      cards.push({
+        id,
+        front: `${p} × ${m}`,
+        primary: String(p * m),
+        secondary,
+        detail: override?.detail ?? `${p} Table`,
+        primeBase: p,
+      });
+    }
+  }
+  return cards;
 }
 
 export const DOJO_LEVELS: DojoLevelData[] = [
@@ -29,7 +98,7 @@ export const DOJO_LEVELS: DojoLevelData[] = [
     shortLabel: 'Fractions',
     icon: '🥋',
     badge: '22 RATIOS',
-    description: "Core core 1/2 → 1/20 ratio conversions and exam multiples. Tap to flip.",
+    description: 'Core 1/2 → 1/20 ratio conversions and exam multiples. Tap to flip.',
     blitzPairs: [
       { left: '1/6', right: '16⅔%' },
       { left: '1/7', right: '14²/₇%' },
@@ -55,7 +124,7 @@ export const DOJO_LEVELS: DojoLevelData[] = [
       { id: 'f-1-10', front: '1/10', primary: '10%', secondary: '0.10', detail: '3/10=30%, 7/10=70%' },
       { id: 'f-1-11', front: '1/11', primary: '9¹/₁₁%', secondary: '0.0909', detail: '2/11=18²/₁₁%, 3/11=27³/₁₁%' },
       { id: 'f-1-12', front: '1/12', primary: '8⅓%', secondary: '0.0833', detail: '5/12=41⅔%, 7/12=58⅓%' },
-      { id: 'f-1-13', front: '1/13', primary: '7⁹/₁₃%', secondary: '0.0769', detail: '2/13 = 15³/₁₃%' },
+      { id: 'f-1-13', front: '1/13', primary: '7⁹/₁₃%', secondary: '0.0769', detail: '2/13 = 15⁵/₁₃%' },
       { id: 'f-1-14', front: '1/14', primary: '7¹/₇%', secondary: '0.0714', detail: '3/14=21³/₇%' },
       { id: 'f-1-15', front: '1/15', primary: '6⅔%', secondary: '0.0667', detail: '2/15=13⅓%, 4/15=26⅔%' },
       { id: 'f-1-16', front: '1/16', primary: '6.25%', secondary: '0.0625', detail: '3/16=18.75%, 7/16=43.75%' },
@@ -63,9 +132,119 @@ export const DOJO_LEVELS: DojoLevelData[] = [
       { id: 'f-1-18', front: '1/18', primary: '5⁵/₉%', secondary: '0.0556', detail: '5/18=27⁷/₉%' },
       { id: 'f-1-19', front: '1/19', primary: '5⁵/₁₉%', secondary: '0.0526', detail: '2/19=10¹⁰/₁₉%' },
       { id: 'f-1-20', front: '1/20', primary: '5%', secondary: '0.05', detail: '3/20=15%, 7/20=35%' },
-      { id: 'f-3-8', front: '3/8', primary: '37.5%', secondary: '0.375', detail: 'SSC staple: 3 × 12.5%' },
+      { id: 'f-3-8', front: '3/8', primary: '37.5%', secondary: '0.375', detail: 'Exam staple: 3 × 12.5%' },
       { id: 'f-4-7', front: '4/7', primary: '57¹/₇%', secondary: '0.5714', detail: '4 × 14²/₇%' },
       { id: 'f-5-6', front: '5/6', primary: '83⅓%', secondary: '0.8333', detail: '5 × 16⅔%' },
+    ],
+  },
+
+  // LEVEL 0B: PERCENTAGE TO FRACTIONS (Most Repeated Exam Conversions)
+  {
+    id: 'pct-to-fractions',
+    title: 'Percentage → Fractions 🔁',
+    shortLabel: '% → Fraction',
+    icon: '🔁',
+    badge: '60 EXAM %',
+    description: 'Most repeated RBI & SBI PO percentages (decimals, mixed families & >100% splits) → instant fractions.',
+    subFilters: ['All', 'Decimals', 'Mixed', '>100% & Split'],
+    blitzPairs: [
+      { left: '12.5%', right: '1/8' },
+      { left: '37.5%', right: '3/8' },
+      { left: '62.5%', right: '5/8' },
+      { left: '87.5%', right: '7/8' },
+      { left: '18.75%', right: '3/16' },
+      { left: '43.75%', right: '7/16' },
+      { left: '56.25%', right: '9/16' },
+      { left: '17.5%', right: '7/40' },
+      { left: '16⅔%', right: '1/6' },
+      { left: '83⅓%', right: '5/6' },
+      { left: '14²/₇%', right: '1/7' },
+      { left: '28⁴/₇%', right: '2/7' },
+      { left: '42⁶/₇%', right: '3/7' },
+      { left: '57¹/₇%', right: '4/7' },
+      { left: '71³/₇%', right: '5/7' },
+      { left: '85⁵/₇%', right: '6/7' },
+      { left: '41⅔%', right: '5/12' },
+      { left: '58⅓%', right: '7/12' },
+      { left: '91⅔%', right: '11/12' },
+      { left: '6⅔%', right: '1/15' },
+      { left: '26⅔%', right: '4/15' },
+      { left: '46⅔%', right: '7/15' },
+      { left: '53⅓%', right: '8/15' },
+      { left: '44⁴/₉%', right: '4/9' },
+      { left: '27³/₁₁%', right: '3/11' },
+      { left: '20⅚%', right: '5/24' },
+      { left: '27⁷/₉%', right: '5/18' },
+      { left: '116⅔%', right: '7/6' },
+      { left: '137.5%', right: '11/8' },
+      { left: '157¹/₇%', right: '11/7' },
+    ],
+    cards: [
+      // Decimals (8th, 16th, 20th, 40th families)
+      { id: 'pf-12-5', category: 'Decimals', front: '12.5%', primary: '1/8', secondary: '0.125', detail: 'Base 8: +12.5% = 8→9' },
+      { id: 'pf-37-5', category: 'Decimals', front: '37.5%', primary: '3/8', secondary: '3 × 12.5%', detail: 'DI & P&L #1 favorite: 8→11' },
+      { id: 'pf-62-5', category: 'Decimals', front: '62.5%', primary: '5/8', secondary: '50% + 12.5%', detail: '5 × 12.5% = 5/8' },
+      { id: 'pf-87-5', category: 'Decimals', front: '87.5%', primary: '7/8', secondary: '100% − 12.5%', detail: '12.5% discount leaves 7/8' },
+      { id: 'pf-6-25', category: 'Decimals', front: '6.25%', primary: '1/16', secondary: 'Half of 12.5%', detail: 'CI favorite: 16→17' },
+      { id: 'pf-18-75', category: 'Decimals', front: '18.75%', primary: '3/16', secondary: '12.5% + 6.25%', detail: '3 × 6.25% = 3/16' },
+      { id: 'pf-31-25', category: 'Decimals', front: '31.25%', primary: '5/16', secondary: '25% + 6.25%', detail: '5 × 6.25% = 5/16' },
+      { id: 'pf-43-75', category: 'Decimals', front: '43.75%', primary: '7/16', secondary: '50% − 6.25%', detail: '7 × 6.25% = 7/16' },
+      { id: 'pf-56-25', category: 'Decimals', front: '56.25%', primary: '9/16', secondary: '50% + 6.25%', detail: 'Mensuration/PL staple!' },
+      { id: 'pf-68-75', category: 'Decimals', front: '68.75%', primary: '11/16', secondary: '75% − 6.25%', detail: '11 × 6.25% = 11/16' },
+      { id: 'pf-2-5', category: 'Decimals', front: '2.5%', primary: '1/40', secondary: 'Half of 5%', detail: '40→41 in CI/SI' },
+      { id: 'pf-7-5', category: 'Decimals', front: '7.5%', primary: '3/40', secondary: '3 × 2.5%', detail: '5% + 2.5% = 3/40' },
+      { id: 'pf-17-5', category: 'Decimals', front: '17.5%', primary: '7/40', secondary: '20% − 2.5%', detail: '7 × 2.5% = 7/40' },
+      { id: 'pf-15', category: 'Decimals', front: '15%', primary: '3/20', secondary: '3 × 5%', detail: 'P&L staple: 20→23' },
+      { id: 'pf-35', category: 'Decimals', front: '35%', primary: '7/20', secondary: '7 × 5%', detail: '20→27 (or 20→13)' },
+      { id: 'pf-45', category: 'Decimals', front: '45%', primary: '9/20', secondary: '9 × 5%', detail: '50% − 5% = 9/20' },
+
+      // Mixed (3rd, 6th, 7th, 9th, 11th, 12th, 14th, 15th, 18th, 24th)
+      { id: 'pf-33-3', category: 'Mixed', front: '33⅓%', primary: '1/3', secondary: '33.33%', detail: '3→4 (+33⅓%)' },
+      { id: 'pf-66-6', category: 'Mixed', front: '66⅔%', primary: '2/3', secondary: '66.66%', detail: '3→5 (+66⅔%)' },
+      { id: 'pf-16-6', category: 'Mixed', front: '16⅔%', primary: '1/6', secondary: '16.66%', detail: 'CI & AB Rule top value!' },
+      { id: 'pf-83-3', category: 'Mixed', front: '83⅓%', primary: '5/6', secondary: '100% − 16⅔%', detail: '83.33% = 5 × 16⅔%' },
+      { id: 'pf-14-28', category: 'Mixed', front: '14²/₇%', primary: '1/7', secondary: '14.28%', detail: 'Cyclic 142857 family' },
+      { id: 'pf-28-56', category: 'Mixed', front: '28⁴/₇%', primary: '2/7', secondary: '28.56%', detail: '2 × 14²/₇% = 2/7' },
+      { id: 'pf-42-84', category: 'Mixed', front: '42⁶/₇%', primary: '3/7', secondary: '42.85%', detail: '3 × 14²/₇% = 3/7' },
+      { id: 'pf-57-14', category: 'Mixed', front: '57¹/₇%', primary: '4/7', secondary: '57.14%', detail: '100% − 42⁶/₇% = 4/7' },
+      { id: 'pf-71-42', category: 'Mixed', front: '71³/₇%', primary: '5/7', secondary: '71.42%', detail: '100% − 28⁴/₇% = 5/7' },
+      { id: 'pf-85-71', category: 'Mixed', front: '85⁵/₇%', primary: '6/7', secondary: '85.71%', detail: '100% − 14²/₇% = 6/7' },
+      { id: 'pf-11-11', category: 'Mixed', front: '11¹/₉%', primary: '1/9', secondary: '11.11%', detail: 'Repeating 11.11% → 1/9' },
+      { id: 'pf-22-22', category: 'Mixed', front: '22²/₉%', primary: '2/9', secondary: '22.22%', detail: '2 × 11¹/₉% = 2/9' },
+      { id: 'pf-44-44', category: 'Mixed', front: '44⁴/₉%', primary: '4/9', secondary: '44.44%', detail: 'Twin digit k/9 rule!' },
+      { id: 'pf-55-55', category: 'Mixed', front: '55⁵/₉%', primary: '5/9', secondary: '55.55%', detail: '5 × 11¹/₉% = 5/9' },
+      { id: 'pf-9-09', category: 'Mixed', front: '9¹/₁₁%', primary: '1/11', secondary: '9.09%', detail: 'Multiple of 9 → /11' },
+      { id: 'pf-27-27', category: 'Mixed', front: '27³/₁₁%', primary: '3/11', secondary: '27.27%', detail: '3 × 9¹/₁₁% = 3/11' },
+      { id: 'pf-36-36', category: 'Mixed', front: '36⁴/₁₁%', primary: '4/11', secondary: '36.36%', detail: '4 × 9¹/₁₁% = 4/11' },
+      { id: 'pf-8-33', category: 'Mixed', front: '8⅓%', primary: '1/12', secondary: '8.33%', detail: 'Half of 16⅔% = 1/12' },
+      { id: 'pf-41-66', category: 'Mixed', front: '41⅔%', primary: '5/12', secondary: '50% − 8⅓%', detail: '25% + 16⅔% = 5/12' },
+      { id: 'pf-58-33', category: 'Mixed', front: '58⅓%', primary: '7/12', secondary: '50% + 8⅓%', detail: '1/2 + 1/12 = 7/12' },
+      { id: 'pf-91-66', category: 'Mixed', front: '91⅔%', primary: '11/12', secondary: '100% − 8⅓%', detail: '1 − 1/12 = 11/12' },
+      { id: 'pf-6-66', category: 'Mixed', front: '6⅔%', primary: '1/15', secondary: '6.66%', detail: '1/3 of 20% = 1/15' },
+      { id: 'pf-13-33', category: 'Mixed', front: '13⅓%', primary: '2/15', secondary: '13.33%', detail: '2 × 6⅔% = 2/15' },
+      { id: 'pf-26-66', category: 'Mixed', front: '26⅔%', primary: '4/15', secondary: '20% + 6⅔%', detail: '1/5 + 1/15 = 4/15' },
+      { id: 'pf-46-66', category: 'Mixed', front: '46⅔%', primary: '7/15', secondary: '40% + 6⅔%', detail: '2/5 + 1/15 = 7/15' },
+      { id: 'pf-53-33', category: 'Mixed', front: '53⅓%', primary: '8/15', secondary: '100% − 46⅔%', detail: '1/3 + 1/5 = 8/15' },
+      { id: 'pf-73-33', category: 'Mixed', front: '73⅓%', primary: '11/15', secondary: '60% + 13⅓%', detail: '3/5 + 2/15 = 11/15' },
+      { id: 'pf-21-42', category: 'Mixed', front: '21³/₇%', primary: '3/14', secondary: '3 × 7¹/₇%', detail: 'Half of 42⁶/₇% = 3/14' },
+      { id: 'pf-20-83', category: 'Mixed', front: '20⅚%', primary: '5/24', secondary: '25% − 4⅙%', detail: '1/4 − 1/24 = 5/24' },
+      { id: 'pf-27-77', category: 'Mixed', front: '27⁷/₉%', primary: '5/18', secondary: '50% − 22²/₉%', detail: '5 × 5⁵/₉% = 5/18' },
+      { id: 'pf-38-88', category: 'Mixed', front: '38⁸/₉%', primary: '7/18', secondary: '50% − 11¹/₉%', detail: '1/2 − 1/9 = 7/18' },
+
+      // >100% & Split Exam Traps
+      { id: 'pf-112-5', category: '>100% & Split', front: '112.5%', primary: '9/8', secondary: '100% + 12.5%', detail: '1 + 1/8 = 9/8' },
+      { id: 'pf-137-5', category: '>100% & Split', front: '137.5%', primary: '11/8', secondary: '100% + 37.5%', detail: '1 + 3/8 = 11/8' },
+      { id: 'pf-116-6', category: '>100% & Split', front: '116⅔%', primary: '7/6', secondary: '100% + 16⅔%', detail: '1 + 1/6 = 7/6' },
+      { id: 'pf-133-3', category: '>100% & Split', front: '133⅓%', primary: '4/3', secondary: '100% + 33⅓%', detail: '1 + 1/3 = 4/3' },
+      { id: 'pf-166-6', category: '>100% & Split', front: '166⅔%', primary: '5/3', secondary: '100% + 66⅔%', detail: '1 + 2/3 = 5/3' },
+      { id: 'pf-183-3', category: '>100% & Split', front: '183⅓%', primary: '11/6', secondary: '100% + 83⅓%', detail: '1 + 5/6 = 11/6' },
+      { id: 'pf-114-2', category: '>100% & Split', front: '114²/₇%', primary: '8/7', secondary: '100% + 14²/₇%', detail: '1 + 1/7 = 8/7' },
+      { id: 'pf-157-1', category: '>100% & Split', front: '157¹/₇%', primary: '11/7', secondary: '100% + 57¹/₇%', detail: '1 + 4/7 = 11/7' },
+      { id: 'pf-108-3', category: '>100% & Split', front: '108⅓%', primary: '13/12', secondary: '100% + 8⅓%', detail: '1 + 1/12 = 13/12' },
+      { id: 'pf-106-6', category: '>100% & Split', front: '106⅔%', primary: '16/15', secondary: '100% + 6⅔%', detail: '1 + 1/15 = 16/15' },
+      { id: 'pf-216-6', category: '>100% & Split', front: '216⅔%', primary: '13/6', secondary: '200% + 16⅔%', detail: '2 + 1/6 = 13/6' },
+      { id: 'pf-23-3', category: '>100% & Split', front: '23⅓%', primary: '7/30', secondary: '20% + 3⅓%', detail: '1/5 + 1/30 = 7/30' },
+      { id: 'pf-36-6', category: '>100% & Split', front: '36⅔%', primary: '11/30', secondary: '30% + 6⅔%', detail: '3/10 + 1/15 = 11/30' },
     ],
   },
 
@@ -109,7 +288,7 @@ export const DOJO_LEVELS: DojoLevelData[] = [
     shortLabel: 'Lvl 2: 21²–50²',
     icon: '🎯',
     badge: '30 SQUARES',
-    description: 'High-frequency SSC CGL squares. Learn Base-50 and Base-25 mental shortcuts.',
+    description: 'High-frequency exam squares. Learn Base-50 and Base-25 mental shortcuts.',
     blitzPairs: [
       { left: '23²', right: '529' },
       { left: '24²', right: '576' },
@@ -219,8 +398,8 @@ export const DOJO_LEVELS: DojoLevelData[] = [
     title: 'Level 4: Prime Tables until 50 🔢',
     shortLabel: 'Lvl 4: Primes ≤ 50',
     icon: '🔢',
-    badge: '39 MULTIPLES',
-    description: 'High-frequency prime multiplication shortcuts (13, 17, 19, 23, 29, 31, 37, 41, 43, 47) for SSC speed calculations.',
+    badge: '100 MULTIPLES',
+    description: 'Complete multiplication tables (×1 to ×10) for primes ≤ 50 (13, 17, 19, 23, 29, 31, 37, 41, 43, 47) with mental math splits.',
     blitzPairs: [
       { left: '17 × 8', right: '136' },
       { left: '19 × 7', right: '133' },
@@ -235,62 +414,7 @@ export const DOJO_LEVELS: DojoLevelData[] = [
       { left: '23 × 7', right: '161' },
       { left: '37 × 6', right: '222' },
     ],
-    cards: [
-      // 13 Table
-      { id: 'pr-13-6', front: '13 × 6', primary: '78', secondary: '60 + 18', detail: '13 Table', primeBase: 13 },
-      { id: 'pr-13-7', front: '13 × 7', primary: '91', secondary: '70 + 21', detail: '13 Table • 7 × 13 = 91', primeBase: 13 },
-      { id: 'pr-13-8', front: '13 × 8', primary: '104', secondary: '80 + 24', detail: '13 Table', primeBase: 13 },
-      { id: 'pr-13-9', front: '13 × 9', primary: '117', secondary: '90 + 27', detail: '13 Table', primeBase: 13 },
-
-      // 17 Table
-      { id: 'pr-17-4', front: '17 × 4', primary: '68', secondary: '40 + 28', detail: '17 Table', primeBase: 17 },
-      { id: 'pr-17-6', front: '17 × 6', primary: '102', secondary: '60 + 42', detail: '17 Table', primeBase: 17 },
-      { id: 'pr-17-7', front: '17 × 7', primary: '119', secondary: '70 + 49', detail: '17 Table • 7 × 17 = 119', primeBase: 17 },
-      { id: 'pr-17-8', front: '17 × 8', primary: '136', secondary: '80 + 56', detail: '17 Table • 8 × 17 = 136', primeBase: 17 },
-      { id: 'pr-17-9', front: '17 × 9', primary: '153', secondary: '90 + 63', detail: '17 Table', primeBase: 17 },
-
-      // 19 Table
-      { id: 'pr-19-4', front: '19 × 4', primary: '76', secondary: '80 − 4', detail: '19 Table', primeBase: 19 },
-      { id: 'pr-19-6', front: '19 × 6', primary: '114', secondary: '120 − 6', detail: '19 Table', primeBase: 19 },
-      { id: 'pr-19-7', front: '19 × 7', primary: '133', secondary: '140 − 7', detail: '19 Table • 7 × 19 = 133', primeBase: 19 },
-      { id: 'pr-19-8', front: '19 × 8', primary: '152', secondary: '160 − 8', detail: '19 Table • 8 × 19 = 152', primeBase: 19 },
-      { id: 'pr-19-9', front: '19 × 9', primary: '171', secondary: '180 − 9', detail: '19 Table', primeBase: 19 },
-
-      // 23 Table
-      { id: 'pr-23-3', front: '23 × 3', primary: '69', secondary: '60 + 9', detail: '23 Table', primeBase: 23 },
-      { id: 'pr-23-4', front: '23 × 4', primary: '92', secondary: '80 + 12', detail: '23 Table', primeBase: 23 },
-      { id: 'pr-23-6', front: '23 × 6', primary: '138', secondary: '120 + 18', detail: '23 Table • 6 × 23 = 138', primeBase: 23 },
-      { id: 'pr-23-7', front: '23 × 7', primary: '161', secondary: '140 + 21', detail: '23 Table • 7 × 23 = 161', primeBase: 23 },
-      { id: 'pr-23-8', front: '23 × 8', primary: '184', secondary: '160 + 24', detail: '23 Table • 8 × 23 = 184', primeBase: 23 },
-      { id: 'pr-23-9', front: '23 × 9', primary: '207', secondary: '180 + 27', detail: '23 Table', primeBase: 23 },
-
-      // 29 Table
-      { id: 'pr-29-3', front: '29 × 3', primary: '87', secondary: '90 − 3', detail: '29 Table', primeBase: 29 },
-      { id: 'pr-29-4', front: '29 × 4', primary: '116', secondary: '120 − 4', detail: '29 Table • 4 × 29 = 116', primeBase: 29 },
-      { id: 'pr-29-6', front: '29 × 6', primary: '174', secondary: '180 − 6', detail: '29 Table', primeBase: 29 },
-      { id: 'pr-29-7', front: '29 × 7', primary: '203', secondary: '210 − 7', detail: '29 Table • 7 × 29 = 203', primeBase: 29 },
-      { id: 'pr-29-8', front: '29 × 8', primary: '232', secondary: '240 − 8', detail: '29 Table', primeBase: 29 },
-
-      // 31 Table
-      { id: 'pr-31-4', front: '31 × 4', primary: '124', secondary: '120 + 4', detail: '31 Table', primeBase: 31 },
-      { id: 'pr-31-6', front: '31 × 6', primary: '186', secondary: '180 + 6', detail: '31 Table', primeBase: 31 },
-      { id: 'pr-31-7', front: '31 × 7', primary: '217', secondary: '210 + 7', detail: '31 Table • 7 × 31 = 217', primeBase: 31 },
-      { id: 'pr-31-8', front: '31 × 8', primary: '248', secondary: '240 + 8', detail: '31 Table', primeBase: 31 },
-
-      // 37 Table
-      { id: 'pr-37-3', front: '37 × 3', primary: '111', secondary: 'Trio 111!', detail: '37 Table • 3 × 37 = 111', primeBase: 37 },
-      { id: 'pr-37-6', front: '37 × 6', primary: '222', secondary: 'Trio 222!', detail: '37 Table • 6 × 37 = 222', primeBase: 37 },
-      { id: 'pr-37-7', front: '37 × 7', primary: '259', secondary: '210 + 49', detail: '37 Table', primeBase: 37 },
-      { id: 'pr-37-9', front: '37 × 9', primary: '333', secondary: 'Trio 333!', detail: '37 Table • 9 × 37 = 333', primeBase: 37 },
-
-      // 41, 43, 47 Tables
-      { id: 'pr-41-6', front: '41 × 6', primary: '246', secondary: '240 + 6', detail: '41 Table', primeBase: 41 },
-      { id: 'pr-41-7', front: '41 × 7', primary: '287', secondary: '280 + 7', detail: '41 Table', primeBase: 41 },
-      { id: 'pr-43-4', front: '43 × 4', primary: '172', secondary: '160 + 12', detail: '43 Table', primeBase: 43 },
-      { id: 'pr-43-7', front: '43 × 7', primary: '301', secondary: '280 + 21', detail: '43 Table • 7 × 43 = 301', primeBase: 43 },
-      { id: 'pr-47-3', front: '47 × 3', primary: '141', secondary: '150 − 9', detail: '47 Table • 3 × 47 = 141', primeBase: 47 },
-      { id: 'pr-47-7', front: '47 × 7', primary: '329', secondary: '350 − 21', detail: '47 Table • 7 × 47 = 329', primeBase: 47 },
-    ],
+    cards: buildPrimeTableCards(),
   },
 
   // LEVEL 5: A TO Z ALPHABET CODES (1 TO 26)
@@ -340,7 +464,7 @@ export const DOJO_LEVELS: DojoLevelData[] = [
       { id: 'az-8-h', front: 'H', primary: '8', secondary: 'Rev: 19 • Pair: S (High School)', detail: 'Close top & bottom looks like 8' },
       { id: 'az-9-i', front: 'I', primary: '9', secondary: 'Rev: 18 • Pair: R (Indian Railway)', detail: '"I know" (I=9) • CFILORUX (9)' },
       { id: 'az-10-j', front: 'J', primary: '10', secondary: 'Rev: 17 • Pair: Q (Jack & Queen)', detail: 'EJOTY anchor (10) • J = 10' },
-      { id: 'az-11-k', front: 'K', primary: '11', secondary: 'Rev: 16 • Pair: P (Kanpur/PK)', detail: 'Kings XI Punjab • 11' },
+      { id: 'az-11-k', front: 'K', primary: '11', secondary: 'Rev: 16 • Pair: P (Kanpur/PK)', detail: 'Kings XI Punjab → 11' },
       { id: 'az-12-l', front: 'L', primary: '12', secondary: 'Rev: 15 • Pair: O (Love)', detail: 'CFILORUX (12) • 12 starts with L' },
       { id: 'az-13-m', front: 'M', primary: '13', secondary: 'Rev: 14 • Pair: N (Man)', detail: 'Middle of 26 • Rotate 3 clockwise → 13' },
       { id: 'az-14-n', front: 'N', primary: '14', secondary: 'Rev: 13 • Pair: M (Man)', detail: 'Roman IV shape → 14 • N = 14' },
@@ -359,3 +483,394 @@ export const DOJO_LEVELS: DojoLevelData[] = [
     ],
   },
 ];
+
+const BOATS_LEVEL: DojoLevelData = {
+  id: 'boats-streams',
+  title: 'Level 6: Boats & Streams ⛵',
+  shortLabel: 'Boats',
+  icon: '⛵',
+  badge: '10 FORMULAS',
+  description: 'Kill B vs S sign confusion forever. Flip for hooks & exam traps, or drill Match Madness.',
+  cardLayout: 'formula2',
+  subFilters: ['All', 'Core', 'Round Trip', 'Ratio & Traps'],
+  sandboxKind: 'boats',
+  blitzPairs: [
+    { left: 'Downstream D', right: 'B + S' },
+    { left: 'Upstream U', right: 'B − S' },
+    { left: 'Boat Speed B', right: '(D + U) / 2' },
+    { left: 'Stream Speed S', right: '(D − U) / 2' },
+    { left: 'Dist (Total T)', right: 'T(B²−S²) / 2B' },
+    { left: 'Dist (Diff ΔT)', right: 'ΔT(B²−S²) / 2S' },
+    { left: 'Round-Trip Avg', right: '(B² − S²) / B' },
+    { left: 'B/S from Tᵤ, T_d', right: '(Tᵤ+T_d)/(Tᵤ−T_d)' },
+    { left: 'D=16, U=10 → B', right: '13 km/h' },
+    { left: 'D=16, U=10 → S', right: '3 km/h' },
+    { left: 'Tᵤ = 2·T_d → B:S', right: '3 : 1' },
+    { left: 'B=10, S=2 → Avg', right: '9.6 km/h' },
+  ],
+  cards: [
+    {
+      id: 'bs-downstream',
+      category: 'Core',
+      front: 'Downstream Speed (D) — With the river',
+      primary: 'D = B + S',
+      secondary: 'River pushes boat forward → ADD speeds',
+      trap: 'Always the faster speed (D > B > U)',
+    },
+    {
+      id: 'bs-upstream',
+      category: 'Core',
+      front: 'Upstream Speed (U) — Against the river',
+      primary: 'U = B − S',
+      secondary: 'River pushes back → SUBTRACT stream',
+      trap: 'Boat B must be > Stream S to move forward',
+    },
+    {
+      id: 'bs-boat-speed',
+      category: 'Core',
+      front: 'Boat in Still Water (B) given D and U',
+      primary: 'B = (D + U) / 2',
+      secondary: 'ADD to cancel S: (B+S) + (B−S) = 2B',
+      trap: '⚠️ Trap: Never subtract! Plus gives Boat',
+    },
+    {
+      id: 'bs-stream-speed',
+      category: 'Core',
+      front: 'Speed of Stream (S) given D and U',
+      primary: 'S = (D − U) / 2',
+      secondary: 'SUBTRACT to cancel B: (B+S) − (B−S) = 2S',
+      trap: '⚠️ Trap: Minus gives Stream, Plus gives Boat',
+    },
+    {
+      id: 'bs-roundtrip-dist',
+      category: 'Round Trip',
+      front: 'Distance when Total Round-Trip Time = T',
+      primary: 'd = T × (B² − S²) / 2B',
+      secondary: 'Total time T → denominator has 2B',
+      detail: 'Derived from d/(B+S) + d/(B−S) = T',
+      trap: '⚠️ Don’t put 2S below when TOTAL time is given!',
+    },
+    {
+      id: 'bs-timediff-dist',
+      category: 'Round Trip',
+      front: 'Distance when Upstream takes ΔT more than Down',
+      primary: 'd = ΔT × (B² − S²) / 2S',
+      secondary: 'Time gap ΔT → denominator has 2S',
+      detail: 'Derived from d/(B−S) − d/(B+S) = ΔT',
+      trap: '⚠️ Swap check: Total T ➔ 2B | Diff ΔT ➔ 2S',
+    },
+    {
+      id: 'bs-avg-speed',
+      category: 'Round Trip',
+      front: 'Average Speed for Equal Up & Down Trip',
+      primary: 'Avg = (B² − S²) / B',
+      secondary: 'Harmonic mean: 2·D·U / (D + U)',
+      trap: '⚠️ NEVER equals B! Current slows total trip',
+    },
+    {
+      id: 'bs-time-ratio',
+      category: 'Ratio & Traps',
+      front: 'Find B : S directly from Tᵤ and T_d (Same d)',
+      primary: 'B / S = (Tᵤ + T_d) / (Tᵤ − T_d)',
+      secondary: 'Componendo-Dividendo on (B+S)/(B−S) = Tᵤ/T_d',
+      detail: 'e.g. Tᵤ = 2·T_d ➔ B : S = (2+1):(2−1) = 3:1',
+    },
+    {
+      id: 'bs-speed-time-inv',
+      category: 'Ratio & Traps',
+      front: 'Equal Distance Time vs Speed Relation',
+      primary: 'D / U = Tᵤ / T_d',
+      secondary: 'Speed ∝ 1 / Time when distance is constant',
+      trap: 'Upstream is slower → Tᵤ is always bigger!',
+    },
+    {
+      id: 'bs-midpoint',
+      category: 'Ratio & Traps',
+      front: 'Midpoint Check between U, B, and D',
+      primary: 'D − B = B − U = S',
+      secondary: 'B sits dead center between U and D',
+      detail: 'U=8, D=12 ➔ center is 10 (B), gap is 2 (S)',
+    },
+  ],
+};
+
+const SICI_LEVEL: DojoLevelData = {
+  id: 'si-ci',
+  title: 'Level 7: SI & CI Shortcuts 🌳',
+  shortLabel: 'SI & CI',
+  icon: '🌳',
+  badge: '13 FORMULAS',
+  description: 'Master 2-yr/3-yr CI−SI ratios, doubling traps, compounding splits & installments.',
+  cardLayout: 'formula2',
+  subFilters: ['All', 'SI', 'CI', '2Y/3Y Diff', 'Installment'],
+  sandboxKind: 'si-ci',
+  blitzPairs: [
+    { left: 'SI: n× in T yrs', right: '(n−1)×100 = RT' },
+    { left: 'SI: 2× in 5y → 4×', right: '15 years' },
+    { left: 'CI: 2× in 5y → 4×', right: '10 years' },
+    { left: '2-Yr CI − SI', right: 'P(R / 100)²' },
+    { left: '2Y Diff (R = 1/n)', right: 'Diff : P = 1 : n²' },
+    { left: '3Y Diff (R = 1/n)', right: '(3n + 1) : n³' },
+    { left: 'CI 3-Yr Multipliers', right: '3 : 3 : 1' },
+    { left: 'Half-Yearly CI', right: 'Rate ÷ 2, Time × 2' },
+    { left: 'Quarterly CI', right: 'Rate ÷ 4, Time × 4' },
+    { left: 'Rate from 2Y CI, SI', right: '(CI−SI) / (SI/2)' },
+    { left: '10% CI for 3 yrs', right: '33.1%' },
+    { left: '10% 2Y CI−SI (1k)', right: '₹10' },
+  ],
+  cards: [
+    {
+      id: 'sc-si-basic',
+      category: 'SI',
+      front: 'Simple Interest & Effective SI %',
+      primary: 'SI = (P × R × T) / 100',
+      secondary: 'Total SI% = (R × T)% flat on P',
+      detail: 'Amount A = P × [1 + RT/100]',
+    },
+    {
+      id: 'sc-si-ntimes',
+      category: 'SI',
+      front: 'SI: Money becomes n times in T years',
+      primary: '(n − 1) × 100 = R × T',
+      secondary: 'Count ONLY interest gained: (n − 1)',
+      trap: '⚠️ Trap: Use (n−1), NOT n! Triples = 200% gain',
+    },
+    {
+      id: 'sc-si-times-jump',
+      category: 'SI',
+      front: 'SI: n₁× in T₁ yrs → When does it become n₂×?',
+      primary: '(n₁ − 1)/T₁ = (n₂ − 1)/T₂',
+      secondary: 'Equal interest added every year (linear)',
+      detail: '2× in 5y (+1) ➔ 4× (+3) takes 3 × 5 = 15 yrs',
+    },
+    {
+      id: 'sc-ci-ktimes',
+      category: 'CI',
+      front: 'CI: Money becomes k× in T yrs → m·T yrs?',
+      primary: 'T → k×   |   m·T → kᵐ×',
+      secondary: 'Multipliers raise to POWERS every T years',
+      trap: '⚠️ Trap: 2× in 5y ➔ 4× (2²) in 10y, NOT 15y!',
+    },
+    {
+      id: 'sc-ci-effective',
+      category: 'CI',
+      front: 'CI Amount & 2-Yr Successive Rate',
+      primary: '2Y Eff% = 2R + R²/100',
+      secondary: 'General: A = P(1 + R/100)ᵀ',
+      detail: 'Memorize: 10% ➔ 21% (2y), 33.1% (3y)',
+    },
+    {
+      id: 'sc-2yr-diff',
+      category: '2Y/3Y Diff',
+      front: '2-Year (CI − SI) Difference Formula',
+      primary: 'Diff₂ = P(R / 100)²',
+      secondary: 'If R = 1/n: Diff : P = 1 : n²',
+      detail: 'Also = R% of 1st-year SI',
+    },
+    {
+      id: 'sc-rate-from-diff',
+      category: '2Y/3Y Diff',
+      front: 'Find Rate R% given 2-Yr CI and 2-Yr SI',
+      primary: 'R% = [(CI₂ − SI₂) / (SI₂ / 2)] × 100',
+      secondary: '2nd-year extra interest ÷ 1-year SI',
+      detail: 'e.g. SI₂=200 (100/yr), CI₂=210 ➔ 10/100 = 10%',
+    },
+    {
+      id: 'sc-3yr-diff',
+      category: '2Y/3Y Diff',
+      front: '3-Year (CI − SI) Difference (R = 1/n)',
+      primary: 'Diff : P = (3n + 1) : n³',
+      secondary: 'Formula: P(R/100)² × (3 + R/100)',
+      detail: '10% (n=10): Diff = 31, P = 1000',
+      trap: '⚠️ 2-Yr ratio is 1 : n², 3-Yr is (3n+1) : n³',
+    },
+    {
+      id: 'sc-pascal',
+      category: 'CI',
+      front: 'CI Pascal Multipliers (2-Yr & 3-Yr Speed)',
+      primary: '2Y: 2A + B  |  3Y: 3A + 3B + C',
+      secondary: 'A = r% of P, B = r% of A, C = r% of B',
+      trap: 'Drop first term (2A or 3A) to get CI − SI directly!',
+    },
+    {
+      id: 'sc-compounding-split',
+      category: 'CI',
+      front: 'Half-Yearly, Quarterly & k-Monthly CI',
+      primary: 'Rate ÷ k   and   Time × k',
+      secondary: 'HY: k=2 | Qtr: k=4 | 8-Monthly: k=12/8=1.5',
+      detail: '8-monthly @12% for 2y ➔ R = 8%, Periods = 3',
+    },
+    {
+      id: 'sc-consecutive-yrs',
+      category: 'CI',
+      front: 'Rate from CI Amounts in Consecutive Years',
+      primary: 'R% = [(Aₙ₊₁ − Aₙ) / Aₙ] × 100',
+      secondary: 'Previous year Amount acts as Principal!',
+      detail: 'For 2-yr gap (Aₙ₊₂/Aₙ): take √ first!',
+    },
+    {
+      id: 'sc-ci-installment',
+      category: 'Installment',
+      front: 'CI Equal Annual Installment (2 Years)',
+      primary: 'P = X/(1+r) + X/(1+r)²',
+      secondary: 'Ratio trick (R=a/b): P = b(2b+a), X = (b+a)²',
+      detail: '10% (10→11): P = 10×21 = 210, each X = 121',
+    },
+    {
+      id: 'sc-si-installment',
+      category: 'Installment',
+      front: 'SI Equal Annual Installment X (for Debt A)',
+      primary: 'X = 100A / [100n + R·n(n−1)/2]',
+      secondary: 'Assume X = 100: sum 100 + (100+R) + (100+2R)…',
+      detail: '4 yrs @5%: 100+105+110+115 = 430 ➔ Debt ratio',
+    },
+  ],
+};
+
+const PROFIT_LOSS_LEVEL: DojoLevelData = {
+  id: 'profit-loss',
+  title: 'Level 8: Profit, Loss & Discount 🏪',
+  shortLabel: 'Profit & Loss',
+  icon: '🏪',
+  badge: '12 FORMULAS',
+  description: 'Lock in CP/MP bridges, faulty weights, article swaps & Equal SP vs Equal CP traps.',
+  cardLayout: 'formula2',
+  subFilters: ['All', 'CP / MP', 'Discount', 'Cheater', 'Twins'],
+  sandboxKind: 'profit-loss',
+  blitzPairs: [
+    { left: 'CP / MP shortcut', right: '(100−D) / (100+P)' },
+    { left: 'Markup M, Disc D', right: 'M − D − MD/100' },
+    { left: 'Net Discount D₁,D₂', right: 'D₁ + D₂ − D₁D₂/100' },
+    { left: 'Buy X Get Y Free', right: 'Y / (X + Y) × 100' },
+    { left: 'CP of X = SP of Y', right: 'CP / SP = Y / X' },
+    { left: 'Dishonest Weight', right: 'Error / Weight Given' },
+    { left: 'Equal SP (±x%)', right: 'Always Loss (x²/100)%' },
+    { left: 'Equal CP (±x%)', right: 'No Profit / No Loss' },
+    { left: 'CP of 12 = SP of 10', right: '+20% Profit' },
+    { left: '800g for 1kg', right: '+25% Profit' },
+    { left: 'Buy 3 Get 1 Free', right: '25% Discount' },
+    { left: 'Same SP, ±20%', right: '4% Loss' },
+  ],
+  cards: [
+    {
+      id: 'pl-base-rule',
+      category: 'CP / MP',
+      front: 'Profit % / Loss % Core Base Rule',
+      primary: 'P% or L% = (Diff / CP) × 100',
+      secondary: 'Always divide by CP unless question says on SP',
+      trap: '⚠️ If 20% profit on SP (1/5): SP=5, P=1 ➔ CP=4 (25%)',
+    },
+    {
+      id: 'pl-discount-base',
+      category: 'Discount',
+      front: 'Discount % & Selling Price Link',
+      primary: 'D% = (Discount / MP) × 100',
+      secondary: 'Discount ALWAYS sits on Marked Price (MP)',
+      detail: 'SP = MP × (100 − D%) / 100',
+    },
+    {
+      id: 'pl-cp-mp',
+      category: 'CP / MP',
+      front: 'Golden CP : MP Ratio (Skip SP completely!)',
+      primary: 'CP / MP = (100 − D%) / (100 + P%)',
+      secondary: 'Discount hugs CP (100−D); Profit hugs MP (100+P)',
+      trap: '⚠️ If Loss L% occurs, bottom becomes (100 − L%)',
+    },
+    {
+      id: 'pl-markup-disc',
+      category: 'CP / MP',
+      front: 'Net Profit % from Markup M% & Disc D%',
+      primary: 'Net % = M − D − (M × D) / 100',
+      secondary: 'Successive jump: CP ──+M%──▶ MP ──−D%──▶ SP',
+      detail: 'Markup +50%, Disc 20% ➔ 50 − 20 − 10 = +20%',
+    },
+    {
+      id: 'pl-net-disc',
+      category: 'Discount',
+      front: 'Single Equivalent of 2 Discounts D₁, D₂',
+      primary: 'Net D% = D₁ + D₂ − (D₁D₂ / 100)',
+      secondary: 'MINUS sign in the product term!',
+      detail: '20% & 10% off = 30 − 2 = 28% (NOT 30%)',
+    },
+    {
+      id: 'pl-buy-get-free',
+      category: 'Discount',
+      front: 'Free Items Offer: Buy X Get Y Free',
+      primary: 'Discount % = [Y / (X + Y)] × 100',
+      secondary: 'Free items ÷ TOTAL items leaving shop',
+      detail: 'Buy 3 Get 1 Free ➔ 1 / 4 = 25% discount',
+      trap: '⚠️ Never divide by X (3)! Total items = X + Y (4)',
+    },
+    {
+      id: 'pl-cp-x-sp-y',
+      category: 'Twins',
+      front: 'Article Equivalence: CP of X = SP of Y',
+      primary: 'CP / SP = Y / X',
+      secondary: 'Swap the numbers! CP gets Y, SP gets X',
+      detail: 'CP of 12 = SP of 10 ➔ CP=10, SP=12 (+20%)',
+    },
+    {
+      id: 'pl-gain-sp-k',
+      category: 'Twins',
+      front: 'Sold N items, Profit (or Loss) = SP of K items',
+      primary: 'Base = N − K (Gain) | N + K (Loss)',
+      secondary: 'Profit % = K/(N−K)×100  |  Loss % = K/(N+K)×100',
+      trap: '⚠️ If profit/loss = CP of K items, base is just N!',
+    },
+    {
+      id: 'pl-dishonest-weight',
+      category: 'Cheater',
+      front: 'Dishonest Dealer (Faulty Weight at CP)',
+      primary: 'Gain% = [Error / Weight Given] × 100',
+      secondary: 'Cost to seller = ONLY what leaves the shop',
+      trap: '⚠️ Trap: 900g for 1kg ➔ 100/900 = 11¹/₉% (NOT 10%)',
+    },
+    {
+      id: 'pl-double-cheater',
+      category: 'Cheater',
+      front: 'Double-Cheating Dealer (Markup + Faulty Weight)',
+      primary: 'SP/CP = [(100+P)/100] × (Claimed/Given)',
+      secondary: 'Multiply every cheating factor in ratio form',
+      detail: '+20% price (5→6) & 800g/1kg (4→5) = 6/4 = +50%',
+    },
+    {
+      id: 'pl-equal-sp',
+      category: 'Twins',
+      front: 'Equal SP Twin: SP₁ = SP₂ (±x% each)',
+      primary: 'Always Loss = (x² / 100)%',
+      secondary: 'Same SP with +x% and −x% ALWAYS loses',
+      trap: '⚠️ Compare: Equal CP (±x%) = 0% (No Profit/Loss)!',
+    },
+    {
+      id: 'pl-equal-cp',
+      category: 'Twins',
+      front: 'Equal CP Twin: CP₁ = CP₂ (±x% each)',
+      primary: 'Net = 0% (No Profit, No Loss)',
+      secondary: 'Same CP: +x% gain exactly cancels −x% loss',
+      trap: '⚠️ Read question slowly: Same CP vs Same SP!',
+    },
+  ],
+};
+
+const FORMULA_MIX_LEVEL: DojoLevelData = {
+  id: 'formula-mix',
+  title: 'Level 9: 3-Topic Exam Mix 🔥',
+  shortLabel: '3-Topic Mix',
+  icon: '🔥',
+  badge: '35 CARDS',
+  description: 'Randomly interleaves Boats, SI/CI & Profit-Loss so you recognize formulas without chapter hints.',
+  cardLayout: 'formula2',
+  subFilters: ['All', 'Boats', 'SI & CI', 'Profit & Loss'],
+  cards: [
+    ...BOATS_LEVEL.cards.map((c) => ({ ...c, category: 'Boats' })),
+    ...SICI_LEVEL.cards.map((c) => ({ ...c, category: 'SI & CI' })),
+    ...PROFIT_LOSS_LEVEL.cards.map((c) => ({ ...c, category: 'Profit & Loss' })),
+  ],
+  blitzPairs: [
+    ...BOATS_LEVEL.blitzPairs,
+    ...SICI_LEVEL.blitzPairs,
+    ...PROFIT_LOSS_LEVEL.blitzPairs,
+  ],
+};
+
+DOJO_LEVELS.push(BOATS_LEVEL, SICI_LEVEL, PROFIT_LOSS_LEVEL, FORMULA_MIX_LEVEL);

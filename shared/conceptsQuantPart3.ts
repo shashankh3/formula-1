@@ -1,0 +1,313 @@
+import { ConceptLesson } from './conceptsTypes';
+
+/**
+ * Quantitative Aptitude — Deep Master Lessons, Part 3 (Chapters 19–24:
+ * Ages & Partnership, Mixtures/Alligation, P&C/Probability, DI & Banking Ratios,
+ * Mensuration 2D/3D, and Geometry/Trig/AP-GP/Surds).
+ */
+export const QUANT_CONCEPTS_PART_3: ConceptLesson[] = [
+  {
+    id: 'q-ages-partnership',
+    subject: 'quant',
+    unit: 'Arithmetic',
+    order: 19,
+    title: 'Ages & Partnership',
+    tagline: 'Frozen age differences & Capital × Time partnership shares',
+    examTags: ['RBI', 'SBI Pre', 'SBI Mains', 'SSC'],
+    practiceTopicId: 'bank-arithmetic',
+    whyItMatters:
+      'Ages and Partnership are two of the safest arithmetic marks in Banking and SSC exams — minimal traps, clean integer ratios, and solve times under 25 seconds once you apply the frozen-gap rule and cancel common zeros.',
+    simpleIdea:
+      'Ages obey one unbreakable law of nature: time adds the SAME number of years to everyone, so the age GAP (A − B) never changes — not 10 years ago, not 50 years from now! Equalize that gap across both ratios and the question solves itself.\n\nPartnership is simply fairness: someone investing ₹50,000 for 12 months deserves more profit than someone investing ₹50,000 for 4 months! So always multiply Capital × Active Time (in the exact same time unit: months or years).',
+    rules: [
+      { heading: '1. Frozen Age Gap Equalizer', detail: 'Compare (A − B) in Ratio 1 and Ratio 2. Multiply both ratios so their gaps match! Then 1 unit = Years passed ÷ Unit increase.' },
+      { heading: '2. Sum-of-Ages Shift Trap', detail: 'If 4 family members have total age 100 today, 5 years later total age is 100 + (4 × 5) = 120 (NOT 105!). Watch newborns too!' },
+      { heading: '3. Double-Blank Ages Rule (Mains)', detail: 'Set up one short equation tying Blank 2 (y yrs ago) to Blank 1 (gap k) — e.g. y = 1.5k — then check all 4 pairs in 3 seconds.' },
+      { heading: '4. Partnership Core Formula', detail: 'Profit Share = Capital × Duration Stayed. Cancel common zeros (e.g. 40,000 : 60,000 → 4 : 6 → 2 : 3) BEFORE multiplying by months!' },
+      { heading: '5. Mid-Year Joining / Withdrawal', detail: '"Joins after 4 months" in a 1-year business means active time = 12 − 4 = 8 months! For mid-year change, sum segments: (C₁×t₁ + C₂×t₂).' },
+      { heading: '6. Working (Active) vs Sleeping Partner', detail: 'Subtract any fixed salary/commission paid to the active partner FIRST; then split the REMAINING profit in the Capital × Time ratio.' },
+    ],
+    workedExample: {
+      label: 'Example 1 · Partnership With Late Joiner',
+      problem: 'A puts ₹40,000 for 12 months; B joins after 3 months with ₹60,000. Split ₹34,000 annual profit.',
+      steps: [
+        'B’s active time = 12 − 3 = 9 months.',
+        'Cancel 4 zeros first: A = 4 × 12 = 48; B = 6 × 9 = 54.',
+        'Divide both by 6 → A : B = 8 : 9 (total = 17 parts).',
+        '1 part = ₹34,000 ÷ 17 = ₹2,000 → A = ₹16,000, B = ₹18,000!',
+      ],
+      answer: 'A = ₹16,000, B = ₹18,000',
+    },
+    extraExamples: [
+      {
+        label: 'Example 2 · Double-Blank Ages (SBI PO Mains)',
+        problem: 'Present A:B = 3:4, C:D = 3:5. If (B − A) = k yrs, then y yrs ago A:B equalled C:D. Test pair (k = 16, y = 20) vs (k = 12, y = 18).',
+        steps: [
+          'Since A:B = 3:4, gap is 1 part = k → A = 3k, B = 4k.',
+          'Set (3k − y) ÷ (4k − y) = 3 ÷ 5 → 15k − 5y = 12k − 3y → 3k = 2y → y = 1.5k!',
+          'Check (12, 18): 1.5 × 12 = 18 ✓ (VALID).',
+          'Check (16, 20): 1.5 × 16 = 24 ≠ 20 ✗ (INVALID).',
+        ],
+        answer: '(12, 18) works; (16, 20) fails',
+      },
+    ],
+    shortcut: 'In Partnership, also divide months by 3 if all durations are multiples of 3 (12, 9, 6 → 4, 3, 2)!',
+    commonTrap: 'Multiplying by the join month (3) instead of months actually stayed (12 − 3 = 9), or forgetting to add N × years for group age sums.',
+    whenToSkip: 'Always grab Ages & Partnership in Round 1/2 — very high accuracy ROI.',
+    remember: 'Age gap NEVER changes. Partnership = Capital × Months STAYED.',
+  },
+  {
+    id: 'q-mixtures-alligation',
+    subject: 'quant',
+    unit: 'Arithmetic',
+    order: 20,
+    title: 'Mixtures, Alligation & Replacement',
+    tagline: 'Criss-cross mixing, 3-mixture balance trick & n-cycle replacement',
+    examTags: ['RBI', 'SBI Pre', 'SBI Mains', 'SSC'],
+    practiceTopicId: 'bank-arithmetic',
+    whyItMatters:
+      'Alligation solves mixing problems across FIVE different chapters (Mixtures, Profit %, SI rates, Averages, and Speeds!) in 10 seconds — while Repeated Replacement appears almost every year in SBI PO Pre & Mains.',
+    simpleIdea:
+      'Think of Alligation as a playground seesaw: put the Cheap item (Low) on the left, the Expensive item (High) on the right, and the final Mixture (Mean) sitting somewhere strictly in between. Whichever side the Mean leans closer to gets the HEAVIER pile!\n\nFor Repeated Replacement ("take out 30 L of pure milk, refill with water, repeat..."), remember that on draw #2 you are pouring out a MIX of milk AND water — NOT pure milk! So each cycle multiplies the remaining pure fraction by (1 − x/V). NEVER subtract linearly!',
+    rules: [
+      { heading: '1. Alligation Criss-Cross Formula', detail: 'Qty(Low) : Qty(High) = (High − Mean) : (Mean − Low). Strict rule: Mean MUST sit between Low and High!' },
+      { heading: '2. What Ratio Does Alligation Return?', detail: 'Alligation ALWAYS returns the ratio of the DENOMINATOR unit! Price ₹/kg → Weight (kg) ratio.  Profit % (on CP) → CP ratio.  Speed (km/h) → TIME ratio.  SI rate % → Principal ratio!' },
+      { heading: '3. Repeated Replacement Formula', detail: 'Pure Left after n cycles = V × (1 − x ÷ V)ⁿ (where V = total jar volume, x = drawn/replaced per cycle). Always double-check n!' },
+      { heading: '4. "Repeated K MORE Times" Trap (Mains!)', detail: 'One draw + "repeated 3 MORE times" means n = 1 + 3 = 4 cycles! (Classic SBI PO Mains phrasing trap.)' },
+      { heading: '5. Working Backwards With Roots', detail: 'If Pure Left ÷ V = 64/125 after 3 cycles → take cube root → 4/5 kept per cycle → 1/5 removed per cycle!' },
+      { heading: '6. 3-Mixture Balance Equation (Mains)', detail: 'For target Milk:Water = a:b (so b×M − a×W = 0), compute each mixture’s (bM − aW) per liter and set total = 0! Turns messy 3-way mixing into a 1-line linear equation.' },
+    ],
+    workedExample: {
+      label: 'Example 1 · 4-Cycle Replacement (SBI PO Mains)',
+      problem: 'Z litres of honey are drawn from a full 150 L jar and replaced with water; repeated 3 MORE times. Honey left is 88.56 L less than 150 L. Find Z.',
+      steps: [
+        'Total cycles n = 1 + 3 = 4 (NOT 3!).',
+        'Honey left = 150 − 88.56 = 61.44 L.',
+        'Remaining fraction = 61.44 ÷ 150 = 0.4096 = 4,096 ÷ 10,000.',
+        'Take 4th root (remember 8⁴ = 4,096 and 10⁴ = 10,000!) → 8/10 = 4/5 kept each cycle.',
+        'So 1/5 of jar is removed per cycle → Z = 150 ÷ 5 = 30 L!',
+      ],
+      answer: '30 L',
+    },
+    extraExamples: [
+      {
+        label: 'Example 2 · 3-Mixture Balance Equation (Mains Double Blanks)',
+        problem: 'Mixtures A (3:2), B (5:1), C (7:3) of Milk:Water. Mix a L of A, 30 L of B, c L of C for target 5:2. Test (a=30, c=10) vs (a=40, c=30).',
+        steps: [
+          'Target 5:2 means 2M − 5W = 0.',
+          'Fixed B (30 L of 5:1 = 25M, 5W): 2(25) − 5(5) = +25.',
+          'A (per 5 L = 3M, 2W): 2(3) − 5(2) = −4 → −0.8 per liter.',
+          'C (per 10 L = 7M, 3W): 2(7) − 5(3) = −1 → −0.1 per liter.',
+          'Balance: 0.8a + 0.1c = 25 → ×10 → 8a + c = 250! Check (30,10): 240+10=250 ✓. Check (40,30): 320+30=350 ✗!',
+        ],
+        answer: '(30, 10) works; (40, 30) fails',
+      },
+    ],
+    shortcut: 'Adding ONLY water to milk+water? Keep the MILK quantity identical before and after — solves in 2 lines!',
+    commonTrap: 'Subtracting replaced liters linearly (V − n×x), using "3 more times" as n=3 instead of 4, or applying Alligation to Profit % thinking it yields SP ratio (it yields CP ratio!).',
+    whenToSkip: 'Direct Alligation & 2-step replacement are quick Round-1/2 marks. Skip ugly unequal-volume 4-jar transfers on Round 1.',
+    remember: '"3 more times" = n = 4.  Ratio matches denominator base (CP, Time, Principal).',
+  },
+  {
+    id: 'q-pnc-probability',
+    subject: 'quant',
+    unit: 'Arithmetic',
+    order: 21,
+    title: 'Permutation, Combination & Probability',
+    tagline: 'Order vs selection, complement rule & shifting probability caselets',
+    examTags: ['RBI', 'SBI Pre', 'SBI Mains', 'SSC'],
+    practiceTopicId: 'bank-arithmetic',
+    whyItMatters:
+      'Probability is one of SBI PO Mains’ favourite full-length Caselet topics (3-Box balls, marble transfers, algebraic x/y draws). Once you stop mixing up "AND" (×) vs "OR" (+), these become reliable 5-mark sets!',
+    simpleIdea:
+      'Ask one simple question to pick P vs C:\n• Does ORDER matter? (1st prize vs 2nd prize, password digits, seating line) → Permutation (ⁿPᵣ).\n• Just grabbing a group / handful? (picking 2 balls, picking a 3-person committee) → Combination (ⁿCᵣ).\n\nProbability is simply Favorable Ways ÷ Total Ways (always between 0 and 1!). And whenever you hear the words "at least one", flip it immediately to 1 − P(none) — it turns 4 ugly cases into 1 tiny fraction!',
+    rules: [
+      { heading: '1. Core Formulas & Factorials', detail: 'ⁿCᵣ = n! ÷ [r!(n−r)!].   ⁿPᵣ = n! ÷ (n−r)!.   Factorials: 0!=1, 1!=1, 2!=2, 3!=6, 4!=24, 5!=120, 6!=720, 7!=5,040.' },
+      { heading: '2. "AND" vs "OR"', detail: '"AND" (both events must happen) → MULTIPLY (×).   "OR" (either event works, mutually exclusive) → ADD (+).' },
+      { heading: '3. "At Least One" Complement Rule', detail: 'P(at least 1 red) = 1 − P(ZERO red). Same for P(Blue or Green) = 1 − P(Red)!' },
+      { heading: '4. Without Replacement (Two Different Colours)', detail: 'Drawing 1 blue & 1 green from (x blue, y green) WITHOUT replacement drops the bottom by 1 AND has TWO orders (BG or GB): P = 2xy ÷ [(x+y)(x+y−1)].' },
+      { heading: '5. Word Arrangements (Vowels Together / Repeat Letters)', detail: 'Divide by k! for each repeating letter (e.g. APPLE = 5!/2! = 60). "Vowels together" → glue all vowels into 1 giant box, arrange boxes, then multiply by internal vowel swaps!' },
+      { heading: '6. Fixed-Numerator Probability Shift (Mains!)', detail: 'If only orange marbles change and P(yellow) jumps from p to 1.5p (×3/2), then Total marbles MUST have shrunk to 2/3 of original! Removed amount = 1/3 of original!' },
+      { heading: '7. Standard Sample Spaces', detail: '1 coin=2, 2 coins=4, 3 coins=8.  1 die=6, 2 dice=36 (sum 7 is most common: 6 ways!).  52 cards = 4 suits × 13 (26 red, 26 black, 12 face cards J/Q/K, 4 aces).' },
+    ],
+    workedExample: {
+      label: 'Example 1 · Fixed Numerator Shift (SBI PO Mains)',
+      problem: 'A jar holds yellow, orange & purple marbles. P(yellow) = p. Removing half the orange marbles boosts P(yellow) to 1.5p. If 1/4 of all marbles are purple, find p.',
+      steps: [
+        'Yellow count never changed! Since Probability × 3/2, New Total = 2/3 × Original Total.',
+        'Thus the removed half-orange marbles equal 1 − 2/3 = 1/3 of the jar!',
+        'Therefore ALL orange marbles = 2 × (1/3) = 2/3 of the jar.',
+        'Purple = 1/4 of the jar → Yellow p = 1 − (2/3 + 1/4) = 1 − 11/12 = 1/12!',
+      ],
+      answer: '1/12',
+    },
+    extraExamples: [
+      {
+        label: 'Example 2 · Transfer x Balls Between Boxes (Mains)',
+        problem: 'Box Q has 3 Red out of 10 balls. Shifting x Red balls from EACH of P and R into Q boosts P(Red from Q) by 7/60. Find x.',
+        steps: [
+          'CAREFUL: x from P AND x from R adds 2x red balls (and +2x to total)!',
+          'New probability = (3 + 2x) ÷ (10 + 2x).',
+          'Plug x = 1: (5/12) − (3/10) = (25/60) − (18/60) = 7/60 ✓!',
+        ],
+        answer: 'x = 1',
+      },
+    ],
+    shortcut: 'In algebraic probability MCQs with small x options (1, 2, 3, 4), plug the option directly — way faster than solving a quadratic!',
+    commonTrap: 'Forgetting the factor of 2 in unordered different-colour draws (BG + GB), or adding x instead of 2x when shifting from two boxes!',
+    whenToSkip: 'Always grab 1-step ball/dice/card probability! Skip giant conditional Bayes wordings or complex 7-letter constraint arrangements on Round 1.',
+    remember: 'AND = ×.  OR = +.  At least one = 1 − P(none).  Check if 2 orders (BG/GB) apply!',
+  },
+  {
+    id: 'q-data-interpretation',
+    subject: 'quant',
+    unit: 'DI & Geometry',
+    order: 22,
+    title: 'Data Interpretation & Banking Ratios',
+    tagline: 'Pie degrees, cancel-base ratios, caselets, Donut+Line DI, CD & GNPA traps',
+    examTags: ['RBI', 'SBI Pre', 'SBI Mains', 'SSC'],
+    practiceTopicId: 'data-interpretation',
+    whyItMatters:
+      'DI carries 35% to 50% of the total marks in RBI Grade A, SBI PO Prelims, and SBI PO Mains! Mastering DI parsing and Cancel-Base shortcuts lifts your total score faster than any other single chapter.',
+    simpleIdea:
+      'Never dive straight into multiplying chart numbers! Spend the first 20 seconds reading: (1) Title & Year, (2) Units (₹ Lakhs vs ₹ Crores vs Thousands!), (3) Footnotes/Notes (e.g. "Total = Boys + Girls" or "GNPA% is of Advances, NOT Deposits!").\n\nOver half of DI questions give you a giant ugly total like ₹8,45,000 and ask a ratio or "% more/less" between two slices of that same pie. Do NOT touch ₹8,45,000! Cancel it immediately and compare the raw % or degrees directly!',
+    rules: [
+      { heading: '1. Complete Pie Chart Degree ↔ % Table', detail: '360° = 100% ⇒ 1% = 3.6° (and 1° = 5/18%). Lock: 18°=5% | 36°=10% | 54°=15% | 72°=20% | 90°=25% | 108°=30% | 126°=35% | 144°=40% | 180°=50%.' },
+      { heading: '2. Variable % / Degree Column-Sum Rule (Mains!)', detail: 'When tables or pies hide x and y (e.g. 10%, (3x−2y)%, 45%, (2x+y)%), immediately sum each column to 100% (or angles to 360°) to lock x and y once for all 5 questions!' },
+      { heading: '3. Cancel-Base Rule', detail: 'Comparing two shops inside ONE shared total pool? Cancel the total completely! Ratio of (80% of 40%) to 30% = 32 : 30 = 16 : 15 (ignore 24,000 calls!).' },
+      { heading: '4. Reconstruct Missing Totals Cleanly', detail: 'Made = Sold ÷ Sold%.  Unsold = Made × (100% − Sold%).  Jump straight to (100% − Sold%) when asked for Unsold or Failed!' },
+      { heading: '5. Sold − Unsold One-Line Hack', detail: 'Total Sold − Total Unsold = 2 × Sold − Total! Avoids computing Unsold separately.' },
+      { heading: '6. Banking Table DI Terms (RBI / SBI PO)', detail: 'CD Ratio = (Advances ÷ Deposits) × 100.   GNPA ₹ = GNPA% × Advances (NEVER Deposits!).   Net Profit = Income − Expenditure.   Income = Exp + Savings.' },
+      { heading: '7. Old Gap Shift Shortcut (Projections)', detail: 'If S=400, Q=200 (gap 200) and next year Q gains +28 while S loses −33, new gap = 200 − 28 − 33 = 139!' },
+    ],
+    workedExample: {
+      label: 'Example 1 · Variable Degree Pie DI (SBI PO Mains)',
+      problem: 'Pie (600 cookies): A=(P−60)°, B=1.08P°, C=(P−114)°, D=(P−78)°. A sells 40%; D sells 60% or 80%. Find |Unsold(A) − Unsold(D)| that is divisible by 7.',
+      steps: [
+        'Sum all 4 angles = 360°: 4.08P − 252 = 360 → 4.08P = 612 → P = 150.',
+        'Angles: A = 90° (= 25% of 600 = 150 cookies); D = 72° (= 20% of 600 = 120 cookies).',
+        'A unsold = 60% of 150 = 90.',
+        'D unsold = 40% of 120 = 48 (if 60% sold) OR 20% of 120 = 24 (if 80% sold).',
+        'Check gaps: |90 − 48| = 42 (divisible by 7 ✓!); |90 − 24| = 66 (not ÷7). Answer = 42!',
+      ],
+      answer: '42',
+    },
+    extraExamples: [
+      {
+        label: 'Example 2 · Cancel-Base Ratio Without Touching 24,000',
+        problem: 'Call Center (24,000 initial calls): A gets 40% (80% become leads); B gets 30%. Find A’s lead calls : B’s initial calls.',
+        steps: [
+          'Cancel the shared 24,000 immediately!',
+          'A’s leads share = 80% of 40% = 32%.',
+          'B’s initial share = 30%.',
+          'Ratio = 32 : 30 = 16 : 15!',
+        ],
+        answer: '16 : 15',
+      },
+    ],
+    shortcut: 'Write down one tiny neat master table ONCE when solving a 5-question DI/Caselet set — it pays back all 5 marks in 90 seconds!',
+    commonTrap: 'Multiplying GNPA% by Deposits instead of Advances, computing % increase on the NEW value, or spending time computing absolute values when a ratio is asked.',
+    whenToSkip: 'Always do clean Bar/Table/Pie DI on Round 1! Skip dense 10-line variable Income-Tax Caselets until Round 2 if >60s just to decode.',
+    remember: 'Read units & footnotes FIRST. 1% = 3.6°. Cancel shared base in ratios!',
+  },
+  {
+    id: 'q-mensuration',
+    subject: 'quant',
+    unit: 'DI & Geometry',
+    order: 23,
+    title: 'Mensuration 2D & 3D (Complete Formulas)',
+    tagline: 'Every 2D/3D formula + Mains inscribed shapes & diagonal bounds',
+    examTags: ['RBI', 'SBI Pre', 'SBI Mains', 'SSC'],
+    practiceTopicId: 'bank-arithmetic',
+    whyItMatters:
+      'Mensuration guarantees 2 to 3 clean marks in every Prelims & Mains paper — IF you know the exact formulas (and don’t forget Cone’s ⅓ or Hemisphere’s flat circle base in TSA).',
+    simpleIdea:
+      'Separate every formula into three crystal-clear ideas:\n• Perimeter / Circumference (1D, units m): fencing around the boundary.\n• Area / Surface Area (2D, units m²): paint covering a flat sheet (CSA/LSA = side walls only; TSA = side walls + lid & floor!).\n• Volume (3D, units m³): water filling the inside!\n\nWhenever one solid is MELTED and recast into smaller solids (e.g. sphere → cones), total Volume stays identical — just set V_big = N × V_small!',
+    rules: [
+      { heading: '1. Complete 2D Shapes', detail: 'Square: A=s², P=4s, d=s√2.  Rectangle: A=lb, P=2(l+b), d=√(l²+b²).  Parallelogram: A=b×h.  Rhombus: A=½d₁d₂.  Trapezium: A=½(a+b)h.  Circle: A=πr², C=2πr.  Triangle: A=½bh; Equilateral A=(√3/4)s².' },
+      { heading: '2. Cube & Cuboid (3D)', detail: 'Cube: V=s³, LSA=4s², TSA=6s², Diag=s√3.   Cuboid: V=lbh, LSA=2h(l+b), TSA=2(lb+bh+hl), Diag=√(l²+b²+h²).' },
+      { heading: '3. Cylinder, Cone & Sphere (3D)', detail: 'Cylinder: V=πr²h, CSA=2πrh, TSA=2πr(r+h).   Cone: V=⅓πr²h, CSA=πrl, TSA=πr(r+l), slant l=√(r²+h²).   Sphere: V=(4/3)πr³, SA=4πr².   Hemisphere: V=(2/3)πr³, CSA=2πr², TSA=3πr²!' },
+      { heading: '4. Melting / Dropping Spheres Into Cylinder', detail: 'If 5 identical spheres fill the top 50% of a cylinder, 1 sphere = 10% = (1/10)V_c immediately — zero π needed!' },
+      { heading: '5. Inscribed Shapes & Grids (Mains Classic!)', detail: '8 equal small cubes form a 2×2×2 large cube (Big side = 2 × small side).  9 max circles on square face = 3×3 grid (side = 3d).  Max cylinder inside cube of side s has r = s/2, h = s!' },
+      { heading: '6. π = 22/7 Divisibility Check', detail: '22 contains prime 11! If r is NOT a multiple of 7² canceling 11, integer circle/cylinder answers are usually divisible by 11 — check options first!' },
+    ],
+    workedExample: {
+      label: 'Example 1 · Cube Cut → Circles → Cylinder (SBI PO Mains)',
+      problem: 'A large cube is cut into 8 equal small cubes. 9 equal max circles fit on one small face (sum of 2 diameters = 8 cm). Find (1/3) × max cylinder volume inside the large cube.',
+      steps: [
+        '1 circle diameter d = 8 ÷ 2 = 4 cm.',
+        '9 circles sit in a 3 × 3 grid → small cube edge = 3 × 4 = 12 cm.',
+        '8 small cubes form a 2 × 2 × 2 cube → large cube edge = 2 × 12 = 24 cm.',
+        'Largest cylinder inside 24 cm cube: r = 24 ÷ 2 = 12 cm, h = 24 cm.',
+        'Compute (1/3) × π × r² × h = (1/3) × π × 144 × 24 = 144 × 8π = 1,152π cm³!',
+      ],
+      answer: '1,152π cm³',
+    },
+    extraExamples: [
+      {
+        label: 'Example 2 · Rectangular Diagonal & Walking Bound (Mains)',
+        problem: 'Diagonal AC = 5√13 m. Walking L + B takes 5 s at speed < 4 m/s. Which length L works: 12 m, 18 m, or 20 m?',
+        steps: [
+          'Square diagonal: L² + B² = (5√13)² = 25 × 13 = 325.',
+          'Walking bound: L + B < 5 × 4 = 20 m.',
+          'Test 12: 325 − 144 = 181 (not a square). Test 20: 400 > 325 (impossible).',
+          'Test 18: 325 − 324 = 1 → B = 1 m, and 18 + 1 = 19 < 20 ✓!',
+        ],
+        answer: 'Only 18 m',
+      },
+    ],
+    shortcut: 'Watch % change in dimensions: Area scales by s² (apply successive % twice!). Volume scales by s³!',
+    commonTrap: 'Using 2πr² for Hemisphere TSA (forgets flat base πr² → true TSA is 3πr²!), or forgetting the ⅓ factor on Cones.',
+    whenToSkip: 'Skip multi-step hollow-pipe thickness + cost-painting arithmetic in Prelims if >45s; always grab direct ratio/π-cancel problems!',
+    remember: 'Cone = ⅓ Cylinder.  Hemisphere TSA = 3πr².  Melting keeps Volume equal!',
+  },
+  {
+    id: 'q-geometry-trig-apgp',
+    subject: 'quant',
+    unit: 'DI & Geometry',
+    order: 24,
+    title: 'Geometry, Trigonometry, AP/GP & Surds',
+    tagline: 'Complete Quant syllabus essentials for SSC CGL & advanced Mains',
+    examTags: ['SSC', 'SBI Mains', 'RBI'],
+    practiceTopicId: 'number-series',
+    whyItMatters:
+      'While Banking exams lean heavily on DI and Arithmetic, AP/GP progressions and Exponent/Surd laws appear directly in SBI PO Mains — and Geometry + Trigonometry round out 100% of the complete Quant syllabus (including SSC CGL).',
+    simpleIdea:
+      'Don’t memorize 100 scattered theorems at once! Anchor on the 4 core families: AP/GP sequences (add constant d vs multiply constant r), Right-triangle triplets (powering both Geometry and Trig), 3 Pythagorean Trig identities, and basic Exponent/Log laws.',
+    rules: [
+      { heading: '1. AP & GP Progressions', detail: 'AP (add d): Tₙ = a + (n−1)d;  Sum Sₙ = (n/2)(a + l) = (n/2)[2a + (n−1)d].   GP (multiply r): Tₙ = a·rⁿ⁻¹;  Sum = a(rⁿ − 1) ÷ (r − 1) for r > 1.   Infinite GP (|r| < 1): S = a ÷ (1 − r).' },
+      { heading: '2. Angles, Triangles & Similarity', detail: 'Triangle angle sum = 180°. Exterior angle = sum of 2 opposite interior angles. Area ratio of similar triangles = (side ratio)²! Centroid splits median in 2 : 1 (vertex : base).' },
+      { heading: '3. Circle Properties', detail: 'Angle in a semicircle = 90°. Tangent is perpendicular (90°) to radius at contact point. Inscribed angle = ½ central angle on same arc. Equal chords lie equal distance from center.' },
+      { heading: '4. Essential Pythagoras Triplets', detail: '(3,4,5), (6,8,10), (5,12,13), (8,15,17), (7,24,25), (9,40,41), (11,60,61), (12,35,37). Works in Geometry, Direction Sense, AND Trig!' },
+      { heading: '5. Trig Identities & Standard Angles', detail: 'sin²θ + cos²θ = 1  |  1 + tan²θ = sec²θ  |  1 + cot²θ = cosec²θ.   sin(0°,30°,45°,60°,90°) = 0, ½, 1/√2, √3/2, 1 (cos reverses!).   Heights & Distances: tan 30° = 1/√3, tan 45° = 1, tan 60° = √3.' },
+      { heading: '6. Exponents, Surds & Logs', detail: 'aᵐ × aⁿ = aᵐ⁺ⁿ  |  aᵐ ÷ aⁿ = aᵐ⁻ⁿ  |  (aᵐ)ⁿ = aᵐⁿ  |  a⁰ = 1  |  a⁻ⁿ = 1/aⁿ.   log(ab) = log a + log b  |  log(a/b) = log a − log b  |  log(aⁿ) = n·log a  |  logₐa = 1.' },
+    ],
+    workedExample: {
+      label: 'Example 1 · GP Power Cancellation (SBI PO Mains)',
+      problem: 'Series: a², (5a+2), (a+4)², (a²×3³)… where a is the smallest prime. Find (7th term ÷ 6).',
+      steps: [
+        'Smallest prime is a = 2 → terms become 4, 12, 36, 108… (GP with a₁ = 4, r = 3).',
+        '7th term = 4 × 3⁷⁻¹ = 4 × 3⁶.',
+        'Cancel 6 (= 2 × 3) BEFORE multiplying out: (4 × 3⁶) ÷ (2 × 3) = 2 × 3⁵.',
+        'Recall 3⁵ = 243 → 2 × 243 = 486!',
+      ],
+      answer: '486',
+    },
+    extraExamples: [
+      {
+        label: 'Example 2 · Triangular Exponent Series (SBI PO Mains)',
+        problem: 'T2 = 2¹, T3 = 2³, √T4 = 2³, √T5 = 2⁵. Following the exponent pattern, find T6 ÷ T4.',
+        steps: [
+          'Square both roots: T4 = 2⁶ and T5 = 2¹⁰.',
+          'List exponents: 1, 3, 6, 10 → gaps are +2, +3, +4 → next gap = +5 → T6 = 2¹⁵!',
+          'Divide exponents (subtract!): T6 ÷ T4 = 2¹⁵⁻⁶ = 2⁹ = 512!',
+        ],
+        answer: '512',
+      },
+    ],
+    shortcut: 'In Height & Distance problems with 45°, height = horizontal distance instantly (tan 45° = 1)!',
+    commonTrap: 'Using rⁿ instead of rⁿ⁻¹ for the nth term of a GP (off by one full factor of r!), or mixing up tan 30° (1/√3) with tan 60° (√3).',
+    whenToSkip: 'For Banking exams focus on AP/GP + exponents + triplets first; add Geometry/Trig depth specifically if targeting SSC CGL.',
+    remember: 'Nth term of AP/GP always uses (n − 1).  aᵐ ÷ aⁿ = aᵐ⁻ⁿ.',
+  },
+];

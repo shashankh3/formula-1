@@ -17,7 +17,7 @@ interface Props {
   icon?: React.ReactNode;
 }
 
-export default function Tactile3DButton({
+function Tactile3DButton({
   title,
   onPress,
   faceColor = Colors.greenFace,
@@ -112,6 +112,8 @@ export default function Tactile3DButton({
     </View>
   );
 }
+
+export default React.memo(Tactile3DButton);
 
 const styles = StyleSheet.create({
   lip: {

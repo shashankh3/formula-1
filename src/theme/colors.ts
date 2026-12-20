@@ -73,6 +73,30 @@ export const Colors = {
   yellowNeon: '#FFDE37',
   cyanNeon: '#2CE5FF',
   pinkNeon: '#FF64B2',
+
+  // Sovereign Reserve Light (RBI Grade A & Bank PO additive palette)
+  navyDeep: '#0B2545',
+  navyMid: '#133E73',
+  navySoft: '#1D4F8A',
+  navyTint: '#EBF2FA',
+  navyBorder: '#C7D8EE',
+  slateCanvas: '#F3F6FA',
+  slateSurface: '#FFFFFF',
+  slateBorder: '#DDE5EF',
+  slateText: '#0F172A',
+  slateMuted: '#475569',
+  slateDim: '#64748B',
+  reserveGold: '#D49400',
+  reserveGoldBright: '#F5B700',
+  reserveGoldLight: '#FEF6DF',
+  reserveGoldBorder: '#F2D070',
+  emerald: '#0E9F6E',
+  emeraldBright: '#10B981',
+  emeraldLight: '#E6F8F1',
+  emeraldBorder: '#9AE6C9',
+  crimson: '#DC2626',
+  crimsonLight: '#FEF2F2',
+  crimsonBorder: '#FECACA',
 } as const;
 
 export const Radii = {

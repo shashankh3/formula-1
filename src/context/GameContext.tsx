@@ -1,302 +1,214 @@
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { AppState, AppStateStatus } from 'react-native';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { FSRSMemory, currentRetrievability, initMemory, reviewMemory, FSRSGrade } from '../utils/fsrs';
-
-export type TrapKind = 'baseConfusion' | 'misread' | 'calcSlip' | 'formulaTrap';
 
 export interface GameState {
   xp: number;
   gems: number;
-  streakDays: number;
-  freezes: number;
-  flowMultiplier: number;
-  comboCount: number;
-  bestCombo: number;
-  ghostRecords: Record<string, number>;
-  fsrs: Record<string, FSRSMemory>;
-  trapStats: Record<TrapKind, number>;
-  crowns: Record<string, number>;
-  solvedCount: number;
-  sniperBest: number;
   dojoBest: number;
-  tfBest: number;
-  unitProgress: Record<string, { learn?: boolean; drill?: boolean; speed?: boolean }>;
+  levelBests: Record<string, number>;
+  pinnedCardIds: string[];
+}
+
+export interface GameMetaState {
+  dojoBest: number;
+  levelBests: Record<string, number>;
+  pinnedCardIds: string[];
+}
+
+export interface GameActions {
+  addXP: (amount: number) => void;
+  setDojoBest: (v: number) => void;
+  setLevelBest: (levelId: string, v: number) => void;
+  togglePinCard: (cardId: string) => void;
+  resetAll: () => void;
+  getSnapshot: () => GameState;
 }
 
 const DEFAULT_STATE: GameState = {
-  xp: 1450,
-  gems: 320,
-  streakDays: 12,
-  freezes: 2,
-  flowMultiplier: 1.0,
-  comboCount: 0,
-  bestCombo: 0,
-  ghostRecords: {},
-  fsrs: {},
-  trapStats: { baseConfusion: 3, misread: 2, calcSlip: 2, formulaTrap: 1 },
-  crowns: { 'percentage-ratio': 2, 'profit-loss': 1, 'si-ci': 1, 'ratio-partnership': 0, 'mixture-alligation': 0, 'time-work': 0, geometry: 0, algebra: 0 },
-  solvedCount: 0,
-  sniperBest: 0,
+  xp: 0,
+  gems: 0,
   dojoBest: 0,
-  tfBest: 0,
-  unitProgress: {
-    'percentage-ratio': { learn: true, drill: true, speed: false },
-    'profit-loss': { learn: true, drill: false, speed: false },
-  },
+  levelBests: {},
+  pinnedCardIds: [],
 };
 
 const STORAGE_KEY = 'quantflow_game_state_v1';
+const SAVE_DEBOUNCE_MS = 400;
 
-interface GameContextValue extends GameState {
-  addXP: (amount: number) => void;
-  registerCorrectStep: (questionId: string, secondsTaken: number) => { crushedGhost: boolean; bonus: number };
-  registerWrong: (trap: TrapKind) => void;
-  bumpCombo: () => void;
-  resetFlow: () => void;
-  boostMemory: (topicId: string) => void;
-  ensureTopic: (topicId: string) => FSRSMemory;
-  reviewTopic: (topicId: string, grade: FSRSGrade) => void;
-  setGhostIfBetter: (questionId: string, seconds: number) => boolean;
-  useFreeze: () => void;
-  earnFreeze: () => void;
-  setSniperBest: (v: number) => void;
-  setDojoBest: (v: number) => void;
-  setTfBest: (v: number) => void;
-  setUnitActivityCompleted: (chapterId: string, activity: 'learn' | 'drill' | 'speed') => void;
-  awardCrown: (chapterId: string) => void;
-  resetAll: () => void;
-}
-
-const GameContext = createContext<GameContextValue | null>(null);
+const GameStateContext = createContext<GameState | null>(null);
+const GameMetaContext = createContext<GameMetaState | null>(null);
+const GameActionsContext = createContext<GameActions | null>(null);
 
 export function GameProvider({ children }: { children: React.ReactNode }) {
   const [state, setState] = useState<GameState>(DEFAULT_STATE);
   const [loaded, setLoaded] = useState(false);
-  const stateRef = useRef(state);
+  const stateRef = useRef<GameState>(DEFAULT_STATE);
+  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const dirtyRef = useRef(false);
+
   stateRef.current = state;
 
+  const flushPersist = useCallback(() => {
+    if (saveTimerRef.current) {
+      clearTimeout(saveTimerRef.current);
+      saveTimerRef.current = null;
+    }
+    if (!dirtyRef.current) return;
+    dirtyRef.current = false;
+    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(stateRef.current)).catch(() => {});
+  }, []);
+
   useEffect(() => {
+    let active = true;
     (async () => {
       try {
         const raw = await AsyncStorage.getItem(STORAGE_KEY);
-        if (raw) {
+        if (raw && active) {
           const parsed = JSON.parse(raw);
-          setState({ ...DEFAULT_STATE, ...parsed });
+          setState({
+            xp: typeof parsed.xp === 'number' ? parsed.xp : DEFAULT_STATE.xp,
+            gems: typeof parsed.gems === 'number' ? parsed.gems : DEFAULT_STATE.gems,
+            dojoBest: typeof parsed.dojoBest === 'number' ? parsed.dojoBest : DEFAULT_STATE.dojoBest,
+            levelBests: parsed.levelBests && typeof parsed.levelBests === 'object' ? parsed.levelBests : {},
+            pinnedCardIds: Array.isArray(parsed.pinnedCardIds) ? parsed.pinnedCardIds : [],
+          });
         }
       } catch {
         // keep defaults
       } finally {
-        setLoaded(true);
+        if (active) setLoaded(true);
       }
     })();
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {
     if (!loaded) return;
-    AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(state)).catch(() => {});
+    dirtyRef.current = true;
+    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    saveTimerRef.current = setTimeout(() => {
+      saveTimerRef.current = null;
+      dirtyRef.current = false;
+      AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(stateRef.current)).catch(() => {});
+    }, SAVE_DEBOUNCE_MS);
   }, [state, loaded]);
 
+  useEffect(() => {
+    const sub = AppState.addEventListener('change', (nextState: AppStateStatus) => {
+      if (nextState !== 'active') {
+        flushPersist();
+      }
+    });
+    return () => {
+      sub.remove();
+      flushPersist();
+    };
+  }, [flushPersist]);
+
   const addXP = useCallback((amount: number) => {
+    const deltaXp = Math.round(amount);
+    if (deltaXp === 0) return;
+    const deltaGems = deltaXp > 0 ? Math.floor(deltaXp / 10) : Math.ceil(deltaXp / 10);
     setState((s) => ({
       ...s,
-      xp: s.xp + Math.round(amount),
-      gems: s.gems + Math.max(0, Math.floor(amount / 10)),
+      xp: Math.max(0, s.xp + deltaXp),
+      gems: Math.max(0, s.gems + deltaGems),
     }));
   }, []);
 
-  const bumpCombo = useCallback(() => {
-    setState((s) => {
-      const combo = s.comboCount + 1;
-      const flow = Math.min(5, 1 + Math.floor(combo / 2) * 0.5);
-      return { ...s, comboCount: combo, bestCombo: Math.max(s.bestCombo, combo), flowMultiplier: flow };
-    });
-  }, []);
-
-  const resetFlow = useCallback(() => {
-    setState((s) => ({ ...s, comboCount: 0, flowMultiplier: 1.0 }));
-  }, []);
-
-  const registerCorrectStep = useCallback(
-    (questionId: string, secondsTaken: number) => {
-      const s = stateRef.current;
-      const prevGhost = s.ghostRecords[questionId];
-      const crushedGhost = prevGhost == null || secondsTaken < prevGhost;
-      const bonus = prevGhost != null && secondsTaken < prevGhost ? 20 : 0;
-      const flowBonus = Math.round(10 * s.flowMultiplier);
-      const nextCombo = s.comboCount + 1;
-      const nextFlow = Math.min(5, 1 + Math.floor(nextCombo / 2) * 0.5);
-
-      setState((curr) => {
-        const pGhost = curr.ghostRecords[questionId];
-        return {
-          ...curr,
-          xp: curr.xp + 10 + flowBonus + bonus,
-          gems: curr.gems + (crushedGhost ? 2 : 1),
-          comboCount: nextCombo,
-          bestCombo: Math.max(curr.bestCombo, nextCombo),
-          flowMultiplier: nextFlow,
-          ghostRecords: { ...curr.ghostRecords, [questionId]: Math.min(pGhost ?? secondsTaken, secondsTaken) },
-          solvedCount: curr.solvedCount + 1,
-        };
-      });
-      return { crushedGhost, bonus };
-    },
-    []
-  );
-
-  const registerWrong = useCallback((trap: TrapKind) => {
-    setState((s) => ({
-      ...s,
-      comboCount: 0,
-      flowMultiplier: 1.0,
-      trapStats: { ...s.trapStats, [trap]: s.trapStats[trap] + 1 },
-    }));
-  }, []);
-
-  const ensureTopic = useCallback(
-    (topicId: string): FSRSMemory => {
-      const existing = state.fsrs[topicId];
-      if (existing) return existing;
-      const fresh = initMemory();
-      setState((s) => ({ ...s, fsrs: { ...s.fsrs, [topicId]: fresh } }));
-      return fresh;
-    },
-    [state.fsrs]
-  );
-
-  const reviewTopic = useCallback((topicId: string, grade: FSRSGrade) => {
-    setState((s) => {
-      const mem = s.fsrs[topicId] ?? initMemory();
-      const next = reviewMemory(mem, grade);
-      return { ...s, fsrs: { ...s.fsrs, [topicId]: next } };
-    });
-  }, []);
-
-  const boostMemory = useCallback((topicId: string) => {
-    setState((s) => {
-      const mem = s.fsrs[topicId] ?? initMemory();
-      const boosted: FSRSMemory = {
-        ...mem,
-        stability: Math.round(mem.stability * 2.5 * 100) / 100,
-        difficulty: Math.max(1, mem.difficulty - 0.5),
-        lastReviewedAt: Date.now(),
-        reps: mem.reps + 1,
-      };
-      return {
-        ...s,
-        fsrs: { ...s.fsrs, [topicId]: boosted },
-        xp: s.xp + 15,
-        gems: s.gems + 2,
-      };
-    });
-  }, []);
-
-  const setGhostIfBetter = useCallback((questionId: string, seconds: number) => {
-    const prev = stateRef.current.ghostRecords[questionId];
-    if (prev == null || seconds < prev) {
-      setState((s) => ({ ...s, ghostRecords: { ...s.ghostRecords, [questionId]: seconds } }));
-      return true;
-    }
-    return false;
-  }, []);
-
-  const useFreeze = useCallback(() => {
-    setState((s) => ({ ...s, freezes: Math.max(0, s.freezes - 1) }));
-  }, []);
-  const earnFreeze = useCallback(() => {
-    setState((s) => ({ ...s, freezes: s.freezes + 1, gems: Math.max(0, s.gems - 50) }));
-  }, []);
-
-  const setSniperBest = useCallback((v: number) => {
-    setState((s) => ({ ...s, sniperBest: Math.max(s.sniperBest, v) }));
-  }, []);
   const setDojoBest = useCallback((v: number) => {
-    setState((s) => ({ ...s, dojoBest: Math.max(Number.isFinite(s.dojoBest) ? s.dojoBest : 0, v) }));
-  }, []);
-
-  const setTfBest = useCallback((v: number) => {
-    setState((s) => ({ ...s, tfBest: Math.max(s.tfBest ?? 0, v) }));
-  }, []);
-
-  const setUnitActivityCompleted = useCallback((chapterId: string, activity: 'learn' | 'drill' | 'speed') => {
     setState((s) => {
-      const cur = s.unitProgress?.[chapterId] || {};
+      const next = Math.max(Number.isFinite(s.dojoBest) ? s.dojoBest : 0, v);
+      if (next === s.dojoBest) return s;
       return {
         ...s,
-        unitProgress: {
-          ...s.unitProgress,
-          [chapterId]: {
-            ...cur,
-            [activity]: true,
-          },
+        dojoBest: next,
+      };
+    });
+  }, []);
+
+  const setLevelBest = useCallback((levelId: string, v: number) => {
+    setState((s) => {
+      const prevLevelBest = Number.isFinite(s.levelBests[levelId]) ? s.levelBests[levelId] : 0;
+      const prevGlobalBest = Number.isFinite(s.dojoBest) ? s.dojoBest : 0;
+      if (v <= prevLevelBest && v <= prevGlobalBest) return s;
+      return {
+        ...s,
+        dojoBest: Math.max(prevGlobalBest, v),
+        levelBests: {
+          ...s.levelBests,
+          [levelId]: Math.max(prevLevelBest, v),
         },
       };
     });
   }, []);
 
-  const awardCrown = useCallback((chapterId: string) => {
-    setState((s) => ({
-      ...s,
-      crowns: { ...s.crowns, [chapterId]: Math.min(5, (s.crowns[chapterId] ?? 0) + 1) },
-    }));
+  const togglePinCard = useCallback((cardId: string) => {
+    setState((s) => {
+      const exists = s.pinnedCardIds.includes(cardId);
+      return {
+        ...s,
+        pinnedCardIds: exists
+          ? s.pinnedCardIds.filter((id) => id !== cardId)
+          : [...s.pinnedCardIds, cardId],
+      };
+    });
   }, []);
 
   const resetAll = useCallback(() => setState(DEFAULT_STATE), []);
+  const getSnapshot = useCallback(() => stateRef.current, []);
 
-  const value = useMemo<GameContextValue>(
+  const meta = useMemo<GameMetaState>(
     () => ({
-      ...state,
-      addXP,
-      registerCorrectStep,
-      registerWrong,
-      bumpCombo,
-      resetFlow,
-      boostMemory,
-      ensureTopic,
-      reviewTopic,
-      setGhostIfBetter,
-      useFreeze,
-      earnFreeze,
-      setSniperBest,
-      setDojoBest,
-      setTfBest,
-      setUnitActivityCompleted,
-      awardCrown,
-      resetAll,
+      dojoBest: state.dojoBest,
+      levelBests: state.levelBests,
+      pinnedCardIds: state.pinnedCardIds,
     }),
-    [
-      state,
-      addXP,
-      registerCorrectStep,
-      registerWrong,
-      bumpCombo,
-      resetFlow,
-      boostMemory,
-      ensureTopic,
-      reviewTopic,
-      setGhostIfBetter,
-      useFreeze,
-      earnFreeze,
-      setSniperBest,
-      setDojoBest,
-      setTfBest,
-      setUnitActivityCompleted,
-      awardCrown,
-      resetAll,
-    ]
+    [state.dojoBest, state.levelBests, state.pinnedCardIds]
   );
 
-  return <GameContext.Provider value={value}>{children}</GameContext.Provider>;
+  const actions = useMemo<GameActions>(
+    () => ({
+      addXP,
+      setDojoBest,
+      setLevelBest,
+      togglePinCard,
+      resetAll,
+      getSnapshot,
+    }),
+    [addXP, setDojoBest, setLevelBest, togglePinCard, resetAll, getSnapshot]
+  );
+
+  return (
+    <GameActionsContext.Provider value={actions}>
+      <GameMetaContext.Provider value={meta}>
+        <GameStateContext.Provider value={state}>{children}</GameStateContext.Provider>
+      </GameMetaContext.Provider>
+    </GameActionsContext.Provider>
+  );
 }
 
-export function useGame(): GameContextValue {
-  const ctx = useContext(GameContext);
-  if (!ctx) throw new Error('useGame must be used inside GameProvider');
-  // patch setDojoBest closure that referenced helper incorrectly — redefine safely
-  return ctx;
+/** Subscribe to game state + actions (re-renders when state changes). */
+export function useGame(): GameState & GameActions {
+  const state = useContext(GameStateContext);
+  const actions = useContext(GameActionsContext);
+  if (!state || !actions) throw new Error('useGame must be used inside GameProvider');
+  return useMemo(() => ({ ...state, ...actions }), [state, actions]);
 }
 
-export function getRetrievabilityFor(mem: FSRSMemory | undefined): number {
-  if (!mem) return 1;
-  return currentRetrievability(mem);
+/** Subscribe only to pins and personal bests (never re-renders on XP/gem changes). */
+export function useGameMeta(): GameMetaState {
+  const meta = useContext(GameMetaContext);
+  if (!meta) throw new Error('useGameMeta must be used inside GameProvider');
+  return meta;
+}
+
+/** Subscribe only to stable dispatchers (never triggers re-renders on XP/state updates). */
+export function useGameActions(): GameActions {
+  const actions = useContext(GameActionsContext);
+  if (!actions) throw new Error('useGameActions must be used inside GameProvider');
+  return actions;
 }
