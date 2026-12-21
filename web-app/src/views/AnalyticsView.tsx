@@ -78,7 +78,7 @@ export function AnalyticsView({
       <div className="stage-head">
         <div>
           <h1>Analytics &amp; Error Vault</h1>
-          <p>Live readiness, topic mastery bands, 30-day streak heatmap, and cross-device Sync Code.</p>
+          <p>Live readiness, topic mastery bands, 35-day streak heatmap, and cross-device Sync Code.</p>
         </div>
         <div className="foot-btns">
           <button type="button" className="btn-ghost" onClick={onRefresh}>
@@ -116,7 +116,7 @@ export function AnalyticsView({
         </div>
       </div>
 
-      {/* Skill Pillars + 30-Day Heatmap */}
+      {/* Skill Pillars + 35-Day Heatmap */}
       <div className="ov-split-row">
         <section className="surface-card">
           <h2>Skill Pillars vs Target</h2>

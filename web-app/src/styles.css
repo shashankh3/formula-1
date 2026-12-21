@@ -2599,8 +2599,9 @@ a {
 .heatmap-grid {
   margin-top: 14px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(30px, 1fr));
-  gap: 7px;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+  max-width: 360px;
 }
 
 .hm-cell {
@@ -2635,6 +2636,7 @@ a {
   gap: 6px;
   font-size: 0.78rem;
   color: var(--dim);
+  max-width: 360px;
 }
 
 .hm-legend .hm-cell {
