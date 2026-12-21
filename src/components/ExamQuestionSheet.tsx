@@ -1,5 +1,14 @@
 import React, { useMemo } from 'react';
-import { Platform, Pressable, StyleProp, StyleSheet, Text, TextStyle, View } from 'react-native';
+import {
+  Platform,
+  Pressable,
+  StyleProp,
+  StyleSheet,
+  Text,
+  TextStyle,
+  useWindowDimensions,
+  View,
+} from 'react-native';
 import { parseExamPrompt, PromptItem, splitMathRuns } from '../../shared/examPromptParser';
 import { Colors } from '../theme/colors';
 
@@ -97,26 +106,40 @@ function ExamQuestionSheet({
   compact = false,
 }: Props) {
   const parsed = useMemo(() => parseExamPrompt(prompt), [prompt]);
+  const { width: viewportW } = useWindowDimensions();
+  const isWideWeb = Platform.OS === 'web' && viewportW >= 900;
 
-  const bodySize = compact ? 13.5 : largeText ? 18 : 15.5;
-  const bodyLine = compact ? 20.5 : largeText ? 28 : 24.5;
+  const bodySize = compact ? 13.5 : largeText ? (isWideWeb ? 19 : 18) : isWideWeb ? 16.5 : 15.5;
+  const bodyLine = compact ? 20.5 : largeText ? (isWideWeb ? 30 : 28) : isWideWeb ? 26 : 24.5;
   const askSize = compact
     ? 14.5
     : parsed.isShortDirect
     ? largeText
-      ? 22
+      ? 23
+      : isWideWeb
+      ? 21
       : 19.5
     : largeText
-    ? 18.5
+    ? isWideWeb
+      ? 19.5
+      : 18.5
+    : isWideWeb
+    ? 17.5
     : 16.5;
   const askLine = compact
     ? 21
     : parsed.isShortDirect
     ? largeText
-      ? 31
+      ? 33
+      : isWideWeb
+      ? 30
       : 28
     : largeText
-    ? 28
+    ? isWideWeb
+      ? 30
+      : 28
+    : isWideWeb
+    ? 27
     : 25;
 
   const isPairs = parsed.items.length > 0 && parsed.items.every((i) => i.kind === 'pair');

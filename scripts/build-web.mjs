@@ -43,18 +43,25 @@ appHtml = appHtml.replace(
 );
 
 const webShellStyle = `
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+      }
       body {
         display: flex;
         flex-direction: column;
-        margin: 0;
-        background: #0B2545;
+        background: #F3F6FA;
       }
       #qf-web-bar {
-        flex: 0 0 40px;
+        flex: 0 0 38px;
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 0 14px;
+        padding: 0 20px;
         background: #0B2545;
         border-bottom: 1px solid rgba(255, 255, 255, 0.14);
         font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
@@ -76,11 +83,11 @@ const webShellStyle = `
       #qf-web-bar .qf-bar-title {
         font-weight: 700;
         letter-spacing: -0.01em;
-        color: rgba(255, 255, 255, 0.92);
+        color: rgba(255, 255, 255, 0.94);
       }
       #qf-web-bar .qf-bar-meta {
-        font-size: 11px;
-        color: rgba(226, 232, 240, 0.72);
+        font-size: 12px;
+        color: rgba(226, 232, 240, 0.78);
         font-weight: 600;
       }
       #root {
@@ -88,16 +95,18 @@ const webShellStyle = `
         min-height: 0;
         height: auto;
         width: 100%;
+        max-width: none;
+        margin: 0;
         background: #F3F6FA;
       }
-      @media (min-width: 1120px) {
-        body {
-          background: #E4EBF3;
+      @media (min-width: 1024px) {
+        html {
+          zoom: 1.16;
         }
-        #root {
-          max-width: 1080px;
-          margin: 0 auto;
-          box-shadow: 0 0 36px rgba(11, 37, 69, 0.10);
+      }
+      @media (min-width: 1520px) {
+        html {
+          zoom: 1.24;
         }
       }
       @media (max-width: 600px) {

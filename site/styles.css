@@ -38,7 +38,7 @@
   --radius-pill: 999px;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --max-w: 1180px;
+  --max-w: 1400px;
 }
 
 *,
@@ -60,8 +60,8 @@ html {
 body {
   margin: 0;
   font-family: var(--font-body);
-  font-size: 16px;
-  line-height: 1.55;
+  font-size: 17px;
+  line-height: 1.58;
   color: var(--ink);
   background: var(--surface);
   -webkit-font-smoothing: antialiased;
@@ -123,7 +123,7 @@ input {
   width: 100%;
   max-width: var(--max-w);
   margin: 0 auto;
-  padding: 0 24px;
+  padding: 0 clamp(20px, 3vw, 44px);
 }
 
 /* Header */
@@ -353,13 +353,13 @@ input {
 }
 
 .hero-copy {
-  max-width: 610px;
+  max-width: 680px;
 }
 
 .hero-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(2.35rem, 5vw, 3.65rem);
+  font-size: clamp(2.45rem, 5vw, 3.85rem);
   font-weight: 800;
   line-height: 1.07;
   letter-spacing: -0.03em;
@@ -368,10 +368,10 @@ input {
 
 .hero-subtitle {
   margin: 22px 0 0;
-  font-size: clamp(1rem, 1.4vw, 1.125rem);
+  font-size: clamp(1.06rem, 1.45vw, 1.2rem);
   line-height: 1.62;
-  color: rgba(235, 242, 250, 0.9);
-  max-width: 56ch;
+  color: rgba(235, 242, 250, 0.92);
+  max-width: 58ch;
 }
 
 .hero-actions {
@@ -387,8 +387,8 @@ input {
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 24px;
-  max-width: 780px;
+  gap: 28px;
+  max-width: 920px;
 }
 
 .ledger-item dt {
@@ -762,7 +762,7 @@ input {
 .drill-prompt {
   margin: 0;
   font-family: var(--font-display);
-  font-size: 1.16rem;
+  font-size: 1.28rem;
   font-weight: 700;
   line-height: 1.48;
   color: var(--ink);
@@ -864,7 +864,7 @@ input {
 .drill-item-main {
   flex: 1;
   min-width: 180px;
-  font-size: 1rem;
+  font-size: 1.08rem;
   font-weight: 700;
   color: var(--navy-deep);
   font-variant-numeric: tabular-nums;
@@ -873,7 +873,7 @@ input {
 .drill-item-row.is-statement .drill-item-main {
   font-weight: 600;
   color: var(--ink);
-  font-size: 0.96rem;
+  font-size: 1.02rem;
 }
 
 .drill-item-note {
@@ -957,12 +957,12 @@ input {
   align-items: center;
   gap: 12px;
   text-align: left;
-  padding: 13px 15px;
+  padding: 15px 17px;
   background: var(--surface);
   border: 1px solid var(--border);
   border-radius: var(--radius-sm);
   color: var(--ink);
-  font-size: 0.94rem;
+  font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
   transition: border-color 0.16s var(--ease-out), background-color 0.16s var(--ease-out),
@@ -1298,10 +1298,10 @@ input {
 }
 
 .chapter-name {
-  font-size: 0.94rem;
+  font-size: 0.99rem;
   font-weight: 600;
   color: var(--paper-ink);
-  line-height: 1.38;
+  line-height: 1.4;
 }
 
 .chapter-tag {
