@@ -1,8 +1,8 @@
 /**
  * Pure, lossless parser that transforms flat question prompts into structured
  * exam-screen blocks (Directions/Code Key/Given Data boxes, Series/Equation
- * strips, Q1/Q2 cards, Roman statements, candidate pairs, and highlighted
- * question stem) — keeping 100% of source characters intact.
+ * strips, stacked Eq I / Eq II rows, Q1/Q2 cards, Roman statements, candidate
+ * pairs, and highlighted question stem) — keeping 100% of source characters intact.
  */
 
 export interface PromptContextBox {
@@ -10,12 +10,14 @@ export interface PromptContextBox {
   text: string;
   tone: 'code' | 'passage' | 'data';
   codeTokens?: string[];
+  lines?: string[];
 }
 
 export interface PromptItem {
   badge: string;
   text: string;
-  kind: 'statement' | 'quantity' | 'series' | 'pair';
+  note?: string;
+  kind: 'statement' | 'quantity' | 'series' | 'pair' | 'equation';
 }
 
 export interface ParsedExamPrompt {
@@ -25,6 +27,100 @@ export interface ParsedExamPrompt {
   questionText: string;
   sectionHeading?: string;
   items: PromptItem[];
+}
+
+export interface MathTextRun {
+  text: string;
+  script?: 'sup' | 'sub';
+}
+
+/**
+ * Splits raw math text into plain/superscript/subscript runs so caret exponents
+ * like `(t − 8)^q`, `2^n`, `x^(k+1)` and variable subscripts like `S_A`, `T_B`
+ * render cleanly as textbook math without corrupting underscores or blanks.
+ */
+export function splitMathRuns(raw: string): MathTextRun[] {
+  if (!raw || (!raw.includes('^') && !raw.includes('_'))) {
+    return [{ text: raw }];
+  }
+
+  const runs: MathTextRun[] = [];
+  const regex = /\^(?:\(([^()]{1,10})\)|([A-Za-z0-9+\-−]{1,3}))|\b([A-Za-z])_([A-Za-z0-9])\b(?![A-Za-z0-9_])/g;
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = regex.exec(raw)) !== null) {
+    if (match.index > lastIndex) {
+      runs.push({ text: raw.slice(lastIndex, match.index) });
+    }
+    if (match[1] !== undefined || match[2] !== undefined) {
+      runs.push({ text: match[1] ?? match[2], script: 'sup' });
+    } else if (match[3] !== undefined && match[4] !== undefined) {
+      runs.push({ text: match[3] });
+      runs.push({ text: match[4], script: 'sub' });
+    }
+    lastIndex = match.index + match[0].length;
+  }
+
+  if (lastIndex < raw.length) {
+    runs.push({ text: raw.slice(lastIndex) });
+  }
+  return runs.length > 0 ? runs : [{ text: raw }];
+}
+
+function splitTopLevelSemicolons(raw: string): string[] {
+  const parts: string[] = [];
+  let depth = 0;
+  let start = 0;
+  for (let i = 0; i < raw.length; i++) {
+    const ch = raw[i];
+    if (ch === '(') depth += 1;
+    else if (ch === ')' && depth > 0) depth -= 1;
+    else if (ch === ';' && depth === 0) {
+      const piece = raw.slice(start, i).trim();
+      if (piece) parts.push(piece);
+      start = i + 1;
+    }
+  }
+  const tail = raw.slice(start).trim();
+  if (tail) parts.push(tail);
+  return parts;
+}
+
+function splitComfortableLines(raw: string): string[] | undefined {
+  const clean = raw.trim();
+  if (clean.length < 75) return undefined;
+
+  const sentences = clean
+    .split(/(?<=[.?!])\s+(?=[A-Z₹√(\d])/)
+    .map((s) => s.trim())
+    .filter(Boolean);
+
+  if (sentences.length >= 2) {
+    const out: string[] = [];
+    for (const s of sentences) {
+      const semi = splitTopLevelSemicolons(s);
+      if (semi.length >= 2 && s.includes('Bands:')) {
+        const idx = s.indexOf('Bands:');
+        const head = s.slice(0, idx).trim();
+        const body = s.slice(idx).trim();
+        if (head) out.push(head);
+        out.push(body.replace(/\s*;\s*/g, '  ·  '));
+      } else if (semi.length >= 2 && s.length >= 85) {
+        out.push(...semi);
+      } else {
+        out.push(s);
+      }
+    }
+    return out.length >= 2 ? out : undefined;
+  }
+
+  const semiParts = splitTopLevelSemicolons(clean);
+  if (semiParts.length >= 2 && semiParts.every((p) => p.length >= 6)) {
+    return semiParts;
+  }
+
+  return undefined;
 }
 
 function splitCodeTokens(raw: string): string[] | undefined {
@@ -44,6 +140,33 @@ function splitCodeTokens(raw: string): string[] | undefined {
     return byComma;
   }
   return undefined;
+}
+
+function splitEquationNote(rawEq: string): { expr: string; note?: string } {
+  const m = rawEq.trim().match(/^([\s\S]+?)\s*\(([^()]*\b(?:root|roots|where|real|positive|negative|integer|p|q|x|y)[^()]*)\)\.?$/i);
+  if (m && m[1].trim().length >= 3) {
+    return { expr: m[1].trim(), note: m[2].trim() };
+  }
+  return { expr: rawEq.trim().replace(/\.$/, '') };
+}
+
+function parseEquationItems(eqBlock: string): PromptItem[] | null {
+  const parts = eqBlock
+    .trim()
+    .split(/(?:\.\s+|\s*\|\s*|;\s*|\s+)(?=(?:Eq(?:uation)?\s*(?:III|II|I|3|2|1))\s*:)/i)
+    .map((s) => s.trim())
+    .filter(Boolean);
+  if (parts.length < 2) return null;
+
+  const items: PromptItem[] = [];
+  for (const part of parts) {
+    const m = part.match(/^(Eq(?:uation)?\s*(?:III|II|I|3|2|1))\s*:\s*([\s\S]+)$/i);
+    if (!m) return null;
+    const badge = m[1].replace(/^Equation\s*/i, 'Eq ').replace(/\s+/g, ' ').trim();
+    const { expr, note } = splitEquationNote(m[2]);
+    items.push({ badge, text: expr, note, kind: 'equation' });
+  }
+  return items.length >= 2 ? items : null;
 }
 
 function splitQuestionTail(text: string): { setup: string; ask: string } {
@@ -98,7 +221,7 @@ function parseTrailingItems(body: string): {
     };
   }
 
-  // 2) Pipe-separated series/sets:  X: ... | Y: ... | Z: ...   or   I. ... | II. ... | III. ...
+  // 2) Pipe-separated equations/series/sets:  I. x² − ... = 0 | II. y² − ... = 0  or  X: ... | Y: ...
   if (text.includes(' | ')) {
     const firstColonIdx = text.search(/\s+(?:X:|I\.|A:|Series\s*I[:.])/);
     if (firstColonIdx > 0) {
@@ -106,18 +229,31 @@ function parseTrailingItems(body: string): {
       const tail = text.slice(firstColonIdx).trim();
       const parts = tail.split(/\s*\|\s*/).map((s) => s.trim()).filter(Boolean);
       if (parts.length >= 2) {
+        const looksLikeEquations = parts.every((p) => p.includes('=') && /[xyab]/i.test(p));
         const items: PromptItem[] = [];
         for (const p of parts) {
           const pm = p.match(/^([IVX]+|[XYZABC])[:.]\s*(.+)$/);
           if (pm) {
-            items.push({ badge: pm[1], text: pm[2].trim(), kind: 'series' });
+            items.push({
+              badge: pm[1],
+              text: pm[2].trim(),
+              kind: looksLikeEquations ? 'equation' : 'series',
+            });
           } else {
-            items.push({ badge: String(items.length + 1), text: p, kind: 'series' });
+            items.push({
+              badge: String(items.length + 1),
+              text: p,
+              kind: looksLikeEquations ? 'equation' : 'series',
+            });
           }
         }
         return {
           lead,
-          sectionHeading: lead.toLowerCase().includes('series') ? 'Series to Compare' : 'Given Sets',
+          sectionHeading: looksLikeEquations
+            ? 'Equations'
+            : lead.toLowerCase().includes('series')
+            ? 'Series to Compare'
+            : 'Given Sets',
           items,
         };
       }
@@ -249,6 +385,8 @@ export function parseExamPrompt(rawPrompt: string): ParsedExamPrompt {
   let working = rawPrompt.replace(/\s{2,}/g, ' ').trim();
   const contextBoxes: PromptContextBox[] = [];
   let equationStrip: { label: string; text: string } | undefined;
+  let presetItems: PromptItem[] = [];
+  let presetHeading: string | undefined;
 
   // Strip explicit "DS:" prefix into a clean label tag inside section context
   const isDS = /^DS:\s*/i.test(working);
@@ -276,10 +414,12 @@ export function parseExamPrompt(rawPrompt: string): ParsedExamPrompt {
     /^Statement\s*:\s*([\s\S]+?)(?:\.\s+|\s+)(?=(?:Conclusions|Assumptions)\s*:)/i
   );
   if (stmtMatch) {
+    const sText = stmtMatch[1].trim().replace(/^["“]|["”]$/g, '');
     contextBoxes.push({
       label: 'STATEMENT',
-      text: stmtMatch[1].trim().replace(/^["“]|["”]$/g, ''),
+      text: sText,
       tone: 'passage',
+      lines: splitComfortableLines(sText),
     });
     working = working.slice(stmtMatch[0].length).trim();
   }
@@ -287,10 +427,12 @@ export function parseExamPrompt(rawPrompt: string): ParsedExamPrompt {
   // Extract "Given: ..." right before question sentence (in coded directions / blood chains)
   const givenMatch = working.match(/^Given\s*:\s*([\s\S]+?)\.\s+([\s\S]+)$/i);
   if (givenMatch && givenMatch[1].length >= 8 && givenMatch[1].length <= 160) {
+    const gText = givenMatch[1].trim();
     contextBoxes.push({
       label: 'GIVEN RELATION',
-      text: givenMatch[1].trim(),
+      text: gText,
       tone: 'data',
+      lines: splitComfortableLines(gText),
     });
     working = givenMatch[2].trim();
   }
@@ -305,18 +447,46 @@ export function parseExamPrompt(rawPrompt: string): ParsedExamPrompt {
     working = seriesMatch[3].trim();
   }
 
-  // Extract "Eq I: ... Eq II: ... Find/Compare ..."
-  const eqPairMatch = working.match(/^(Eq\s*I\s*:[\s\S]+?)\.\s+((?:Find|Compare|Which|What)[\s\S]+)$/i);
+  // Extract "Eq I: ... Eq II: ... Find/Compare ..." as stacked equation rows!
+  const eqPairMatch = working.match(/^(Eq(?:uation)?\s*I\s*:[\s\S]+?)\.\s+((?:Find|Compare|Which|What|Determine|Calculate|If )[\s\S]+)$/i);
   if (eqPairMatch && !equationStrip) {
-    equationStrip = {
-      label: 'EQUATIONS',
-      text: eqPairMatch[1].trim(),
-    };
+    const eqRows = parseEquationItems(eqPairMatch[1]);
+    if (eqRows && eqRows.length >= 2) {
+      presetItems = eqRows;
+      presetHeading = 'Equations';
+    } else {
+      equationStrip = {
+        label: 'EQUATIONS',
+        text: eqPairMatch[1].trim(),
+      };
+    }
     working = eqPairMatch[2].trim();
   }
 
-  // Parse trailing structured items (Q1/Q2, Statements I/II/III, Pipe series, Pairs, (a)(b)(c), (1)(2)(3))
-  const { lead, sectionHeading, items } = parseTrailingItems(working);
+  // Extract mid-prompt "Series: ..." when preceded by variable definitions (e.g. "x = ...; y = ... . Series: ... . Find ...")
+  if (!equationStrip && presetItems.length === 0) {
+    const midSeriesMatch = working.match(/^([\s\S]+?)\.\s+(Series\s+\S[\s\S]*?|Series\s*:[\s\S]+?)\.\s+((?:Find|Compare|Which|What)[\s\S]+)$/i);
+    if (midSeriesMatch && midSeriesMatch[1].length >= 16) {
+      const setupText = midSeriesMatch[1].trim();
+      contextBoxes.push({
+        label: 'GIVEN CONDITIONS',
+        text: setupText,
+        tone: 'data',
+        lines: splitComfortableLines(setupText),
+      });
+      equationStrip = {
+        label: 'SERIES',
+        text: midSeriesMatch[2].replace(/^Series\s*:?\s*/i, '').trim(),
+      };
+      working = midSeriesMatch[3].trim();
+    }
+  }
+
+  // Parse trailing structured items (Q1/Q2, Statements I/II/III, Pipe series/equations, Pairs, (a)(b)(c), (1)(2)(3))
+  const trailing = presetItems.length > 0
+    ? { lead: working, sectionHeading: presetHeading, items: presetItems }
+    : parseTrailingItems(working);
+  const { lead, sectionHeading, items } = trailing;
 
   // For long un-structured stems, split setup data into a clean "GIVEN DATA" card
   let questionText = lead;
@@ -328,17 +498,23 @@ export function parseExamPrompt(rawPrompt: string): ParsedExamPrompt {
         /^([A-Za-z0-9 &+\-']+?(?:DI|Caselet|Table|Pie DI|Bar Graph|Donut\+Line DI))\s*(?:\(([^)]+)\))?\s*:\s*([\s\S]+)$/
       );
       if (diLabelMatch) {
-        const extra = diLabelMatch[2] ? ` (${diLabelMatch[2].trim()})` : '';
+        const body = diLabelMatch[3].trim();
+        const extra = diLabelMatch[2] ? diLabelMatch[2].trim() : '';
+        const merged = extra ? `${extra}; ${body}` : body;
+        const lines = splitComfortableLines(merged);
         contextBoxes.push({
           label: `DATA · ${diLabelMatch[1].trim().toUpperCase()}`,
-          text: `${diLabelMatch[3].trim()}${extra ? ` [${diLabelMatch[2].trim()}]` : ''}`,
+          text: `${body}${extra ? ` [${extra}]` : ''}`,
           tone: 'data',
+          lines,
         });
       } else {
+        const isAfterCode = contextBoxes.some((b) => b.tone === 'code');
         contextBoxes.push({
-          label: isDS ? 'DATA SUFFICIENCY' : contextBoxes.some((b) => b.tone === 'code') ? 'EXPRESSION' : 'GIVEN DATA',
+          label: isDS ? 'DATA SUFFICIENCY' : isAfterCode ? 'EXPRESSION' : 'GIVEN DATA',
           text: setup,
-          tone: contextBoxes.some((b) => b.tone === 'code') ? 'data' : 'passage',
+          tone: isAfterCode ? 'data' : 'passage',
+          lines: splitComfortableLines(setup),
         });
       }
       questionText = ask;
@@ -348,6 +524,7 @@ export function parseExamPrompt(rawPrompt: string): ParsedExamPrompt {
       label: 'DATA SUFFICIENCY',
       text: lead,
       tone: 'data',
+      lines: splitComfortableLines(lead),
     });
     questionText = 'Which statement(s) are sufficient to answer the question?';
   }
@@ -379,7 +556,7 @@ export function parseExamPrompt(rawPrompt: string): ParsedExamPrompt {
 
   // If DS and we had a lead that wasn't pushed yet (e.g. alongside context box), keep it visible
   if (isDS && contextBoxes.length > 0 && !contextBoxes.some((b) => b.label === 'DATA SUFFICIENCY') && !lead.includes('?')) {
-    contextBoxes.push({ label: 'DATA SUFFICIENCY', text: lead, tone: 'data' });
+    contextBoxes.push({ label: 'DATA SUFFICIENCY', text: lead, tone: 'data', lines: splitComfortableLines(lead) });
   }
 
   return {

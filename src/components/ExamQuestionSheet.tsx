@@ -1,6 +1,6 @@
 import React, { useMemo } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { parseExamPrompt, PromptItem } from '../../shared/examPromptParser';
+import { Platform, Pressable, StyleProp, StyleSheet, Text, TextStyle, View } from 'react-native';
+import { parseExamPrompt, PromptItem, splitMathRuns } from '../../shared/examPromptParser';
 import { Colors } from '../theme/colors';
 
 interface Props {
@@ -26,6 +26,63 @@ function splitCodePair(token: string): { lhs: string; rhs: string } | null {
   };
 }
 
+/**
+ * Renders exponents like `(t − 8)^q` and variable subscripts like `S_A`
+ * with comfortable raised/lowered inline typography across Web, iOS, and Android.
+ */
+function MathText({
+  text,
+  style,
+  baseSize,
+}: {
+  text: string;
+  style?: StyleProp<TextStyle>;
+  baseSize: number;
+}) {
+  const runs = useMemo(() => splitMathRuns(text), [text]);
+  const hasScripts = runs.some((r) => r.script);
+
+  if (!hasScripts) {
+    return <Text style={style}>{text}</Text>;
+  }
+
+  const scriptSize = Math.max(10, Math.round(baseSize * 0.72));
+
+  return (
+    <Text style={style}>
+      {runs.map((run, idx) =>
+        run.script === 'sup' ? (
+          <Text
+            key={idx}
+            style={[
+              styles.supScript,
+              Platform.OS === 'web'
+                ? { fontSize: scriptSize }
+                : { fontSize: scriptSize, lineHeight: Math.round(baseSize * 0.85) },
+            ]}
+          >
+            {run.text}
+          </Text>
+        ) : run.script === 'sub' ? (
+          <Text
+            key={idx}
+            style={[
+              styles.subScript,
+              Platform.OS === 'web'
+                ? { fontSize: scriptSize }
+                : { fontSize: scriptSize, lineHeight: Math.round(baseSize * 0.85) },
+            ]}
+          >
+            {run.text}
+          </Text>
+        ) : (
+          <React.Fragment key={idx}>{run.text}</React.Fragment>
+        )
+      )}
+    </Text>
+  );
+}
+
 function ExamQuestionSheet({
   questionNumber,
   prompt,
@@ -41,30 +98,31 @@ function ExamQuestionSheet({
 }: Props) {
   const parsed = useMemo(() => parseExamPrompt(prompt), [prompt]);
 
-  const bodySize = compact ? 13.5 : largeText ? 17.5 : 15.5;
-  const bodyLine = compact ? 20 : largeText ? 27 : 23.5;
+  const bodySize = compact ? 13.5 : largeText ? 18 : 15.5;
+  const bodyLine = compact ? 20.5 : largeText ? 28 : 24.5;
   const askSize = compact
-    ? 14
+    ? 14.5
     : parsed.isShortDirect
     ? largeText
       ? 22
       : 19.5
     : largeText
-    ? 18
-    : 16;
+    ? 18.5
+    : 16.5;
   const askLine = compact
-    ? 20.5
+    ? 21
     : parsed.isShortDirect
     ? largeText
       ? 31
       : 28
     : largeText
-    ? 27
-    : 24;
+    ? 28
+    : 25;
 
   const isPairs = parsed.items.length > 0 && parsed.items.every((i) => i.kind === 'pair');
   const isSeries = parsed.items.length > 0 && parsed.items.every((i) => i.kind === 'series');
   const isQuantities = parsed.items.length > 0 && parsed.items.every((i) => i.kind === 'quantity');
+  const isEquations = parsed.items.length > 0 && parsed.items.every((i) => i.kind === 'equation');
 
   return (
     <View style={[styles.sheet, compact && styles.sheetCompact]}>
@@ -167,15 +225,36 @@ function ExamQuestionSheet({
                     );
                   })}
                 </View>
+              ) : box.lines && box.lines.length >= 2 ? (
+                <View style={styles.contextLineList}>
+                  {box.lines.map((line, lIdx) => (
+                    <View key={lIdx} style={styles.contextLineRow}>
+                      <View
+                        style={[
+                          styles.contextDot,
+                          isData && styles.contextDotNavy,
+                        ]}
+                      />
+                      <MathText
+                        text={line}
+                        baseSize={bodySize - 0.5}
+                        style={[
+                          styles.contextLineText,
+                          { fontSize: bodySize - 0.5, lineHeight: bodyLine - 0.5 },
+                        ]}
+                      />
+                    </View>
+                  ))}
+                </View>
               ) : (
-                <Text
+                <MathText
+                  text={box.text}
+                  baseSize={bodySize - 0.5}
                   style={[
                     styles.contextText,
                     { fontSize: bodySize - 0.5, lineHeight: bodyLine - 1 },
                   ]}
-                >
-                  {box.text}
-                </Text>
+                />
               )}
             </View>
           );
@@ -185,29 +264,74 @@ function ExamQuestionSheet({
         {parsed.equationStrip ? (
           <View style={styles.equationBox}>
             <Text style={styles.microLabel}>{parsed.equationStrip.label}</Text>
-            <Text
+            <MathText
+              text={parsed.equationStrip.text}
+              baseSize={compact ? 14.5 : largeText ? 18.5 : 17}
               style={[
                 styles.equationText,
-                { fontSize: compact ? 14 : largeText ? 18 : 16.5 },
+                { fontSize: compact ? 14.5 : largeText ? 18.5 : 17 },
               ]}
-            >
-              {parsed.equationStrip.text}
-            </Text>
+            />
           </View>
         ) : null}
 
-        {/* Question Stem (separated cleanly so user immediately sees what is asked) */}
-        <Text
-          style={[
-            parsed.isShortDirect ? styles.askShort : styles.askText,
-            { fontSize: askSize, lineHeight: askLine },
-          ]}
-        >
-          {parsed.questionText}
-        </Text>
+        {/* Stacked Structured Equations (Eq I / Eq II on separate breathable rows) */}
+        {isEquations ? (
+          <View style={styles.itemsSection}>
+            {parsed.sectionHeading ? (
+              <Text style={styles.sectionLabel}>{parsed.sectionHeading}</Text>
+            ) : null}
+            <View style={styles.eqTable}>
+              {parsed.items.map((item, idx) => (
+                <View
+                  key={`${item.badge}-${idx}`}
+                  style={[styles.eqRow, idx > 0 && styles.eqRowBorder]}
+                >
+                  <View style={styles.eqBadge}>
+                    <Text style={styles.eqBadgeText}>{item.badge}</Text>
+                  </View>
+                  <View style={styles.eqMainCol}>
+                    <MathText
+                      text={item.text}
+                      baseSize={compact ? 14.5 : largeText ? 18.5 : 17}
+                      style={[
+                        styles.eqExprText,
+                        { fontSize: compact ? 14.5 : largeText ? 18.5 : 17 },
+                      ]}
+                    />
+                    {item.note ? (
+                      <View style={styles.eqNotePill}>
+                        <MathText
+                          text={item.note}
+                          baseSize={compact ? 11.5 : 12.5}
+                          style={[
+                            styles.eqNoteText,
+                            { fontSize: compact ? 11.5 : 12.5 },
+                          ]}
+                        />
+                      </View>
+                    ) : null}
+                  </View>
+                </View>
+              ))}
+            </View>
+          </View>
+        ) : null}
 
-        {/* Structured Statements / Quantity I & II / Series Rows / Candidate Pairs */}
-        {parsed.items.length > 0 ? (
+        {/* Question Stem (clearly separated so the reader immediately sees what is asked) */}
+        <View style={isEquations ? styles.askAfterEqWrap : undefined}>
+          <MathText
+            text={parsed.questionText}
+            baseSize={askSize}
+            style={[
+              parsed.isShortDirect ? styles.askShort : styles.askText,
+              { fontSize: askSize, lineHeight: askLine },
+            ]}
+          />
+        </View>
+
+        {/* Non-equation Structured Items (Statements / Quantity I & II / Series Rows / Candidate Pairs) */}
+        {parsed.items.length > 0 && !isEquations ? (
           <View style={styles.itemsSection}>
             {parsed.sectionHeading ? (
               <Text style={styles.sectionLabel}>{parsed.sectionHeading}</Text>
@@ -220,14 +344,14 @@ function ExamQuestionSheet({
                     <View style={styles.pairBadge}>
                       <Text style={styles.pairBadgeText}>{item.badge}</Text>
                     </View>
-                    <Text
+                    <MathText
+                      text={item.text}
+                      baseSize={compact ? 13 : largeText ? 16 : 14.5}
                       style={[
                         styles.pairText,
                         { fontSize: compact ? 13 : largeText ? 16 : 14.5 },
                       ]}
-                    >
-                      {item.text}
-                    </Text>
+                    />
                   </View>
                 ))}
               </View>
@@ -253,14 +377,14 @@ function ExamQuestionSheet({
                     <View style={styles.seriesBadge}>
                       <Text style={styles.seriesBadgeText}>{item.badge}</Text>
                     </View>
-                    <Text
+                    <MathText
+                      text={item.text}
+                      baseSize={compact ? 13.5 : largeText ? 17 : 15.5}
                       style={[
                         styles.seriesText,
                         { fontSize: compact ? 13.5 : largeText ? 17 : 15.5 },
                       ]}
-                    >
-                      {item.text}
-                    </Text>
+                    />
                   </View>
                 ))}
               </View>
@@ -274,14 +398,14 @@ function ExamQuestionSheet({
                     <View style={styles.stmtBadge}>
                       <Text style={styles.stmtBadgeText}>{item.badge}</Text>
                     </View>
-                    <Text
+                    <MathText
+                      text={item.text}
+                      baseSize={bodySize - 0.2}
                       style={[
                         styles.stmtText,
-                        { fontSize: bodySize - 0.3, lineHeight: bodyLine - 0.5 },
+                        { fontSize: bodySize - 0.2, lineHeight: bodyLine },
                       ]}
-                    >
-                      {item.text}
-                    </Text>
+                    />
                   </View>
                 ))}
               </View>
@@ -350,12 +474,28 @@ function QuantityBlock({
           {item.badge.toUpperCase()}
         </Text>
       </View>
-      <Text style={[styles.qtyText, { fontSize, lineHeight }]}>{item.text}</Text>
+      <MathText
+        text={item.text}
+        baseSize={fontSize}
+        style={[styles.qtyText, { fontSize, lineHeight }]}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
+  supScript: {
+    fontWeight: '700',
+    ...(Platform.OS === 'web'
+      ? ({ verticalAlign: 'super', lineHeight: 0 } as unknown as TextStyle)
+      : { textAlignVertical: 'top' }),
+  },
+  subScript: {
+    fontWeight: '600',
+    ...(Platform.OS === 'web'
+      ? ({ verticalAlign: 'sub', lineHeight: 0 } as unknown as TextStyle)
+      : { textAlignVertical: 'bottom' }),
+  },
   sheet: {
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
@@ -379,8 +519,8 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 8,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
+    paddingHorizontal: 16,
+    paddingVertical: 11,
     backgroundColor: '#F8FAFC',
     borderBottomWidth: 1,
     borderBottomColor: '#E2E8F0',
@@ -388,12 +528,12 @@ const styles = StyleSheet.create({
   topLeft: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 9,
+    gap: 10,
     flex: 1,
   },
   qNumBadge: {
     backgroundColor: Colors.navyDeep,
-    paddingHorizontal: 8,
+    paddingHorizontal: 9,
     paddingVertical: 4,
     borderRadius: 6,
   },
@@ -430,7 +570,7 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#E2E8F0',
     borderRadius: 6,
-    paddingHorizontal: 7,
+    paddingHorizontal: 8,
     paddingVertical: 4,
   },
   marksPlus: {
@@ -455,7 +595,7 @@ const styles = StyleSheet.create({
     borderColor: '#CBD5E1',
     backgroundColor: '#FFFFFF',
     borderRadius: 6,
-    paddingHorizontal: 7,
+    paddingHorizontal: 8,
     paddingVertical: 4,
   },
   fontToggleActive: {
@@ -471,23 +611,23 @@ const styles = StyleSheet.create({
     color: Colors.navyMid,
   },
   body: {
-    paddingHorizontal: 18,
-    paddingTop: 16,
-    paddingBottom: 14,
-    gap: 13,
+    paddingHorizontal: 20,
+    paddingTop: 18,
+    paddingBottom: 15,
+    gap: 15,
   },
   bodyCompact: {
-    paddingHorizontal: 12,
-    paddingTop: 10,
-    paddingBottom: 10,
-    gap: 8,
+    paddingHorizontal: 13,
+    paddingTop: 11,
+    paddingBottom: 11,
+    gap: 10,
   },
   contextBox: {
     borderRadius: 10,
     borderLeftWidth: 3.5,
-    paddingHorizontal: 13,
-    paddingVertical: 11,
-    gap: 6,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    gap: 7,
   },
   contextCode: {
     backgroundColor: '#F0FDFA',
@@ -502,7 +642,7 @@ const styles = StyleSheet.create({
     borderLeftColor: '#64748B',
   },
   microLabel: {
-    fontSize: 10,
+    fontSize: 10.5,
     fontWeight: '800',
     letterSpacing: 0.7,
     color: '#475569',
@@ -522,21 +662,46 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     fontVariant: ['tabular-nums'],
   },
+  contextLineList: {
+    gap: 6,
+  },
+  contextLineRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 8,
+  },
+  contextDot: {
+    width: 5,
+    height: 5,
+    borderRadius: 99,
+    backgroundColor: '#64748B',
+    marginTop: 9,
+    flexShrink: 0,
+  },
+  contextDotNavy: {
+    backgroundColor: Colors.navySoft,
+  },
+  contextLineText: {
+    flex: 1,
+    color: '#1E293B',
+    fontWeight: '500',
+    fontVariant: ['tabular-nums'],
+  },
   codeChipWrap: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 6,
+    gap: 7,
   },
   codeChip: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 4,
+    gap: 5,
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
     borderColor: '#CCFBF1',
     borderRadius: 7,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
+    paddingHorizontal: 9,
+    paddingVertical: 5,
   },
   codeLhs: {
     color: '#0F172A',
@@ -560,18 +725,85 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#CBD5E1',
     borderRadius: 10,
-    paddingVertical: 12,
-    paddingHorizontal: 14,
+    paddingVertical: 14,
+    paddingHorizontal: 16,
     alignItems: 'center',
-    gap: 5,
+    gap: 6,
   },
   equationText: {
     color: Colors.navyDeep,
     fontWeight: '700',
     textAlign: 'center',
-    letterSpacing: 0.3,
-    lineHeight: 24,
+    letterSpacing: 0.35,
+    lineHeight: 26,
     fontVariant: ['tabular-nums'],
+  },
+  eqTable: {
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: '#CBD5E1',
+    borderRadius: 11,
+    overflow: 'hidden',
+  },
+  eqRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 13,
+  },
+  eqRowBorder: {
+    borderTopWidth: 1,
+    borderTopColor: '#E2E8F0',
+  },
+  eqBadge: {
+    minWidth: 48,
+    paddingHorizontal: 9,
+    paddingVertical: 5,
+    borderRadius: 7,
+    backgroundColor: Colors.navyTint,
+    borderWidth: 1,
+    borderColor: Colors.navyBorder,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  eqBadgeText: {
+    color: Colors.navyDeep,
+    fontSize: 12,
+    fontWeight: '800',
+    letterSpacing: 0.2,
+  },
+  eqMainCol: {
+    flex: 1,
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 8,
+  },
+  eqExprText: {
+    color: Colors.navyDeep,
+    fontWeight: '700',
+    letterSpacing: 0.3,
+    lineHeight: 25,
+    fontVariant: ['tabular-nums'],
+  },
+  eqNotePill: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#DDE5EF',
+    borderRadius: 6,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+  },
+  eqNoteText: {
+    color: '#475569',
+    fontWeight: '600',
+    fontVariant: ['tabular-nums'],
+  },
+  askAfterEqWrap: {
+    paddingTop: 4,
+    paddingBottom: 2,
   },
   askShort: {
     color: '#0F172A',
@@ -581,40 +813,40 @@ const styles = StyleSheet.create({
   },
   askText: {
     color: '#0F172A',
-    fontWeight: '600',
+    fontWeight: '700',
     fontVariant: ['tabular-nums'],
   },
   itemsSection: {
-    gap: 7,
+    gap: 8,
   },
   sectionLabel: {
     color: '#475569',
-    fontSize: 11.5,
+    fontSize: 11,
     fontWeight: '800',
-    letterSpacing: 0.4,
+    letterSpacing: 0.55,
     textTransform: 'uppercase',
   },
   stmtBox: {
     backgroundColor: '#FAFCFF',
     borderWidth: 1,
     borderColor: '#E2E8F0',
-    borderRadius: 10,
+    borderRadius: 11,
     overflow: 'hidden',
   },
   stmtRow: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    gap: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    gap: 11,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
   },
   stmtRowBorder: {
     borderTopWidth: 1,
     borderTopColor: '#EDF2F7',
   },
   stmtBadge: {
-    minWidth: 26,
-    height: 22,
+    minWidth: 28,
+    height: 24,
     borderRadius: 6,
     backgroundColor: Colors.navyTint,
     alignItems: 'center',
@@ -634,7 +866,7 @@ const styles = StyleSheet.create({
     fontVariant: ['tabular-nums'],
   },
   qtyStack: {
-    gap: 8,
+    gap: 9,
   },
   qtyCard: {
     borderWidth: 1,
@@ -650,8 +882,8 @@ const styles = StyleSheet.create({
     backgroundColor: '#FFFDF5',
   },
   qtyHeader: {
-    paddingHorizontal: 12,
-    paddingVertical: 5,
+    paddingHorizontal: 13,
+    paddingVertical: 6,
     borderBottomWidth: 1,
   },
   qtyHeaderOne: {
@@ -670,8 +902,8 @@ const styles = StyleSheet.create({
   qtyText: {
     color: '#0F172A',
     fontWeight: '500',
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    paddingHorizontal: 13,
+    paddingVertical: 12,
     fontVariant: ['tabular-nums'],
   },
   seriesTable: {
@@ -684,9 +916,9 @@ const styles = StyleSheet.create({
   seriesRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 10,
+    gap: 11,
+    paddingHorizontal: 13,
+    paddingVertical: 12,
   },
   seriesRowBorder: {
     borderTopWidth: 1,
@@ -727,8 +959,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#CBD5E1',
     borderRadius: 9,
-    paddingHorizontal: 10,
-    paddingVertical: 9,
+    paddingHorizontal: 11,
+    paddingVertical: 10,
   },
   pairBadge: {
     width: 24,
@@ -751,8 +983,8 @@ const styles = StyleSheet.create({
   hintRow: {
     backgroundColor: '#FEF6DF',
     borderRadius: 8,
-    paddingHorizontal: 10,
-    paddingVertical: 7,
+    paddingHorizontal: 11,
+    paddingVertical: 8,
   },
   hintText: {
     color: '#78350F',
@@ -764,7 +996,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 8,
-    paddingTop: 10,
+    paddingTop: 11,
     borderTopWidth: 1,
     borderTopColor: '#F1F5F9',
   },

@@ -58,9 +58,31 @@
 
   const DRILL_QUESTIONS = [
     {
+      topic: 'Quadratic',
+      subtopic: 'SBI PO Mains',
+      sectionLabel: 'Equations',
+      kind: 'equations',
+      items: [
+        { badge: 'Eq I', main: 'x² − 7x + t = 0', note: 'roots p, q' },
+        { badge: 'Eq II', main: 'y² − 4y + (t − 9) = 0', note: 'roots p, q − p' },
+      ],
+      promptHtml: 'Find (t − 8)<sup>q</sup>.',
+      options: ['256', '64', '81', '16'],
+      correct: '256',
+      explanation:
+        'Sum of Eq II roots: p + (q − p) = q = 4. Sum of Eq I roots: p + q = 7 ⇒ p = 3, so t = p × q = 12. Therefore (12 − 8)⁴ = 4⁴ = 256.',
+      trap: 'Trap diagnostic: quadratic_root_relation — Notice p cancels directly in Eq II’s sum of roots.',
+    },
+    {
       topic: 'DS & Q1/Q2',
       subtopic: 'Data Suff.',
-      prompt: 'DS: What is the value of integer x?   I. x² = 25   II. x³ = −125',
+      sectionLabel: 'Statements',
+      kind: 'statements',
+      items: [
+        { badge: 'I', main: 'x² = 25' },
+        { badge: 'II', main: 'x³ = −125' },
+      ],
+      promptHtml: 'What is the value of integer x?',
       options: [
         'Only II is sufficient',
         'Only I is sufficient',
@@ -75,7 +97,13 @@
     {
       topic: 'DS & Q1/Q2',
       subtopic: 'Qty I vs II',
-      prompt: 'For any real x ≠ 0, compare   Q1: x²   vs   Q2: x³',
+      sectionLabel: 'Compare Both Quantities',
+      kind: 'quantities',
+      items: [
+        { badge: 'Quantity I', main: 'x²' },
+        { badge: 'Quantity II', main: 'x³' },
+      ],
+      promptHtml: 'For any real x ≠ 0, compare Quantity I and Quantity II.',
       options: ['CND (Cannot be determined)', 'Q1 > Q2', 'Q1 < Q2', 'Q1 ≥ Q2'],
       correct: 'CND (Cannot be determined)',
       explanation:
@@ -83,19 +111,15 @@
       trap: 'Trap diagnostic: qty_compare_sign_trap — Picking only x = 2 misses fraction and negative cases.',
     },
     {
-      topic: 'DI & Pie',
-      subtopic: 'Base Traps',
-      prompt: 'Housing credit (90°) is what percent MORE than Agriculture credit (72°) in the pie chart?',
-      options: ['25%', '20%', '5%', '18%'],
-      correct: '25%',
-      explanation:
-        'Skip the ₹4,000 Cr total and compare angles directly: Housing (90°) is 18° bigger than Agri (72°). Divide 18 ÷ 72 = 1/4 = 25% more.',
-      trap: 'Trap diagnostic: pct_more_vs_of_trap — 5% is percentage points (25% − 20%), not relative % growth.',
-    },
-    {
       topic: 'DS & Q1/Q2',
       subtopic: 'Data Suff.',
-      prompt: 'DS: Find the profit %.   I. CP : SP = 4 : 5   II. Actual profit is ₹200.',
+      sectionLabel: 'Statements',
+      kind: 'statements',
+      items: [
+        { badge: 'I', main: 'CP : SP = 4 : 5' },
+        { badge: 'II', main: 'Actual profit is ₹200' },
+      ],
+      promptHtml: 'Find the profit percentage.',
       options: [
         'Only I is sufficient',
         'Only II is sufficient',
@@ -110,7 +134,12 @@
     {
       topic: 'DS & Q1/Q2',
       subtopic: 'Mains Reas.',
-      prompt: 'If A + B means A is father of B, and B × C means B is sister of C, how is C related to A?',
+      contextLabel: 'Given Relation Codes',
+      codeChips: [
+        { lhs: 'A + B', rhs: 'A is father of B' },
+        { lhs: 'B × C', rhs: 'B is sister of C' },
+      ],
+      promptHtml: 'How is C related to A?',
       options: ['Cannot be determined (gender)', 'Son', 'Daughter', 'Brother'],
       correct: 'Cannot be determined (gender)',
       explanation:
@@ -266,7 +295,9 @@
   const drillSubtopic = document.getElementById('drillSubtopic');
   const drillTimer = document.getElementById('drillTimer');
   const drillProgress = document.getElementById('drillProgress');
+  const drillContext = document.getElementById('drillContext');
   const drillPrompt = document.getElementById('drillPrompt');
+  const drillStructured = document.getElementById('drillStructured');
   const drillOptions = document.getElementById('drillOptions');
   const drillFeedback = document.getElementById('drillFeedback');
   const feedbackVerdict = document.getElementById('feedbackVerdict');
@@ -304,7 +335,54 @@
     drillTopic.textContent = q.topic;
     drillSubtopic.textContent = q.subtopic;
     drillProgress.textContent = `${drillIdx + 1} / ${DRILL_QUESTIONS.length}`;
-    drillPrompt.textContent = q.prompt;
+
+    if (drillContext) {
+      if (q.codeChips && q.codeChips.length > 0) {
+        drillContext.hidden = false;
+        drillContext.innerHTML = `<span class="drill-context-label">${q.contextLabel || 'Code Key'}</span><div class="drill-code-chips">${q.codeChips
+          .map(
+            (c) =>
+              `<span class="drill-code-chip"><strong>${c.lhs}</strong><span class="arrow">→</span><span>${c.rhs}</span></span>`
+          )
+          .join('')}</div>`;
+      } else {
+        drillContext.hidden = true;
+        drillContext.innerHTML = '';
+      }
+    }
+
+    drillPrompt.innerHTML = q.promptHtml;
+
+    if (drillStructured) {
+      if (q.items && q.items.length > 0) {
+        drillStructured.hidden = false;
+        const head = q.sectionLabel
+          ? `<span class="drill-section-lbl">${q.sectionLabel}</span>`
+          : '';
+        if (q.kind === 'quantities') {
+          drillStructured.innerHTML = `${head}<div class="drill-qty-grid">${q.items
+            .map(
+              (item, idx) =>
+                `<div class="drill-qty-card ${idx === 1 ? 'is-q2' : ''}"><div class="drill-qty-head">${item.badge}</div><div class="drill-qty-val">${item.main}</div></div>`
+            )
+            .join('')}</div>`;
+        } else {
+          const isStmt = q.kind === 'statements';
+          drillStructured.innerHTML = `${head}<div class="drill-row-box">${q.items
+            .map(
+              (item) =>
+                `<div class="drill-item-row ${isStmt ? 'is-statement' : ''}"><span class="drill-item-badge">${item.badge}</span><span class="drill-item-main">${item.main}</span>${
+                  item.note ? `<span class="drill-item-note">${item.note}</span>` : ''
+                }</div>`
+            )
+            .join('')}</div>`;
+        }
+      } else {
+        drillStructured.hidden = true;
+        drillStructured.innerHTML = '';
+      }
+    }
+
     drillFeedback.hidden = true;
     drillFeedback.className = 'drill-feedback';
     drillNextBtn.hidden = true;
