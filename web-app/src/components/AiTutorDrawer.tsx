@@ -1,0 +1,188 @@
+import React, { useEffect, useRef, useState } from 'react';
+import { Sparkles, X, Send, Trash2, Loader2 } from 'lucide-react';
+import type { AiChatMessageDTO, AiQuestionContext } from '../../../shared/types';
+import {
+  clearAiChatThread,
+  fetchAiChatHistory,
+  fetchAiStatus,
+  sendAiChatMessage,
+} from '../api';
+
+interface Props {
+  open: boolean;
+  onClose: () => void;
+  questionContext: AiQuestionContext | null;
+  onClearContext: () => void;
+}
+
+const STARTERS = [
+  'Give me a 10-second shortcut for reverse percentages',
+  'When is a quadratic question an instant CND?',
+  'Explain "Only a few A are B" with a quick rule',
+];
+
+export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }: Props) {
+  const [messages, setMessages] = useState<AiChatMessageDTO[]>([]);
+  const [draft, setDraft] = useState('');
+  const [loading, setLoading] = useState(false);
+  const [sending, setSending] = useState(false);
+  const [configured, setConfigured] = useState<boolean | null>(null);
+  const [modelName, setModelName] = useState('');
+  const [err, setErr] = useState<string | null>(null);
+  const endRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    let alive = true;
+    setLoading(true);
+    setErr(null);
+    Promise.all([fetchAiStatus().catch(() => null), fetchAiChatHistory('general').catch(() => null)])
+      .then(([status, hist]) => {
+        if (!alive) return;
+        if (status) {
+          setConfigured(status.configured);
+          setModelName(status.model);
+        }
+        if (hist?.messages) setMessages(hist.messages);
+      })
+      .finally(() => {
+        if (alive) setLoading(false);
+      });
+    return () => {
+      alive = false;
+    };
+  }, [open]);
+
+  useEffect(() => {
+    endRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [messages, open]);
+
+  if (!open) return null;
+
+  const submit = async (text: string) => {
+    const clean = text.trim();
+    if (!clean || sending) return;
+    setSending(true);
+    setErr(null);
+    setDraft('');
+    try {
+      const res = await sendAiChatMessage({
+        message: clean,
+        threadId: 'general',
+        questionContext,
+      });
+      setMessages((prev) => [...prev, res.userMessage, res.reply]);
+    } catch (e: unknown) {
+      setErr(e instanceof Error ? e.message : 'Unable to reach AI Tutor right now.');
+    } finally {
+      setSending(false);
+    }
+  };
+
+  const handleClear = async () => {
+    try {
+      await clearAiChatThread('general');
+      setMessages([]);
+    } catch {
+      // ignore
+    }
+  };
+
+  return (
+    <div className="drawer-backdrop" onClick={onClose}>
+      <aside
+        className="ai-drawer"
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-label="QuantFlow AI Tutor"
+      >
+        <div className="ai-head">
+          <div className="ai-head-left">
+            <span className="ai-icon-wrap">
+              <Sparkles size={17} />
+            </span>
+            <div>
+              <h2>AI Quant Tutor</h2>
+              <p>{configured === false ? 'Offline mode' : modelName || 'Live Fireworks AI'}</p>
+            </div>
+          </div>
+          <div className="ai-head-actions">
+            {messages.length > 0 ? (
+              <button type="button" className="icon-btn" onClick={handleClear} title="Clear chat">
+                <Trash2 size={16} />
+              </button>
+            ) : null}
+            <button type="button" className="icon-btn" onClick={onClose} aria-label="Close AI Tutor">
+              <X size={18} />
+            </button>
+          </div>
+        </div>
+
+        {questionContext ? (
+          <div className="ai-ctx-strip">
+            <div>
+              <span className="mono-xs">ATTACHED QUESTION</span>
+              <p>{questionContext.prompt}</p>
+            </div>
+            <button type="button" className="icon-btn-xs" onClick={onClearContext} aria-label="Detach">
+              <X size={14} />
+            </button>
+          </div>
+        ) : null}
+
+        <div className="ai-messages">
+          {loading ? (
+            <div className="ai-empty">
+              <Loader2 size={20} className="spin" />
+              <span>Loading tutor history…</span>
+            </div>
+          ) : messages.length === 0 ? (
+            <div className="ai-empty-start">
+              <p>Ask for shortcuts, trap breakdowns, alternative methods, or paste a doubt from any chapter.</p>
+              <div className="ai-starters">
+                {STARTERS.map((s) => (
+                  <button key={s} type="button" className="ai-starter-btn" onClick={() => submit(s)}>
+                    {s}
+                  </button>
+                ))}
+              </div>
+            </div>
+          ) : (
+            messages.map((m) => (
+              <div key={m.id} className={`ai-bubble ${m.role === 'user' ? 'is-user' : 'is-bot'}`}>
+                <div className="ai-bubble-role">{m.role === 'user' ? 'You' : 'Tutor'}</div>
+                <div className="ai-bubble-text">{m.content}</div>
+              </div>
+            ))
+          )}
+          {sending ? (
+            <div className="ai-bubble is-bot">
+              <Loader2 size={15} className="spin" /> Thinking…
+            </div>
+          ) : null}
+          {err ? <div className="ai-err">{err}</div> : null}
+          <div ref={endRef} />
+        </div>
+
+        <form
+          className="ai-composer"
+          onSubmit={(e) => {
+            e.preventDefault();
+            submit(draft);
+          }}
+        >
+          <input
+            type="text"
+            placeholder={questionContext ? 'Ask about this question…' : 'Ask a quant or reasoning doubt…'}
+            value={draft}
+            onChange={(e) => setDraft(e.target.value)}
+            disabled={sending}
+          />
+          <button type="submit" className="btn-send" disabled={!draft.trim() || sending} aria-label="Send">
+            <Send size={16} />
+          </button>
+        </form>
+      </aside>
+    </div>
+  );
+}
