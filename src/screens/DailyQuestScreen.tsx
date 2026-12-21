@@ -35,6 +35,7 @@ import ExamQuestionSheet from '../components/ExamQuestionSheet';
 import SimpleExplanationCard from '../components/SimpleExplanationCard';
 import Tactile3DButton from '../components/Tactile3DButton';
 import { useDailyCoach } from '../context/DailyCoachContext';
+import { useHabitActions } from '../context/HabitContext';
 import { Colors, Radii } from '../theme/colors';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D'] as const;
@@ -120,6 +121,13 @@ function DailyQuestScreen() {
     refreshAll,
     openSensei,
   } = useDailyCoach();
+  const { recordQuestionAttempt, syncExternalStreak } = useHabitActions();
+
+  useEffect(() => {
+    if (player?.currentStreak) {
+      syncExternalStreak(player.currentStreak);
+    }
+  }, [player?.currentStreak, syncExternalStreak]);
 
   const [combo, setCombo] = useState(0);
   const [deferredKeys, setDeferredKeys] = useState<string[]>([]);
@@ -277,6 +285,13 @@ function DailyQuestScreen() {
       setCombo(0);
     }
 
+    recordQuestionAttempt({
+      isCorrect: response.isCorrect,
+      isFast: responseTimeMs <= currentQuestion.targetMs,
+      xpEarned: response.xpAwarded,
+      comboAfter: response.isCorrect ? combo + 1 : 0,
+    });
+
     setDeferredKeys((prev) => (prev.includes(qKey) ? prev.filter((k) => k !== qKey) : prev));
     setFeedback({
       questionKey: qKey,
@@ -304,6 +319,13 @@ function DailyQuestScreen() {
       chosenOption: '__SKIPPED__',
       responseTimeMs,
       comboBefore: 0,
+    });
+
+    recordQuestionAttempt({
+      isCorrect: false,
+      isSkipped: true,
+      xpEarned: response.xpAwarded,
+      comboAfter: 0,
     });
 
     setSkipBanner(null);

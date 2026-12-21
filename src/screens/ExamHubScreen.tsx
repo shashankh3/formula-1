@@ -42,6 +42,7 @@ import {
 import { buildRuthlessMentorReport } from '../../shared/ruthlessMentor';
 import { ExamFocus } from '../../shared/types';
 import ConceptVisualDiagram from '../components/ConceptVisualDiagram';
+import DailyMomentumCard from '../components/DailyMomentumCard';
 import DISetRunnerModal from '../components/DISetRunnerModal';
 import RuthlessMentorCard from '../components/RuthlessMentorCard';
 import SimpleExplanationCard from '../components/SimpleExplanationCard';
@@ -248,6 +249,13 @@ function ExamHubScreen() {
               <Text style={styles.planBannerTxt}>{track.gamePlanNote}</Text>
             </View>
           </View>
+
+          {/* Daily Habit Cockpit: Rank, Streak Shields, 7-Day Flame Strip & 3 Claimable Missions */}
+          <DailyMomentumCard
+            onGoConcepts={() => setActiveTab('concepts')}
+            onGoDaily={openDailyQuest}
+            onStartQuickDrill={() => startDrill('weakness_drill', null, 5)}
+          />
 
           {/* Ruthless Mentor Daily Order */}
           <RuthlessMentorCard

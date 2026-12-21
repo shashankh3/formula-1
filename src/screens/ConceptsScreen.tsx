@@ -31,6 +31,7 @@ import ConceptQuickSheet from '../components/concepts/ConceptQuickSheet';
 import ConceptReaderModal from '../components/concepts/ConceptReaderModal';
 import { CHAPTER_LAB_MAP, estimateReadMin } from '../components/concepts/conceptThemes';
 import { useDailyCoach } from '../context/DailyCoachContext';
+import { useHabit, useHabitActions } from '../context/HabitContext';
 import { Colors, Radii } from '../theme/colors';
 import {
   ConceptStudyState,
@@ -57,8 +58,13 @@ const PAPER_MUTED = '#5A6472';
 function ConceptsScreen() {
   const insets = useSafeAreaInsets();
   const { analytics, startDrill, openSensei } = useDailyCoach();
+  const { missions } = useHabit();
+  const { recordChapterRead, recordQuizMastered } = useHabitActions();
+  const readMission = missions.find((m) => m.id === 'read_concept');
 
   const [study, setStudy] = useState<ConceptStudyState>(DEFAULT_STUDY_STATE);
+  const studyRef = React.useRef<ConceptStudyState>(DEFAULT_STUDY_STATE);
+  studyRef.current = study;
   const [hubMode, setHubMode] = useState<HubMode>('chapters');
   const [subject, setSubject] = useState<SubjectFilter>('quant');
   const [smartFilter, setSmartFilter] = useState<SmartFilter>('all');
@@ -188,17 +194,25 @@ function ConceptsScreen() {
   const toggleRead = useCallback(
     (id: string) => {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+      const prev = studyRef.current;
+      const alreadyRead = prev.readIds.includes(id);
+      const nextReadIds = alreadyRead
+        ? prev.readIds.filter((x) => x !== id)
+        : [...prev.readIds, id];
       updateStudy(
-        (prev) => ({
-          ...prev,
-          readIds: prev.readIds.includes(id)
-            ? prev.readIds.filter((x) => x !== id)
-            : [...prev.readIds, id],
+        (cur) => ({
+          ...cur,
+          readIds: cur.readIds.includes(id)
+            ? cur.readIds.filter((x) => x !== id)
+            : [...cur.readIds, id],
         }),
         true
       );
+      if (!alreadyRead) {
+        recordChapterRead(nextReadIds.length);
+      }
     },
-    [updateStudy]
+    [recordChapterRead, updateStudy]
   );
 
   const toggleBookmark = useCallback(
@@ -280,19 +294,23 @@ function ConceptsScreen() {
 
   const handleQuizMastered = useCallback(
     (lessonId: string) => {
+      const prev = studyRef.current;
+      if (prev.masteredQuizIds.includes(lessonId)) return;
+      const nextMasteredCount = prev.masteredQuizIds.length + 1;
       updateStudy(
-        (prev) =>
-          prev.masteredQuizIds.includes(lessonId)
-            ? prev
+        (cur) =>
+          cur.masteredQuizIds.includes(lessonId)
+            ? cur
             : {
-                ...prev,
-                masteredQuizIds: [...prev.masteredQuizIds, lessonId],
-                readIds: prev.readIds.includes(lessonId) ? prev.readIds : [...prev.readIds, lessonId],
+                ...cur,
+                masteredQuizIds: [...cur.masteredQuizIds, lessonId],
+                readIds: cur.readIds.includes(lessonId) ? cur.readIds : [...cur.readIds, lessonId],
               },
         true
       );
+      recordQuizMastered(nextMasteredCount);
     },
-    [updateStudy]
+    [recordQuizMastered, updateStudy]
   );
 
   const openLesson = useCallback(
@@ -632,6 +650,14 @@ function ConceptsScreen() {
             </View>
           </View>
 
+          {readMission && readMission.current < readMission.target ? (
+            <View style={styles.missionNudge}>
+              <Text style={styles.missionNudgeTxt}>
+                Daily Quest: Finish 1 chapter to earn +30 XP & unlock +{readMission.rewardXp} bonus XP
+              </Text>
+            </View>
+          ) : null}
+
           {/* Hub Mode Switch: Chapters vs Formula Cheat Sheet */}
           <View style={styles.hubSwitchRow}>
             <Pressable
@@ -841,6 +867,19 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '700',
     fontVariant: ['tabular-nums'],
+  },
+  missionNudge: {
+    backgroundColor: 'rgba(245,183,0,0.16)',
+    borderWidth: 1,
+    borderColor: 'rgba(245,183,0,0.38)',
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+  },
+  missionNudgeTxt: {
+    color: Colors.reserveGoldBright,
+    fontSize: 11.5,
+    fontWeight: '700',
   },
   hubSwitchRow: {
     flexDirection: 'row',

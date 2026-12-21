@@ -4,6 +4,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
 import { BarChart3, BookOpen, Landmark, Layers, Sparkles, Target } from 'lucide-react-native';
 import { AppTab, useDailyCoach } from '../context/DailyCoachContext';
+import { useHabit } from '../context/HabitContext';
 import ConceptsScreen from '../screens/ConceptsScreen';
 import DailyQuestScreen from '../screens/DailyQuestScreen';
 import ExamHubScreen from '../screens/ExamHubScreen';
@@ -11,6 +12,7 @@ import FractionDojoScreen from '../screens/FractionDojoScreen';
 import WeaknessLabScreen from '../screens/WeaknessLabScreen';
 import { Colors, Radii } from '../theme/colors';
 import AiCoachModal from './AiCoachModal';
+import MomentumToast from './MomentumToast';
 
 export default function AppShell() {
   const insets = useSafeAreaInsets();
@@ -24,6 +26,7 @@ export default function AppShell() {
     openSensei,
     closeSensei,
   } = useDailyCoach();
+  const { unclaimedCount } = useHabit();
 
   const [visitedTabs, setVisitedTabs] = useState<Set<AppTab>>(() => new Set<AppTab>(['hq']));
   const [senseiMounted, setSenseiMounted] = useState(false);
@@ -95,11 +98,18 @@ export default function AppShell() {
           onPress={() => switchTab('hq')}
           style={[styles.tabItem, activeTab === 'hq' && styles.tabItemActive]}
         >
-          <Landmark
-            size={19}
-            color={activeTab === 'hq' ? Colors.navyDeep : Colors.slateDim}
-            strokeWidth={activeTab === 'hq' ? 2.6 : 2.1}
-          />
+          <View style={styles.iconWrap}>
+            <Landmark
+              size={19}
+              color={activeTab === 'hq' ? Colors.navyDeep : Colors.slateDim}
+              strokeWidth={activeTab === 'hq' ? 2.6 : 2.1}
+            />
+            {unclaimedCount > 0 ? (
+              <View style={[styles.badge, { backgroundColor: Colors.reserveGold }]}>
+                <Text style={styles.badgeText}>{unclaimedCount}</Text>
+              </View>
+            ) : null}
+          </View>
           <Text style={[styles.tabLabel, activeTab === 'hq' && styles.tabLabelActive]}>
             Home
           </Text>
@@ -209,6 +219,8 @@ export default function AppShell() {
           questionContext={senseiQuestion}
         />
       ) : null}
+
+      <MomentumToast />
     </View>
   );
 }

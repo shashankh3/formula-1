@@ -23,6 +23,7 @@ import {
 import { MultiQuestionDISet } from '../../shared/diSetsData';
 import { AiQuestionContext } from '../../shared/types';
 import { useGameActions } from '../context/GameContext';
+import { useHabitActions } from '../context/HabitContext';
 import { Colors, Radii } from '../theme/colors';
 import AiCoachModal from './AiCoachModal';
 import AiDeepExplainBox from './AiDeepExplainBox';
@@ -185,6 +186,7 @@ const StickyDataContent = React.memo(function StickyDataContent({
 function DISetRunnerModal({ diSet, onClose }: Props) {
   const insets = useSafeAreaInsets();
   const { addXP } = useGameActions();
+  const { recordQuestionAttempt } = useHabitActions();
 
   const [qIndex, setQIndex] = useState(0);
   const [headerOpen, setHeaderOpen] = useState(true);
@@ -235,18 +237,21 @@ function DISetRunnerModal({ diSet, onClose }: Props) {
   const pickOption = (opt: string) => {
     if (isAnswered) return;
     setAnswers((prev) => ({ ...prev, [q.id]: opt }));
-    if (opt === q.correctOption) {
+    const right = opt === q.correctOption;
+    if (right) {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
       addXP(20);
     } else {
       Haptics.notificationAsync(Haptics.NotificationFeedbackType.Error).catch(() => {});
     }
+    recordQuestionAttempt({ isCorrect: right, xpEarned: right ? 20 : 0 });
   };
 
   const handleSkip = () => {
     if (isAnswered) return;
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     setAnswers((prev) => ({ ...prev, [q.id]: '__SKIPPED__' }));
+    recordQuestionAttempt({ isCorrect: false, isSkipped: true, xpEarned: 0 });
   };
 
   const handleNext = () => {

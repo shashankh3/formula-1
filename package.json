@@ -13,7 +13,8 @@
     "update:preview": "npx --yes eas-cli update --branch preview --message \"Live Tier-1 Update\" --environment preview",
     "update:prod": "npx --yes eas-cli update --branch production --message \"Live Tier-1 Production Update\" --environment production",
     "build:apk": "npx --yes eas-cli build -p android --profile preview",
-    "export": "expo export"
+    "export": "expo export",
+    "build:web": "node scripts/build-web.mjs"
   },
   "dependencies": {
     "@neon/config": "^1.17.0",

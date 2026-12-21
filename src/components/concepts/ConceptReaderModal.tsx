@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AppState,
   KeyboardAvoidingView,
   Modal,
   NativeScrollEvent,
@@ -40,6 +41,7 @@ import { ASHISH_ARORA_TIPS } from '../../../shared/ashishAroraTips';
 import { ConceptLesson } from '../../../shared/conceptsTypes';
 import { AiQuestionContext } from '../../../shared/types';
 import { Colors, Radii } from '../../theme/colors';
+import { useHabitActions } from '../../context/HabitContext';
 import { makeRuleKey, ReaderThemeId } from '../../utils/conceptStorage';
 import ConceptThumb from '../ConceptThumb';
 import ConceptVisualDiagram from '../ConceptVisualDiagram';
@@ -99,6 +101,50 @@ interface Props {
   onAskTutor: (ctx: AiQuestionContext) => void;
 }
 
+const FocusTimerLine = React.memo(function FocusTimerLine({
+  lessonId,
+  scrollPct,
+  readMins,
+  mutedColor,
+  onMinuteTick,
+}: {
+  lessonId: string;
+  scrollPct: number;
+  readMins: number;
+  mutedColor: string;
+  onMinuteTick: () => void;
+}) {
+  const [secs, setSecs] = useState(0);
+  const secsRef = useRef(0);
+
+  useEffect(() => {
+    secsRef.current = 0;
+    setSecs(0);
+  }, [lessonId]);
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      if (AppState.currentState !== 'active') return;
+      const next = secsRef.current + 1;
+      secsRef.current = next;
+      setSecs(next);
+      if (next > 0 && next % 60 === 0) {
+        onMinuteTick();
+      }
+    }, 1000);
+    return () => clearInterval(id);
+  }, [lessonId, onMinuteTick]);
+
+  const mm = String(Math.floor(secs / 60)).padStart(2, '0');
+  const ss = String(secs % 60).padStart(2, '0');
+
+  return (
+    <Text style={[styles.readerBarPct, { color: mutedColor }]}>
+      {scrollPct > 0 ? `${scrollPct}% read` : `~${readMins}m`} · {mm}:{ss} flow
+    </Text>
+  );
+});
+
 function ConceptReaderModal({
   lesson,
   prevLesson,
@@ -127,6 +173,7 @@ function ConceptReaderModal({
   onAskTutor,
 }: Props) {
   const insets = useSafeAreaInsets();
+  const { recordStudyMinute } = useHabitActions();
   const scrollRef = useRef<ScrollView>(null);
   const sectionYRef = useRef<Partial<Record<SectionId, number>>>({});
   const maxPctRef = useRef(0);
@@ -287,9 +334,13 @@ function ConceptReaderModal({
               <Text style={[styles.readerBarKicker, { color: theme.muted }]} numberOfLines={1}>
                 {lesson.subject === 'quant' ? 'Quant' : 'Reasoning'} · {lesson.unit} · Ch. {lesson.order}
               </Text>
-              <Text style={[styles.readerBarPct, { color: theme.subtle }]}>
-                {scrollPct > 0 ? `${scrollPct}% read` : `~${readMins} min`}
-              </Text>
+              <FocusTimerLine
+                lessonId={lesson.id}
+                scrollPct={scrollPct}
+                readMins={readMins}
+                mutedColor={theme.subtle}
+                onMinuteTick={recordStudyMinute}
+              />
             </View>
 
             <View style={styles.toolbarRight}>

@@ -5,6 +5,7 @@ import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { StatusBar } from 'expo-status-bar';
 import { GameProvider } from './src/context/GameContext';
+import { HabitProvider } from './src/context/HabitContext';
 import { DailyCoachProvider } from './src/context/DailyCoachContext';
 import AppShell from './src/components/AppShell';
 import OTAUpdateBanner from './src/components/OTAUpdateBanner';
@@ -14,13 +15,15 @@ export default function App() {
     <SafeAreaProvider>
       <GestureHandlerRootView style={styles.root}>
         <GameProvider>
-          <DailyCoachProvider>
-            <StatusBar style="dark" />
-            <View style={styles.container}>
-              <OTAUpdateBanner />
-              <AppShell />
-            </View>
-          </DailyCoachProvider>
+          <HabitProvider>
+            <DailyCoachProvider>
+              <StatusBar style="dark" />
+              <View style={styles.container}>
+                <OTAUpdateBanner />
+                <AppShell />
+              </View>
+            </DailyCoachProvider>
+          </HabitProvider>
         </GameProvider>
       </GestureHandlerRootView>
     </SafeAreaProvider>

@@ -3,6 +3,7 @@ import { Animated, Pressable, StyleSheet, Text, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { DojoCardItem } from '../data/dojoLevelsData';
 import { useGameActions } from '../context/GameContext';
+import { useHabitActions } from '../context/HabitContext';
 import { Colors } from '../theme/colors';
 
 interface Props {
@@ -20,6 +21,7 @@ function DojoFlipCard({ item, isFormulaLayout, isPinned, onTogglePin }: Props) {
   const [flip, setFlip] = useState(false);
   const rot = useRef(new Animated.Value(0)).current;
   const { addXP } = useGameActions();
+  const { recordFlashcardFlip } = useHabitActions();
 
   const rotateInterpolate = rot.interpolate({
     inputRange: [0, 90],
@@ -42,7 +44,10 @@ function DojoFlipCard({ item, isFormulaLayout, isPinned, onTogglePin }: Props) {
     }).start(({ finished }) => {
       if (!finished) return;
       setFlip((prev) => {
-        if (!prev) addXP(5);
+        if (!prev) {
+          addXP(5);
+          recordFlashcardFlip();
+        }
         return !prev;
       });
       Animated.timing(rot, {
@@ -51,7 +56,7 @@ function DojoFlipCard({ item, isFormulaLayout, isPinned, onTogglePin }: Props) {
         useNativeDriver: true,
       }).start();
     });
-  }, [addXP, rot]);
+  }, [addXP, recordFlashcardFlip, rot]);
 
   const onPinPress = useCallback(() => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
