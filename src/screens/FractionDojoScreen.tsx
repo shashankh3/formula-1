@@ -81,7 +81,7 @@ function FractionDojoScreen() {
             style={[styles.tab, mode === 'grid' && styles.tabOn]}
           >
             <Text style={[styles.tabText, mode === 'grid' && styles.tabTextOn]}>
-              REFERENCE DECK
+              FLASHCARDS
             </Text>
           </Pressable>
           <Pressable
@@ -89,7 +89,7 @@ function FractionDojoScreen() {
             style={[styles.tab, mode === 'blitz' && styles.tabOn]}
           >
             <Text style={[styles.tabText, mode === 'blitz' && styles.tabTextOn]}>
-              MATCH MADNESS ⚡
+              MATCH MADNESS
             </Text>
           </Pressable>
         </View>
@@ -107,7 +107,6 @@ function FractionDojoScreen() {
                 onPress={() => handleSelectLevel(lvl.id)}
                 style={[styles.levelPill, isSelected && styles.levelPillSelected]}
               >
-                <Text style={styles.levelIcon}>{lvl.icon}</Text>
                 <Text style={[styles.levelPillText, isSelected && styles.levelPillTextSelected]}>
                   {lvl.shortLabel}
                 </Text>
@@ -123,13 +122,15 @@ function FractionDojoScreen() {
         style={[styles.scrollPane, mode !== 'grid' && styles.hiddenPane]}
         contentContainerStyle={[
           styles.scrollContent,
-          { paddingBottom: 72 + insets.bottom },
+          { paddingBottom: 112 + insets.bottom },
         ]}
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.dojoHeader}>
           <View style={styles.titleRow}>
-            <Text style={styles.h1}>{currentLevel.title}</Text>
+            <Text style={styles.h1}>
+              {currentLevel.title.replace(/[\u{1F300}-\u{1FAFF}\u26A1\u26F5\u2600-\u27BF]/gu, '').trim()}
+            </Text>
             <View style={styles.countBadge}>
               <Text style={styles.countBadgeText}>{currentLevel.badge}</Text>
             </View>
@@ -242,7 +243,7 @@ function FractionDojoScreen() {
           style={[styles.scrollPane, mode !== 'blitz' && styles.hiddenPane]}
           contentContainerStyle={[
             styles.scrollContent,
-            { paddingBottom: 72 + insets.bottom },
+            { paddingBottom: 112 + insets.bottom },
           ]}
           showsVerticalScrollIndicator={false}
         >
@@ -262,21 +263,23 @@ export default React.memo(FractionDojoScreen);
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: Colors.chalk,
   },
   topBar: {
     paddingHorizontal: 16,
-    paddingBottom: 10,
-    backgroundColor: '#FFFFFF',
+    paddingBottom: 12,
+    backgroundColor: Colors.chalk,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0F0F0',
+    borderBottomColor: Colors.line,
   },
   switch: {
     flexDirection: 'row',
-    backgroundColor: '#F0F0F0',
+    backgroundColor: Colors.chalkSoft,
     borderRadius: Radii.pill,
     padding: 4,
     gap: 4,
+    borderWidth: 1,
+    borderColor: Colors.line,
   },
   tab: {
     flex: 1,
@@ -285,22 +288,16 @@ const styles = StyleSheet.create({
     alignItems: 'center',
   },
   tabOn: {
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: '#E5E5E5',
-    elevation: 2,
-    shadowColor: '#000',
-    shadowOpacity: 0.05,
-    shadowRadius: 3,
+    backgroundColor: Colors.obsidian,
   },
   tabText: {
-    color: '#777777',
-    fontWeight: '900',
-    fontSize: 11,
-    letterSpacing: 0.5,
+    color: Colors.inkMuted,
+    fontWeight: '800',
+    fontSize: 11.5,
+    letterSpacing: 0.4,
   },
   tabTextOn: {
-    color: '#1CB0F6',
+    color: Colors.lime,
   },
   levelScroll: {
     gap: 8,
@@ -311,30 +308,28 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     backgroundColor: '#FFFFFF',
-    borderWidth: 2,
-    borderColor: '#E5E5E5',
-    borderBottomWidth: 4,
-    borderBottomColor: '#CECECE',
-    paddingHorizontal: 12,
+    borderWidth: 1,
+    borderColor: Colors.line,
+    paddingHorizontal: 14,
     paddingVertical: 8,
     borderRadius: Radii.pill,
     gap: 6,
   },
   levelPillSelected: {
-    backgroundColor: '#DDF4FF',
-    borderColor: '#84D8FF',
-    borderBottomColor: '#1CB0F6',
+    backgroundColor: Colors.obsidian,
+    borderColor: Colors.obsidian,
   },
   levelIcon: {
     fontSize: 13,
   },
   levelPillText: {
-    color: '#777777',
-    fontWeight: '900',
-    fontSize: 12,
+    color: Colors.inkMuted,
+    fontWeight: '700',
+    fontSize: 12.5,
   },
   levelPillTextSelected: {
-    color: '#1899D6',
+    color: Colors.lime,
+    fontWeight: '800',
   },
   scrollPane: {
     flex: 1,
@@ -344,7 +339,7 @@ const styles = StyleSheet.create({
   },
   scrollContent: {
     paddingHorizontal: 16,
-    paddingTop: 14,
+    paddingTop: 16,
   },
   dojoHeader: {
     gap: 4,
@@ -356,27 +351,28 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   h1: {
-    color: '#4B4B4B',
-    fontSize: 20,
+    color: Colors.obsidian,
+    fontSize: 22,
     fontWeight: '900',
+    letterSpacing: -0.4,
     flex: 1,
   },
   countBadge: {
-    backgroundColor: '#F0F0F0',
-    paddingHorizontal: 8,
+    backgroundColor: Colors.obsidian,
+    paddingHorizontal: 9,
     paddingVertical: 4,
-    borderRadius: 8,
+    borderRadius: Radii.pill,
   },
   countBadgeText: {
-    color: '#777777',
-    fontWeight: '900',
+    color: Colors.lime,
+    fontWeight: '800',
     fontSize: 10,
     letterSpacing: 0.5,
   },
   sub: {
-    color: '#777777',
-    fontWeight: '600',
-    lineHeight: 18,
+    color: Colors.inkMuted,
+    fontWeight: '500',
+    lineHeight: 19,
     fontSize: 13,
   },
   primeFilterContainer: {
@@ -384,8 +380,8 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   filterTitle: {
-    color: '#AFAFAF',
-    fontWeight: '900',
+    color: Colors.inkDim,
+    fontWeight: '800',
     fontSize: 10,
     letterSpacing: 0.8,
   },
@@ -399,62 +395,62 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
   },
   primePill: {
-    backgroundColor: '#F7F7F7',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
     borderRadius: Radii.pill,
-    borderWidth: 1.5,
-    borderColor: '#E5E5E5',
+    borderWidth: 1,
+    borderColor: Colors.line,
   },
   primePillActive: {
-    backgroundColor: '#DDF4FF',
-    borderColor: '#1CB0F6',
+    backgroundColor: Colors.cobalt,
+    borderColor: Colors.cobalt,
   },
   primePillText: {
-    color: '#777777',
-    fontWeight: '800',
+    color: Colors.inkMuted,
+    fontWeight: '700',
     fontSize: 11,
   },
   primePillTextActive: {
-    color: '#1899D6',
-    fontWeight: '900',
+    color: '#FFFFFF',
+    fontWeight: '800',
   },
   weakPill: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    backgroundColor: '#FFFBEB',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
+    backgroundColor: '#FFFFFF',
+    paddingHorizontal: 12,
+    paddingVertical: 6,
     borderRadius: Radii.pill,
-    borderWidth: 1.5,
-    borderColor: '#FDE68A',
+    borderWidth: 1,
+    borderColor: Colors.line,
   },
   weakPillActive: {
-    backgroundColor: '#FEF3C7',
-    borderColor: '#F59E0B',
+    backgroundColor: Colors.obsidian,
+    borderColor: Colors.obsidian,
   },
   weakPillText: {
-    color: '#92400E',
-    fontWeight: '800',
+    color: Colors.inkMuted,
+    fontWeight: '700',
     fontSize: 11,
   },
   weakPillTextActive: {
-    color: '#B45309',
-    fontWeight: '900',
+    color: Colors.lime,
+    fontWeight: '800',
   },
   emptyWeakBox: {
     marginTop: 16,
-    padding: 18,
-    borderRadius: 16,
-    borderWidth: 2,
-    borderColor: '#E5E5E5',
-    backgroundColor: '#F9FAFB',
+    padding: 20,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: Colors.line,
+    backgroundColor: '#FFFFFF',
     alignItems: 'center',
   },
   emptyWeakText: {
-    color: '#777777',
-    fontWeight: '700',
+    color: Colors.inkMuted,
+    fontWeight: '600',
     fontSize: 13,
     textAlign: 'center',
     lineHeight: 19,
@@ -462,7 +458,7 @@ const styles = StyleSheet.create({
   grid: {
     flexDirection: 'row',
     flexWrap: 'wrap',
-    gap: 10,
-    marginTop: 14,
+    gap: 11,
+    marginTop: 16,
   },
 });

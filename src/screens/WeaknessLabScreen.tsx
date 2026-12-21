@@ -2,7 +2,6 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
-  Image,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -237,28 +236,27 @@ function WeaknessLabScreen() {
 
   return (
     <View style={styles.root}>
-      {/* Sovereign Navy Header */}
+      {/* Matte Obsidian Studio Header */}
       <View style={[styles.header, { paddingTop: Math.max(insets.top + 10, 18) }]}>
         <View style={styles.headerRow}>
-          <Image
-            source={require('../../assets/radar-reserve.jpg')}
-            style={styles.headerBrandIcon}
-          />
+          <View style={styles.headerIconBox}>
+            <BarChart3 size={18} color={Colors.lime} strokeWidth={2.4} />
+          </View>
           <View style={{ flex: 1 }}>
-            <Text style={styles.h1}>Your Progress</Text>
+            <Text style={styles.h1}>Analytics &amp; Error Vault</Text>
             <Text style={styles.sub}>
-              {track.label} accuracy, speed & topics to review
+              {track.label} readiness, pace &amp; trap ledger
             </Text>
           </View>
           <Pressable onPress={refreshAll} style={styles.refreshBtn} accessibilityLabel="Refresh analytics">
-            <RefreshCw size={14} color={Colors.reserveGoldBright} strokeWidth={2.6} />
+            <RefreshCw size={14} color={Colors.lime} strokeWidth={2.6} />
           </Pressable>
         </View>
       </View>
 
       <ScrollView
         style={styles.scroll}
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: 88 + insets.bottom }]}
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: 112 + insets.bottom }]}
         showsVerticalScrollIndicator={false}
       >
         {/* Overview Hero Card with Readiness Gauge */}
@@ -966,12 +964,15 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     gap: 10,
   },
-  headerBrandIcon: {
+  headerIconBox: {
     width: 38,
     height: 38,
     borderRadius: 11,
-    borderWidth: 1.5,
-    borderColor: 'rgba(245,183,0,0.45)',
+    backgroundColor: '#1E1E24',
+    borderWidth: 1,
+    borderColor: 'rgba(200,241,53,0.32)',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   h1: {
     color: '#FFFFFF',
@@ -988,9 +989,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    backgroundColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: '#1E1E24',
     borderWidth: 1,
-    borderColor: 'rgba(245,183,0,0.4)',
+    borderColor: 'rgba(200,241,53,0.32)',
     paddingHorizontal: 10,
     paddingVertical: 6,
     borderRadius: Radii.pill,

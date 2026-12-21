@@ -875,7 +875,7 @@ export const BANK_RBI_APPLIED_QUESTIONS: Omit<QuestionSpec, 'selectionReason'>[]
     difficulty: 2,
     targetMs: 7000,
     prompt: 'Bank A’s loan book is 25% MORE than Bank B’s. Bank B’s book is what % LESS than Bank A’s?',
-    options: ['20%', '25%', '16⅔%', '33⅓%'],
+    options: ['20%', '25%', '16.66%', '33.33%'],
     correctOption: '20%',
     explanation: 'Suppose Bank B = 100. Then Bank A (25% more) = 125. The gap is 25. Now ask "what % LESS than A?" — so divide by Bank A (125), NOT Bank B: 25 ÷ 125 = 1/5 = 20% less.',
   },

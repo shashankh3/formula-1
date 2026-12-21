@@ -91,71 +91,73 @@ function DailyMomentumCard({ onGoConcepts, onGoDaily, onStartQuickDrill }: Props
 
   return (
     <View style={styles.card}>
-      {/* Officer Rank + Streak Shield Header */}
-      <View style={styles.topRow}>
-        <View style={styles.ringWrap}>
-          <Svg width={60} height={60}>
-            <Circle
-              cx={30}
-              cy={30}
-              r={r}
-              stroke="#E2E8F0"
-              strokeWidth={6}
-              fill="none"
-            />
-            <Circle
-              cx={30}
-              cy={30}
-              r={r}
-              stroke={dailyGoalHit ? Colors.emerald : Colors.reserveGoldBright}
-              strokeWidth={6}
-              fill="none"
-              strokeDasharray={`${circ} ${circ}`}
-              strokeDashoffset={dashOffset}
-              strokeLinecap="round"
-              transform="rotate(-90 30 30)"
-            />
-          </Svg>
-          <View style={styles.ringCenter}>
-            <Text style={styles.ringPct}>{dailyGoalPct}%</Text>
-          </View>
-        </View>
-
-        <View style={{ flex: 1, gap: 4 }}>
-          <View style={styles.rankTopLine}>
-            <View style={[styles.rankBadge, { backgroundColor: `${rank.current.color}18` }]}>
-              <Trophy size={11} color={rank.current.color} strokeWidth={2.5} />
-              <Text style={[styles.rankBadgeTxt, { color: rank.current.color }]}>
-                {rank.current.title}
-              </Text>
-            </View>
-            <View style={styles.shieldPill}>
-              <Shield size={11} color="#4338CA" strokeWidth={2.5} />
-              <Text style={styles.shieldTxt}>{streakShields}</Text>
+      {/* Electric Cobalt Rank & Streak Tile (matches website right bento) */}
+      <View style={styles.cobaltTop}>
+        <View style={styles.topRow}>
+          <View style={styles.ringWrap}>
+            <Svg width={60} height={60}>
+              <Circle
+                cx={30}
+                cy={30}
+                r={r}
+                stroke="rgba(255,255,255,0.22)"
+                strokeWidth={6}
+                fill="none"
+              />
+              <Circle
+                cx={30}
+                cy={30}
+                r={r}
+                stroke={dailyGoalHit ? '#86EFAC' : Colors.lime}
+                strokeWidth={6}
+                fill="none"
+                strokeDasharray={`${circ} ${circ}`}
+                strokeDashoffset={dashOffset}
+                strokeLinecap="round"
+                transform="rotate(-90 30 30)"
+              />
+            </Svg>
+            <View style={styles.ringCenter}>
+              <Text style={styles.ringPct}>{dailyGoalPct}%</Text>
             </View>
           </View>
 
-          <Text style={styles.goalLine}>
-            {dailyGoalHit
-              ? `Daily goal hit! ${todayXp} XP earned today`
-              : `${todayXp} / ${dailyXpGoal} XP today · ${dailyXpGoal - todayXp} XP to go`}
-          </Text>
+          <View style={{ flex: 1, gap: 4 }}>
+            <View style={styles.rankTopLine}>
+              <View style={styles.rankBadge}>
+                <Trophy size={11} color="#FFFFFF" strokeWidth={2.5} />
+                <Text style={styles.rankBadgeTxt}>{rank.current.title}</Text>
+              </View>
+              <View style={styles.shieldPill}>
+                <Shield size={11} color={Colors.obsidian} strokeWidth={2.5} />
+                <Text style={styles.shieldTxt}>{streakShields}</Text>
+              </View>
+            </View>
 
-          <View style={styles.rankBarTrack}>
-            <View
-              style={[
-                styles.rankBarFill,
-                { width: `${Math.max(4, rank.pct)}%`, backgroundColor: rank.current.color },
-              ]}
-            />
+            <Text style={styles.goalLine}>
+              {dailyGoalHit
+                ? `Goal hit · ${todayXp} XP today`
+                : `${todayXp} / ${dailyXpGoal} XP today · ${dailyXpGoal - todayXp} to go`}
+            </Text>
+
+            <View style={styles.rankBarTrack}>
+              <View
+                style={[
+                  styles.rankBarFill,
+                  { width: `${Math.max(4, rank.pct)}%`, backgroundColor: Colors.lime },
+                ]}
+              />
+            </View>
+            <Text style={styles.rankSub}>
+              {rank.next
+                ? `${rank.xpToNext} XP to ${rank.next.title}`
+                : 'Max Officer Cadre Reached'}
+            </Text>
           </View>
-          <Text style={styles.rankSub}>
-            {rank.next
-              ? `${rank.xpToNext} XP to ${rank.next.title}`
-              : 'Max Officer Cadre Reached!'}
-          </Text>
         </View>
       </View>
+
+      <View style={styles.cardBody}>
 
       {/* 7-Day Flame Habit Strip */}
       <View style={styles.weekRow}>
@@ -313,6 +315,7 @@ function DailyMomentumCard({ onGoConcepts, onGoDaily, onStartQuickDrill }: Props
           </View>
         </View>
       ) : null}
+      </View>
     </View>
   );
 }
@@ -323,15 +326,17 @@ const styles = StyleSheet.create({
   card: {
     backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#E2E8F0',
-    borderRadius: 18,
+    borderColor: Colors.line,
+    borderRadius: 22,
+    overflow: 'hidden',
+  },
+  cobaltTop: {
+    backgroundColor: Colors.cobalt,
+    padding: 16,
+  },
+  cardBody: {
     padding: 15,
     gap: 13,
-    shadowColor: Colors.navyDeep,
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.06,
-    shadowRadius: 8,
-    elevation: 2,
   },
   topRow: {
     flexDirection: 'row',
@@ -350,7 +355,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   ringPct: {
-    color: Colors.navyDeep,
+    color: '#FFFFFF',
     fontSize: 12,
     fontWeight: '900',
     fontVariant: ['tabular-nums'],
@@ -365,11 +370,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 4,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
+    paddingHorizontal: 9,
+    paddingVertical: 3.5,
     borderRadius: Radii.pill,
+    backgroundColor: 'rgba(255,255,255,0.18)',
   },
   rankBadgeTxt: {
+    color: '#FFFFFF',
     fontSize: 11,
     fontWeight: '800',
   },
@@ -377,28 +384,26 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 3,
-    backgroundColor: '#EEF2FF',
-    borderWidth: 1,
-    borderColor: '#C7D2FE',
-    paddingHorizontal: 7,
-    paddingVertical: 2.5,
+    backgroundColor: Colors.lime,
+    paddingHorizontal: 8,
+    paddingVertical: 3,
     borderRadius: Radii.pill,
   },
   shieldTxt: {
-    color: '#4338CA',
+    color: Colors.obsidian,
     fontSize: 11,
-    fontWeight: '800',
+    fontWeight: '900',
     fontVariant: ['tabular-nums'],
   },
   goalLine: {
-    color: '#0F172A',
-    fontSize: 13,
+    color: '#FFFFFF',
+    fontSize: 13.5,
     fontWeight: '800',
     fontVariant: ['tabular-nums'],
   },
   rankBarTrack: {
     height: 5,
-    backgroundColor: '#E2E8F0',
+    backgroundColor: 'rgba(255,255,255,0.22)',
     borderRadius: 99,
     overflow: 'hidden',
   },
@@ -407,7 +412,7 @@ const styles = StyleSheet.create({
     borderRadius: 99,
   },
   rankSub: {
-    color: '#64748B',
+    color: 'rgba(255,255,255,0.82)',
     fontSize: 11,
     fontWeight: '600',
   },

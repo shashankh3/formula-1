@@ -358,7 +358,7 @@ export function getStudifiedTipForTopic(
     case 'pct-to-fractions':
       return {
         methodName: 'Reciprocal Split Method',
-        tip: 'Lock 1/2 → 1/20 reciprocals, then build complex % by splitting (e.g. 41⅔% = 50% − 8⅓%).',
+        tip: 'Lock 1/2 → 1/20 reciprocals, then build complex % by splitting (e.g. 41.66% = 50% − 8.33%).',
         kind: 'base_split',
       };
     case 'squares-10-20':
@@ -479,15 +479,15 @@ export const STUDIFIED_APPLIED_QUESTIONS: Omit<QuestionSpec, 'selectionReason'>[
     topicLabel: 'DI & Pie',
     subtopic: 'AB Rule',
     cardId: 'st-ab-rule',
-    cardLabel: 'AB Rule: +20% ⇒ −16⅔%',
+    cardLabel: 'AB Rule: +20% ⇒ −16.66%',
     skillType: 'calculation',
     trapTag: 'pct_more_vs_of_trap',
     difficulty: 2,
     targetMs: 7000,
     prompt: 'Constant Product (AB Rule): Sugar price rises by 20%. Cut consumption by how much to keep spend constant?',
-    options: ['16⅔%', '20%', '25%', '15%'],
-    correctOption: '16⅔%',
-    explanation: 'When price goes UP, use the AB Rule shortcut: +20% equals +1/5. Keep the top number (1) and add it to the bottom (5 + 1 = 6) to get the required drop: −1/6 = 16⅔%. Check: if price rises from ₹5 to ₹6, you cut 1 out of 6 = 16⅔% less!',
+    options: ['16.66%', '20%', '25%', '15%'],
+    correctOption: '16.66%',
+    explanation: 'When price goes UP, use the AB Rule shortcut: +20% equals +1/5. Keep the top number (1) and add it to the bottom (5 + 1 = 6) to get the required drop: −1/6 = 16.66%. Check: if price rises from ₹5 to ₹6, you cut 1 out of 6 = 16.66% less!',
   },
   {
     questionKey: 'st:ba:cross-mult-inc',

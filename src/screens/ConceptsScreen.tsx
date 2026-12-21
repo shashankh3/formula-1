@@ -49,11 +49,11 @@ type ChapterListItem =
   | { type: 'header'; key: string; unit: string; count: number }
   | { type: 'lesson'; key: string; lesson: ConceptLesson };
 
-const PAPER_BG = '#FAF7F2';
+const PAPER_BG = '#F5F5F2';
 const PAPER_SURFACE = '#FFFFFF';
-const PAPER_BORDER = '#E8E1D6';
-const PAPER_INK = '#1F242B';
-const PAPER_MUTED = '#5A6472';
+const PAPER_BORDER = '#E4E4DC';
+const PAPER_INK = '#111113';
+const PAPER_MUTED = '#52525B';
 
 function ConceptsScreen() {
   const insets = useSafeAreaInsets();
@@ -566,7 +566,7 @@ function ConceptsScreen() {
                   </Text>
                   {hasLab ? (
                     <View style={styles.labTag}>
-                      <FlaskConical size={10} color="#1D4F8A" strokeWidth={2.4} />
+                      <FlaskConical size={10} color={Colors.cobalt} strokeWidth={2.4} />
                       <Text style={styles.labTagTxt}>Lab</Text>
                     </View>
                   ) : null}
@@ -621,9 +621,9 @@ function ConceptsScreen() {
               <BookOpen size={18} color={Colors.reserveGoldBright} strokeWidth={2.4} />
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={styles.h1}>Concepts Handbook</Text>
+              <Text style={styles.h1}>Library</Text>
               <Text style={styles.sub}>
-                Interactive labs, Ashish Sir tricks, recall mode & formula vault
+                36 chapters, cheat sheet, recall mode &amp; interactive labs
               </Text>
             </View>
             <View style={styles.readCountBadge}>
@@ -735,7 +735,7 @@ function ConceptsScreen() {
           contentContainerStyle={{
             paddingHorizontal: 16,
             paddingTop: 14,
-            paddingBottom: 92 + insets.bottom,
+            paddingBottom: 112 + insets.bottom,
             gap: 10,
           }}
           initialNumToRender={10}
@@ -804,9 +804,9 @@ const styles = StyleSheet.create({
     width: 38,
     height: 38,
     borderRadius: 11,
-    backgroundColor: 'rgba(255,255,255,0.12)',
+    backgroundColor: '#1E1E24',
     borderWidth: 1,
-    borderColor: 'rgba(245,183,0,0.4)',
+    borderColor: 'rgba(200,241,53,0.32)',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -822,9 +822,9 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   readCountBadge: {
-    backgroundColor: 'rgba(245,183,0,0.18)',
+    backgroundColor: 'rgba(200,241,53,0.14)',
     borderWidth: 1,
-    borderColor: 'rgba(245,183,0,0.45)',
+    borderColor: 'rgba(200,241,53,0.36)',
     paddingHorizontal: 9,
     paddingVertical: 4,
     borderRadius: 99,
@@ -869,9 +869,9 @@ const styles = StyleSheet.create({
     fontVariant: ['tabular-nums'],
   },
   missionNudge: {
-    backgroundColor: 'rgba(245,183,0,0.16)',
+    backgroundColor: 'rgba(200,241,53,0.12)',
     borderWidth: 1,
-    borderColor: 'rgba(245,183,0,0.38)',
+    borderColor: 'rgba(200,241,53,0.32)',
     borderRadius: 8,
     paddingHorizontal: 10,
     paddingVertical: 5,
@@ -1013,16 +1013,16 @@ const styles = StyleSheet.create({
     paddingVertical: 1,
   },
   smartPill: {
-    backgroundColor: '#F3EFE8',
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
-    borderColor: '#E2D8C8',
+    borderColor: Colors.line,
     borderRadius: Radii.pill,
     paddingHorizontal: 12,
     paddingVertical: 6,
   },
   smartPillActive: {
-    backgroundColor: '#1D4F8A',
-    borderColor: '#1D4F8A',
+    backgroundColor: Colors.cobalt,
+    borderColor: Colors.cobalt,
   },
   smartTxt: {
     color: '#3F4B5B',
@@ -1102,7 +1102,7 @@ const styles = StyleSheet.create({
     width: 32,
     height: 32,
     borderRadius: 9,
-    backgroundColor: '#F2ECE1',
+    backgroundColor: Colors.chalkSoft,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 1,
@@ -1158,13 +1158,13 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 3,
-    backgroundColor: '#EBF3FC',
+    backgroundColor: Colors.cobaltTint,
     borderRadius: 5,
     paddingHorizontal: 5.5,
     paddingVertical: 1.5,
   },
   labTagTxt: {
-    color: '#1D4F8A',
+    color: Colors.cobalt,
     fontSize: 10,
     fontWeight: '800',
   },
@@ -1208,7 +1208,7 @@ const styles = StyleSheet.create({
   },
   cardProgressTrack: {
     height: 3,
-    backgroundColor: '#EFE9DE',
+    backgroundColor: Colors.chalkSoft,
     width: '100%',
   },
   cardProgressFill: {

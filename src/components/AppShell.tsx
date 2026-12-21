@@ -93,106 +93,106 @@ export default function AppShell() {
         ) : null}
       </View>
 
-      <View style={[styles.tabBar, { paddingBottom: Math.max(insets.bottom, 8) }]}>
-        <Pressable
-          onPress={() => switchTab('hq')}
-          style={[styles.tabItem, activeTab === 'hq' && styles.tabItemActive]}
-        >
-          <View style={styles.iconWrap}>
-            <Landmark
-              size={19}
-              color={activeTab === 'hq' ? Colors.navyDeep : Colors.slateDim}
-              strokeWidth={activeTab === 'hq' ? 2.6 : 2.1}
+      <View
+        pointerEvents="box-none"
+        style={[styles.tabDockWrap, { paddingBottom: Math.max(insets.bottom, 10) }]}
+      >
+        <View style={styles.tabBar}>
+          <Pressable
+            onPress={() => switchTab('hq')}
+            style={[styles.tabItem, activeTab === 'hq' && styles.tabItemActive]}
+          >
+            <View style={styles.iconWrap}>
+              <Landmark
+                size={18}
+                color={activeTab === 'hq' ? '#FFFFFF' : '#A1A1AA'}
+                strokeWidth={activeTab === 'hq' ? 2.4 : 2}
+              />
+              {unclaimedCount > 0 ? (
+                <View style={[styles.badge, { backgroundColor: Colors.lime }]}>
+                  <Text style={[styles.badgeText, { color: Colors.obsidian }]}>{unclaimedCount}</Text>
+                </View>
+              ) : null}
+            </View>
+            <Text style={[styles.tabLabel, activeTab === 'hq' && styles.tabLabelActive]}>
+              Studio
+            </Text>
+          </Pressable>
+
+          <Pressable
+            onPress={() => switchTab('dojo')}
+            style={[styles.tabItem, activeTab === 'dojo' && styles.tabItemActive]}
+          >
+            <Layers
+              size={18}
+              color={activeTab === 'dojo' ? '#FFFFFF' : '#A1A1AA'}
+              strokeWidth={activeTab === 'dojo' ? 2.4 : 2}
             />
-            {unclaimedCount > 0 ? (
-              <View style={[styles.badge, { backgroundColor: Colors.reserveGold }]}>
-                <Text style={styles.badgeText}>{unclaimedCount}</Text>
-              </View>
-            ) : null}
-          </View>
-          <Text style={[styles.tabLabel, activeTab === 'hq' && styles.tabLabelActive]}>
-            Home
-          </Text>
-          {activeTab === 'hq' ? <View style={styles.activeGoldBar} /> : null}
-        </Pressable>
+            <Text style={[styles.tabLabel, activeTab === 'dojo' && styles.tabLabelActive]}>
+              Decks
+            </Text>
+          </Pressable>
 
-        <Pressable
-          onPress={() => switchTab('dojo')}
-          style={[styles.tabItem, activeTab === 'dojo' && styles.tabItemActive]}
-        >
-          <Layers
-            size={19}
-            color={activeTab === 'dojo' ? Colors.navyDeep : Colors.slateDim}
-            strokeWidth={activeTab === 'dojo' ? 2.6 : 2.1}
-          />
-          <Text style={[styles.tabLabel, activeTab === 'dojo' && styles.tabLabelActive]}>
-            Cards
-          </Text>
-          {activeTab === 'dojo' ? <View style={styles.activeGoldBar} /> : null}
-        </Pressable>
-
-        <Pressable
-          onPress={() => switchTab('concepts')}
-          style={[styles.tabItem, activeTab === 'concepts' && styles.tabItemActive]}
-        >
-          <BookOpen
-            size={18}
-            color={activeTab === 'concepts' ? Colors.navyDeep : Colors.slateDim}
-            strokeWidth={activeTab === 'concepts' ? 2.6 : 2.1}
-          />
-          <Text style={[styles.tabLabel, activeTab === 'concepts' && styles.tabLabelActive]}>
-            Concepts
-          </Text>
-          {activeTab === 'concepts' ? <View style={styles.activeGoldBar} /> : null}
-        </Pressable>
-
-        <Pressable
-          onPress={() => switchTab('daily')}
-          style={[styles.tabItem, activeTab === 'daily' && styles.tabItemActive]}
-        >
-          <View style={styles.iconWrap}>
-            <Target
-              size={19}
-              color={activeTab === 'daily' ? Colors.navyDeep : Colors.slateDim}
-              strokeWidth={activeTab === 'daily' ? 2.6 : 2.1}
+          <Pressable
+            onPress={() => switchTab('concepts')}
+            style={[styles.tabItem, activeTab === 'concepts' && styles.tabItemActive]}
+          >
+            <BookOpen
+              size={18}
+              color={activeTab === 'concepts' ? '#FFFFFF' : '#A1A1AA'}
+              strokeWidth={activeTab === 'concepts' ? 2.4 : 2}
             />
-            {dailyDone ? (
-              <View style={[styles.badge, { backgroundColor: Colors.emerald }]}>
-                <Text style={styles.badgeText}>✓</Text>
-              </View>
-            ) : remainingDaily > 0 ? (
-              <View style={[styles.badge, { backgroundColor: Colors.reserveGold }]}>
-                <Text style={styles.badgeText}>{remainingDaily}</Text>
-              </View>
-            ) : null}
-          </View>
-          <Text style={[styles.tabLabel, activeTab === 'daily' && styles.tabLabelActive]}>
-            Test
-          </Text>
-          {activeTab === 'daily' ? <View style={styles.activeGoldBar} /> : null}
-        </Pressable>
+            <Text style={[styles.tabLabel, activeTab === 'concepts' && styles.tabLabelActive]}>
+              Library
+            </Text>
+          </Pressable>
 
-        <Pressable
-          onPress={() => switchTab('weakness')}
-          style={[styles.tabItem, activeTab === 'weakness' && styles.tabItemActive]}
-        >
-          <View style={styles.iconWrap}>
-            <BarChart3
-              size={19}
-              color={activeTab === 'weakness' ? Colors.navyDeep : Colors.slateDim}
-              strokeWidth={activeTab === 'weakness' ? 2.6 : 2.1}
-            />
-            {criticalWeakCount > 0 ? (
-              <View style={[styles.badge, { backgroundColor: Colors.crimson }]}>
-                <Text style={styles.badgeText}>{criticalWeakCount}</Text>
-              </View>
-            ) : null}
-          </View>
-          <Text style={[styles.tabLabel, activeTab === 'weakness' && styles.tabLabelActive]}>
-            Progress
-          </Text>
-          {activeTab === 'weakness' ? <View style={styles.activeGoldBar} /> : null}
-        </Pressable>
+          <Pressable
+            onPress={() => switchTab('daily')}
+            style={[styles.tabItem, activeTab === 'daily' && styles.tabItemActive]}
+          >
+            <View style={styles.iconWrap}>
+              <Target
+                size={18}
+                color={activeTab === 'daily' ? '#FFFFFF' : '#A1A1AA'}
+                strokeWidth={activeTab === 'daily' ? 2.4 : 2}
+              />
+              {dailyDone ? (
+                <View style={[styles.badge, { backgroundColor: Colors.emerald }]}>
+                  <Text style={styles.badgeText}>✓</Text>
+                </View>
+              ) : remainingDaily > 0 ? (
+                <View style={[styles.badge, { backgroundColor: Colors.lime }]}>
+                  <Text style={[styles.badgeText, { color: Colors.obsidian }]}>{remainingDaily}</Text>
+                </View>
+              ) : null}
+            </View>
+            <Text style={[styles.tabLabel, activeTab === 'daily' && styles.tabLabelActive]}>
+              Test
+            </Text>
+          </Pressable>
+
+          <Pressable
+            onPress={() => switchTab('weakness')}
+            style={[styles.tabItem, activeTab === 'weakness' && styles.tabItemActive]}
+          >
+            <View style={styles.iconWrap}>
+              <BarChart3
+                size={18}
+                color={activeTab === 'weakness' ? '#FFFFFF' : '#A1A1AA'}
+                strokeWidth={activeTab === 'weakness' ? 2.4 : 2}
+              />
+              {criticalWeakCount > 0 ? (
+                <View style={[styles.badge, { backgroundColor: Colors.crimson }]}>
+                  <Text style={styles.badgeText}>{criticalWeakCount}</Text>
+                </View>
+              ) : null}
+            </View>
+            <Text style={[styles.tabLabel, activeTab === 'weakness' && styles.tabLabelActive]}>
+              Stats
+            </Text>
+          </Pressable>
+        </View>
       </View>
 
       {activeTab !== 'daily' ? (
@@ -203,12 +203,12 @@ export default function AppShell() {
           }}
           style={({ pressed }) => [
             styles.senseiFab,
-            { bottom: 68 + Math.max(insets.bottom, 8) },
+            { bottom: 78 + Math.max(insets.bottom, 10) },
             pressed && { opacity: 0.9, transform: [{ scale: 0.97 }] },
           ]}
         >
-          <Sparkles size={14} color={Colors.reserveGoldBright} strokeWidth={2.2} />
-          <Text style={styles.senseiFabTxt}>Ask Tutor</Text>
+          <Sparkles size={14} color={Colors.lime} strokeWidth={2.2} />
+          <Text style={styles.senseiFabTxt}>Ask AI Tutor</Text>
         </Pressable>
       ) : null}
 
@@ -228,7 +228,7 @@ export default function AppShell() {
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: Colors.slateCanvas,
+    backgroundColor: Colors.chalk,
   },
   panesWrap: {
     flex: 1,
@@ -239,39 +239,39 @@ const styles = StyleSheet.create({
   hidden: {
     display: 'none',
   },
+  tabDockWrap: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    paddingHorizontal: 14,
+    paddingTop: 6,
+  },
   tabBar: {
     flexDirection: 'row',
-    backgroundColor: Colors.slateSurface,
-    borderTopWidth: 1,
-    borderTopColor: Colors.slateBorder,
-    paddingTop: 7,
-    paddingHorizontal: 8,
-    gap: 6,
-    shadowColor: Colors.navyDeep,
-    shadowOffset: { width: 0, height: -2 },
-    shadowOpacity: 0.05,
-    shadowRadius: 6,
-    elevation: 6,
+    backgroundColor: Colors.obsidian,
+    borderWidth: 1,
+    borderColor: Colors.obsidianLine,
+    borderRadius: 22,
+    padding: 6,
+    gap: 4,
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 8 },
+    shadowOpacity: 0.22,
+    shadowRadius: 18,
+    elevation: 10,
   },
   tabItem: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 6,
-    borderRadius: Radii.sm,
+    paddingVertical: 8,
+    borderRadius: 16,
     gap: 3,
     position: 'relative',
   },
   tabItemActive: {
-    backgroundColor: Colors.navyTint,
-  },
-  activeGoldBar: {
-    position: 'absolute',
-    bottom: 0,
-    width: 24,
-    height: 3,
-    borderRadius: 2,
-    backgroundColor: Colors.reserveGoldBright,
+    backgroundColor: Colors.cobalt,
   },
   iconWrap: {
     position: 'relative',
@@ -287,7 +287,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 1.5,
-    borderColor: '#FFFFFF',
+    borderColor: Colors.obsidian,
   },
   badgeText: {
     color: '#FFFFFF',
@@ -296,12 +296,13 @@ const styles = StyleSheet.create({
     fontVariant: ['tabular-nums'],
   },
   tabLabel: {
-    color: Colors.slateDim,
-    fontSize: 11,
-    fontWeight: '600',
+    color: '#A1A1AA',
+    fontSize: 10.5,
+    fontWeight: '700',
+    letterSpacing: 0.1,
   },
   tabLabelActive: {
-    color: Colors.navyDeep,
+    color: '#FFFFFF',
     fontWeight: '800',
   },
   senseiFab: {
@@ -310,19 +311,21 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 6,
-    backgroundColor: Colors.navyDeep,
+    backgroundColor: Colors.obsidian,
+    borderWidth: 1,
+    borderColor: 'rgba(200,241,53,0.45)',
     paddingHorizontal: 14,
     paddingVertical: 10,
     borderRadius: Radii.pill,
-    shadowColor: Colors.navyDeep,
-    shadowOffset: { width: 0, height: 3 },
-    shadowOpacity: 0.2,
-    shadowRadius: 6,
-    elevation: 5,
+    shadowColor: '#000000',
+    shadowOffset: { width: 0, height: 5 },
+    shadowOpacity: 0.24,
+    shadowRadius: 10,
+    elevation: 7,
   },
   senseiFabTxt: {
-    color: '#FFFFFF',
+    color: Colors.lime,
     fontSize: 12.5,
-    fontWeight: '700',
+    fontWeight: '800',
   },
 });

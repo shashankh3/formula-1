@@ -553,7 +553,7 @@ function DailyQuestScreen() {
 
       <ScrollView
         style={styles.scroll}
-        contentContainerStyle={[styles.scrollContent, { paddingBottom: 88 + insets.bottom }]}
+        contentContainerStyle={[styles.scrollContent, { paddingBottom: 112 + insets.bottom }]}
         showsVerticalScrollIndicator={false}
       >
         <View style={styles.examColumn}>

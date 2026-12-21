@@ -19,7 +19,7 @@ function fmt(n: number): string {
 const RATE_PRESETS = [
   { label: '10% (1/10)', n: 10 },
   { label: '12.5% (1/8)', n: 8 },
-  { label: '16⅔% (1/6)', n: 6 },
+  { label: '16.66% (1/6)', n: 6 },
   { label: '20% (1/5)', n: 5 },
 ];
 

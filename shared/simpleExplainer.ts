@@ -47,11 +47,11 @@ const TOPIC_PLAIN_GUIDE: Record<
     plain:
       'Think of 1 whole pizza as 100%. Knowing the size of common slices lets you skip slow long division in every DI & Percentage question.',
     example: {
-      setup: 'Find 16⅔% of 360',
-      calc: '16⅔% is just 1/6 → divide 360 by 6',
+      setup: 'Find 16.66% of 360',
+      calc: '16.66% is just 1/6 → divide 360 by 6',
       result: '360 ÷ 6 = 60 (done in 2 seconds!)',
     },
-    hook: 'Master 1/8 = 12.5% and 1/6 = 16⅔% first — most other fractions are doubles or halves of them.',
+    hook: 'Master 1/8 = 12.5% and 1/6 = 16.66% first — most other fractions are doubles or halves of them.',
   },
   'pct-to-fractions': {
     plain:
@@ -264,7 +264,7 @@ const TRAP_PLAIN_HOOK: Record<string, ConceptGuide> = {
   fraction_family_confusion: {
     plain:
       'Convert the percentage to its base unit fraction family (1/6, 1/7, 1/8, 1/9, 1/12, 1/16) and multiply by the numerator instead of doing long division.',
-    hook: 'Lock 1/8 = 12.5%, 1/16 = 6.25%, 1/6 = 16⅔%, 1/7 = 14²/₇%, 1/12 = 8⅓%.',
+    hook: 'Lock 1/8 = 12.5%, 1/16 = 6.25%, 1/6 = 16.66%, 1/7 = 14.28%, 1/12 = 8.33%.',
   },
   reverse_rank_27_slip: {
     plain:
@@ -431,7 +431,7 @@ function resolveQuestionGuide(params: SimpleExplanationInput): ConceptGuide | nu
     return {
       plain:
         'When Price × Quantity stays constant, an increase of +x/y in one forces a drop of −x/(y+x) in the other so the product balances right back to 1.',
-      hook: 'AB Rule: +x/y rise → −x/(y+x) drop (e.g. +1/5 → −1/6 = −16⅔%).',
+      hook: 'AB Rule: +x/y rise → −x/(y+x) drop (e.g. +1/5 → −1/6 = −16.66%).',
     };
   }
   if (cardId === 'st-di-cancel' || key.includes('cancel-pool')) {
