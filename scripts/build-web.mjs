@@ -129,7 +129,7 @@ const webShellBar = `
 appHtml = appHtml.replace('<div id="root"></div>', `${webShellBar}    <div id="root"></div>`);
 fs.writeFileSync(path.join(outDir, 'app.html'), appHtml, 'utf8');
 
-console.log('3/4 Copying Sovereign Reserve website to / and /site...');
+console.log('3/4 Copying QuantFlow website to / and /site...');
 fs.copyFileSync(path.join(siteSrc, 'index.html'), path.join(outDir, 'index.html'));
 copyDir(siteSrc, path.join(outDir, 'site'));
 // Avoid duplicating index.html under /site/

@@ -5,52 +5,43 @@
   const TRACKS = {
     'rbi-grade-a': {
       label: 'RBI Grade A',
-      subtitle: 'Paper 1 Quant & DI (50 Qs/45m) + Reasoning (50 Qs/45m) • −⅓ negative',
-      penalty: '−⅓ negative',
+      penalty: '−⅓ negative marking',
       cutoffPct: 78,
-      accent: '#D49400',
       gamePlan:
-        '45m Quant + 45m Reasoning: Clear Speed/Quadratic/Syllogism first, skip ego traps at −⅓ penalty.',
+        '45m Quant + 45m Reasoning: Clear Speed, Quadratic & Syllogism first — skip ego traps at −⅓ penalty.',
       priorities: [
         { name: 'DI, Pie Chart & Ratios', tag: 'High Weight' },
         { name: 'DS & Q1 vs Q2 Logic', tag: 'Differentiator' },
         { name: 'Approximation & BODMAS', tag: 'Speed' },
         { name: 'Number Series & Quadratic', tag: 'Core' },
         { name: 'Bank PO Arithmetic Traps', tag: 'Applied' },
-        { name: 'Banking Reasoning Rules', tag: 'Accuracy' },
       ],
     },
     'sbi-po-pre': {
       label: 'SBI PO Prelims',
-      subtitle: '20m Quant + 20m Reasoning: DI, Series, Quadratic, Arithmetic & Puzzles • −¼',
-      penalty: '−¼ negative',
+      penalty: '−¼ negative marking',
       cutoffPct: 80,
-      accent: '#133E73',
       gamePlan:
-        'Kaushik Sir 20m Plan: Speed Math (5–7m) → Easy DI (7–8m) → Easy Arithmetic (5–6m) • 30s skip cap.',
+        '20m Quant Plan: Speed Math (5–7m) → Easy DI (7–8m) → Easy Arithmetic (5–6m) with a hard 30s skip cap.',
       priorities: [
         { name: 'Number Series Radar', tag: '5 Qs' },
         { name: 'Quadratic Sign-Method', tag: '45 Secs' },
         { name: 'DI & Base Comparison', tag: '7–8m' },
         { name: 'Approximation Blitz', tag: '5 Qs' },
-        { name: 'Bank Arithmetic & P&L', tag: 'Selective' },
         { name: 'Inequalities & Syllogism', tag: '10+ Qs' },
       ],
     },
     'sbi-po-mains': {
       label: 'SBI PO Mains',
-      subtitle: 'DS, Q1 vs Q2, Variable Algebra, Missing/Caselet DI & Analytical Reasoning • −¼',
-      penalty: '−¼ negative',
+      penalty: '−¼ negative marking',
       cutoffPct: 68,
-      accent: '#0E9F6E',
       gamePlan:
-        'Mains Selection > Speed: Target 12–15 high-ROI Qs (DS, Q1/Q2, logical DI, Input-Output) with high accuracy.',
+        'Selection beats raw speed: pick 12–15 high-ROI questions across DS, Q1/Q2, logical DI & Input-Output.',
       priorities: [
         { name: '2/3-Statement Data Suff.', tag: 'High ROI' },
         { name: 'Missing & Caselet DI', tag: 'Backbone' },
         { name: 'Input-Output & Crit. Reas.', tag: 'Analytical' },
         { name: 'Variable Arithmetic Traps', tag: 'Deep' },
-        { name: 'Quadratic & Series Twists', tag: 'Algebra' },
         { name: 'SI/CI & Profit-Loss Sets', tag: 'Linked Qs' },
       ],
     },
@@ -70,8 +61,8 @@
       options: ['256', '64', '81', '16'],
       correct: '256',
       explanation:
-        'Sum of Eq II roots: p + (q − p) = q = 4. Sum of Eq I roots: p + q = 7 ⇒ p = 3, so t = p × q = 12. Therefore (12 − 8)⁴ = 4⁴ = 256.',
-      trap: 'Trap diagnostic: quadratic_root_relation — Notice p cancels directly in Eq II’s sum of roots.',
+        'Eq II sum of roots: p + (q − p) = q = 4. Eq I sum: p + q = 7 ⇒ p = 3, so t = p × q = 12. Thus (12 − 8)⁴ = 4⁴ = 256.',
+      trap: 'quadratic_root_relation · p cancels directly in Eq II’s sum of roots.',
     },
     {
       topic: 'DS & Q1/Q2',
@@ -83,16 +74,11 @@
         { badge: 'II', main: 'x³ = −125' },
       ],
       promptHtml: 'What is the value of integer x?',
-      options: [
-        'Only II is sufficient',
-        'Only I is sufficient',
-        'Both I & II needed',
-        'Either I or II',
-      ],
+      options: ['Only II is sufficient', 'Only I is sufficient', 'Both I & II needed', 'Either I or II'],
       correct: 'Only II is sufficient',
       explanation:
-        'Statement I gives two possible values (x = +5 or −5), so it is NOT a single fixed answer. Statement II gives only one value (x = −5), because (−5)³ = −125.',
-      trap: 'Trap diagnostic: ds_non_unique_trap — Even powers yield ± roots without a sign constraint.',
+        'Statement I gives ±5 (not unique). Statement II yields one fixed value x = −5 because (−5)³ = −125.',
+      trap: 'ds_non_unique_trap · Even powers hide ± roots without a sign constraint.',
     },
     {
       topic: 'DS & Q1/Q2',
@@ -107,8 +93,8 @@
       options: ['CND (Cannot be determined)', 'Q1 > Q2', 'Q1 < Q2', 'Q1 ≥ Q2'],
       correct: 'CND (Cannot be determined)',
       explanation:
-        'Test a fraction first: if x = 0.5, Q1 = 0.25 and Q2 = 0.125 (Q1 > Q2). Test x = 2: Q1 = 4 and Q2 = 8 (Q1 < Q2). The winner flips, so it is CND.',
-      trap: 'Trap diagnostic: qty_compare_sign_trap — Picking only x = 2 misses fraction and negative cases.',
+        'Test x = 0.5: Q1 (0.25) > Q2 (0.125). Test x = 2: Q1 (4) < Q2 (8). The winner flips, so CND.',
+      trap: 'qty_compare_sign_trap · Always test fractions and negatives before committing.',
     },
     {
       topic: 'DS & Q1/Q2',
@@ -120,20 +106,15 @@
         { badge: 'II', main: 'Actual profit is ₹200' },
       ],
       promptHtml: 'Find the profit percentage.',
-      options: [
-        'Only I is sufficient',
-        'Only II is sufficient',
-        'Both I & II needed',
-        'Either I or II',
-      ],
+      options: ['Only I is sufficient', 'Only II is sufficient', 'Both I & II needed', 'Either I or II'],
       correct: 'Only I is sufficient',
       explanation:
-        'Profit % depends solely on the CP : SP ratio — you never need the rupee profit! From I, Profit % = (1 ÷ 4) × 100 = 25%.',
-      trap: 'Trap diagnostic: ds_non_unique_trap — Avoid combining statements when ratio alone solves %.',
+        'Profit % depends solely on the CP : SP ratio — you never need the rupee profit. (1 ÷ 4) × 100 = 25%.',
+      trap: 'ds_non_unique_trap · Stop combining statements once ratio solves %.',
     },
     {
-      topic: 'DS & Q1/Q2',
-      subtopic: 'Mains Reas.',
+      topic: 'Mains Reas.',
+      subtopic: 'Blood Rel.',
       contextLabel: 'Given Relation Codes',
       codeChips: [
         { lhs: 'A + B', rhs: 'A is father of B' },
@@ -143,17 +124,17 @@
       options: ['Cannot be determined (gender)', 'Son', 'Daughter', 'Brother'],
       correct: 'Cannot be determined (gender)',
       explanation:
-        'A is father of B, and B is sister of C, so C is also A’s child — but C’s gender is never stated. C could be son or daughter.',
-      trap: 'Trap diagnostic: coded_blood_gender_trap — Last person in a coded chain often hides unknown gender.',
+        'C is A’s child, but C’s gender is never given — C could be son or daughter.',
+      trap: 'coded_blood_gender_trap · The last node in a coded chain often hides unknown gender.',
     },
   ];
 
   const PIE_SLICES = [
-    { label: 'MSME', angle: 108, pct: 30, value: '₹1,200 Cr', color: '#133E73' },
-    { label: 'Housing', angle: 90, pct: 25, value: '₹1,000 Cr', color: '#D49400' },
-    { label: 'Agri', angle: 72, pct: 20, value: '₹800 Cr', color: '#0E9F6E' },
-    { label: 'Infra', angle: 54, pct: 15, value: '₹600 Cr', color: '#3B82F6' },
-    { label: 'Edu', angle: 36, pct: 10, value: '₹400 Cr', color: '#64748B' },
+    { label: 'MSME', angle: 108, pct: 30, value: '₹1,200 Cr', color: '#2547FF' },
+    { label: 'Housing', angle: 90, pct: 25, value: '₹1,000 Cr', color: '#111113' },
+    { label: 'Agri', angle: 72, pct: 20, value: '₹800 Cr', color: '#C8F135' },
+    { label: 'Infra', angle: 54, pct: 15, value: '₹600 Cr', color: '#71717A' },
+    { label: 'Edu', angle: 36, pct: 10, value: '₹400 Cr', color: '#CBD5E1' },
   ];
 
   const CHAPTERS = [
@@ -224,32 +205,44 @@
     {
       cat: 'Quadratic Root Trap',
       front: 'x² = 16  vs  y = √16',
-      answer: 'x = ±4, while √16 = +4 only (principal root)  →  x ≤ y.',
+      answer: 'x = ±4, while √16 = +4 only (principal root) → x ≤ y.',
     },
   ];
 
-  /* ---------- Mobile Menu ---------- */
+  /* ---------- Mobile Drawer ---------- */
   const menuToggle = document.getElementById('menuToggle');
-  const mobileNav = document.getElementById('mobileNav');
-  if (menuToggle && mobileNav) {
+  const mobileDrawer = document.getElementById('mobileDrawer');
+  if (menuToggle && mobileDrawer) {
     menuToggle.addEventListener('click', () => {
-      const open = !mobileNav.hidden;
-      mobileNav.hidden = open;
-      menuToggle.setAttribute('aria-expanded', String(!open));
+      const isOpen = !mobileDrawer.hidden;
+      mobileDrawer.hidden = isOpen;
+      menuToggle.setAttribute('aria-expanded', String(!isOpen));
     });
-    mobileNav.querySelectorAll('a').forEach((a) => {
+    mobileDrawer.querySelectorAll('a').forEach((a) => {
       a.addEventListener('click', () => {
-        mobileNav.hidden = true;
+        mobileDrawer.hidden = true;
         menuToggle.setAttribute('aria-expanded', 'false');
       });
     });
   }
 
-  /* ---------- Exam Track Switcher ---------- */
-  const trackTabs = document.querySelectorAll('.track-tab');
+  /* ---------- Hero Equation Teaser ---------- */
+  const heroTeaser = document.getElementById('heroTeaser');
+  const teaserAns = document.getElementById('teaserAns');
+  const teaserLbl = document.getElementById('teaserLbl');
+  if (heroTeaser && teaserAns && teaserLbl) {
+    heroTeaser.addEventListener('click', () => {
+      const showing = !teaserAns.hidden;
+      teaserAns.hidden = showing;
+      teaserLbl.textContent = showing ? 'Reveal' : 'Hide';
+      heroTeaser.setAttribute('aria-pressed', String(!showing));
+    });
+  }
+
+  /* ---------- Cobalt Exam Dial ---------- */
+  const dialTabs = document.querySelectorAll('.dial-tab');
   const trackLabel = document.getElementById('trackLabel');
   const trackPenalty = document.getElementById('trackPenalty');
-  const trackSubtitle = document.getElementById('trackSubtitle');
   const trackCutoffText = document.getElementById('trackCutoffText');
   const trackCutoffBar = document.getElementById('trackCutoffBar');
   const trackGamePlan = document.getElementById('trackGamePlan');
@@ -258,32 +251,28 @@
   function renderTrack(key) {
     const t = TRACKS[key];
     if (!t) return;
-    trackTabs.forEach((btn) => {
+    dialTabs.forEach((btn) => {
       const active = btn.dataset.track === key;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-selected', String(active));
     });
     trackLabel.textContent = t.label;
     trackPenalty.textContent = t.penalty;
-    trackSubtitle.textContent = t.subtitle;
     trackCutoffText.textContent = `${t.cutoffPct}%`;
     trackCutoffBar.style.width = `${t.cutoffPct}%`;
-    trackCutoffBar.style.backgroundColor = t.accent;
     trackGamePlan.textContent = t.gamePlan;
     trackPriorityList.innerHTML = t.priorities
       .map(
-        (p, idx) =>
-          `<li><span class="p-left"><span class="p-num">${idx + 1}</span><span>${p.name}</span></span><span class="p-tag">${p.tag}</span></li>`
+        (p, i) =>
+          `<li><span><span class="p-idx">0${i + 1}</span>${p.name}</span><span class="p-tag">${p.tag}</span></li>`
       )
       .join('');
   }
 
-  trackTabs.forEach((btn) => {
-    btn.addEventListener('click', () => renderTrack(btn.dataset.track));
-  });
+  dialTabs.forEach((btn) => btn.addEventListener('click', () => renderTrack(btn.dataset.track)));
   renderTrack('rbi-grade-a');
 
-  /* ---------- Live Micro-Drill ---------- */
+  /* ---------- Dark Bento Live CBT Drill ---------- */
   let drillIdx = 0;
   let drillAnswered = 0;
   let drillCorrect = 0;
@@ -320,115 +309,106 @@
     timerStart = performance.now();
     drillTimer.textContent = '0.0s';
     timerHandle = setInterval(() => {
-      const elapsed = (performance.now() - timerStart) / 1000;
-      drillTimer.textContent = `${elapsed.toFixed(1)}s`;
+      drillTimer.textContent = `${((performance.now() - timerStart) / 1000).toFixed(1)}s`;
     }, 100);
   }
 
   function renderScore() {
-    drillScore.textContent = `Score: ${drillCorrect} / ${drillAnswered} answered`;
+    drillScore.textContent = `${drillCorrect} / ${drillAnswered} solved`;
   }
 
-  function renderDrillQuestion() {
+  function renderDrill() {
     const q = DRILL_QUESTIONS[drillIdx];
     drillLocked = false;
     drillTopic.textContent = q.topic;
     drillSubtopic.textContent = q.subtopic;
     drillProgress.textContent = `${drillIdx + 1} / ${DRILL_QUESTIONS.length}`;
 
-    if (drillContext) {
-      if (q.codeChips && q.codeChips.length > 0) {
-        drillContext.hidden = false;
-        drillContext.innerHTML = `<span class="drill-context-label">${q.contextLabel || 'Code Key'}</span><div class="drill-code-chips">${q.codeChips
-          .map(
-            (c) =>
-              `<span class="drill-code-chip"><strong>${c.lhs}</strong><span class="arrow">→</span><span>${c.rhs}</span></span>`
-          )
-          .join('')}</div>`;
-      } else {
-        drillContext.hidden = true;
-        drillContext.innerHTML = '';
-      }
+    if (q.codeChips && q.codeChips.length > 0) {
+      drillContext.hidden = false;
+      drillContext.innerHTML = `<span class="drill-ctx-lbl">${q.contextLabel || 'Code Key'}</span><div class="drill-code-chips">${q.codeChips
+        .map(
+          (c) =>
+            `<span class="drill-code-chip"><strong>${c.lhs}</strong><span class="arrow">→</span><span>${c.rhs}</span></span>`
+        )
+        .join('')}</div>`;
+    } else {
+      drillContext.hidden = true;
+      drillContext.innerHTML = '';
     }
 
     drillPrompt.innerHTML = q.promptHtml;
 
-    if (drillStructured) {
-      if (q.items && q.items.length > 0) {
-        drillStructured.hidden = false;
-        const head = q.sectionLabel
-          ? `<span class="drill-section-lbl">${q.sectionLabel}</span>`
-          : '';
-        if (q.kind === 'quantities') {
-          drillStructured.innerHTML = `${head}<div class="drill-qty-grid">${q.items
-            .map(
-              (item, idx) =>
-                `<div class="drill-qty-card ${idx === 1 ? 'is-q2' : ''}"><div class="drill-qty-head">${item.badge}</div><div class="drill-qty-val">${item.main}</div></div>`
-            )
-            .join('')}</div>`;
-        } else {
-          const isStmt = q.kind === 'statements';
-          drillStructured.innerHTML = `${head}<div class="drill-row-box">${q.items
-            .map(
-              (item) =>
-                `<div class="drill-item-row ${isStmt ? 'is-statement' : ''}"><span class="drill-item-badge">${item.badge}</span><span class="drill-item-main">${item.main}</span>${
-                  item.note ? `<span class="drill-item-note">${item.note}</span>` : ''
-                }</div>`
-            )
-            .join('')}</div>`;
-        }
+    if (q.items && q.items.length > 0) {
+      drillStructured.hidden = false;
+      const head = q.sectionLabel ? `<span class="drill-sec-lbl">${q.sectionLabel}</span>` : '';
+      if (q.kind === 'quantities') {
+        drillStructured.innerHTML = `${head}<div class="drill-qty-grid">${q.items
+          .map(
+            (item, idx) =>
+              `<div class="drill-qty-card ${idx === 1 ? 'is-q2' : ''}"><div class="drill-qty-head">${item.badge}</div><div class="drill-qty-val">${item.main}</div></div>`
+          )
+          .join('')}</div>`;
       } else {
-        drillStructured.hidden = true;
-        drillStructured.innerHTML = '';
+        drillStructured.innerHTML = `${head}<div class="drill-row-box">${q.items
+          .map(
+            (item) =>
+              `<div class="drill-item-row"><span class="drill-item-badge">${item.badge}</span><span class="drill-item-main">${item.main}</span>${
+                item.note ? `<span class="drill-item-note">${item.note}</span>` : ''
+              }</div>`
+          )
+          .join('')}</div>`;
       }
+    } else {
+      drillStructured.hidden = true;
+      drillStructured.innerHTML = '';
     }
 
     drillFeedback.hidden = true;
     drillFeedback.className = 'drill-feedback';
     drillNextBtn.hidden = true;
-    drillNextBtn.textContent =
-      drillIdx === DRILL_QUESTIONS.length - 1 ? 'Play Again' : 'Next Question →';
+    drillNextBtn.textContent = drillIdx === DRILL_QUESTIONS.length - 1 ? 'Restart Set' : 'Next Question →';
 
     const letters = ['A', 'B', 'C', 'D'];
     drillOptions.innerHTML = '';
     q.options.forEach((opt, i) => {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'option-btn';
-      btn.innerHTML = `<span class="option-letter">${letters[i]}</span><span>${opt}</span>`;
-      btn.addEventListener('click', () => handleAnswer(btn, opt));
+      btn.className = 'opt-btn';
+      btn.innerHTML = `<span class="opt-key">${letters[i]}</span><span>${opt}</span>`;
+      btn.addEventListener('click', () => gradeOption(btn, opt));
       drillOptions.appendChild(btn);
     });
 
     startTimer();
   }
 
-  function handleAnswer(clickedBtn, chosen) {
+  function gradeOption(clicked, chosen) {
     if (drillLocked) return;
     drillLocked = true;
     stopTimer();
-    const elapsedSec = ((performance.now() - timerStart) / 1000).toFixed(1);
-    drillTimer.textContent = `${elapsedSec}s`;
+    const elapsed = ((performance.now() - timerStart) / 1000).toFixed(1);
+    drillTimer.textContent = `${elapsed}s`;
 
     const q = DRILL_QUESTIONS[drillIdx];
-    const isCorrect = chosen === q.correct;
+    const ok = chosen === q.correct;
     drillAnswered += 1;
-    if (isCorrect) drillCorrect += 1;
+    if (ok) drillCorrect += 1;
     renderScore();
 
-    drillOptions.querySelectorAll('.option-btn').forEach((btn) => {
+    drillOptions.querySelectorAll('.opt-btn').forEach((btn) => {
       btn.disabled = true;
-      const text = btn.querySelector('span:last-child').textContent;
-      if (text === q.correct) btn.classList.add('is-correct');
-      else if (btn === clickedBtn && !isCorrect) btn.classList.add('is-wrong');
+      const txt = btn.querySelector('span:last-child').textContent;
+      if (txt === q.correct) btn.classList.add('is-correct');
+      else if (btn === clicked && !ok) btn.classList.add('is-wrong');
     });
 
     drillFeedback.hidden = false;
-    drillFeedback.className = `drill-feedback ${isCorrect ? 'state-correct' : 'state-wrong'}`;
-    feedbackVerdict.textContent = isCorrect ? 'Correct — clean solve.' : 'Trap triggered.';
-    feedbackTime.textContent = `${elapsedSec}s`;
+    drillFeedback.className = `drill-feedback ${ok ? 'state-correct' : 'state-wrong'}`;
+    feedbackVerdict.textContent = ok ? 'Sharp solve.' : 'Trap triggered.';
+    feedbackTime.textContent = `${elapsed}s`;
     feedbackExplain.textContent = q.explanation;
-    if (!isCorrect && q.trap) {
+    if (!ok && q.trap) {
       feedbackTrap.hidden = false;
       feedbackTrap.textContent = q.trap;
     } else {
@@ -446,7 +426,7 @@
     } else {
       drillIdx += 1;
     }
-    renderDrillQuestion();
+    renderDrill();
   });
 
   drillResetBtn.addEventListener('click', () => {
@@ -454,34 +434,32 @@
     drillAnswered = 0;
     drillCorrect = 0;
     renderScore();
-    renderDrillQuestion();
+    renderDrill();
   });
 
-  renderDrillQuestion();
+  renderDrill();
 
-  /* ---------- Interactive DI Pie Chart ---------- */
+  /* ---------- Interactive Donut Chart Studio ---------- */
   const pieSvg = document.getElementById('diPieSvg');
   const diLegend = document.getElementById('diLegend');
   const diDot = document.getElementById('diDot');
   const diName = document.getElementById('diName');
   const diValue = document.getElementById('diValue');
   const diMath = document.getElementById('diMath');
-  let selectedSlice = 0;
 
   function polar(cx, cy, r, deg) {
     const rad = ((deg - 90) * Math.PI) / 180;
     return [cx + r * Math.cos(rad), cy + r * Math.sin(rad)];
   }
 
-  function slicePath(cx, cy, r, startDeg, endDeg) {
+  function arcPath(cx, cy, r, startDeg, endDeg) {
     const [x1, y1] = polar(cx, cy, r, startDeg);
     const [x2, y2] = polar(cx, cy, r, endDeg);
     const large = endDeg - startDeg > 180 ? 1 : 0;
     return `M ${cx} ${cy} L ${x1.toFixed(2)} ${y1.toFixed(2)} A ${r} ${r} 0 ${large} 1 ${x2.toFixed(2)} ${y2.toFixed(2)} Z`;
   }
 
-  function selectSlice(idx) {
-    selectedSlice = idx;
+  function pickSlice(idx) {
     const s = PIE_SLICES[idx];
     diDot.style.backgroundColor = s.color;
     diName.textContent = s.label;
@@ -498,22 +476,22 @@
   }
 
   if (pieSvg && diLegend) {
-    let cursor = 0;
     const ns = 'http://www.w3.org/2000/svg';
+    let deg = 0;
     PIE_SLICES.forEach((s, idx) => {
       const path = document.createElementNS(ns, 'path');
-      path.setAttribute('d', slicePath(120, 120, 96, cursor, cursor + s.angle));
+      path.setAttribute('d', arcPath(120, 120, 96, deg, deg + s.angle));
       path.setAttribute('fill', s.color);
       path.setAttribute('class', 'di-slice');
       path.setAttribute('tabindex', '0');
       path.setAttribute('role', 'button');
-      path.setAttribute('aria-label', `${s.label}: ${s.angle} degrees, ${s.pct}%, ${s.value}`);
-      path.addEventListener('mouseenter', () => selectSlice(idx));
-      path.addEventListener('click', () => selectSlice(idx));
+      path.setAttribute('aria-label', `${s.label} ${s.angle} degrees, ${s.pct}%, ${s.value}`);
+      path.addEventListener('mouseenter', () => pickSlice(idx));
+      path.addEventListener('click', () => pickSlice(idx));
       path.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
           e.preventDefault();
-          selectSlice(idx);
+          pickSlice(idx);
         }
       });
       pieSvg.appendChild(path);
@@ -521,83 +499,82 @@
       const chip = document.createElement('button');
       chip.type = 'button';
       chip.className = 'di-chip';
-      chip.innerHTML = `<span class="di-chip-swatch" style="background:${s.color}"></span><span>${s.label} ${s.angle}°</span>`;
-      chip.addEventListener('click', () => selectSlice(idx));
+      chip.innerHTML = `<span class="di-swatch" style="background:${s.color}"></span><span>${s.label} ${s.angle}°</span>`;
+      chip.addEventListener('click', () => pickSlice(idx));
       diLegend.appendChild(chip);
 
-      cursor += s.angle;
+      deg += s.angle;
     });
 
     const hole = document.createElementNS(ns, 'circle');
     hole.setAttribute('cx', '120');
     hole.setAttribute('cy', '120');
-    hole.setAttribute('r', '42');
+    hole.setAttribute('r', '44');
     hole.setAttribute('fill', '#FFFFFF');
     pieSvg.appendChild(hole);
 
-    const centerLbl = document.createElementNS(ns, 'text');
-    centerLbl.setAttribute('x', '120');
-    centerLbl.setAttribute('y', '117');
-    centerLbl.setAttribute('text-anchor', 'middle');
-    centerLbl.setAttribute('fill', '#0B2545');
-    centerLbl.setAttribute('font-size', '12');
-    centerLbl.setAttribute('font-weight', '800');
-    centerLbl.textContent = '₹4,000 Cr';
-    pieSvg.appendChild(centerLbl);
+    const lbl = document.createElementNS(ns, 'text');
+    lbl.setAttribute('x', '120');
+    lbl.setAttribute('y', '117');
+    lbl.setAttribute('text-anchor', 'middle');
+    lbl.setAttribute('fill', '#111113');
+    lbl.setAttribute('font-size', '12');
+    lbl.setAttribute('font-weight', '800');
+    lbl.textContent = '₹4,000 Cr';
+    pieSvg.appendChild(lbl);
 
-    const centerSub = document.createElementNS(ns, 'text');
-    centerSub.setAttribute('x', '120');
-    centerSub.setAttribute('y', '133');
-    centerSub.setAttribute('text-anchor', 'middle');
-    centerSub.setAttribute('fill', '#64748B');
-    centerSub.setAttribute('font-size', '10');
-    centerSub.setAttribute('font-weight', '600');
-    centerSub.textContent = '360° = 100%';
-    pieSvg.appendChild(centerSub);
+    const sub = document.createElementNS(ns, 'text');
+    sub.setAttribute('x', '120');
+    sub.setAttribute('y', '134');
+    sub.setAttribute('text-anchor', 'middle');
+    sub.setAttribute('fill', '#71717A');
+    sub.setAttribute('font-size', '10');
+    sub.setAttribute('font-weight', '600');
+    sub.textContent = '360° total';
+    pieSvg.appendChild(sub);
 
-    selectSlice(selectedSlice);
+    pickSlice(0);
   }
 
-  /* ---------- Concepts Handbook Index ---------- */
+  /* ---------- Swiss Curriculum Index ---------- */
   const chapterIndex = document.getElementById('chapterIndex');
   const chapterEmpty = document.getElementById('chapterEmpty');
   const chapterSearch = document.getElementById('chapterSearch');
-  const filterPills = document.querySelectorAll('.filter-pill');
+  const segBtns = document.querySelectorAll('.seg-btn');
   let activeSubject = 'all';
 
   function renderChapters() {
     const q = (chapterSearch.value || '').trim().toLowerCase();
-    const filtered = CHAPTERS.filter((c) => {
-      const matchSubj = activeSubject === 'all' || c.subject === activeSubject;
-      const matchText = !q || c.title.toLowerCase().includes(q) || c.subject.includes(q);
-      return matchSubj && matchText;
+    const list = CHAPTERS.filter((c) => {
+      const matchSub = activeSubject === 'all' || c.subject === activeSubject;
+      const matchQ = !q || c.title.toLowerCase().includes(q) || c.subject.includes(q);
+      return matchSub && matchQ;
     });
 
-    if (filtered.length === 0) {
+    if (list.length === 0) {
       chapterIndex.innerHTML = '';
       chapterEmpty.hidden = false;
       return;
     }
 
     chapterEmpty.hidden = true;
-    chapterIndex.innerHTML = filtered
+    chapterIndex.innerHTML = list
       .map((c) => {
-        const idx = CHAPTERS.indexOf(c) + 1;
-        const num = String(idx).padStart(2, '0');
-        const tagClass = c.subject === 'quant' ? 'tag-quant' : 'tag-reasoning';
-        const tagLabel = c.subject === 'quant' ? 'Quant' : 'Reas.';
-        return `<li class="chapter-item"><span class="chapter-num tabular">${num}</span><span class="chapter-name">${c.title}</span><span class="chapter-tag ${tagClass}">${tagLabel}</span></li>`;
+        const num = String(CHAPTERS.indexOf(c) + 1).padStart(2, '0');
+        const cls = c.subject === 'quant' ? 'tag-q' : 'tag-r';
+        const lbl = c.subject === 'quant' ? 'Quant' : 'Reasoning';
+        return `<li class="ledger-row"><span class="ledger-num tabular">${num}</span><span class="ledger-name">${c.title}</span><span class="ledger-tag ${cls}">${lbl}</span></li>`;
       })
       .join('');
   }
 
-  filterPills.forEach((pill) => {
-    pill.addEventListener('click', () => {
-      activeSubject = pill.dataset.subject;
-      filterPills.forEach((p) => {
-        const active = p === pill;
-        p.classList.toggle('is-active', active);
-        p.setAttribute('aria-selected', String(active));
+  segBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeSubject = btn.dataset.subject;
+      segBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
       });
       renderChapters();
     });
@@ -606,7 +583,7 @@
   chapterSearch.addEventListener('input', renderChapters);
   renderChapters();
 
-  /* ---------- Interactive Rule Flip Cards ---------- */
+  /* ---------- Flip Deck ---------- */
   const flipGrid = document.getElementById('flipGrid');
   if (flipGrid) {
     FLIP_CARDS.forEach((card) => {
@@ -619,43 +596,40 @@
           <span class="flip-face flip-front">
             <span class="flip-cat">${card.cat}</span>
             <span class="flip-prompt">${card.front}</span>
-            <span class="flip-hint">Click to reveal shortcut →</span>
+            <span class="flip-hint">Flip to reveal →</span>
           </span>
           <span class="flip-face flip-back">
             <span class="flip-cat">${card.cat}</span>
             <span class="flip-answer">${card.answer}</span>
-            <span class="flip-hint">Click to flip back</span>
+            <span class="flip-hint">Flip back</span>
           </span>
         </span>
       `;
       btn.addEventListener('click', () => {
-        const flipped = btn.classList.toggle('is-flipped');
-        btn.setAttribute('aria-pressed', String(flipped));
+        const on = btn.classList.toggle('is-flipped');
+        btn.setAttribute('aria-pressed', String(on));
       });
       flipGrid.appendChild(btn);
     });
   }
 
-  /* ---------- Subtle Reveal Animation ---------- */
-  const prefersReduced =
-    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!prefersReduced && 'IntersectionObserver' in window) {
+  /* ---------- Reveal Motion ---------- */
+  const reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduced && 'IntersectionObserver' in window) {
     document.documentElement.classList.add('js-motion');
-    const reveals = document.querySelectorAll('.reveal');
     const io = new IntersectionObserver(
       (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.remove('is-pending');
-            io.unobserve(entry.target);
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.remove('is-pending');
+            io.unobserve(e.target);
           }
         });
       },
-      { threshold: 0.12, rootMargin: '0px 0px -30px 0px' }
+      { threshold: 0.1, rootMargin: '0px 0px -24px 0px' }
     );
-    reveals.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top > window.innerHeight * 0.92) {
+    document.querySelectorAll('.reveal').forEach((el) => {
+      if (el.getBoundingClientRect().top > window.innerHeight * 0.94) {
         el.classList.add('is-pending');
       }
       io.observe(el);
