@@ -81,36 +81,30 @@ function DojoFlipCard({ item, isFormulaLayout, isPinned, onTogglePin }: Props) {
             isFormulaLayout ? (
               <View style={styles.formulaFace}>
                 <View style={styles.formulaTopRow}>
-                  <Text style={styles.catKicker}>
-                    {(item.category ?? 'FORMULA').toUpperCase()}
-                  </Text>
+                  {item.category ? (
+                    <View style={styles.catTag}>
+                      <Text style={styles.catTagText}>{item.category}</Text>
+                    </View>
+                  ) : null}
+                  <Text style={styles.flipHintInline}>↻ Tap to flip</Text>
                 </View>
                 <Text style={styles.formulaFront}>{item.front}</Text>
-                <Text style={styles.flipHintInline}>Tap to reveal →</Text>
               </View>
             ) : (
-              <View style={styles.compactFace}>
-                <Text style={styles.catKicker}>
-                  {(item.category ?? 'RATIO').toUpperCase()}
+              <>
+                <Text
+                  style={styles.compactFront}
+                  numberOfLines={1}
+                  adjustsFontSizeToFit
+                  minimumFontScale={0.62}
+                >
+                  {item.front}
                 </Text>
-                <View style={styles.compactBody}>
-                  <Text
-                    style={styles.compactFront}
-                    numberOfLines={1}
-                    adjustsFontSizeToFit
-                    minimumFontScale={0.62}
-                  >
-                    {item.front}
-                  </Text>
-                  <Text style={styles.flipHint}>Tap to reveal →</Text>
-                </View>
-              </View>
+                <Text style={styles.flipHint}>↻ FLIP</Text>
+              </>
             )
           ) : isFormulaLayout ? (
             <View style={styles.formulaFace}>
-              <Text style={styles.catKickerLime}>
-                {(item.category ?? 'ANSWER').toUpperCase()}
-              </Text>
               <Text style={styles.formulaPrimary}>{item.primary}</Text>
               {item.secondary ? (
                 <Text style={styles.formulaSecondary}>{item.secondary}</Text>
@@ -125,26 +119,21 @@ function DojoFlipCard({ item, isFormulaLayout, isPinned, onTogglePin }: Props) {
               ) : null}
             </View>
           ) : (
-            <View style={styles.compactFace}>
-              <Text style={styles.catKickerLime}>
-                {(item.category ?? 'ANSWER').toUpperCase()}
+            <>
+              <Text style={styles.compactPrimary} numberOfLines={1} adjustsFontSizeToFit>
+                {item.primary}
               </Text>
-              <View style={styles.compactBody}>
-                <Text style={styles.compactPrimary} numberOfLines={1} adjustsFontSizeToFit>
-                  {item.primary}
+              {item.secondary ? (
+                <Text style={styles.compactSecondary} numberOfLines={1} adjustsFontSizeToFit>
+                  {item.secondary}
                 </Text>
-                {item.secondary ? (
-                  <Text style={styles.compactSecondary} numberOfLines={1} adjustsFontSizeToFit>
-                    {item.secondary}
-                  </Text>
-                ) : null}
-                {item.detail ? (
-                  <Text style={styles.compactDetail} numberOfLines={2}>
-                    {item.detail}
-                  </Text>
-                ) : null}
-              </View>
-            </View>
+              ) : null}
+              {item.detail ? (
+                <Text style={styles.compactDetail} numberOfLines={2}>
+                  {item.detail}
+                </Text>
+              ) : null}
+            </>
           )}
         </Animated.View>
       </Pressable>
@@ -154,13 +143,7 @@ function DojoFlipCard({ item, isFormulaLayout, isPinned, onTogglePin }: Props) {
         hitSlop={10}
         style={[styles.pinBtn, isFormulaLayout && styles.pinBtnFormula]}
       >
-        <Text
-          style={[
-            styles.pinGlyph,
-            flip && styles.pinGlyphDark,
-            isPinned && styles.pinGlyphActive,
-          ]}
-        >
+        <Text style={[styles.pinGlyph, isPinned && styles.pinGlyphActive]}>
           {isPinned ? '★' : '☆'}
         </Text>
       </Pressable>
@@ -170,175 +153,158 @@ function DojoFlipCard({ item, isFormulaLayout, isPinned, onTogglePin }: Props) {
 
 const styles = StyleSheet.create({
   cardCompactWrap: {
-    width: '48.3%',
+    width: '31%',
   },
   cardFormulaWrap: {
     width: '100%',
   },
   pressed: {
-    opacity: 0.92,
+    opacity: 0.9,
     transform: [{ scale: 0.985 }],
   },
   cardInner: {
     backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: Colors.line,
-    borderRadius: 20,
-    paddingHorizontal: 14,
-    paddingVertical: 14,
-    minHeight: 138,
-    alignItems: 'stretch',
-    justifyContent: 'space-between',
+    borderWidth: 2,
+    borderColor: '#E5E5E5',
+    borderBottomWidth: 4,
+    borderBottomColor: '#CECECE',
+    borderRadius: 16,
+    padding: 8,
+    minHeight: 96,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   cardInnerFormula: {
-    minHeight: 108,
-    paddingHorizontal: 16,
-    paddingVertical: 14,
+    minHeight: 88,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
     alignItems: 'stretch',
     justifyContent: 'center',
   },
   cardFlipped: {
-    backgroundColor: Colors.obsidian,
-    borderColor: Colors.obsidianLine,
+    backgroundColor: '#D7FFB8',
+    borderColor: '#88E23B',
+    borderBottomColor: '#58A700',
   },
   pinBtn: {
     position: 'absolute',
-    top: 12,
-    right: 12,
+    top: 4,
+    right: 6,
     zIndex: 5,
   },
   pinBtnFormula: {
-    top: 12,
-    right: 14,
+    top: 10,
+    right: 12,
   },
   pinGlyph: {
-    fontSize: 16,
-    color: '#A1A1AA',
+    fontSize: 15,
+    color: '#CFCFCF',
     fontWeight: '700',
-    lineHeight: 19,
-  },
-  pinGlyphDark: {
-    color: '#71717A',
+    lineHeight: 18,
   },
   pinGlyphActive: {
-    color: Colors.lime,
-  },
-  compactFace: {
-    flex: 1,
-    justifyContent: 'space-between',
-    gap: 12,
-  },
-  compactBody: {
-    gap: 3,
-    marginTop: 'auto',
+    color: Colors.goldLip,
   },
   formulaFace: {
     gap: 6,
-    paddingRight: 28,
+    paddingRight: 26,
   },
   formulaTopRow: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
   },
-  catKicker: {
-    color: Colors.cobalt,
-    fontSize: 10,
-    fontWeight: '900',
-    letterSpacing: 0.9,
-    paddingRight: 24,
+  catTag: {
+    backgroundColor: '#F3F4F6',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 6,
   },
-  catKickerLime: {
-    color: Colors.lime,
-    fontSize: 10,
-    fontWeight: '900',
-    letterSpacing: 0.9,
-    paddingRight: 24,
+  catTagText: {
+    color: '#4B5563',
+    fontSize: 11,
+    fontWeight: '700',
   },
   flipHintInline: {
-    color: Colors.inkDim,
-    fontSize: 11.5,
+    color: '#9CA3AF',
+    fontSize: 11,
     fontWeight: '600',
-    marginTop: 2,
   },
   compactFront: {
-    color: Colors.obsidian,
+    color: '#4B4B4B',
     fontWeight: '900',
-    fontSize: 22,
-    letterSpacing: -0.4,
-    textAlign: 'left',
+    fontSize: 20,
+    textAlign: 'center',
   },
   formulaFront: {
-    color: Colors.obsidian,
+    color: '#374151',
     fontWeight: '800',
-    fontSize: 15.5,
-    lineHeight: 22,
+    fontSize: 15,
+    lineHeight: 21,
     textAlign: 'left',
   },
   flipHint: {
-    color: Colors.inkDim,
-    fontSize: 11.5,
-    fontWeight: '600',
-    marginTop: 2,
+    color: '#AFAFAF',
+    fontSize: 9.5,
+    fontWeight: '900',
+    letterSpacing: 0.5,
+    marginTop: 6,
   },
   compactPrimary: {
-    color: Colors.lime,
+    color: '#58A700',
     fontWeight: '900',
-    fontSize: 24,
-    letterSpacing: -0.5,
-    textAlign: 'left',
-    fontVariant: ['tabular-nums'],
+    fontSize: 18,
+    textAlign: 'center',
   },
   formulaPrimary: {
-    color: Colors.lime,
+    color: '#2E7D32',
     fontWeight: '900',
-    fontSize: 17.5,
-    lineHeight: 23,
+    fontSize: 16.5,
+    lineHeight: 22,
     textAlign: 'left',
   },
   compactSecondary: {
-    color: '#F4F4F5',
-    fontWeight: '700',
-    fontSize: 12.5,
+    color: '#4B4B4B',
+    fontWeight: '800',
+    fontSize: 11,
     marginTop: 2,
-    textAlign: 'left',
-    fontVariant: ['tabular-nums'],
+    textAlign: 'center',
   },
   formulaSecondary: {
-    color: '#E4E4E7',
-    fontWeight: '600',
+    color: '#374151',
+    fontWeight: '700',
     fontSize: 12.5,
-    lineHeight: 18,
+    lineHeight: 17,
     textAlign: 'left',
   },
   formulaDetail: {
-    color: '#A1A1AA',
-    fontWeight: '500',
+    color: '#4B5563',
+    fontWeight: '600',
     fontSize: 11.5,
     lineHeight: 16,
     textAlign: 'left',
   },
   compactDetail: {
-    color: '#D4D4D8',
-    fontWeight: '600',
-    fontSize: 11,
-    marginTop: 2,
-    textAlign: 'left',
-    lineHeight: 15,
+    color: '#777777',
+    fontWeight: '700',
+    fontSize: 9,
+    marginTop: 3,
+    textAlign: 'center',
+    lineHeight: 12,
   },
   trapBadge: {
-    marginTop: 4,
-    backgroundColor: 'rgba(200,241,53,0.12)',
+    marginTop: 2,
+    backgroundColor: '#FEF3C7',
     borderWidth: 1,
-    borderColor: 'rgba(200,241,53,0.32)',
-    borderRadius: 9,
-    paddingHorizontal: 9,
-    paddingVertical: 6,
+    borderColor: '#F59E0B',
+    borderRadius: 8,
+    paddingHorizontal: 8,
+    paddingVertical: 5,
     alignSelf: 'flex-start',
   },
   trapBadgeText: {
-    color: Colors.lime,
-    fontWeight: '700',
+    color: '#92400E',
+    fontWeight: '800',
     fontSize: 11,
     lineHeight: 15,
     textAlign: 'left',

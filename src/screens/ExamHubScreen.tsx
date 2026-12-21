@@ -1,5 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
+  Image,
+  ImageBackground,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -49,7 +51,7 @@ import InteractiveDILab from '../components/InteractiveDILab';
 import TriageDrillModal from '../components/TriageDrillModal';
 import { ReadinessGauge } from '../components/WeaknessCharts';
 import { useDailyCoach } from '../context/DailyCoachContext';
-import { useGame, useGameActions, useGameMeta } from '../context/GameContext';
+import { useGameActions, useGameMeta } from '../context/GameContext';
 import { Colors, Radii } from '../theme/colors';
 
 function packIcon(id: string, color: string) {
@@ -85,7 +87,6 @@ function ExamHubScreen() {
     openSensei,
   } = useDailyCoach();
   const { pinnedCardIds } = useGameMeta();
-  const { xp } = useGame();
   const { togglePinCard } = useGameActions();
 
   const [selectedPackId, setSelectedPackId] = useState<string>(BANK_RBI_LEVELS[0].id);
@@ -129,7 +130,6 @@ function ExamHubScreen() {
   const dailyDone = dailySession?.status === 'completed';
   const dailyAnswered = dailySession?.answeredCount ?? 0;
   const dailyTotal = dailySession?.totalQuestions ?? player?.dailyGoal ?? 10;
-  const dailyPct = dailyTotal > 0 ? Math.min(100, Math.round((dailyAnswered / dailyTotal) * 100)) : 0;
   const readiness = analytics?.overview.readinessScore ?? 0;
   const mentorReport = useMemo(
     () => buildRuthlessMentorReport(analytics, examFocus),
@@ -140,121 +140,113 @@ function ExamHubScreen() {
     <View style={styles.root}>
       <ScrollView
         style={styles.scroll}
-        contentContainerStyle={{ paddingBottom: 112 + insets.bottom }}
+        contentContainerStyle={{ paddingBottom: 88 + insets.bottom }}
         showsVerticalScrollIndicator={false}
       >
-        {/* Studio Chalk Top Brand Bar (matches website topbar) */}
-        <View style={[styles.topHeader, { paddingTop: Math.max(insets.top + 10, 18) }]}>
-          <View style={styles.brandLeft}>
-            <View style={styles.brandMark}>
-              <Text style={styles.brandMarkGlyph}>A</Text>
-              <View style={styles.brandMarkDot} />
-            </View>
-            <View>
-              <Text style={styles.brandTitle}>QuantFlow</Text>
-              <Text style={styles.brandSub}>STUDIO</Text>
-            </View>
-          </View>
-
-          <View style={styles.topChips}>
-            <View style={styles.streakChip}>
-              <Flame size={13} color="#EA580C" fill="#F97316" />
-              <Text style={styles.streakChipText}>{player?.currentStreak ?? 0}d</Text>
-            </View>
-            <View style={styles.xpChip}>
-              <Text style={styles.xpChipText}>{xp} XP</Text>
-            </View>
-          </View>
-        </View>
-
-        <View style={styles.body}>
-          {/* Matte Obsidian Hero Bento Card (matches website /app Overview hero) */}
-          <View style={styles.obsidianHero}>
-            <View style={styles.heroTopRow}>
-              <View style={styles.heroTrackSeg}>
-                {EXAM_TRACKS.map((ex) => {
-                  const active = examFocus === ex.id;
-                  const shortTag =
-                    ex.id === 'rbi-grade-a' ? 'RBI A' : ex.id === 'sbi-po-pre' ? 'SBI P' : 'SBI M';
-                  return (
-                    <Pressable
-                      key={ex.id}
-                      onPress={() => handleSelectExam(ex.id)}
-                      style={[styles.heroTrackBtn, active && styles.heroTrackBtnActive]}
-                    >
-                      <Text style={[styles.heroTrackTxt, active && styles.heroTrackTxtActive]}>
-                        {shortTag}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
-              <View style={styles.penaltyChip}>
-                <Text style={styles.penaltyChipTxt}>{track.penaltyLabel} negative</Text>
-              </View>
-            </View>
-
-            <View style={styles.heroMainCopy}>
-              <Text style={styles.heroHeading}>{track.label} Studio</Text>
-              <Text style={styles.heroCopy}>{track.gamePlanNote}</Text>
-            </View>
-
-            <View style={styles.heroReadinessRow}>
-              <View style={styles.readinessBox}>
-                <Text style={styles.readinessNum}>{readiness}</Text>
+        {/* Sovereign Navy Hero Banner */}
+        <ImageBackground
+          source={require('../../assets/hero-rbi.jpg')}
+          style={[styles.heroBg, { paddingTop: Math.max(insets.top + 14, 24) }]}
+          imageStyle={styles.heroImg}
+          resizeMode="cover"
+        >
+          <View style={styles.heroOverlay}>
+            <View style={styles.brandRow}>
+              <View style={styles.brandLeft}>
+                <Image
+                  source={require('../../assets/icon.png')}
+                  style={styles.brandIcon}
+                />
                 <View>
-                  <Text style={styles.readinessLbl}>Readiness</Text>
-                  <Text style={styles.readinessTarget}>Target {track.cutoffPct}%</Text>
+                  <Text style={styles.brandTitle}>QuantFlow Reserve</Text>
+                  <Text style={styles.brandSub}>
+                    {track.label} Preparation
+                  </Text>
                 </View>
               </View>
-              <ReadinessGauge
-                score={readiness}
-                cutoffPct={track.cutoffPct}
-                size={84}
-                darkSurface
-              />
-            </View>
 
-            <View style={styles.heroProgressWrap}>
-              <View style={styles.heroProgressMeta}>
-                <Text style={styles.heroProgressLbl}>Today’s adaptive test</Text>
-                <Text style={styles.heroProgressVal}>
-                  {dailyAnswered} / {dailyTotal} answered ({dailyPct}%)
-                </Text>
-              </View>
-              <View style={styles.heroProgressTrack}>
-                <View style={[styles.heroProgressFill, { width: `${Math.max(3, dailyPct)}%` }]} />
+              <View style={styles.streakBadge}>
+                <Flame size={14} color={Colors.reserveGoldBright} fill={Colors.reserveGoldBright} />
+                <Text style={styles.streakBadgeText}>{player?.currentStreak ?? 0}d</Text>
               </View>
             </View>
 
-            <View style={styles.heroBtnRow}>
-              <Pressable
-                onPress={() => {
-                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
-                  openDailyQuest();
-                }}
-                style={({ pressed }) => [styles.primaryCta, pressed && { opacity: 0.9 }]}
-              >
-                <Play size={14} color={Colors.obsidian} fill={Colors.obsidian} />
-                <Text style={styles.primaryCtaText}>
-                  {dailyDone
-                    ? 'Review Test'
-                    : dailyAnswered > 0
-                    ? `Resume ${dailyAnswered}/${dailyTotal}`
-                    : `Start Daily ${dailyTotal}-Q Test`}
+            <View style={styles.heroMainRow}>
+              <View style={{ flex: 1, gap: 6 }}>
+                <Text style={styles.heroHeading}>{track.label} Mastery</Text>
+                <Text style={styles.heroCopy} numberOfLines={2}>
+                  {track.subtitle}
                 </Text>
-              </Pressable>
 
-              <Pressable
-                onPress={() => {
-                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-                  startDrill('weakness_drill', null, 5);
-                }}
-                style={({ pressed }) => [styles.ghostCta, pressed && { opacity: 0.85 }]}
-              >
-                <Zap size={13} color="#FFFFFF" strokeWidth={2.2} />
-                <Text style={styles.ghostCtaText}>5-Q Drill</Text>
-              </Pressable>
+                <View style={styles.heroBtnRow}>
+                  <Pressable
+                    onPress={() => {
+                      Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
+                      openDailyQuest();
+                    }}
+                    style={({ pressed }) => [styles.primaryCta, pressed && { opacity: 0.9 }]}
+                  >
+                    <Play size={14} color={Colors.navyDeep} fill={Colors.navyDeep} />
+                    <Text style={styles.primaryCtaText}>
+                      {dailyDone
+                        ? 'Review Today’s Test'
+                        : dailyAnswered > 0
+                        ? `Resume ${dailyAnswered}/${dailyTotal}`
+                        : `Start Daily Test (${dailyTotal})`}
+                    </Text>
+                  </Pressable>
+
+                  <Pressable
+                    onPress={() => setActiveTab('weakness')}
+                    style={({ pressed }) => [styles.ghostCta, pressed && { opacity: 0.85 }]}
+                  >
+                    <Text style={styles.ghostCtaText}>Progress</Text>
+                    <ArrowRight size={13} color="#FFFFFF" strokeWidth={2.4} />
+                  </Pressable>
+                </View>
+              </View>
+
+              <View style={styles.gaugeWrap}>
+                <ReadinessGauge
+                  score={readiness}
+                  cutoffPct={track.cutoffPct}
+                  size={106}
+                  darkSurface
+                />
+              </View>
+            </View>
+          </View>
+        </ImageBackground>
+
+        <View style={styles.body}>
+          {/* Exam Focus Track Switcher */}
+          <View style={styles.section}>
+            <Text style={styles.sectionLabel}>Pick your exam</Text>
+            <ScrollView
+              horizontal
+              showsHorizontalScrollIndicator={false}
+              contentContainerStyle={styles.examRow}
+            >
+              {EXAM_TRACKS.map((ex) => {
+                const active = examFocus === ex.id;
+                return (
+                  <Pressable
+                    key={ex.id}
+                    onPress={() => handleSelectExam(ex.id)}
+                    style={[styles.examPill, active && styles.examPillActive]}
+                  >
+                    <Text style={[styles.examPillText, active && styles.examPillTextActive]}>
+                      {ex.label}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </ScrollView>
+            <View style={styles.planBanner}>
+              <Text style={styles.planBannerTag}>
+                {track.shortLabel.toUpperCase()} GAME PLAN ({track.penaltyLabel} NEG)
+              </Text>
+              <Text style={styles.planBannerTxt}>{track.gamePlanNote}</Text>
             </View>
           </View>
 
@@ -644,259 +636,127 @@ export default React.memo(ExamHubScreen);
 const styles = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: Colors.chalk,
+    backgroundColor: Colors.slateCanvas,
   },
   scroll: {
     flex: 1,
   },
-  topHeader: {
+  heroBg: {
+    backgroundColor: Colors.navyDeep,
+    overflow: 'hidden',
+  },
+  heroImg: {
+    opacity: 0.92,
+  },
+  heroOverlay: {
+    backgroundColor: 'rgba(11, 37, 69, 0.70)',
+    paddingHorizontal: 16,
+    paddingBottom: 18,
+    gap: 14,
+  },
+  brandRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingHorizontal: 16,
-    paddingBottom: 6,
-    backgroundColor: Colors.chalk,
+    gap: 10,
   },
   brandLeft: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
   },
-  brandMark: {
+  brandIcon: {
     width: 34,
     height: 34,
     borderRadius: 10,
-    backgroundColor: Colors.cobalt,
-    alignItems: 'center',
-    justifyContent: 'center',
-    position: 'relative',
-  },
-  brandMarkGlyph: {
-    color: '#FFFFFF',
-    fontSize: 18,
-    fontWeight: '900',
-  },
-  brandMarkDot: {
-    position: 'absolute',
-    top: 6,
-    right: 6,
-    width: 5,
-    height: 5,
-    borderRadius: 99,
-    backgroundColor: Colors.lime,
+    borderWidth: 1.5,
+    borderColor: 'rgba(245, 183, 0, 0.55)',
   },
   brandTitle: {
-    color: Colors.obsidian,
-    fontSize: 16,
+    color: '#FFFFFF',
+    fontSize: 15,
     fontWeight: '900',
-    letterSpacing: -0.3,
+    letterSpacing: 0.2,
   },
   brandSub: {
-    color: Colors.cobalt,
-    fontSize: 9.5,
-    fontWeight: '900',
-    letterSpacing: 1.4,
-    marginTop: -1,
-  },
-  topChips: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  streakChip: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 4,
-    backgroundColor: '#FFF0E5',
-    borderWidth: 1,
-    borderColor: '#FED7AA',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: Radii.pill,
-  },
-  streakChipText: {
-    color: '#C2410C',
-    fontSize: 12,
-    fontWeight: '900',
-    fontVariant: ['tabular-nums'],
-  },
-  xpChip: {
-    backgroundColor: Colors.obsidian,
-    paddingHorizontal: 11,
-    paddingVertical: 5.5,
-    borderRadius: Radii.pill,
-  },
-  xpChipText: {
-    color: Colors.lime,
-    fontSize: 12,
-    fontWeight: '900',
-    fontVariant: ['tabular-nums'],
-  },
-  obsidianHero: {
-    backgroundColor: Colors.obsidian,
-    borderRadius: 24,
-    padding: 18,
-    gap: 14,
-    borderWidth: 1,
-    borderColor: Colors.obsidianLine,
-  },
-  heroTopRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 8,
-    flexWrap: 'wrap',
-  },
-  heroTrackSeg: {
-    flexDirection: 'row',
-    backgroundColor: '#1E1E24',
-    padding: 3,
-    borderRadius: Radii.pill,
-    gap: 2,
-  },
-  heroTrackBtn: {
-    paddingHorizontal: 11,
-    paddingVertical: 6,
-    borderRadius: Radii.pill,
-  },
-  heroTrackBtnActive: {
-    backgroundColor: '#FFFFFF',
-  },
-  heroTrackTxt: {
-    color: '#A1A1AA',
-    fontSize: 11.5,
-    fontWeight: '800',
-  },
-  heroTrackTxtActive: {
-    color: Colors.obsidian,
-    fontWeight: '900',
-  },
-  penaltyChip: {
-    backgroundColor: 'rgba(200,241,53,0.12)',
-    borderWidth: 1,
-    borderColor: 'rgba(200,241,53,0.28)',
-    paddingHorizontal: 10,
-    paddingVertical: 5,
-    borderRadius: Radii.pill,
-  },
-  penaltyChipTxt: {
-    color: Colors.lime,
+    color: 'rgba(255,255,255,0.78)',
     fontSize: 11,
-    fontWeight: '800',
+    fontWeight: '700',
   },
-  heroMainCopy: {
+  streakBadge: {
+    flexDirection: 'row',
+    alignItems: 'center',
     gap: 5,
+    backgroundColor: 'rgba(255,255,255,0.14)',
+    borderWidth: 1,
+    borderColor: 'rgba(245,183,0,0.4)',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: Radii.pill,
+  },
+  streakBadgeText: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '900',
+    fontVariant: ['tabular-nums'],
+  },
+  heroMainRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
   },
   heroHeading: {
     color: '#FFFFFF',
-    fontSize: 25,
+    fontSize: 22,
     fontWeight: '900',
-    letterSpacing: -0.6,
+    letterSpacing: -0.3,
   },
   heroCopy: {
-    color: '#B4B4BC',
-    fontSize: 13,
-    fontWeight: '500',
-    lineHeight: 19,
-  },
-  heroReadinessRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    gap: 12,
-  },
-  readinessBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 12,
-    backgroundColor: '#1A1A1F',
-    borderWidth: 1,
-    borderColor: '#2A2A32',
-    borderRadius: 16,
-    paddingHorizontal: 14,
-    paddingVertical: 10,
-  },
-  readinessNum: {
-    color: Colors.lime,
-    fontSize: 30,
-    fontWeight: '900',
-    fontVariant: ['tabular-nums'],
-  },
-  readinessLbl: {
-    color: '#A1A1AA',
-    fontSize: 11.5,
-    fontWeight: '600',
-  },
-  readinessTarget: {
-    color: '#FFFFFF',
+    color: 'rgba(255,255,255,0.84)',
     fontSize: 12.5,
-    fontWeight: '800',
-  },
-  heroProgressWrap: {
-    gap: 6,
-  },
-  heroProgressMeta: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-  },
-  heroProgressLbl: {
-    color: '#A1A1AA',
-    fontSize: 12,
     fontWeight: '600',
-  },
-  heroProgressVal: {
-    color: '#E4E4E7',
-    fontSize: 11.5,
-    fontWeight: '700',
-    fontVariant: ['tabular-nums'],
-  },
-  heroProgressTrack: {
-    height: 6,
-    borderRadius: 99,
-    backgroundColor: '#27272E',
-    overflow: 'hidden',
-  },
-  heroProgressFill: {
-    height: '100%',
-    borderRadius: 99,
-    backgroundColor: Colors.lime,
+    lineHeight: 17,
   },
   heroBtnRow: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 9,
+    gap: 8,
+    marginTop: 6,
     flexWrap: 'wrap',
   },
   primaryCta: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 7,
-    backgroundColor: Colors.lime,
-    paddingHorizontal: 16,
-    paddingVertical: 11,
-    borderRadius: Radii.pill,
+    gap: 6,
+    backgroundColor: Colors.reserveGoldBright,
+    paddingHorizontal: 14,
+    paddingVertical: 9,
+    borderRadius: Radii.md,
   },
   primaryCtaText: {
-    color: Colors.obsidian,
-    fontSize: 13.5,
-    fontWeight: '900',
+    color: Colors.navyDeep,
+    fontSize: 13,
+    fontWeight: '800',
   },
   ghostCta: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 6,
-    backgroundColor: '#1E1E24',
+    gap: 4,
+    backgroundColor: 'rgba(255,255,255,0.14)',
     borderWidth: 1,
-    borderColor: '#32323B',
-    paddingHorizontal: 14,
-    paddingVertical: 10.5,
-    borderRadius: Radii.pill,
+    borderColor: 'rgba(255,255,255,0.32)',
+    paddingHorizontal: 12,
+    paddingVertical: 8,
+    borderRadius: Radii.md,
   },
   ghostCtaText: {
     color: '#FFFFFF',
-    fontSize: 13,
+    fontSize: 12.5,
     fontWeight: '700',
+  },
+  gaugeWrap: {
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   body: {
     padding: 16,
@@ -1263,31 +1123,34 @@ const styles = StyleSheet.create({
   },
   segmentBar: {
     flexDirection: 'row',
-    backgroundColor: Colors.chalkSoft,
-    borderRadius: Radii.pill,
+    backgroundColor: '#E5ECF4',
+    borderRadius: 14,
     padding: 4,
     gap: 4,
-    borderWidth: 1,
-    borderColor: Colors.line,
   },
   segmentBtn: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     paddingVertical: 9,
-    borderRadius: Radii.pill,
+    borderRadius: 10,
   },
   segmentBtnActive: {
-    backgroundColor: Colors.obsidian,
+    backgroundColor: Colors.navyDeep,
+    shadowColor: Colors.navyDeep,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.14,
+    shadowRadius: 4,
+    elevation: 2,
   },
   segmentTxt: {
-    color: Colors.inkMuted,
-    fontSize: 12.5,
-    fontWeight: '700',
+    color: Colors.navyMid,
+    fontSize: 12,
+    fontWeight: '800',
   },
   segmentTxtActive: {
-    color: '#FFFFFF',
-    fontWeight: '800',
+    color: Colors.reserveGoldBright,
+    fontWeight: '900',
   },
   labIntroCard: {
     backgroundColor: Colors.navyTint,
