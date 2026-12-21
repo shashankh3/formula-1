@@ -1,10 +1,27 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import { BookOpen, Check, Search, ArrowRight, Sparkles } from 'lucide-react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import {
+  BookOpen,
+  Check,
+  Search,
+  ArrowRight,
+  ArrowLeft,
+  Sparkles,
+  AlertTriangle,
+  Clock,
+  Lightbulb,
+} from 'lucide-react';
 import { ASHISH_ARORA_TIPS } from '../../../shared/ashishAroraTips';
 import { QUANT_CONCEPTS } from '../../../shared/conceptsQuant';
 import { REASONING_CONCEPTS } from '../../../shared/conceptsReasoning';
 import { loadReaderTheme, ReaderTheme, saveReaderTheme } from '../api';
 import { MathText } from '../components/MathText';
+import {
+  cleanRuleHeading,
+  normalizeReadableText,
+  RuleDetailBody,
+} from '../components/RuleContent';
+import { QUANT_RULE_EXAMPLES, type RuleQuickExample } from '../data/ruleExamplesQuant';
+import { REASONING_RULE_EXAMPLES } from '../data/ruleExamplesReasoning';
 
 interface Props {
   initialChapterId?: string | null;
@@ -14,6 +31,23 @@ interface Props {
 }
 
 const ALL_CHAPTERS = [...QUANT_CONCEPTS, ...REASONING_CONCEPTS];
+const ALL_RULE_EXAMPLES: Record<string, RuleQuickExample> = {
+  ...QUANT_RULE_EXAMPLES,
+  ...REASONING_RULE_EXAMPLES,
+};
+
+type ReaderScale = 'sm' | 'md' | 'lg';
+const SCALE_KEY = 'quantflow_reader_scale_v1';
+
+function loadReaderScale(): ReaderScale {
+  try {
+    const v = localStorage.getItem(SCALE_KEY);
+    if (v === 'sm' || v === 'md' || v === 'lg') return v;
+  } catch {
+    // ignore
+  }
+  return 'md';
+}
 
 export function LibraryView({
   initialChapterId,
@@ -30,6 +64,8 @@ export function LibraryView({
       : ALL_CHAPTERS[0].id
   );
   const [theme, setTheme] = useState<ReaderTheme>(() => loadReaderTheme());
+  const [scale, setScale] = useState<ReaderScale>(() => loadReaderScale());
+  const stageRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (initialChapterId && ALL_CHAPTERS.some((c) => c.id === initialChapterId)) {
@@ -37,6 +73,10 @@ export function LibraryView({
       setSelectedId(initialChapterId);
     }
   }, [initialChapterId]);
+
+  useEffect(() => {
+    stageRef.current?.scrollTo({ top: 0, behavior: 'auto' });
+  }, [selectedId, mode]);
 
   const readSet = useMemo(() => new Set(readChapterIds), [readChapterIds]);
 
@@ -53,14 +93,48 @@ export function LibraryView({
     });
   }, [subject, search]);
 
-  const active = useMemo(
-    () => ALL_CHAPTERS.find((c) => c.id === selectedId) ?? ALL_CHAPTERS[0],
-    [selectedId]
+  const activeIdx = useMemo(() => {
+    const idx = ALL_CHAPTERS.findIndex((c) => c.id === selectedId);
+    return idx >= 0 ? idx : 0;
+  }, [selectedId]);
+
+  const active = ALL_CHAPTERS[activeIdx];
+  const prevChapter = activeIdx > 0 ? ALL_CHAPTERS[activeIdx - 1] : null;
+  const nextChapter = activeIdx < ALL_CHAPTERS.length - 1 ? ALL_CHAPTERS[activeIdx + 1] : null;
+
+  const simpleParagraphs = useMemo(
+    () =>
+      normalizeReadableText(active.simpleIdea)
+        .split(/\n{2,}/)
+        .map((p) => p.trim())
+        .filter(Boolean),
+    [active.simpleIdea]
   );
+
+  const estReadMin = useMemo(() => {
+    const words = [
+      active.simpleIdea,
+      ...active.rules.map((r) => `${r.heading} ${r.detail}`),
+      active.workedExample.problem,
+      ...active.workedExample.steps,
+    ]
+      .join(' ')
+      .split(/\s+/).length;
+    return Math.max(2, Math.round(words / 170));
+  }, [active]);
 
   const changeTheme = (next: ReaderTheme) => {
     setTheme(next);
     saveReaderTheme(next);
+  };
+
+  const changeScale = (next: ReaderScale) => {
+    setScale(next);
+    try {
+      localStorage.setItem(SCALE_KEY, next);
+    } catch {
+      // ignore
+    }
   };
 
   return (
@@ -142,125 +216,227 @@ export function LibraryView({
         )}
       </aside>
 
-      <div className="stage-pane">
+      <div className="stage-pane lib-stage" ref={stageRef}>
         {mode === 'chapters' ? (
-          <article className={`reader-sheet theme-${theme}`}>
+          <article className={`reader-sheet theme-${theme} scale-${scale}`}>
+            {/* Sticky Editorial Topbar */}
             <div className="reader-top">
               <div className="reader-tags">
                 <span className="tag-pill tag-cobalt">
-                  {active.subject === 'quant' ? 'Quant' : 'Reasoning'}
+                  Ch. {String(active.order).padStart(2, '0')} · {active.subject === 'quant' ? 'Quant' : 'Reasoning'}
                 </span>
                 <span className="tag-pill tag-chalk">{active.unit}</span>
+                <span className="reader-meta-time">
+                  <Clock size={13} /> {estReadMin} min read
+                </span>
+                <span className="reader-meta-time">
+                  {active.rules.length} concepts + examples
+                </span>
+              </div>
+
+              <div className="reader-controls">
+                <div className="scale-switcher" aria-label="Text size">
+                  {(['sm', 'md', 'lg'] as ReaderScale[]).map((s, idx) => (
+                    <button
+                      key={s}
+                      type="button"
+                      className={scale === s ? 'is-active' : ''}
+                      onClick={() => changeScale(s)}
+                      title={s === 'sm' ? 'Compact text' : s === 'md' ? 'Comfortable text' : 'Large text'}
+                    >
+                      {idx === 0 ? 'A−' : idx === 1 ? 'A' : 'A+'}
+                    </button>
+                  ))}
+                </div>
+                <div className="theme-switcher" aria-label="Reader theme">
+                  {(['white', 'chalk', 'obsidian'] as ReaderTheme[]).map((t) => (
+                    <button
+                      key={t}
+                      type="button"
+                      className={theme === t ? 'is-active' : ''}
+                      onClick={() => changeTheme(t)}
+                    >
+                      {t === 'white' ? 'Light' : t === 'chalk' ? 'Paper' : 'Dark'}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Chapter Title */}
+            <header className="reader-header">
+              <h1>{active.title}</h1>
+              <p className="reader-tagline">{active.tagline}</p>
+              <div className="reader-exam-row">
                 {active.examTags.map((tg) => (
                   <span key={tg} className="exam-chip">
                     {tg}
                   </span>
                 ))}
               </div>
-              <div className="theme-switcher" aria-label="Reader theme">
-                {(['white', 'chalk', 'obsidian'] as ReaderTheme[]).map((t) => (
-                  <button
-                    key={t}
-                    type="button"
-                    className={theme === t ? 'is-active' : ''}
-                    onClick={() => changeTheme(t)}
-                  >
-                    {t === 'white' ? 'Light' : t === 'chalk' ? 'Paper' : 'Dark'}
-                  </button>
+            </header>
+
+            {/* Simple Idea — properly split into readable paragraphs */}
+            <section className="reader-callout">
+              <h3>
+                <Lightbulb size={14} /> The Simple Idea
+              </h3>
+              <div className="callout-paras">
+                {simpleParagraphs.map((para, idx) => (
+                  <p key={idx}>
+                    <MathText text={para} />
+                  </p>
                 ))}
               </div>
-            </div>
-
-            <h1>{active.title}</h1>
-            <p className="reader-tagline">{active.tagline}</p>
-
-            <section className="reader-callout">
-              <h3>Simple Idea</h3>
-              <p>
-                <MathText text={active.simpleIdea} />
-              </p>
             </section>
 
+            {/* Why It Matters (optional) */}
+            {active.whyItMatters ? (
+              <div className="reader-why">
+                <strong>Why it matters:</strong>{' '}
+                <span>
+                  <MathText text={normalizeReadableText(active.whyItMatters)} />
+                </span>
+              </div>
+            ) : null}
+
+            {/* Core Rules — Single-Column Breathable Cards with Instant Example Below Each */}
             <section className="reader-sec">
-              <h2>Core Rules</h2>
-              <div className="rules-grid">
-                {active.rules.map((r, i) => (
-                  <div key={i} className="rule-card">
-                    <h4>{r.heading}</h4>
-                    <p>
-                      <MathText text={r.detail} />
-                    </p>
+              <div className="reader-sec-head">
+                <h2>Core Concepts &amp; Quick Examples</h2>
+                <span>{active.rules.length} rules</span>
+              </div>
+
+              <div className="rules-stack">
+                {active.rules.map((r, i) => {
+                  const quickEx = ALL_RULE_EXAMPLES[`${active.id}:${i}`];
+                  return (
+                    <div key={i} className="concept-block">
+                      <div className="concept-main">
+                        <div className="concept-title-row">
+                          <span className="concept-num tabular">
+                            {String(i + 1).padStart(2, '0')}
+                          </span>
+                          <h4>{cleanRuleHeading(r.heading)}</h4>
+                        </div>
+                        <RuleDetailBody detail={r.detail} />
+                      </div>
+
+                      {quickEx ? (
+                        <div className="concept-example">
+                          <span className="concept-ex-tag">Example</span>
+                          <div className="concept-ex-body">
+                            <div className="concept-ex-prompt">
+                              <MathText text={quickEx.prompt} />
+                            </div>
+                            {quickEx.steps ? (
+                              <div className="concept-ex-steps">
+                                <MathText text={quickEx.steps} />
+                              </div>
+                            ) : null}
+                            <div className="concept-ex-ans">
+                              <span>→</span>
+                              <strong>
+                                <MathText text={quickEx.answer} />
+                              </strong>
+                            </div>
+                          </div>
+                        </div>
+                      ) : null}
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
+            {/* Full Worked Examples */}
+            <section className="reader-sec">
+              <div className="reader-sec-head">
+                <h2>Full Worked Walkthroughs</h2>
+                <span>
+                  {1 + (active.extraExamples?.length ?? 0)}{' '}
+                  {active.extraExamples?.length ? 'examples' : 'example'}
+                </span>
+              </div>
+
+              <div className="extra-ex-stack">
+                <div className="example-box">
+                  <div className="ex-lbl">
+                    {active.workedExample.label ?? 'Main Worked Example'}
+                  </div>
+                  <div className="ex-prob">
+                    <MathText text={normalizeReadableText(active.workedExample.problem)} />
+                  </div>
+                  <ol className="ex-steps">
+                    {active.workedExample.steps.map((s, i) => (
+                      <li key={i}>
+                        <MathText text={normalizeReadableText(s)} />
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="ex-ans">
+                    <span>Final Answer</span>
+                    <strong>{normalizeReadableText(active.workedExample.answer)}</strong>
+                  </div>
+                </div>
+
+                {active.extraExamples?.map((ex, idx) => (
+                  <div key={idx} className="example-box">
+                    <div className="ex-lbl">{ex.label ?? `Solved Pattern ${idx + 2}`}</div>
+                    <div className="ex-prob">
+                      <MathText text={normalizeReadableText(ex.problem)} />
+                    </div>
+                    <ol className="ex-steps">
+                      {ex.steps.map((s, i) => (
+                        <li key={i}>
+                          <MathText text={normalizeReadableText(s)} />
+                        </li>
+                      ))}
+                    </ol>
+                    <div className="ex-ans">
+                      <span>Final Answer</span>
+                      <strong>{normalizeReadableText(ex.answer)}</strong>
+                    </div>
                   </div>
                 ))}
               </div>
             </section>
 
-            <section className="reader-sec">
-              <h2>Worked Example</h2>
-              <div className="example-box">
-                <div className="ex-prob">
-                  <MathText text={active.workedExample.problem} />
-                </div>
-                <ol className="ex-steps">
-                  {active.workedExample.steps.map((s, i) => (
-                    <li key={i}>
-                      <MathText text={s} />
-                    </li>
-                  ))}
-                </ol>
-                <div className="ex-ans">
-                  Answer: <strong>{active.workedExample.answer}</strong>
-                </div>
-              </div>
-            </section>
-
-            {active.extraExamples && active.extraExamples.length > 0 ? (
-              <section className="reader-sec">
-                <h2>More Solved Patterns</h2>
-                <div className="extra-ex-stack">
-                  {active.extraExamples.map((ex, idx) => (
-                    <div key={idx} className="example-box">
-                      {ex.label ? <div className="ex-lbl">{ex.label}</div> : null}
-                      <div className="ex-prob">
-                        <MathText text={ex.problem} />
-                      </div>
-                      <ol className="ex-steps">
-                        {ex.steps.map((s, i) => (
-                          <li key={i}>
-                            <MathText text={s} />
-                          </li>
-                        ))}
-                      </ol>
-                      <div className="ex-ans">
-                        Answer: <strong>{ex.answer}</strong>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            ) : null}
-
+            {/* Exam Shortcut + Common Trap */}
             <div className="reader-pair">
               <div className="reader-box box-shortcut">
                 <h4>
                   <Sparkles size={15} /> Exam Shortcut
                 </h4>
                 <p>
-                  <MathText text={active.shortcut} />
+                  <MathText text={normalizeReadableText(active.shortcut)} />
                 </p>
               </div>
               <div className="reader-box box-trap">
-                <h4>Common Trap</h4>
+                <h4>
+                  <AlertTriangle size={15} /> Common Trap
+                </h4>
                 <p>
-                  <MathText text={active.commonTrap} />
+                  <MathText text={normalizeReadableText(active.commonTrap)} />
                 </p>
               </div>
             </div>
 
+            {active.whenToSkip ? (
+              <div className="reader-skip">
+                <strong>When to skip:</strong>{' '}
+                <MathText text={normalizeReadableText(active.whenToSkip)} />
+              </div>
+            ) : null}
+
             <div className="reader-remember">
-              <strong>Remember:</strong> <MathText text={active.remember} />
+              <span className="rem-tag">Key Takeaway</span>
+              <p>
+                <MathText text={normalizeReadableText(active.remember)} />
+              </p>
             </div>
 
+            {/* Chapter Actions + Prev/Next Navigation */}
             <div className="reader-actions">
               <button
                 type="button"
@@ -278,13 +454,46 @@ export function LibraryView({
                 Drill {active.practiceTopicId} <ArrowRight size={15} />
               </button>
             </div>
+
+            <nav className="reader-pager" aria-label="Chapter navigation">
+              {prevChapter ? (
+                <button
+                  type="button"
+                  className="pager-btn"
+                  onClick={() => setSelectedId(prevChapter.id)}
+                >
+                  <span>
+                    <ArrowLeft size={13} /> Previous
+                  </span>
+                  <strong>{prevChapter.title}</strong>
+                </button>
+              ) : (
+                <div />
+              )}
+              {nextChapter ? (
+                <button
+                  type="button"
+                  className="pager-btn is-next"
+                  onClick={() => setSelectedId(nextChapter.id)}
+                >
+                  <span>
+                    Next <ArrowRight size={13} />
+                  </span>
+                  <strong>{nextChapter.title}</strong>
+                </button>
+              ) : (
+                <div />
+              )}
+            </nav>
           </article>
         ) : (
           <div className="surface-card">
             <div className="card-head">
               <div>
                 <h1>Speed Maths Cheat Sheet</h1>
-                <p className="card-sub">Essential shortcuts, splits, and verification rules at a glance.</p>
+                <p className="card-sub">
+                  Essential shortcuts, splits, and verification rules at a glance.
+                </p>
               </div>
             </div>
             <div className="cheat-grid">
@@ -294,13 +503,13 @@ export function LibraryView({
                   <div key={chapterId} className="cheat-card">
                     <span className="cheat-cat">{ch?.title ?? ch?.unit ?? 'Method'}</span>
                     <h3>{tip.methodName}</h3>
-                    <p>{tip.coreTrick}</p>
+                    <p>{normalizeReadableText(tip.coreTrick)}</p>
                     <ul className="cheat-habits">
                       {tip.speedHabits.map((h, i) => (
-                        <li key={i}>{h}</li>
+                        <li key={i}>{normalizeReadableText(h)}</li>
                       ))}
                     </ul>
-                    <div className="cheat-ex">{tip.dailyDrill}</div>
+                    <div className="cheat-ex">{normalizeReadableText(tip.dailyDrill)}</div>
                   </div>
                 );
               })}
