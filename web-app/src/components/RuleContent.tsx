@@ -37,6 +37,37 @@ interface ParsedRuleDetail {
   notes: string[];
 }
 
+function splitSentencesRespectingParens(text: string): string[] {
+  const out: string[] = [];
+  let buf = '';
+  let depth = 0;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (ch === '(') depth++;
+    else if (ch === ')' && depth > 0) depth--;
+
+    buf += ch;
+
+    const isEndPunct = ch === '.' || ch === '!' || ch === '?';
+    const nextChar = text[i + 1];
+    const prevChar = text[i - 1];
+    const isDecimal = ch === '.' && /\d/.test(prevChar ?? '') && /\d/.test(nextChar ?? '');
+    const isAbbrev = ch === '.' && /\b(?:e\.g|i\.e|vs|Dr|Mr|Rs)$/i.test(buf.trim());
+
+    if (depth === 0 && isEndPunct && !isDecimal && !isAbbrev && (nextChar === ' ' || nextChar === undefined)) {
+      const piece = buf.trim();
+      if (piece) out.push(piece);
+      buf = '';
+      while (text[i + 1] === ' ') i++;
+    }
+  }
+
+  const tail = buf.trim();
+  if (tail) out.push(tail);
+  return out;
+}
+
 /**
  * Breaks dense pipe-separated lookup lines (`5% → 10.25% | 8% → 16.64% | ...`)
  * and crowded multi-sentence paragraphs into comfortable visual blocks.
@@ -91,7 +122,7 @@ export function parseRuleDetail(raw: string): ParsedRuleDetail {
     return { lead, chips: rawParts, notes };
   }
 
-  // Case 2: Split multi-sentence text on double spaces or clean sentence boundaries
+  // Case 2: Split multi-sentence text on double spaces first
   const parts = text
     .split(/\s{2,}/)
     .map((p) => p.trim())
@@ -101,19 +132,9 @@ export function parseRuleDetail(raw: string): ParsedRuleDetail {
     return { lead: parts[0], chips: [], notes: parts.slice(1) };
   }
 
-  // Softly separate an inline "Warning:" or parenthetical formula note onto its own line
-  const sentences = text.match(/[^.!?]+(?:[.!?]+|$)/g)?.map((s) => s.trim()).filter(Boolean) ?? [text];
-  // Re-join accidental decimal splits like "10. 25"
-  const merged: string[] = [];
-  for (const s of sentences) {
-    if (merged.length > 0 && /\d\.$/.test(merged[merged.length - 1]) && /^\d/.test(s)) {
-      merged[merged.length - 1] = `${merged[merged.length - 1]}${s}`;
-    } else {
-      merged.push(s);
-    }
-  }
-
-  if (merged.length >= 3) {
+  // Case 3: Split top-level sentences without breaking inside parentheses
+  const merged = splitSentencesRespectingParens(text);
+  if (merged.length >= 2) {
     return { lead: merged[0], chips: [], notes: merged.slice(1) };
   }
 
