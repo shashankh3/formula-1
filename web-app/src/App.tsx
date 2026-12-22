@@ -72,8 +72,16 @@ function makeAttemptId(): string {
   return `web-${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`;
 }
 
+function readInitialRoute(): WebRoute {
+  const h = window.location.hash.replace(/^#/, '').toLowerCase();
+  if (h === 'ga' || h === 'test' || h === 'decks' || h === 'library' || h === 'analytics') {
+    return h;
+  }
+  return 'overview';
+}
+
 export function App() {
-  const [route, setRoute] = useState<WebRoute>('overview');
+  const [route, setRoute] = useState<WebRoute>(readInitialRoute);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [tutorOpen, setTutorOpen] = useState(false);
@@ -301,6 +309,9 @@ export function App() {
   const navigate = (next: WebRoute) => {
     setRoute(next);
     setMobileNavOpen(false);
+    if (window.location.hash !== `#${next}`) {
+      window.history.replaceState(null, '', next === 'overview' ? window.location.pathname : `#${next}`);
+    }
     if (next === 'test' && !activeSession && dailySession) {
       setActiveSession(dailySession);
     }
@@ -440,6 +451,7 @@ export function App() {
               pinnedCount={pinnedIds.length}
               onSelectExam={(focus) => handleUpdateProfile({ examFocus: focus }).catch(() => {})}
               onOpenDaily={handleOpenDaily}
+              onOpenGa={() => navigate('ga')}
               onStartDrill={handleStartDrill}
               onOpenDeck={(deckId) => {
                 setTargetDeckId(deckId);

@@ -3,6 +3,7 @@ import {
   ArrowRight,
   ArrowUpRight,
   Flame,
+  Newspaper,
   Play,
   ShieldAlert,
   Sparkles,
@@ -25,6 +26,7 @@ interface Props {
   pinnedCount: number;
   onSelectExam: (focus: ExamFocus) => void;
   onOpenDaily: () => void;
+  onOpenGa: () => void;
   onStartDrill: (mode: 'weakness_drill' | 'topic_drill', topicId: string | null, count: number) => void;
   onOpenDeck: (deckId: string) => void;
   onOpenLibrary: () => void;
@@ -42,6 +44,7 @@ export function OverviewView({
   pinnedCount,
   onSelectExam,
   onOpenDaily,
+  onOpenGa,
   onStartDrill,
   onOpenDeck,
   onOpenLibrary,
@@ -118,6 +121,9 @@ export function OverviewView({
                 : dailyAnswered > 0
                 ? `Resume Test (${dailyAnswered}/${dailyTotal})`
                 : `Start Daily ${dailyTotal}-Q Test`}
+            </button>
+            <button type="button" className="btn-dark-outline" onClick={onOpenGa}>
+              <Newspaper size={16} /> RBI GA Desk (50Q)
             </button>
             <button
               type="button"
