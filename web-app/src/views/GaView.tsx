@@ -1,0 +1,1272 @@
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
+  Bookmark,
+  BookOpen,
+  CalendarClock,
+  CheckCircle2,
+  ChevronDown,
+  ChevronUp,
+  Clock,
+  Eye,
+  EyeOff,
+  FileText,
+  Flag,
+  Flame,
+  Landmark,
+  Layers,
+  Lightbulb,
+  Play,
+  RotateCcw,
+  Search,
+  ShieldCheck,
+  Sparkles,
+  Trophy,
+  X,
+  XCircle,
+  Zap,
+} from 'lucide-react';
+import {
+  ALL_GA_CAPSULES,
+  ALL_GA_QUESTIONS,
+  GA_ACRONYM_FACTS,
+  GA_NUMBER_FACTS,
+  GA_REPORT_MATRIX,
+} from '../../../shared/gaData';
+import {
+  addDaysToIsoDate,
+  buildGaQuizSession,
+  computeGaReadiness,
+  computeNextSrsEntry,
+  GA_PILLARS,
+  GA_PILLAR_MAP,
+  GaSessionConfig,
+  getDaysToExam,
+  getLocalIsoDate,
+  LIVE_MPC_SNAPSHOT,
+  scoreGaSession,
+} from '../../../shared/gaEngine';
+import type {
+  GaCapsule,
+  GaMonthBucket,
+  GaPillarId,
+  GaQuestion,
+  GaStudyState,
+} from '../../../shared/gaTypes';
+import type { AiQuestionContext } from '../../../shared/types';
+
+const LS_KEY = 'quantflow_web_rbi_ga_v1';
+const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
+
+type GaMode = 'command' | 'capsules' | 'sheets' | 'revision';
+type SheetTab = 'numbers' | 'acronyms' | 'reports';
+
+const MONTH_ORDER: GaMonthBucket[] = [
+  'Dec 2026',
+  'Nov 2026',
+  'Oct 2026',
+  'Aug–Sep 2026',
+  'Jul 2026',
+  'Budget & Survey',
+  'Static Core',
+];
+
+const DEFAULT_STUDY: GaStudyState = {
+  readCapsuleIds: [],
+  bookmarkedCapsuleIds: [],
+  bookmarkedQuestionIds: [],
+  notesByCapsule: {},
+  attemptsByQuestion: {},
+  mockHistory: [],
+  lastStudiedDate: null,
+  gaStreak: 0,
+  lastPlayedMockSeed: 1,
+};
+
+function loadWebGaStudy(): GaStudyState {
+  try {
+    const raw = window.localStorage.getItem(LS_KEY);
+    if (!raw) return DEFAULT_STUDY;
+    const p = JSON.parse(raw) as Partial<GaStudyState>;
+    return {
+      readCapsuleIds: Array.isArray(p.readCapsuleIds) ? p.readCapsuleIds : [],
+      bookmarkedCapsuleIds: Array.isArray(p.bookmarkedCapsuleIds) ? p.bookmarkedCapsuleIds : [],
+      bookmarkedQuestionIds: Array.isArray(p.bookmarkedQuestionIds) ? p.bookmarkedQuestionIds : [],
+      notesByCapsule: p.notesByCapsule && typeof p.notesByCapsule === 'object' ? p.notesByCapsule : {},
+      attemptsByQuestion:
+        p.attemptsByQuestion && typeof p.attemptsByQuestion === 'object' ? p.attemptsByQuestion : {},
+      mockHistory: Array.isArray(p.mockHistory) ? p.mockHistory.slice(0, 30) : [],
+      lastStudiedDate: typeof p.lastStudiedDate === 'string' ? p.lastStudiedDate : null,
+      gaStreak: typeof p.gaStreak === 'number' ? p.gaStreak : 0,
+      lastPlayedMockSeed: typeof p.lastPlayedMockSeed === 'number' ? p.lastPlayedMockSeed : 1,
+    };
+  } catch {
+    return DEFAULT_STUDY;
+  }
+}
+
+function saveWebGaStudy(next: GaStudyState) {
+  try {
+    window.localStorage.setItem(LS_KEY, JSON.stringify(next));
+  } catch {
+    // ignore storage quota errors
+  }
+}
+
+function touchStreak(prev: GaStudyState, today = getLocalIsoDate()) {
+  if (prev.lastStudiedDate === today) {
+    return { lastStudiedDate: today, gaStreak: Math.max(1, prev.gaStreak) };
+  }
+  if (prev.lastStudiedDate === addDaysToIsoDate(today, -1)) {
+    return { lastStudiedDate: today, gaStreak: prev.gaStreak + 1 };
+  }
+  return { lastStudiedDate: today, gaStreak: 1 };
+}
+
+function fmtClock(sec: number): string {
+  const s = Math.max(0, Math.floor(sec));
+  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+}
+
+function formatLabel(format: GaQuestion['format']): string {
+  switch (format) {
+    case 'statement':
+      return 'Multi-Statement';
+    case 'match':
+      return 'Match Pairs';
+    case 'odd-one-out':
+      return 'NOT / Except';
+    case 'number-limit':
+      return 'Number / Limit';
+    case 'acronym':
+      return 'Acronym';
+    case 'publisher-rank':
+      return 'Report / Rank';
+    case 'policy-impact':
+      return 'Policy Logic';
+    default:
+      return 'Quick Recall';
+  }
+}
+
+interface Props {
+  onAskTutor: (ctx: AiQuestionContext | null) => void;
+}
+
+export function GaView({ onAskTutor }: Props) {
+  const [study, setStudy] = useState<GaStudyState>(() => loadWebGaStudy());
+  const [mode, setMode] = useState<GaMode>('command');
+  const [mpcOpen, setMpcOpen] = useState(true);
+
+  // Capsules
+  const [pillarFilter, setPillarFilter] = useState<GaPillarId | 'all'>('all');
+  const [capSearch, setCapSearch] = useState('');
+  const [activeCapsuleId, setActiveCapsuleId] = useState<string>(ALL_GA_CAPSULES[0].id);
+  const [recallMode, setRecallMode] = useState(false);
+  const [revealed, setRevealed] = useState<Set<string>>(() => new Set());
+
+  // Sheets
+  const [sheet, setSheet] = useState<SheetTab>('numbers');
+  const [sheetQuery, setSheetQuery] = useState('');
+  const [sheetCat, setSheetCat] = useState('All');
+  const [sheetMask, setSheetMask] = useState(false);
+  const [sheetRevealed, setSheetRevealed] = useState<Set<string>>(() => new Set());
+
+  // Revision
+  const [revMonth, setRevMonth] = useState<GaMonthBucket | 'All'>('All');
+
+  // Quiz runner
+  const [session, setSession] = useState<GaSessionConfig | null>(null);
+  const [qIdx, setQIdx] = useState(0);
+  const [answers, setAnswers] = useState<Record<string, number | null>>({});
+  const [marked, setMarked] = useState<Set<string>>(() => new Set());
+  const [submitted, setSubmitted] = useState(false);
+  const [remainingSec, setRemainingSec] = useState<number | null>(null);
+  const [elapsedSec, setElapsedSec] = useState(0);
+  const qStartRef = useRef<number>(Date.now());
+  const elapsedByIdRef = useRef<Record<string, number>>({});
+  const completedRef = useRef(false);
+
+  const updateStudy = useCallback((updater: (prev: GaStudyState) => GaStudyState) => {
+    setStudy((prev) => {
+      const next = updater(prev);
+      saveWebGaStudy(next);
+      return next;
+    });
+  }, []);
+
+  const readSet = useMemo(() => new Set(study.readCapsuleIds), [study.readCapsuleIds]);
+  const bmCapSet = useMemo(() => new Set(study.bookmarkedCapsuleIds), [study.bookmarkedCapsuleIds]);
+  const bmQSet = useMemo(() => new Set(study.bookmarkedQuestionIds), [study.bookmarkedQuestionIds]);
+  const daysToExam = useMemo(() => getDaysToExam(), []);
+
+  const readiness = useMemo(
+    () =>
+      computeGaReadiness({
+        allCapsuleIds: ALL_GA_CAPSULES.map((c) => c.id),
+        allQuestions: ALL_GA_QUESTIONS,
+        study,
+      }),
+    [study]
+  );
+
+  const filteredCapsules = useMemo(() => {
+    const q = capSearch.trim().toLowerCase();
+    return ALL_GA_CAPSULES.filter((c) => {
+      if (pillarFilter !== 'all' && c.pillar !== pillarFilter) return false;
+      if (!q) return true;
+      return (
+        c.title.toLowerCase().includes(q) ||
+        c.tagline.toLowerCase().includes(q) ||
+        c.memoryHook.toLowerCase().includes(q) ||
+        c.keyFacts.some((f) => f.toLowerCase().includes(q))
+      );
+    });
+  }, [pillarFilter, capSearch]);
+
+  const activeCapsule: GaCapsule | null =
+    filteredCapsules.find((c) => c.id === activeCapsuleId) ??
+    ALL_GA_CAPSULES.find((c) => c.id === activeCapsuleId) ??
+    filteredCapsules[0] ??
+    null;
+
+  useEffect(() => {
+    setRevealed(new Set());
+  }, [activeCapsule?.id, recallMode]);
+
+  const toggleReveal = (key: string) => {
+    setRevealed((prev) => {
+      const n = new Set(prev);
+      if (n.has(key)) n.delete(key);
+      else n.add(key);
+      return n;
+    });
+  };
+
+  const toggleSheetReveal = (id: string) => {
+    setSheetRevealed((prev) => {
+      const n = new Set(prev);
+      if (n.has(id)) n.delete(id);
+      else n.add(id);
+      return n;
+    });
+  };
+
+  const launchQuiz = useCallback(
+    (
+      quizMode: 'full-mock' | 'sprint' | 'statements' | 'pillar' | 'rescue' | 'srs',
+      pillarId?: GaPillarId
+    ) => {
+      const seed = Date.now() + study.lastPlayedMockSeed * 19;
+      const cfg = buildGaQuizSession({
+        allQuestions: ALL_GA_QUESTIONS,
+        mode: quizMode,
+        study,
+        pillarId,
+        seed,
+      });
+      updateStudy((p) => ({ ...p, lastPlayedMockSeed: p.lastPlayedMockSeed + 1 }));
+      setSession(cfg);
+      setQIdx(0);
+      setAnswers({});
+      setMarked(new Set());
+      setSubmitted(false);
+      setRemainingSec(cfg.timeLimitSec);
+      setElapsedSec(0);
+      qStartRef.current = Date.now();
+      elapsedByIdRef.current = {};
+      completedRef.current = false;
+    },
+    [study, updateStudy]
+  );
+
+  const finalizeQuiz = useCallback(() => {
+    if (!session || completedRef.current) return;
+    completedRef.current = true;
+    const currQ = session.questions[qIdx];
+    if (currQ) {
+      elapsedByIdRef.current[currQ.id] =
+        (elapsedByIdRef.current[currQ.id] ?? 0) + Math.max(0, Date.now() - qStartRef.current);
+    }
+    setSubmitted(true);
+    const summary = scoreGaSession(session.questions, answers);
+    const today = getLocalIsoDate();
+    updateStudy((prev) => {
+      const nextAttempts = { ...prev.attemptsByQuestion };
+      for (const q of session.questions) {
+        const picked = answers[q.id];
+        if (picked === undefined || picked === null) continue;
+        nextAttempts[q.id] = computeNextSrsEntry({
+          prev: nextAttempts[q.id],
+          questionId: q.id,
+          chosenIndex: picked,
+          isCorrect: picked === q.correctIndex,
+          responseTimeMs: elapsedByIdRef.current[q.id] ?? 0,
+          todayIso: today,
+        });
+      }
+      return {
+        ...prev,
+        ...touchStreak(prev, today),
+        attemptsByQuestion: nextAttempts,
+        mockHistory: [
+          {
+            id: session.id,
+            title: session.title,
+            mode: session.mode,
+            pillarId: session.pillarId,
+            date: today,
+            total: summary.total,
+            correct: summary.correct,
+            wrong: summary.wrong,
+            skipped: summary.skipped,
+            netMarks: summary.netMarks,
+            accuracyPct: summary.accuracyPct,
+            timeTakenSec: elapsedSec,
+          },
+          ...prev.mockHistory,
+        ].slice(0, 30),
+      };
+    });
+  }, [session, qIdx, answers, elapsedSec, updateStudy]);
+
+  useEffect(() => {
+    if (!session || submitted) return;
+    const id = window.setInterval(() => {
+      setElapsedSec((t) => t + 1);
+      setRemainingSec((r) => (r === null ? null : Math.max(0, r - 1)));
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [session, submitted]);
+
+  useEffect(() => {
+    if (session && !submitted && remainingSec === 0) {
+      finalizeQuiz();
+    }
+  }, [remainingSec, session, submitted, finalizeQuiz]);
+
+  const quizSummary = useMemo(
+    () => (session && submitted ? scoreGaSession(session.questions, answers) : null),
+    [session, submitted, answers]
+  );
+
+  const numberCats = useMemo(
+    () => ['All', ...Array.from(new Set(GA_NUMBER_FACTS.map((x) => x.category)))],
+    []
+  );
+
+  const filteredNumbers = useMemo(() => {
+    const q = sheetQuery.trim().toLowerCase();
+    return GA_NUMBER_FACTS.filter((row) => {
+      if (sheetCat !== 'All' && row.category !== sheetCat) return false;
+      return (
+        !q ||
+        row.item.toLowerCase().includes(q) ||
+        row.value.toLowerCase().includes(q) ||
+        row.note.toLowerCase().includes(q)
+      );
+    });
+  }, [sheetQuery, sheetCat]);
+
+  const filteredAcronyms = useMemo(() => {
+    const q = sheetQuery.trim().toLowerCase();
+    return GA_ACRONYM_FACTS.filter(
+      (r) =>
+        !q ||
+        r.acronym.toLowerCase().includes(q) ||
+        r.fullForm.toLowerCase().includes(q) ||
+        r.oneLineContext.toLowerCase().includes(q)
+    );
+  }, [sheetQuery]);
+
+  const filteredReports = useMemo(() => {
+    const q = sheetQuery.trim().toLowerCase();
+    return GA_REPORT_MATRIX.filter(
+      (r) =>
+        !q ||
+        r.report.toLowerCase().includes(q) ||
+        r.publisher.toLowerCase().includes(q) ||
+        r.indiaStat.toLowerCase().includes(q)
+    );
+  }, [sheetQuery]);
+
+  const wrongQuestions = useMemo(
+    () =>
+      ALL_GA_QUESTIONS.filter((q) => {
+        const a = study.attemptsByQuestion[q.id];
+        return a && !a.isCorrect;
+      }),
+    [study.attemptsByQuestion]
+  );
+
+  const timelineCapsules = useMemo(() => {
+    const items =
+      revMonth === 'All'
+        ? ALL_GA_CAPSULES
+        : ALL_GA_CAPSULES.filter((c) => c.monthBucket === revMonth);
+    return [...items].sort(
+      (a, b) => MONTH_ORDER.indexOf(a.monthBucket) - MONTH_ORDER.indexOf(b.monthBucket)
+    );
+  }, [revMonth]);
+
+  // Active CBT Quiz view
+  if (session) {
+    const q = session.questions[qIdx];
+    const meta = GA_PILLAR_MAP[q.pillar];
+    const chosen = answers[q.id];
+    const hasChosen = chosen !== undefined && chosen !== null;
+    const isStrict = session.mode === 'full-mock';
+    const reveal = submitted || (!isStrict && hasChosen);
+    const answeredCount = session.questions.filter(
+      (it) => answers[it.id] !== undefined && answers[it.id] !== null
+    ).length;
+
+    const goTo = (next: number) => {
+      if (next < 0 || next >= session.questions.length) return;
+      elapsedByIdRef.current[q.id] =
+        (elapsedByIdRef.current[q.id] ?? 0) + Math.max(0, Date.now() - qStartRef.current);
+      qStartRef.current = Date.now();
+      setQIdx(next);
+    };
+
+    const pick = (oIdx: number) => {
+      if (submitted || (!isStrict && hasChosen)) return;
+      elapsedByIdRef.current[q.id] =
+        (elapsedByIdRef.current[q.id] ?? 0) + Math.max(0, Date.now() - qStartRef.current);
+      qStartRef.current = Date.now();
+      setAnswers((prev) => ({ ...prev, [q.id]: oIdx }));
+    };
+
+    const openTutor = () => {
+      const stmt = q.statements ? '\n' + q.statements.join('\n') : '';
+      const mt = q.matchPairs
+        ? '\n' + q.matchPairs.map((p) => `${p.left} — ${p.right}`).join('\n')
+        : '';
+      onAskTutor({
+        questionKey: `ga:${q.id}`,
+        topicId: `ga-${q.pillar}`,
+        subtopic: `RBI Grade A GA · ${meta.shortLabel}`,
+        prompt: `${q.prompt}${stmt}${mt}`,
+        options: q.options,
+        correctOption: q.options[q.correctIndex],
+        chosenOption: hasChosen ? q.options[chosen] : undefined,
+        isSkipped: !hasChosen,
+        baseExplanation: `${q.explanation}${q.trapNote ? ` Trap: ${q.trapNote}` : ''} [${q.sourceLabel}, ${q.verifiedAsOf}]`,
+      });
+    };
+
+    return (
+      <div className="ga-quiz-shell">
+        <div className="ga-quiz-topbar">
+          <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSession(null)}>
+            <ArrowLeft size={15} /> Back to GA Desk
+          </button>
+          <div className="ga-quiz-headmeta">
+            <strong>{session.title}</strong>
+            <span className="tabular">
+              Q{qIdx + 1}/{session.questions.length} · {answeredCount} answered · −⅓ negative
+            </span>
+          </div>
+          <div className="ga-quiz-right">
+            {!submitted && remainingSec !== null ? (
+              <span className={`ga-timer tabular ${remainingSec <= 120 ? 'urgent' : ''}`}>
+                <Clock size={13} /> {fmtClock(remainingSec)}
+              </span>
+            ) : null}
+            {!submitted ? (
+              <button type="button" className="btn btn-primary btn-sm" onClick={finalizeQuiz}>
+                Submit Test
+              </button>
+            ) : null}
+          </div>
+        </div>
+
+        {submitted && quizSummary ? (
+          <div className="ga-scorecard">
+            <div className="ga-scorecard-main">
+              <div className="ga-trophy-box"><Trophy size={22} /></div>
+              <div>
+                <div className="ga-score-big tabular">
+                  {quizSummary.netMarks} / {quizSummary.total} Net Marks
+                </div>
+                <div className="ga-score-sub">
+                  Accuracy {quizSummary.accuracyPct}% · Time {fmtClock(elapsedSec)} · Penalty −⅓ per wrong
+                </div>
+              </div>
+              <div className="ga-score-chips">
+                <span className="ga-chip ok">+{quizSummary.correct} Right</span>
+                <span className="ga-chip bad">−{quizSummary.negativeMarks.toFixed(2)} ({quizSummary.wrong} Wrong)</span>
+                <span className="ga-chip neutral">{quizSummary.skipped} Skipped</span>
+              </div>
+            </div>
+            <div className="ga-pb-grid">
+              {quizSummary.pillarBreakdown.map((pb) => (
+                <div key={pb.pillarId} className="ga-pb-item">
+                  <span>{pb.label}</span>
+                  <span className="tabular">{pb.correct}✓ {pb.wrong}✗ {pb.skipped}—</span>
+                  <strong className={pb.netMarks < 0 ? 'neg tabular' : 'tabular'}>{pb.netMarks}</strong>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
+
+        <div className="ga-quiz-grid">
+          <div className="ga-quiz-main">
+            <div className="ga-q-card">
+              <div className="ga-q-meta">
+                <span className="ga-badge" style={{ background: meta.softBg, color: meta.color, borderColor: meta.border }}>
+                  {meta.shortLabel}
+                </span>
+                <span className="ga-badge">{formatLabel(q.format)}</span>
+                {q.negativeStem ? (
+                  <span className="ga-badge neg">
+                    <AlertTriangle size={12} /> Negative Stem
+                  </span>
+                ) : null}
+                <div className="ga-q-actions">
+                  <button
+                    type="button"
+                    className={`ga-icon-toggle ${marked.has(q.id) ? 'gold' : ''}`}
+                    title="Mark for review"
+                    onClick={() =>
+                      setMarked((prev) => {
+                        const n = new Set(prev);
+                        if (n.has(q.id)) n.delete(q.id);
+                        else n.add(q.id);
+                        return n;
+                      })
+                    }
+                  >
+                    <Flag size={14} /> {marked.has(q.id) ? 'Marked' : 'Mark'}
+                  </button>
+                  <button
+                    type="button"
+                    className={`ga-icon-toggle ${bmQSet.has(q.id) ? 'active' : ''}`}
+                    title="Bookmark question"
+                    onClick={() =>
+                      updateStudy((prev) => ({
+                        ...prev,
+                        bookmarkedQuestionIds: prev.bookmarkedQuestionIds.includes(q.id)
+                          ? prev.bookmarkedQuestionIds.filter((id) => id !== q.id)
+                          : [...prev.bookmarkedQuestionIds, q.id],
+                      }))
+                    }
+                  >
+                    <Bookmark size={14} /> {bmQSet.has(q.id) ? 'Saved' : 'Save'}
+                  </button>
+                </div>
+              </div>
+
+              <h3 className="ga-q-prompt">{q.prompt}</h3>
+
+              {q.statements?.length ? (
+                <div className="ga-statements">
+                  {q.statements.map((st, idx) => (
+                    <div key={idx}>{st}</div>
+                  ))}
+                </div>
+              ) : null}
+
+              {q.matchPairs?.length ? (
+                <table className="ga-match-table">
+                  <thead>
+                    <tr>
+                      <th>{q.matchListTitle?.[0] ?? 'List I'}</th>
+                      <th>{q.matchListTitle?.[1] ?? 'List II'}</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {q.matchPairs.map((p, idx) => (
+                      <tr key={idx}>
+                        <td>{p.left}</td>
+                        <td>{p.right}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              ) : null}
+
+              <div className="ga-opts">
+                {q.options.map((opt, oIdx) => {
+                  const sel = chosen === oIdx;
+                  const right = oIdx === q.correctIndex;
+                  let cls = 'ga-opt';
+                  if (reveal) {
+                    if (right) cls += ' is-correct';
+                    else if (sel) cls += ' is-wrong';
+                  } else if (sel) {
+                    cls += ' is-selected';
+                  }
+                  return (
+                    <button key={oIdx} type="button" className={cls} onClick={() => pick(oIdx)}>
+                      <span className="ga-opt-letter">{OPTION_LETTERS[oIdx] ?? oIdx + 1}</span>
+                      <span className="ga-opt-text">{opt}</span>
+                      {reveal && right ? <CheckCircle2 size={17} /> : null}
+                      {reveal && sel && !right ? <XCircle size={17} /> : null}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {reveal ? (
+                <div className="ga-rationale">
+                  <div className="ga-rat-head">
+                    <strong>
+                      {hasChosen
+                        ? chosen === q.correctIndex
+                          ? 'Correct (+1.00)'
+                          : 'Incorrect (−0.33)'
+                        : 'Skipped (0.00)'}
+                    </strong>
+                    <span>{q.sourceLabel} · Verified {q.verifiedAsOf}</span>
+                  </div>
+                  <p>{q.explanation}</p>
+                  {q.trapNote ? (
+                    <div className="ga-trap">
+                      <AlertTriangle size={14} /> <span>{q.trapNote}</span>
+                    </div>
+                  ) : null}
+                  <button type="button" className="btn btn-dark btn-sm" onClick={openTutor}>
+                    <Sparkles size={14} /> Ask AI Tutor for deeper note / mnemonic
+                  </button>
+                </div>
+              ) : null}
+
+              <div className="ga-q-nav">
+                <button type="button" className="btn btn-ghost btn-sm" disabled={qIdx === 0} onClick={() => goTo(qIdx - 1)}>
+                  <ArrowLeft size={14} /> Previous
+                </button>
+                {!submitted && hasChosen && isStrict ? (
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => setAnswers((p) => ({ ...p, [q.id]: null }))}
+                  >
+                    Clear Response
+                  </button>
+                ) : null}
+                {qIdx < session.questions.length - 1 ? (
+                  <button type="button" className="btn btn-primary btn-sm" onClick={() => goTo(qIdx + 1)}>
+                    {hasChosen || submitted ? 'Next Question' : 'Skip (0.00)'} <ArrowRight size={14} />
+                  </button>
+                ) : !submitted ? (
+                  <button type="button" className="btn btn-primary btn-sm" onClick={finalizeQuiz}>
+                    Finish & Score
+                  </button>
+                ) : (
+                  <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSession(null)}>
+                    Exit Review
+                  </button>
+                )}
+              </div>
+            </div>
+          </div>
+
+          <aside className="ga-palette-card">
+            <div className="ga-palette-title">Question Palette</div>
+            <div className="ga-palette-legend">
+              <span><i className="dot ok" /> Answered</span>
+              <span><i className="dot gold" /> Marked</span>
+              <span><i className="dot bad" /> Wrong</span>
+            </div>
+            <div className="ga-palette-grid">
+              {session.questions.map((item, idx) => {
+                const a = answers[item.id];
+                const isAns = a !== undefined && a !== null;
+                const isM = marked.has(item.id);
+                const cls = [
+                  'ga-pcell tabular',
+                  idx === qIdx ? 'curr' : '',
+                  submitted && isAns && a === item.correctIndex ? 'ok' : '',
+                  submitted && isAns && a !== item.correctIndex ? 'bad' : '',
+                  !submitted && isM ? 'gold' : '',
+                  !submitted && !isM && isAns ? 'ok' : '',
+                ]
+                  .filter(Boolean)
+                  .join(' ');
+                return (
+                  <button key={item.id} type="button" className={cls} onClick={() => goTo(idx)}>
+                    {idx + 1}
+                  </button>
+                );
+              })}
+            </div>
+          </aside>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="ga-wrap">
+      {/* Hero Banner */}
+      <section className="ga-hero">
+        <div className="ga-hero-left">
+          <div className="ga-eyebrow">
+            <Landmark size={14} /> RBI GRADE A · PAPER I GENERAL AWARENESS
+          </div>
+          <h2>General Awareness Desk</h2>
+          <p>
+            Built strictly on the 2026–27 RBI Grade A pattern: 50 Qs · 30 min · −⅓ negative ·
+            verified Dec 2026 MPC, Union Budget 2026–27, 16th Finance Commission &amp; global indices.
+          </p>
+        </div>
+        <div className="ga-hero-right">
+          <div className="ga-countdown">
+            <strong className="tabular">{daysToExam}d</strong>
+            <span>to 18 Jan 2027</span>
+          </div>
+          <div className="ga-hero-kpis">
+            <div><strong className="tabular">{readiness.readinessPct}%</strong><span>Readiness</span></div>
+            <div><strong className="tabular">{readiness.capsulesRead}/{readiness.capsulesTotal}</strong><span>Capsules</span></div>
+            <div><strong className="tabular">{readiness.accuracyPct}%</strong><span>Accuracy</span></div>
+            <div><strong className="tabular"><Flame size={13} /> {study.gaStreak}d</strong><span>GA Streak</span></div>
+          </div>
+        </div>
+      </section>
+
+      {/* Sub-navigation */}
+      <div className="ga-tabs">
+        {(
+          [
+            { id: 'command', label: 'Command Center' },
+            { id: 'capsules', label: `Capsules (${ALL_GA_CAPSULES.length})` },
+            { id: 'sheets', label: 'Rapid Sheets (80)' },
+            { id: 'revision', label: `Revise & CA (${readiness.dueSrsCount})` },
+          ] as const
+        ).map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            className={`ga-tab ${mode === t.id ? 'active' : ''}`}
+            onClick={() => setMode(t.id)}
+          >
+            {t.label}
+          </button>
+        ))}
+      </div>
+
+      {mode === 'command' ? (
+        <div className="ga-stack">
+          {/* Live MPC Ticker */}
+          <div className="ga-mpc-card">
+            <button type="button" className="ga-mpc-head" onClick={() => setMpcOpen((v) => !v)}>
+              <span className="ga-live-dot" />
+              <strong>LIVE {LIVE_MPC_SNAPSHOT.meeting} · {LIVE_MPC_SNAPSHOT.date}</strong>
+              <span className="ga-mpc-src">{LIVE_MPC_SNAPSHOT.sourceUrl}</span>
+              {mpcOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+            </button>
+            {mpcOpen ? (
+              <>
+                <div className="ga-mpc-grid">
+                  {LIVE_MPC_SNAPSHOT.metrics.map((m) => (
+                    <div key={m.label} className="ga-mpc-cell">
+                      <span className="lbl">{m.label}</span>
+                      <strong className="tabular">{m.value}</strong>
+                      <span className="delta">{m.delta}</span>
+                    </div>
+                  ))}
+                </div>
+                <div className="ga-mpc-foot">
+                  Stance: <strong>{LIVE_MPC_SNAPSHOT.stance}</strong> · Governor: {LIVE_MPC_SNAPSHOT.governor} · Next MPC: {LIVE_MPC_SNAPSHOT.nextMeeting}
+                </div>
+              </>
+            ) : null}
+          </div>
+
+          {/* Primary Action Grid */}
+          <div className="ga-launch-grid">
+            <button type="button" className="ga-mock-banner" onClick={() => launchQuiz('full-mock')}>
+              <div>
+                <span className="ga-mock-tag">AUTHENTIC PAPER I CBT</span>
+                <h3>Full 50Q GA Mock Test</h3>
+                <p>30:00 timer · 5 options (A–E) · Strict −⅓ negative · Balanced RBI/Banking, Schemes, Reports &amp; Static</p>
+              </div>
+              <span className="ga-play-circle"><Play size={20} fill="currentColor" /></span>
+            </button>
+
+            <button type="button" className="ga-action-tile" onClick={() => launchQuiz('sprint')}>
+              <span className="ga-tile-icon ok"><Zap size={18} /></span>
+              <strong>Daily 15Q Sprint</strong>
+              <span>9 min adaptive mix</span>
+            </button>
+
+            <button type="button" className="ga-action-tile" onClick={() => launchQuiz('statements')}>
+              <span className="ga-tile-icon navy"><Layers size={18} /></span>
+              <strong>Statement &amp; Match</strong>
+              <span>Hard multi-statement Qs</span>
+            </button>
+
+            <button type="button" className="ga-action-tile" onClick={() => launchQuiz('rescue')}>
+              <span className="ga-tile-icon bad"><RotateCcw size={18} /></span>
+              <strong>Mistake Rescue</strong>
+              <span>{readiness.wrongCount > 0 ? `${readiness.wrongCount} weak Qs` : 'Warm-up mix'}</span>
+            </button>
+          </div>
+
+          {/* 8-Pillar ROI Grid */}
+          <div>
+            <div className="ga-sec-head">
+              <h3>Syllabus Priority Grid (8 Pillars)</h3>
+              <span>Click any pillar to launch a targeted drill</span>
+            </div>
+            <div className="ga-pillar-grid">
+              {GA_PILLARS.map((p) => {
+                const caps = ALL_GA_CAPSULES.filter((c) => c.pillar === p.id);
+                const qs = ALL_GA_QUESTIONS.filter((q) => q.pillar === p.id);
+                const readC = caps.filter((c) => readSet.has(c.id)).length;
+                const attQ = qs.filter((q) => study.attemptsByQuestion[q.id]).length;
+                const pct = caps.length + qs.length > 0 ? Math.round(((readC + attQ) / (caps.length + qs.length)) * 100) : 0;
+                return (
+                  <button key={p.id} type="button" className="ga-pillar-card" onClick={() => launchQuiz('pillar', p.id)}>
+                    <div className="ga-pillar-top">
+                      <span className="ga-pillar-dot" style={{ background: p.color }} />
+                      <span className="ga-pillar-weight">{p.weightPctLabel}</span>
+                    </div>
+                    <strong>{p.label}</strong>
+                    <span className="sub">{caps.length} notes · {qs.length} Qs · {pct}% covered</span>
+                    <div className="ga-bar"><div style={{ width: `${pct}%`, background: p.color }} /></div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          {study.mockHistory.length > 0 ? (
+            <div>
+              <div className="ga-sec-head">
+                <h3>Recent GA Runs</h3>
+                <span>Net marks after −⅓ negative</span>
+              </div>
+              <div className="ga-history-list">
+                {study.mockHistory.slice(0, 6).map((m) => (
+                  <div key={m.id} className="ga-history-row">
+                    <Trophy size={16} />
+                    <div className="info">
+                      <strong>{m.title}</strong>
+                      <span>{m.date} · {m.correct}✓ {m.wrong}✗ {m.skipped}— · {m.accuracyPct}% acc</span>
+                    </div>
+                    <strong className="score tabular">{m.netMarks}/{m.total}</strong>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      {mode === 'capsules' ? (
+        <div className="ga-capsules-layout">
+          <aside className="ga-cap-list-pane">
+            <div className="ga-search">
+              <Search size={15} />
+              <input
+                type="text"
+                value={capSearch}
+                onChange={(e) => setCapSearch(e.target.value)}
+                placeholder="Search MPC, PMAY, Basel, GII…"
+              />
+              {capSearch ? (
+                <button type="button" onClick={() => setCapSearch('')}><X size={14} /></button>
+              ) : null}
+            </div>
+            <div className="ga-chip-strip">
+              <button
+                type="button"
+                className={`ga-filter-chip ${pillarFilter === 'all' ? 'active' : ''}`}
+                onClick={() => setPillarFilter('all')}
+              >
+                All ({ALL_GA_CAPSULES.length})
+              </button>
+              {GA_PILLARS.map((p) => (
+                <button
+                  key={p.id}
+                  type="button"
+                  className={`ga-filter-chip ${pillarFilter === p.id ? 'active' : ''}`}
+                  onClick={() => setPillarFilter(p.id)}
+                >
+                  {p.shortLabel}
+                </button>
+              ))}
+            </div>
+            <div className="ga-cap-list">
+              {filteredCapsules.map((c) => {
+                const meta = GA_PILLAR_MAP[c.pillar];
+                const active = activeCapsule?.id === c.id;
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    className={`ga-cap-item ${active ? 'active' : ''}`}
+                    onClick={() => setActiveCapsuleId(c.id)}
+                  >
+                    <span className="dot" style={{ background: meta.color }} />
+                    <div className="meta">
+                      <span className="ey">{meta.shortLabel} · {c.monthBucket}</span>
+                      <strong>{c.title}</strong>
+                    </div>
+                    {readSet.has(c.id) ? <CheckCircle2 size={15} className="read-ok" /> : null}
+                  </button>
+                );
+              })}
+            </div>
+          </aside>
+
+          {activeCapsule ? (() => {
+            const meta = GA_PILLAR_MAP[activeCapsule.pillar];
+            const isRead = readSet.has(activeCapsule.id);
+            const isSaved = bmCapSet.has(activeCapsule.id);
+            return (
+              <article className="ga-reader-pane">
+                <div className="ga-reader-head">
+                  <div>
+                    <span className="ga-badge" style={{ background: meta.softBg, color: meta.color, borderColor: meta.border }}>
+                      {meta.shortLabel} · {activeCapsule.monthBucket}
+                    </span>
+                    <span className="ga-reader-src">Verified {activeCapsule.verifiedAsOf} · {activeCapsule.sourceLabel}</span>
+                    <h3>{activeCapsule.title}</h3>
+                    <p>{activeCapsule.tagline}</p>
+                  </div>
+                  <div className="ga-reader-btns">
+                    <button
+                      type="button"
+                      className={`btn btn-sm ${recallMode ? 'btn-dark' : 'btn-ghost'}`}
+                      onClick={() => setRecallMode((v) => !v)}
+                    >
+                      {recallMode ? <EyeOff size={14} /> : <Eye size={14} />}
+                      {recallMode ? 'Recall ON' : 'Mask Facts'}
+                    </button>
+                    <button
+                      type="button"
+                      className={`btn btn-sm ${isSaved ? 'btn-dark' : 'btn-ghost'}`}
+                      onClick={() =>
+                        updateStudy((p) => ({
+                          ...p,
+                          bookmarkedCapsuleIds: p.bookmarkedCapsuleIds.includes(activeCapsule.id)
+                            ? p.bookmarkedCapsuleIds.filter((x) => x !== activeCapsule.id)
+                            : [...p.bookmarkedCapsuleIds, activeCapsule.id],
+                        }))
+                      }
+                    >
+                      <Bookmark size={14} /> {isSaved ? 'Saved' : 'Save'}
+                    </button>
+                    <button
+                      type="button"
+                      className={`btn btn-sm ${isRead ? 'btn-primary' : 'btn-ghost'}`}
+                      onClick={() =>
+                        updateStudy((p) => {
+                          const has = p.readCapsuleIds.includes(activeCapsule.id);
+                          return {
+                            ...p,
+                            ...(has ? {} : touchStreak(p)),
+                            readCapsuleIds: has
+                              ? p.readCapsuleIds.filter((x) => x !== activeCapsule.id)
+                              : [...p.readCapsuleIds, activeCapsule.id],
+                          };
+                        })
+                      }
+                    >
+                      <CheckCircle2 size={14} /> {isRead ? 'Completed' : 'Mark Read'}
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-primary btn-sm"
+                      onClick={() => launchQuiz('pillar', activeCapsule.pillar)}
+                    >
+                      <Play size={13} fill="currentColor" /> Test {meta.shortLabel}
+                    </button>
+                  </div>
+                </div>
+
+                {activeCapsule.rbiLens ? (
+                  <div className="ga-box">
+                    <h4><Landmark size={15} /> RBI Circular 3-Lens Breakdown</h4>
+                    <div className="ga-kv"><span>What Changed</span><p>{activeCapsule.rbiLens.whatChanged}</p></div>
+                    <div className="ga-kv"><span>Why It Matters</span><p>{activeCapsule.rbiLens.whyItMatters}</p></div>
+                    <div className="ga-kv"><span>Who Is Affected</span><p>{activeCapsule.rbiLens.whoIsAffected}</p></div>
+                  </div>
+                ) : null}
+
+                {activeCapsule.schemeCard ? (
+                  <div className="ga-box amber">
+                    <h4><FileText size={15} /> 5-Point Scheme Card</h4>
+                    <div className="ga-kv"><span>Launch / Period</span><p>{recallMode && !revealed.has('sc-l') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-l')}>Click to reveal</button> : activeCapsule.schemeCard.launchYear}</p></div>
+                    <div className="ga-kv"><span>Ministry</span><p>{recallMode && !revealed.has('sc-m') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-m')}>Click to reveal</button> : activeCapsule.schemeCard.ministry}</p></div>
+                    <div className="ga-kv"><span>Objective</span><p>{activeCapsule.schemeCard.objective}</p></div>
+                    <div className="ga-kv"><span>Limit / Target</span><p>{recallMode && !revealed.has('sc-t') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-t')}>Click to reveal</button> : activeCapsule.schemeCard.limitOrTarget}</p></div>
+                  </div>
+                ) : null}
+
+                {activeCapsule.reportCard ? (
+                  <div className="ga-box blue">
+                    <h4><ShieldCheck size={15} /> Report / Index Profile</h4>
+                    <div className="ga-kv"><span>Publisher</span><p>{recallMode && !revealed.has('rp-p') ? <button className="ga-mask-pill" onClick={() => toggleReveal('rp-p')}>Click to reveal</button> : activeCapsule.reportCard.publisher}</p></div>
+                    <div className="ga-kv"><span>Frequency</span><p>{activeCapsule.reportCard.frequency}</p></div>
+                    <div className="ga-kv"><span>India / Headline</span><p>{recallMode && !revealed.has('rp-s') ? <button className="ga-mask-pill" onClick={() => toggleReveal('rp-s')}>Click to reveal</button> : activeCapsule.reportCard.indiaRankOrKeyStat}</p></div>
+                  </div>
+                ) : null}
+
+                {activeCapsule.recallPairs?.length ? (
+                  <div className="ga-box">
+                    <h4><Sparkles size={15} /> Must-Recall Numbers</h4>
+                    <div className="ga-recall-grid">
+                      {activeCapsule.recallPairs.map((pair, idx) => {
+                        const key = `p-${idx}`;
+                        const hidden = recallMode && !revealed.has(key);
+                        return (
+                          <button
+                            key={idx}
+                            type="button"
+                            className={`ga-recall-cell ${hidden ? 'hidden' : ''}`}
+                            onClick={() => recallMode && toggleReveal(key)}
+                          >
+                            <span>{pair.label}</span>
+                            <strong className="tabular">{hidden ? 'Click to reveal' : pair.value}</strong>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ) : null}
+
+                <div className="ga-box">
+                  <h4><CheckCircle2 size={15} /> High-Yield Exam Facts</h4>
+                  <ul className="ga-facts">
+                    {activeCapsule.keyFacts.map((f, idx) => (
+                      <li key={idx}>{f}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                {activeCapsule.examTraps?.length ? (
+                  <div className="ga-box crimson">
+                    <h4><AlertTriangle size={15} /> RBI Examiner Traps</h4>
+                    <ul className="ga-facts">
+                      {activeCapsule.examTraps.map((t, idx) => (
+                        <li key={idx}>{t}</li>
+                      ))}
+                    </ul>
+                  </div>
+                ) : null}
+
+                <div className="ga-hook">
+                  <Lightbulb size={18} />
+                  <div>
+                    <span>MEMORY HOOK</span>
+                    <strong>{activeCapsule.memoryHook}</strong>
+                  </div>
+                </div>
+
+                <div className="ga-box">
+                  <h4>Personal Study Note</h4>
+                  <textarea
+                    className="ga-note-area"
+                    value={study.notesByCapsule[activeCapsule.id] ?? ''}
+                    onChange={(e) =>
+                      updateStudy((p) => ({
+                        ...p,
+                        notesByCapsule: { ...p.notesByCapsule, [activeCapsule.id]: e.target.value },
+                      }))
+                    }
+                    placeholder="Write your mnemonic, update, or doubt here (saved in this browser)…"
+                  />
+                </div>
+              </article>
+            );
+          })() : null}
+        </div>
+      ) : null}
+
+      {mode === 'sheets' ? (
+        <div className="ga-stack">
+          <div className="ga-sheet-toolbar">
+            <div className="ga-sheet-switch">
+              <button type="button" className={sheet === 'numbers' ? 'active' : ''} onClick={() => { setSheet('numbers'); setSheetCat('All'); setSheetRevealed(new Set()); }}>
+                Numbers &amp; Limits ({GA_NUMBER_FACTS.length})
+              </button>
+              <button type="button" className={sheet === 'acronyms' ? 'active' : ''} onClick={() => { setSheet('acronyms'); setSheetRevealed(new Set()); }}>
+                Acronyms ({GA_ACRONYM_FACTS.length})
+              </button>
+              <button type="button" className={sheet === 'reports' ? 'active' : ''} onClick={() => { setSheet('reports'); setSheetRevealed(new Set()); }}>
+                Reports Matrix ({GA_REPORT_MATRIX.length})
+              </button>
+            </div>
+            <div className="ga-search">
+              <Search size={15} />
+              <input
+                type="text"
+                value={sheetQuery}
+                onChange={(e) => setSheetQuery(e.target.value)}
+                placeholder="Search rates, codes, indices, ministries…"
+              />
+            </div>
+            <button
+              type="button"
+              className={`btn btn-sm ${sheetMask ? 'btn-dark' : 'btn-ghost'}`}
+              onClick={() => { setSheetMask((v) => !v); setSheetRevealed(new Set()); }}
+            >
+              {sheetMask ? <EyeOff size={14} /> : <Eye size={14} />}
+              {sheetMask ? 'Masked' : 'Self-Test Mode'}
+            </button>
+          </div>
+
+          {sheet === 'numbers' ? (
+            <>
+              <div className="ga-chip-strip">
+                {numberCats.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    className={`ga-filter-chip ${sheetCat === cat ? 'active' : ''}`}
+                    onClick={() => setSheetCat(cat)}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+              <div className="ga-table-wrap">
+                <table className="ga-data-table">
+                  <thead>
+                    <tr><th>Category</th><th>Metric / Identifier</th><th>Exact Value</th><th>Exam Note</th><th>Verified</th></tr>
+                  </thead>
+                  <tbody>
+                    {filteredNumbers.map((row) => {
+                      const hidden = sheetMask && !sheetRevealed.has(row.id);
+                      return (
+                        <tr key={row.id} onClick={() => sheetMask && toggleSheetReveal(row.id)} className={sheetMask ? 'clickable' : ''}>
+                          <td><span className="ga-badge">{row.category}</span></td>
+                          <td><strong>{row.item}</strong></td>
+                          <td>
+                            <span className={`ga-val-pill tabular ${hidden ? 'masked' : ''}`}>
+                              {hidden ? 'Reveal?' : row.value}
+                            </span>
+                          </td>
+                          <td>{row.note}</td>
+                          <td className="dim">{row.verifiedAsOf}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </>
+          ) : null}
+
+          {sheet === 'acronyms' ? (
+            <div className="ga-acr-grid">
+              {filteredAcronyms.map((row) => {
+                const hidden = sheetMask && !sheetRevealed.has(row.id);
+                return (
+                  <button
+                    key={row.id}
+                    type="button"
+                    className="ga-acr-card"
+                    onClick={() => sheetMask && toggleSheetReveal(row.id)}
+                  >
+                    <div className="top">
+                      <strong>{row.acronym}</strong>
+                      {row.focusLetter ? <span className="ga-badge gold">“{row.focusLetter}” = {hidden ? '???' : row.focusMeaning}</span> : null}
+                    </div>
+                    <p className={hidden ? 'masked-txt' : ''}>{hidden ? 'Click to reveal full form' : row.fullForm}</p>
+                    <span className="ctx">{row.oneLineContext}</span>
+                  </button>
+                );
+              })}
+            </div>
+          ) : null}
+
+          {sheet === 'reports' ? (
+            <div className="ga-table-wrap">
+              <table className="ga-data-table">
+                <thead>
+                  <tr><th>Report / Index</th><th>Publisher</th><th>Frequency</th><th>India Rank / Headline</th><th>Year</th></tr>
+                </thead>
+                <tbody>
+                  {filteredReports.map((row) => {
+                    const hidden = sheetMask && !sheetRevealed.has(row.id);
+                    return (
+                      <tr key={row.id} onClick={() => sheetMask && toggleSheetReveal(row.id)} className={sheetMask ? 'clickable' : ''}>
+                        <td><strong>{row.report}</strong></td>
+                        <td>{hidden ? <span className="ga-val-pill masked">Reveal?</span> : row.publisher}</td>
+                        <td>{row.frequency}</td>
+                        <td>{hidden ? <span className="ga-val-pill masked">Reveal?</span> : <strong className="ok-txt">{row.indiaStat}</strong>}</td>
+                        <td className="dim">{row.year}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
+      {mode === 'revision' ? (
+        <div className="ga-stack">
+          <div className="ga-rev-grid">
+            <button type="button" className="ga-mock-banner" onClick={() => launchQuiz('srs')}>
+              <div>
+                <span className="ga-mock-tag">LEITNER SPACED REPETITION</span>
+                <h3>Due Queue ({readiness.dueSrsCount} Questions)</h3>
+                <p>Box intervals: 1d → 3d → 7d. Clear due recalls daily before starting fresh mocks.</p>
+              </div>
+              <span className="ga-play-circle"><CalendarClock size={20} /></span>
+            </button>
+            <div className="ga-action-tile static">
+              <span className="ga-tile-icon bad"><AlertTriangle size={18} /></span>
+              <strong>{wrongQuestions.length} Mistakes</strong>
+              <span>Ready in Rescue mode</span>
+            </div>
+            <div className="ga-action-tile static">
+              <span className="ga-tile-icon navy"><BookOpen size={18} /></span>
+              <strong>{readiness.capsulesRead} Read</strong>
+              <span>of {readiness.capsulesTotal} capsules</span>
+            </div>
+          </div>
+
+          <div>
+            <div className="ga-sec-head">
+              <h3>4–6 Month Current Affairs Timeline</h3>
+              <span>Jump straight into any capsule</span>
+            </div>
+            <div className="ga-chip-strip">
+              {(['All', ...MONTH_ORDER] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  className={`ga-filter-chip ${revMonth === m ? 'active' : ''}`}
+                  onClick={() => setRevMonth(m)}
+                >
+                  {m}
+                </button>
+              ))}
+            </div>
+            <div className="ga-timeline-list">
+              {timelineCapsules.map((cap) => (
+                <button
+                  key={cap.id}
+                  type="button"
+                  className="ga-timeline-row"
+                  onClick={() => {
+                    setActiveCapsuleId(cap.id);
+                    setMode('capsules');
+                  }}
+                >
+                  <span className="ga-badge gold">{cap.monthBucket}</span>
+                  <div className="info">
+                    <strong>{cap.title}</strong>
+                    <span>{cap.tagline}</span>
+                  </div>
+                  <ArrowRight size={15} />
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      ) : null}
+    </div>
+  );
+}

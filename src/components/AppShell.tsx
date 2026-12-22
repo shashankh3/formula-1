@@ -2,13 +2,14 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import * as Haptics from 'expo-haptics';
-import { BarChart3, BookOpen, Landmark, Layers, Sparkles, Target } from 'lucide-react-native';
+import { BarChart3, BookOpen, Landmark, Layers, Newspaper, Sparkles, Target } from 'lucide-react-native';
 import { AppTab, useDailyCoach } from '../context/DailyCoachContext';
 import { useHabit } from '../context/HabitContext';
 import ConceptsScreen from '../screens/ConceptsScreen';
 import DailyQuestScreen from '../screens/DailyQuestScreen';
 import ExamHubScreen from '../screens/ExamHubScreen';
 import FractionDojoScreen from '../screens/FractionDojoScreen';
+import GeneralAwarenessScreen from '../screens/GeneralAwarenessScreen';
 import WeaknessLabScreen from '../screens/WeaknessLabScreen';
 import { Colors, Radii } from '../theme/colors';
 import AiCoachModal from './AiCoachModal';
@@ -71,6 +72,11 @@ export default function AppShell() {
             <ExamHubScreen />
           </View>
         ) : null}
+        {shouldMountTab('ga') ? (
+          <View style={[styles.pane, activeTab !== 'ga' && styles.hidden]}>
+            <GeneralAwarenessScreen />
+          </View>
+        ) : null}
         {shouldMountTab('dojo') ? (
           <View style={[styles.pane, activeTab !== 'dojo' && styles.hidden]}>
             <FractionDojoScreen />
@@ -100,7 +106,7 @@ export default function AppShell() {
         >
           <View style={styles.iconWrap}>
             <Landmark
-              size={19}
+              size={18}
               color={activeTab === 'hq' ? Colors.navyDeep : Colors.slateDim}
               strokeWidth={activeTab === 'hq' ? 2.6 : 2.1}
             />
@@ -110,10 +116,25 @@ export default function AppShell() {
               </View>
             ) : null}
           </View>
-          <Text style={[styles.tabLabel, activeTab === 'hq' && styles.tabLabelActive]}>
+          <Text style={[styles.tabLabel, activeTab === 'hq' && styles.tabLabelActive]} numberOfLines={1}>
             Home
           </Text>
           {activeTab === 'hq' ? <View style={styles.activeGoldBar} /> : null}
+        </Pressable>
+
+        <Pressable
+          onPress={() => switchTab('ga')}
+          style={[styles.tabItem, activeTab === 'ga' && styles.tabItemActive]}
+        >
+          <Newspaper
+            size={18}
+            color={activeTab === 'ga' ? Colors.navyDeep : Colors.slateDim}
+            strokeWidth={activeTab === 'ga' ? 2.6 : 2.1}
+          />
+          <Text style={[styles.tabLabel, activeTab === 'ga' && styles.tabLabelActive]} numberOfLines={1}>
+            GA
+          </Text>
+          {activeTab === 'ga' ? <View style={styles.activeGoldBar} /> : null}
         </Pressable>
 
         <Pressable
@@ -121,11 +142,11 @@ export default function AppShell() {
           style={[styles.tabItem, activeTab === 'dojo' && styles.tabItemActive]}
         >
           <Layers
-            size={19}
+            size={18}
             color={activeTab === 'dojo' ? Colors.navyDeep : Colors.slateDim}
             strokeWidth={activeTab === 'dojo' ? 2.6 : 2.1}
           />
-          <Text style={[styles.tabLabel, activeTab === 'dojo' && styles.tabLabelActive]}>
+          <Text style={[styles.tabLabel, activeTab === 'dojo' && styles.tabLabelActive]} numberOfLines={1}>
             Cards
           </Text>
           {activeTab === 'dojo' ? <View style={styles.activeGoldBar} /> : null}
@@ -136,12 +157,12 @@ export default function AppShell() {
           style={[styles.tabItem, activeTab === 'concepts' && styles.tabItemActive]}
         >
           <BookOpen
-            size={18}
+            size={17}
             color={activeTab === 'concepts' ? Colors.navyDeep : Colors.slateDim}
             strokeWidth={activeTab === 'concepts' ? 2.6 : 2.1}
           />
-          <Text style={[styles.tabLabel, activeTab === 'concepts' && styles.tabLabelActive]}>
-            Concepts
+          <Text style={[styles.tabLabel, activeTab === 'concepts' && styles.tabLabelActive]} numberOfLines={1}>
+            Learn
           </Text>
           {activeTab === 'concepts' ? <View style={styles.activeGoldBar} /> : null}
         </Pressable>
@@ -152,7 +173,7 @@ export default function AppShell() {
         >
           <View style={styles.iconWrap}>
             <Target
-              size={19}
+              size={18}
               color={activeTab === 'daily' ? Colors.navyDeep : Colors.slateDim}
               strokeWidth={activeTab === 'daily' ? 2.6 : 2.1}
             />
@@ -166,7 +187,7 @@ export default function AppShell() {
               </View>
             ) : null}
           </View>
-          <Text style={[styles.tabLabel, activeTab === 'daily' && styles.tabLabelActive]}>
+          <Text style={[styles.tabLabel, activeTab === 'daily' && styles.tabLabelActive]} numberOfLines={1}>
             Test
           </Text>
           {activeTab === 'daily' ? <View style={styles.activeGoldBar} /> : null}
@@ -178,7 +199,7 @@ export default function AppShell() {
         >
           <View style={styles.iconWrap}>
             <BarChart3
-              size={19}
+              size={18}
               color={activeTab === 'weakness' ? Colors.navyDeep : Colors.slateDim}
               strokeWidth={activeTab === 'weakness' ? 2.6 : 2.1}
             />
@@ -188,8 +209,8 @@ export default function AppShell() {
               </View>
             ) : null}
           </View>
-          <Text style={[styles.tabLabel, activeTab === 'weakness' && styles.tabLabelActive]}>
-            Progress
+          <Text style={[styles.tabLabel, activeTab === 'weakness' && styles.tabLabelActive]} numberOfLines={1}>
+            Stats
           </Text>
           {activeTab === 'weakness' ? <View style={styles.activeGoldBar} /> : null}
         </Pressable>
@@ -245,8 +266,8 @@ const styles = StyleSheet.create({
     borderTopWidth: 1,
     borderTopColor: Colors.slateBorder,
     paddingTop: 7,
-    paddingHorizontal: 8,
-    gap: 6,
+    paddingHorizontal: 4,
+    gap: 2,
     shadowColor: Colors.navyDeep,
     shadowOffset: { width: 0, height: -2 },
     shadowOpacity: 0.05,
@@ -297,7 +318,7 @@ const styles = StyleSheet.create({
   },
   tabLabel: {
     color: Colors.slateDim,
-    fontSize: 11,
+    fontSize: 10.5,
     fontWeight: '600',
   },
   tabLabelActive: {

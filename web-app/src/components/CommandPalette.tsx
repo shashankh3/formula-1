@@ -1,10 +1,10 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { BookOpen, Layers, Search, Target, BarChart3, Home, ArrowRight } from 'lucide-react';
+import { BookOpen, Layers, Search, Target, BarChart3, Home, ArrowRight, Newspaper } from 'lucide-react';
 import { QUANT_CONCEPTS } from '../../../shared/conceptsQuant';
 import { REASONING_CONCEPTS } from '../../../shared/conceptsReasoning';
 import { ALL_EXAM_LEVELS } from '../../../shared/questionEngine';
 
-export type WebRoute = 'overview' | 'test' | 'decks' | 'library' | 'analytics';
+export type WebRoute = 'overview' | 'ga' | 'test' | 'decks' | 'library' | 'analytics';
 
 interface Props {
   open: boolean;
@@ -31,6 +31,7 @@ export function CommandPalette({ open, onClose, onNavigate, onOpenChapter, onOpe
     const q = query.trim().toLowerCase();
     const pages = [
       { kind: 'page' as const, id: 'overview', label: 'Overview Command Center', sub: 'Workspace', icon: Home },
+      { kind: 'page' as const, id: 'ga', label: 'General Awareness (RBI Grade A)', sub: '50Q Mocks · MPC · Schemes', icon: Newspaper },
       { kind: 'page' as const, id: 'test', label: 'Daily Test & CBT Drills', sub: 'Practice', icon: Target },
       { kind: 'page' as const, id: 'decks', label: 'Decks & Match Madness', sub: 'Flashcards', icon: Layers },
       { kind: 'page' as const, id: 'library', label: 'Concepts Library (36 Chapters)', sub: 'Reading Studio', icon: BookOpen },

@@ -321,6 +321,25 @@ function ExamHubScreen() {
               <Pressable
                 onPress={() => {
                   Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+                  setActiveTab('ga');
+                }}
+                style={({ pressed }) => [styles.senseiStrip, pressed && { opacity: 0.9 }]}
+              >
+                <View style={[styles.senseiStripIcon, { backgroundColor: Colors.reserveGold }]}>
+                  <BookOpen size={15} color="#FFFFFF" strokeWidth={2.4} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.senseiStripTitle}>RBI Grade A General Awareness</Text>
+                  <Text style={styles.senseiStripSub}>
+                    50 Qs / 30m mocks · Live Dec 2026 MPC · 100 MCQs & Rapid Sheets
+                  </Text>
+                </View>
+                <ArrowRight size={15} color={Colors.navyDeep} strokeWidth={2.4} />
+              </Pressable>
+
+              <Pressable
+                onPress={() => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
                   openSensei(null);
                 }}
                 style={({ pressed }) => [styles.senseiStrip, pressed && { opacity: 0.9 }]}

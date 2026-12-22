@@ -38,7 +38,7 @@ import {
 } from '../services/neonBackend';
 
 export type SyncState = 'connecting' | 'synced' | 'offline' | 'error';
-export type AppTab = 'hq' | 'dojo' | 'concepts' | 'daily' | 'weakness';
+export type AppTab = 'hq' | 'ga' | 'dojo' | 'concepts' | 'daily' | 'weakness';
 
 interface DailyCoachContextValue {
   syncState: SyncState;

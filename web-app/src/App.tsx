@@ -7,6 +7,7 @@ import {
   Home,
   Layers,
   Menu,
+  Newspaper,
   Search,
   Sparkles,
   Target,
@@ -44,12 +45,14 @@ import { CommandPalette, WebRoute } from './components/CommandPalette';
 import { DISetModal } from './components/DISetModal';
 import { AnalyticsView } from './views/AnalyticsView';
 import { DecksView } from './views/DecksView';
+import { GaView } from './views/GaView';
 import { LibraryView } from './views/LibraryView';
 import { OverviewView } from './views/OverviewView';
 import { TestView } from './views/TestView';
 
 const NAV_ITEMS: { id: WebRoute; label: string; icon: React.ComponentType<{ size?: number }> }[] = [
   { id: 'overview', label: 'Overview', icon: Home },
+  { id: 'ga', label: 'General Awareness', icon: Newspaper },
   { id: 'test', label: 'Daily Test', icon: Target },
   { id: 'decks', label: 'Decks & Match', icon: Layers },
   { id: 'library', label: 'Library', icon: BookOpen },
@@ -58,6 +61,7 @@ const NAV_ITEMS: { id: WebRoute; label: string; icon: React.ComponentType<{ size
 
 const ROUTE_TITLES: Record<WebRoute, string> = {
   overview: 'Overview',
+  ga: 'RBI Grade A General Awareness',
   test: 'Daily Test & Drills',
   decks: 'Decks & Match Madness',
   library: 'Concepts Library',
@@ -446,6 +450,15 @@ export function App() {
               onOpenDISet={(set) => setActiveDISet(set)}
               onOpenTutor={() => {
                 setTutorCtx(null);
+                setTutorOpen(true);
+              }}
+            />
+          ) : null}
+
+          {route === 'ga' ? (
+            <GaView
+              onAskTutor={(ctx) => {
+                setTutorCtx(ctx);
                 setTutorOpen(true);
               }}
             />
