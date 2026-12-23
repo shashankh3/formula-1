@@ -30,7 +30,12 @@ import {
   X,
   Zap,
 } from 'lucide-react-native';
-import { ALL_GA_CAPSULES, ALL_GA_QUESTIONS } from '../../shared/gaData';
+import {
+  ALL_GA_CAPSULES,
+  ALL_GA_QUESTIONS,
+  GA_PIB_TOTAL_VERIFIED_ITEMS,
+  GA_PIB_TOTAL_WATCH_ITEMS,
+} from '../../shared/gaData';
 import { expandGaAbbreviations } from '../../shared/gaAbbreviations';
 import {
   buildGaQuizSession,
@@ -51,6 +56,7 @@ import {
   GaStudyState,
 } from '../../shared/gaTypes';
 import GaCapsuleReaderModal from '../components/ga/GaCapsuleReaderModal';
+import GaPibView from '../components/ga/GaPibView';
 import GaQuizModal from '../components/ga/GaQuizModal';
 import GaRapidSheetsView from '../components/ga/GaRapidSheetsView';
 import { useDailyCoach } from '../context/DailyCoachContext';
@@ -62,14 +68,15 @@ import {
   touchGaStreak,
 } from '../utils/gaStorage';
 
-type GaMode = 'command' | 'capsules' | 'sheets' | 'revision';
+type GaMode = 'command' | 'capsules' | 'sheets' | 'pib' | 'revision';
 
 const MONTH_ORDER: GaMonthBucket[] = [
   'Jan 2027 (Pending)',
   'Dec 2026',
   'Nov 2026',
   'Oct 2026',
-  'Aug–Sep 2026',
+  'Sep 2026',
+  'Aug 2026',
   'Jul 2026',
   'Budget & Survey',
   'Static Core',
@@ -372,7 +379,7 @@ export default function GeneralAwarenessScreen() {
         </View>
       </View>
 
-      {/* 4-Mode Segmented Nav */}
+      {/* 5-Mode Segmented Nav */}
       <View style={styles.segWrap}>
         <View style={styles.segBar}>
           {(
@@ -380,6 +387,7 @@ export default function GeneralAwarenessScreen() {
               { id: 'command', label: 'Command' },
               { id: 'capsules', label: 'Capsules' },
               { id: 'sheets', label: 'Sheets' },
+              { id: 'pib', label: 'PIB' },
               { id: 'revision', label: 'Revise' },
             ] as const
           ).map((tab) => {
@@ -503,6 +511,29 @@ export default function GeneralAwarenessScreen() {
                 </Text>
               </Pressable>
             </View>
+
+            {/* Monthly PIB Desk Promo */}
+            <Pressable
+              onPress={() => {
+                Haptics.selectionAsync().catch(() => {});
+                setMode('pib');
+              }}
+              style={styles.pibPromo}
+            >
+              <View style={styles.pibPromoIcon}>
+                <BookOpen size={17} color={Colors.navyDeep} strokeWidth={2.3} />
+              </View>
+              <View style={{ flex: 1, gap: 2 }}>
+                <Text style={styles.pibPromoTag}>MONTHLY PIB DESK · JUL 2026 → JAN 2027</Text>
+                <Text style={styles.pibPromoTitle}>
+                  {GA_PIB_TOTAL_VERIFIED_ITEMS} verified PIB releases + {GA_PIB_TOTAL_WATCH_ITEMS}-stream Jan watchlist
+                </Text>
+                <Text style={styles.pibPromoSub}>
+                  Month-by-month releases with exam angles, traps & self-test mask
+                </Text>
+              </View>
+              <ArrowRight size={16} color={Colors.navyDeep} />
+            </Pressable>
 
             {/* Pillar ROI Heat Grid */}
             <View style={styles.sectionBlock}>
@@ -702,6 +733,8 @@ export default function GeneralAwarenessScreen() {
         ) : null}
 
         {mode === 'sheets' ? <GaRapidSheetsView /> : null}
+
+        {mode === 'pib' ? <GaPibView /> : null}
 
         {mode === 'revision' ? (
           <>
@@ -1218,6 +1251,43 @@ const styles = StyleSheet.create({
   tutorSub: {
     fontSize: 11,
     color: '#DBEAFE',
+  },
+  pibPromo: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: Colors.navyTint,
+    borderRadius: Radii.sm,
+    borderWidth: 1,
+    borderColor: Colors.navyBorder,
+    padding: 12,
+  },
+  pibPromoIcon: {
+    width: 34,
+    height: 34,
+    borderRadius: 10,
+    backgroundColor: Colors.reserveGoldLight,
+    borderWidth: 1,
+    borderColor: Colors.reserveGoldBorder,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  pibPromoTag: {
+    fontSize: 9,
+    fontWeight: '900',
+    letterSpacing: 0.4,
+    color: Colors.navyMid,
+  },
+  pibPromoTitle: {
+    fontSize: 12.5,
+    fontWeight: '800',
+    color: Colors.navyDeep,
+    lineHeight: 17,
+  },
+  pibPromoSub: {
+    fontSize: 10.5,
+    color: Colors.slateMuted,
+    lineHeight: 14.5,
   },
   searchBox: {
     flexDirection: 'row',

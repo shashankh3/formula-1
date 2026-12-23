@@ -253,7 +253,7 @@ export const GA_ECONOMY_CAPSULES: GaCapsule[] = [
     tagline: 'Repeated across RBI Gr-B 2026 & OICL/IBPS papers',
     priority: 'high',
     sourceKind: 'current',
-    monthBucket: 'Aug–Sep 2026',
+    monthBucket: 'Aug 2026',
     verifiedAsOf: 'Dec 2026',
     sourceLabel: 'pib.gov.in',
     keyFacts: [
@@ -583,7 +583,7 @@ export const GA_ECONOMY_QUESTIONS: GaQuestion[] = [
     pillar: 'govt-schemes',
     format: 'one-liner',
     sourceKind: 'current',
-    monthBucket: 'Aug–Sep 2026',
+    monthBucket: 'Aug 2026',
     difficulty: 2,
     prompt: 'India’s Export Promotion Mission covers operations up to which financial year?',
     options: ['2027–28', '2028–29', '2029–30', '2030–31', '2035–36'],

@@ -41,10 +41,65 @@ export type GaMonthBucket =
   | 'Dec 2026'
   | 'Nov 2026'
   | 'Oct 2026'
-  | 'Aug–Sep 2026'
+  | 'Sep 2026'
+  | 'Aug 2026'
   | 'Jul 2026'
   | 'Budget & Survey'
   | 'Static Core';
+
+export type GaPibStatus = 'verified' | 'watchlist';
+
+export type GaPibCategory =
+  | 'Schemes & Welfare'
+  | 'Economy & Finance'
+  | 'Banking & Markets'
+  | 'Industry & Trade'
+  | 'Science & Tech'
+  | 'Environment & Ecology'
+  | 'Governance & Polity'
+  | 'International'
+  | 'Defence & Security'
+  | 'Reports & Data'
+  | 'Sports & Awards'
+  | 'Culture & Heritage';
+
+export interface GaPibItem {
+  id: string;
+  date: string; // YYYY-MM-DD
+  dateLabel: string;
+  title: string;
+  ministry: string;
+  category: GaPibCategory;
+  headline: string;
+  keyPoints: string[];
+  examAngle: string;
+  trap?: string;
+  sourceLabel?: string;
+}
+
+export interface GaPibWatchItem {
+  id: string;
+  title: string;
+  expectedWindow: string;
+  stream: string;
+  whyItMatters: string;
+  watchFor: string;
+  examNote?: string;
+}
+
+export interface GaPibMonth {
+  id: string;
+  month: string; // e.g. 'Jul 2026'
+  label: string; // e.g. 'July 2026'
+  shortLabel: string; // e.g. 'Jul'
+  windowLabel: string;
+  status: GaPibStatus;
+  verifiedAsOf: string;
+  summary: string;
+  sourceLabel: string;
+  items: GaPibItem[];
+  watchlist?: GaPibWatchItem[];
+}
 
 export interface GaPillarMeta {
   id: GaPillarId;

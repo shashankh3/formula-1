@@ -108,7 +108,7 @@ export const GA_BANKING_CAPSULES: GaCapsule[] = [
     tagline: 'RBI’s medium-term strategy & UCB capacity mission',
     priority: 'very-high',
     sourceKind: 'current',
-    monthBucket: 'Aug–Sep 2026',
+    monthBucket: 'Sep 2026',
     verifiedAsOf: 'Dec 2026',
     sourceLabel: 'rbi.org.in / Bulletin',
     keyFacts: [
@@ -237,7 +237,7 @@ export const GA_BANKING_CAPSULES: GaCapsule[] = [
     tagline: 'Effective 1 May 2025 • Record ₹10,176 Cr FY26 profit',
     priority: 'very-high',
     sourceKind: 'current',
-    monthBucket: 'Aug–Sep 2026',
+    monthBucket: 'Aug 2026',
     verifiedAsOf: 'Aug 2026',
     sourceLabel: 'pib.gov.in (PRID 2120016, 2303172)',
     keyFacts: [
@@ -529,7 +529,7 @@ export const GA_BANKING_QUESTIONS: GaQuestion[] = [
     pillar: 'rbi-mpc',
     format: 'one-liner',
     sourceKind: 'current',
-    monthBucket: 'Aug–Sep 2026',
+    monthBucket: 'Sep 2026',
     difficulty: 2,
     prompt: 'RBI’s “Mission SAKSHAM”, launched in 2026 to build compliance and operational capacity for ~1.4 lakh participants, targets which segment of banking?',
     options: [
@@ -550,7 +550,7 @@ export const GA_BANKING_QUESTIONS: GaQuestion[] = [
     pillar: 'rbi-mpc',
     format: 'statement',
     sourceKind: 'current',
-    monthBucket: 'Aug–Sep 2026',
+    monthBucket: 'Sep 2026',
     difficulty: 3,
     prompt: 'Under RBI’s medium-term strategy framework “Utkarsh 2029”, which of the following statements are correct?',
     statements: [
@@ -709,7 +709,7 @@ export const GA_BANKING_QUESTIONS: GaQuestion[] = [
     pillar: 'banking-markets',
     format: 'number-limit',
     sourceKind: 'current',
-    monthBucket: 'Aug–Sep 2026',
+    monthBucket: 'Aug 2026',
     difficulty: 1,
     prompt: 'Following the fourth phase of amalgamation under “One State, One RRB” (effective 1 May 2025), how many Regional Rural Banks (RRBs) operate in India?',
     options: ['43', '35', '28', '26', '22'],
@@ -724,7 +724,7 @@ export const GA_BANKING_QUESTIONS: GaQuestion[] = [
     pillar: 'banking-markets',
     format: 'statement',
     sourceKind: 'current',
-    monthBucket: 'Aug–Sep 2026',
+    monthBucket: 'Aug 2026',
     difficulty: 2,
     prompt: 'Consider the following statements about Regional Rural Banks (RRBs) in India:',
     statements: [

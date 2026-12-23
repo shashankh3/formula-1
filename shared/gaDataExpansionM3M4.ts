@@ -345,7 +345,7 @@ export const GA_M3M4_EXPANSION_CAPSULES: GaCapsule[] = [
       'Note: Next MPC meeting is 3–5 Feb 2027 — AFTER the 18 Jan 2027 exam; 64th MPC (4 Dec 2026, Repo 6.00%) remains active for the exam.',
     ],
     recallPairs: [
-      { label: 'Verified Cutoff Today', value: '23 Dec 2026' },
+      { label: 'Verified Cutoff Today', value: '24 Dec 2026' },
       { label: 'Exam Date', value: '18 Jan 2027' },
       { label: 'Full Exam Window', value: '1 Jul 2026 – 18 Jan 2027' },
     ],
@@ -586,7 +586,7 @@ export const GA_M3M4_EXPANSION_QUESTIONS: GaQuestion[] = [
     recencyWindow: 'rolling_6_months',
     format: 'number-limit',
     sourceKind: 'current',
-    monthBucket: 'Aug–Sep 2026',
+    monthBucket: 'Jul 2026',
     difficulty: 2,
     prompt: 'Which Union Cabinet approval in H2 2026 carries an outlay of ₹1,27,500 crore?',
     options: ['Samudra Manthan (NOES)', 'Mobile Phone Manufacturing Scheme (MPMS)', 'Semicon 2.0', 'PM-KISAN 5-yr extension', 'Khelo India Expansion'],

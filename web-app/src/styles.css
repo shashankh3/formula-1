@@ -4954,16 +4954,484 @@ a {
 .ga-pcell.gold { background: #f5b700; border-color: #d49400; color: var(--obsidian); }
 .ga-pcell.curr { outline: 2.5px solid var(--obsidian); outline-offset: 1px; }
 
+/* Monthly PIB desk */
+.ga-pib-promo {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  width: 100%;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--obsidian);
+  border-radius: var(--r-md);
+  padding: 14px 16px;
+  cursor: pointer;
+  color: var(--ink);
+}
+
+.ga-pib-promo:hover { border-color: var(--line-strong); background: #fafaf8; }
+
+.ga-pib-promo-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--obsidian);
+  color: var(--lime);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ga-pib-promo .info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ga-pib-promo .ga-mock-tag { color: var(--cobalt); margin-bottom: 0; }
+.ga-pib-promo .info strong { font-size: 14.5px; color: var(--ink); }
+.ga-pib-promo .info > span:last-child { font-size: 12px; color: var(--dim); }
+.ga-pib-promo > svg { color: var(--dim); flex-shrink: 0; }
+
+.ga-pib-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, #111113 0%, #1d3261 100%);
+  color: #fff;
+  border-radius: var(--r-md);
+  padding: 20px 22px;
+}
+
+.ga-pib-banner > div:first-child {
+  flex: 1;
+  min-width: 280px;
+}
+
+.ga-pib-banner .tag {
+  display: inline-block;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--lime);
+  margin-bottom: 6px;
+}
+
+.ga-pib-banner h3 {
+  margin: 0 0 5px;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+}
+
+.ga-pib-banner p {
+  margin: 0;
+  max-width: 660px;
+  font-size: 13px;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ga-pib-stats {
+  display: flex;
+  gap: 22px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.ga-pib-stats div {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ga-pib-stats strong {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--lime);
+  font-variant-numeric: tabular-nums;
+}
+
+.ga-pib-stats span {
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.ga-pib-month-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.ga-pib-month {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 11px 10px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: var(--ink);
+}
+
+.ga-pib-month:hover { border-color: var(--line-strong); }
+
+.ga-pib-month.active {
+  background: var(--obsidian);
+  border-color: var(--obsidian);
+  color: #fff;
+}
+
+.ga-pib-month-top {
+  font-size: 14.5px;
+  font-weight: 900;
+  font-family: var(--font-display);
+}
+
+.ga-pib-month-count {
+  font-size: 11px;
+  color: var(--dim);
+}
+
+.ga-pib-month.active .ga-pib-month-count { color: rgba(255, 255, 255, 0.72); }
+
+.ga-pib-status {
+  display: inline-flex;
+  align-items: center;
+  align-self: flex-start;
+  font-size: 9.5px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--chalk);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.ga-pib-status.verified {
+  background: var(--emerald-bg);
+  border-color: #a7f3d0;
+  color: var(--emerald);
+}
+
+.ga-pib-status.watchlist {
+  background: var(--amber-bg);
+  border-color: #f2d070;
+  color: #92400e;
+}
+
+.ga-pib-month.active .ga-pib-status { border-color: rgba(255, 255, 255, 0.25); }
+
+.ga-pib-monthhead {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 16px 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.ga-pib-monthhead > div:first-child {
+  flex: 1;
+  min-width: 260px;
+}
+
+.ga-pib-monthhead-top {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.ga-pib-monthhead h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--ink);
+}
+
+.ga-pib-monthhead p {
+  margin: 0 0 8px;
+  max-width: 860px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.ga-pib-window {
+  font-size: 11.5px;
+  color: var(--dim);
+  font-weight: 600;
+}
+
+.ga-pib-month-actions {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.ga-sheet-toolbar .ga-search {
+  flex: 1;
+  min-width: 240px;
+}
+
+.ga-sheet-toolbar .ga-search input {
+  min-width: 0;
+}
+
+.ga-pib-result-count {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12.5px;
+  color: var(--muted);
+}
+
+.ga-pib-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ga-pib-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.ga-pib-card.open { border-color: var(--line-strong); }
+
+.ga-pib-card-head {
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.ga-pib-card-head:hover { background: #fafaf8; }
+
+.ga-pib-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.ga-pib-date {
+  font-size: 11px;
+  font-weight: 800;
+  color: #92400e;
+  background: var(--amber-bg);
+  border: 1px solid #f2d070;
+  border-radius: 999px;
+  padding: 2px 8px;
+  white-space: nowrap;
+}
+
+.ga-pib-ministry {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.ga-pib-title-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ga-pib-title-row strong {
+  font-size: 15.5px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.ga-pib-title-row svg {
+  flex-shrink: 0;
+  color: var(--dim);
+  margin-top: 2px;
+}
+
+.ga-pib-body {
+  border-top: 1px solid var(--line);
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #fcfcfa;
+}
+
+.ga-pib-headline {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.ga-pib-points {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.ga-pib-angle {
+  background: #f4f9ff;
+  border: 1px solid #bae6fd;
+  border-left: 4px solid #0369a1;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+.ga-pib-angle strong {
+  display: block;
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: #0c4a6e;
+  margin-bottom: 3px;
+}
+
+.ga-pib-angle p {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: #0f172a;
+}
+
+.ga-pib-trap {
+  display: flex;
+  align-items: flex-start;
+  gap: 7px;
+  background: var(--amber-bg);
+  border: 1px solid #f2d070;
+  color: #92400e;
+  padding: 9px 11px;
+  border-radius: 9px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.ga-pib-trap svg { flex-shrink: 0; margin-top: 2px; }
+
+.ga-pib-source {
+  font-size: 11px;
+  color: var(--dim);
+}
+
+.ga-pib-mask-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: 1px dashed var(--line-strong);
+  background: var(--obsidian);
+  color: var(--lime);
+  border-radius: 10px;
+  padding: 13px 14px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  text-align: left;
+}
+
+.ga-pib-watch-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 10px;
+}
+
+.ga-pib-watch-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 15px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ga-pib-watch-card > strong {
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.ga-pib-stream {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--cobalt);
+}
+
+.ga-pib-watch-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.ga-pib-watch-card p strong { color: var(--ink); }
+
+.ga-pib-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
+  background: var(--amber-bg);
+  border: 1px solid #f2d070;
+  color: #92400e;
+  border-radius: 9px;
+  padding: 8px 10px;
+  font-size: 12px;
+  line-height: 1.45;
+  font-weight: 600;
+}
+
+.ga-pib-note svg { flex-shrink: 0; margin-top: 1px; }
+
 @media (max-width: 1024px) {
   .ga-launch-grid, .ga-rev-grid { grid-template-columns: 1fr 1fr; }
   .ga-mock-banner { grid-column: 1 / -1; }
   .ga-pillar-grid { grid-template-columns: repeat(2, 1fr); }
   .ga-capsules-layout, .ga-quiz-grid { grid-template-columns: 1fr; }
   .ga-cap-list-pane, .ga-palette-card { position: static; }
+  .ga-pib-month-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
   .ga-wrap, .ga-quiz-shell { padding: 14px; }
   .ga-launch-grid, .ga-rev-grid, .ga-pillar-grid { grid-template-columns: 1fr; }
   .ga-hero-right { align-items: flex-start; }
   .ga-hero-kpis div { align-items: flex-start; }
+  .ga-pib-month-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ga-pib-banner { padding: 16px; }
+  .ga-pib-stats { gap: 14px; }
+  .ga-pib-watch-grid { grid-template-columns: 1fr; }
 }

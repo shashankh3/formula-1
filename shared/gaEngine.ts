@@ -13,7 +13,7 @@ import {
 
 export const RBI_GRADE_A_EXAM_DATE = '2027-01-18';
 export const GA_WINDOW_START = '2026-07-01';
-export const GA_WINDOW_VERIFIED_THROUGH = '2026-12-23';
+export const GA_WINDOW_VERIFIED_THROUGH = '2026-12-24';
 export const GA_WINDOW_LABEL = '1 Jul 2026 – 18 Jan 2027';
 export const RBI_GA_NEGATIVE_PENALTY = 1 / 3; // Official Paper I −⅓ negative marking
 export const RBI_GA_MOCK_COUNT = 50;

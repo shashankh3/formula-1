@@ -33,6 +33,14 @@ import {
   ALL_GA_QUESTIONS,
   GA_ACRONYM_FACTS,
   GA_NUMBER_FACTS,
+  GA_PIB_BY_ID,
+  GA_PIB_CATEGORIES,
+  GA_PIB_DEFAULT_MONTH_ID,
+  GA_PIB_MONTHS,
+  GA_PIB_TOTAL_ENTRIES,
+  GA_PIB_TOTAL_VERIFIED_ITEMS,
+  GA_PIB_TOTAL_WATCH_ITEMS,
+  GA_PIB_VERIFIED_ASOF,
   GA_REPORT_MATRIX,
 } from '../../../shared/gaData';
 import { expandGaAbbreviations } from '../../../shared/gaAbbreviations';
@@ -56,6 +64,10 @@ import {
 import type {
   GaCapsule,
   GaMonthBucket,
+  GaPibCategory,
+  GaPibItem,
+  GaPibMonth,
+  GaPibWatchItem,
   GaPillarId,
   GaQuestion,
   GaRecencyWindow,
@@ -66,7 +78,7 @@ import type { AiQuestionContext } from '../../../shared/types';
 const LS_KEY = 'quantflow_web_rbi_ga_v1';
 const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
 
-type GaMode = 'command' | 'capsules' | 'sheets' | 'revision';
+type GaMode = 'command' | 'capsules' | 'sheets' | 'pib' | 'revision';
 type SheetTab = 'numbers' | 'acronyms' | 'reports';
 
 const MONTH_ORDER: GaMonthBucket[] = [
@@ -74,7 +86,8 @@ const MONTH_ORDER: GaMonthBucket[] = [
   'Dec 2026',
   'Nov 2026',
   'Oct 2026',
-  'Aug–Sep 2026',
+  'Sep 2026',
+  'Aug 2026',
   'Jul 2026',
   'Budget & Survey',
   'Static Core',
@@ -184,6 +197,14 @@ export function GaView({ onAskTutor }: Props) {
   const [sheetMask, setSheetMask] = useState(false);
   const [sheetRevealed, setSheetRevealed] = useState<Set<string>>(() => new Set());
 
+  // Monthly PIB desk
+  const [pibMonthId, setPibMonthId] = useState<string>(GA_PIB_DEFAULT_MONTH_ID);
+  const [pibQuery, setPibQuery] = useState('');
+  const [pibCategory, setPibCategory] = useState<GaPibCategory | 'All'>('All');
+  const [pibMask, setPibMask] = useState(false);
+  const [pibRevealed, setPibRevealed] = useState<Set<string>>(() => new Set());
+  const [pibOpen, setPibOpen] = useState<Set<string>>(() => new Set());
+
   // Revision
   const [revMonth, setRevMonth] = useState<GaMonthBucket | 'All'>('All');
 
@@ -258,6 +279,24 @@ export function GaView({ onAskTutor }: Props) {
 
   const toggleSheetReveal = (id: string) => {
     setSheetRevealed((prev) => {
+      const n = new Set(prev);
+      if (n.has(id)) n.delete(id);
+      else n.add(id);
+      return n;
+    });
+  };
+
+  const togglePibReveal = (id: string) => {
+    setPibRevealed((prev) => {
+      const n = new Set(prev);
+      if (n.has(id)) n.delete(id);
+      else n.add(id);
+      return n;
+    });
+  };
+
+  const togglePibOpen = (id: string) => {
+    setPibOpen((prev) => {
       const n = new Set(prev);
       if (n.has(id)) n.delete(id);
       else n.add(id);
@@ -402,6 +441,66 @@ export function GaView({ onAskTutor }: Props) {
         r.indiaStat.toLowerCase().includes(q)
     );
   }, [sheetQuery]);
+
+  const pibSelectedMonth = GA_PIB_BY_ID[pibMonthId] ?? GA_PIB_MONTHS[0];
+  const pibQueryActive = pibQuery.trim().length > 0;
+
+  const pibAvailableCats = useMemo(() => {
+    if (pibQueryActive) return GA_PIB_CATEGORIES;
+    return Array.from(new Set((pibSelectedMonth.items ?? []).map((item) => item.category)));
+  }, [pibQueryActive, pibSelectedMonth]);
+
+  const effectivePibCategory: GaPibCategory | 'All' =
+    pibCategory === 'All' || pibAvailableCats.includes(pibCategory) ? pibCategory : 'All';
+
+  const pibFilteredItems = useMemo(() => {
+    const q = pibQuery.trim().toLowerCase();
+    if (q) {
+      const out: { month: GaPibMonth; item: GaPibItem }[] = [];
+      for (const m of GA_PIB_MONTHS) {
+        for (const item of m.items) {
+          if (effectivePibCategory !== 'All' && item.category !== effectivePibCategory) continue;
+          const hay = [
+            item.title,
+            item.headline,
+            item.ministry,
+            item.category,
+            item.examAngle,
+            item.trap ?? '',
+            ...item.keyPoints,
+          ]
+            .join(' ')
+            .toLowerCase();
+          if (hay.includes(q)) out.push({ month: m, item });
+        }
+      }
+      return out;
+    }
+    return (pibSelectedMonth.items ?? [])
+      .filter((item) => effectivePibCategory === 'All' || item.category === effectivePibCategory)
+      .map((item) => ({ month: pibSelectedMonth, item }));
+  }, [pibQuery, effectivePibCategory, pibSelectedMonth]);
+
+  const pibFilteredWatch = useMemo(() => {
+    const q = pibQuery.trim().toLowerCase();
+    if (q && effectivePibCategory !== 'All') return [];
+    const out: { month: GaPibMonth; watch: GaPibWatchItem }[] = [];
+    for (const m of GA_PIB_MONTHS) {
+      if (!q && m.id !== pibSelectedMonth.id) continue;
+      for (const w of m.watchlist ?? []) {
+        if (q) {
+          const hay = [w.title, w.stream, w.whyItMatters, w.watchFor, w.examNote ?? '', w.expectedWindow]
+            .join(' ')
+            .toLowerCase();
+          if (!hay.includes(q)) continue;
+        }
+        out.push({ month: m, watch: w });
+      }
+    }
+    return out;
+  }, [pibQuery, effectivePibCategory, pibSelectedMonth]);
+
+  const pibResultCount = pibFilteredItems.length + pibFilteredWatch.length;
 
   const wrongQuestions = useMemo(
     () =>
@@ -738,7 +837,7 @@ export function GaView({ onAskTutor }: Props) {
           <h2>General Awareness Desk</h2>
           <p>
             Built strictly on the 2026–27 RBI Grade A pattern: 50 Qs · 30 min · −⅓ negative ·
-            window {GA_WINDOW_LABEL} (verified through 23 Dec 2026 + evergreen policy).
+            window {GA_WINDOW_LABEL} (verified through {GA_PIB_VERIFIED_ASOF} + evergreen policy; monthly PIB desk included).
           </p>
         </div>
         <div className="ga-hero-right">
@@ -762,6 +861,7 @@ export function GaView({ onAskTutor }: Props) {
             { id: 'command', label: 'Command Center' },
             { id: 'capsules', label: `Capsules (${ALL_GA_CAPSULES.length})` },
             { id: 'sheets', label: `Rapid Sheets (${GA_NUMBER_FACTS.length + GA_ACRONYM_FACTS.length + GA_REPORT_MATRIX.length})` },
+            { id: 'pib', label: `PIB Monthly (${GA_PIB_TOTAL_VERIFIED_ITEMS}+${GA_PIB_TOTAL_WATCH_ITEMS})` },
             { id: 'revision', label: `Revise & CA (${readiness.dueSrsCount})` },
           ] as const
         ).map((t) => (
@@ -833,6 +933,19 @@ export function GaView({ onAskTutor }: Props) {
               <span>{readiness.wrongCount > 0 ? `${readiness.wrongCount} weak Qs` : 'Warm-up mix'}</span>
             </button>
           </div>
+
+          {/* Monthly PIB Desk Promo */}
+          <button type="button" className="ga-pib-promo" onClick={() => setMode('pib')}>
+            <span className="ga-pib-promo-icon"><FileText size={18} /></span>
+            <div className="info">
+              <span className="ga-mock-tag">MONTHLY PIB DESK · JUL 2026 → JAN 2027</span>
+              <strong>
+                {GA_PIB_TOTAL_VERIFIED_ITEMS} verified PIB releases across 6 months + {GA_PIB_TOTAL_WATCH_ITEMS}-stream Jan 2027 watchlist
+              </strong>
+              <span>Month-by-month releases with exam angles, traps and a self-test mask — no future facts assumed.</span>
+            </div>
+            <ArrowRight size={18} />
+          </button>
 
           {/* 8-Pillar ROI Grid */}
           <div>
@@ -1286,6 +1399,281 @@ export function GaView({ onAskTutor }: Props) {
         </div>
       ) : null}
 
+      {mode === 'pib' ? (
+        <div className="ga-stack">
+          <section className="ga-pib-banner">
+            <div>
+              <span className="tag">MONTHLY PIB DESK · 1 JUL 2026 – 18 JAN 2027</span>
+              <h3>PIB Monthly Capsules</h3>
+              <p>
+                Six verified monthly PIB desks (Jul–Dec 2026) plus a clearly flagged January 2027
+                watchlist. Every release carries the ministry, exact numbers, exam angle and the trap
+                examiners set — verified through {GA_PIB_VERIFIED_ASOF}.
+              </p>
+            </div>
+            <div className="ga-pib-stats">
+              <div><strong>{GA_PIB_TOTAL_VERIFIED_ITEMS}</strong><span>Verified releases</span></div>
+              <div><strong>{GA_PIB_TOTAL_WATCH_ITEMS}</strong><span>Jan watch streams</span></div>
+              <div><strong>{GA_PIB_MONTHS.length}</strong><span>Monthly sections</span></div>
+            </div>
+          </section>
+
+          <div className="ga-pib-month-grid">
+            {GA_PIB_MONTHS.map((m) => {
+              const active = !pibQueryActive && pibMonthId === m.id;
+              return (
+                <button
+                  key={m.id}
+                  type="button"
+                  className={`ga-pib-month ${active ? 'active' : ''}`}
+                  onClick={() => {
+                    setPibMonthId(m.id);
+                    setPibQuery('');
+                    setPibCategory('All');
+                    setPibRevealed(new Set());
+                  }}
+                >
+                  <span className="ga-pib-month-top">{m.shortLabel}</span>
+                  <span className="ga-pib-month-count">
+                    {m.status === 'verified'
+                      ? `${m.items.length} releases`
+                      : `${m.watchlist?.length ?? 0} watch streams`}
+                  </span>
+                  <span className={`ga-pib-status ${m.status}`}>
+                    {m.status === 'verified' ? 'Verified' : 'Pending'}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="ga-sheet-toolbar">
+            <div className="ga-search">
+              <Search size={15} />
+              <input
+                type="text"
+                value={pibQuery}
+                onChange={(e) => setPibQuery(e.target.value)}
+                placeholder="Search all PIB months: schemes, ministries, outlays, reports…"
+              />
+              {pibQuery ? (
+                <button type="button" onClick={() => setPibQuery('')}><X size={14} /></button>
+              ) : null}
+            </div>
+            <button
+              type="button"
+              className={`btn btn-sm ${pibMask ? 'btn-dark' : 'btn-ghost'}`}
+              onClick={() => {
+                setPibMask((v) => !v);
+                setPibRevealed(new Set());
+              }}
+            >
+              {pibMask ? <EyeOff size={14} /> : <Eye size={14} />}
+              {pibMask ? 'Masked' : 'Self-Test Mode'}
+            </button>
+          </div>
+
+          {pibAvailableCats.length > 0 ? (
+            <div className="ga-chip-strip">
+              <button
+                type="button"
+                className={`ga-filter-chip ${effectivePibCategory === 'All' ? 'active' : ''}`}
+                onClick={() => setPibCategory('All')}
+              >
+                All categories
+              </button>
+              {pibAvailableCats.map((cat) => (
+                <button
+                  key={cat}
+                  type="button"
+                  className={`ga-filter-chip ${effectivePibCategory === cat ? 'active' : ''}`}
+                  onClick={() => setPibCategory(cat)}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          ) : null}
+
+          {pibQueryActive ? (
+            <div className="ga-pib-result-count">
+              <span>
+                <strong>{pibResultCount}</strong> match{pibResultCount === 1 ? '' : 'es'} across all PIB months for “{pibQuery.trim()}”
+              </span>
+              <button type="button" className="btn btn-ghost btn-sm" onClick={() => setPibQuery('')}>
+                Back to monthly view
+              </button>
+            </div>
+          ) : (
+            <div className="ga-pib-monthhead">
+              <div>
+                <div className="ga-pib-monthhead-top">
+                  <h3>{pibSelectedMonth.label}</h3>
+                  <span className={`ga-pib-status ${pibSelectedMonth.status}`}>
+                    {pibSelectedMonth.status === 'verified' ? 'Verified releases' : 'Watchlist — not yet published'}
+                  </span>
+                </div>
+                <p>{expandGaAbbreviations(pibSelectedMonth.summary)}</p>
+                <span className="ga-pib-window">
+                  {pibSelectedMonth.windowLabel} · {expandGaAbbreviations(pibSelectedMonth.sourceLabel)} ·{' '}
+                  {pibSelectedMonth.status === 'verified'
+                    ? `Verified ${pibSelectedMonth.verifiedAsOf}`
+                    : pibSelectedMonth.verifiedAsOf}
+                </span>
+              </div>
+              {pibSelectedMonth.items.length > 0 ? (
+                <div className="ga-pib-month-actions">
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => setPibOpen(new Set(pibSelectedMonth.items.map((it) => it.id)))}
+                  >
+                    Expand all
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    onClick={() => setPibOpen(new Set())}
+                  >
+                    Collapse all
+                  </button>
+                </div>
+              ) : null}
+            </div>
+          )}
+
+          {!pibQueryActive && pibSelectedMonth.status === 'watchlist' ? (
+            <div className="ga-pib-watch-grid">
+              {(pibSelectedMonth.watchlist ?? []).map((w) => {
+                const hidden = pibMask && !pibRevealed.has(w.id);
+                const seen = new Set<string>();
+                const ex = (t: string) => expandGaAbbreviations(t, { seen });
+                return (
+                  <article key={w.id} className="ga-pib-watch-card">
+                    <div className="ga-pib-meta">
+                      <span className="ga-badge gold">Watchlist · No facts asserted</span>
+                      <span className="ga-pib-ministry">{ex(w.expectedWindow)}</span>
+                    </div>
+                    <strong>{ex(w.title)}</strong>
+                    <span className="ga-pib-stream">{ex(w.stream)}</span>
+                    {hidden ? (
+                      <button type="button" className="ga-pib-mask-box" onClick={() => togglePibReveal(w.id)}>
+                        <EyeOff size={14} /> Self-test active — click to reveal why it matters &amp; what to watch
+                      </button>
+                    ) : (
+                      <>
+                        <p><strong>Why it matters:</strong> {ex(w.whyItMatters)}</p>
+                        <p><strong>Watch for:</strong> {ex(w.watchFor)}</p>
+                        {w.examNote ? (
+                          <div className="ga-pib-note"><Lightbulb size={13} /> <span>{ex(w.examNote)}</span></div>
+                        ) : null}
+                      </>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          ) : null}
+
+          {pibFilteredItems.length > 0 ? (
+            <div className="ga-pib-list">
+              {pibFilteredItems.map(({ month, item }) => {
+                const open = pibOpen.has(item.id);
+                const hidden = pibMask && !pibRevealed.has(item.id);
+                const seen = new Set<string>();
+                const ex = (t: string) => expandGaAbbreviations(t, { seen });
+                return (
+                  <article key={item.id} className={`ga-pib-card ${open ? 'open' : ''}`}>
+                    <button type="button" className="ga-pib-card-head" onClick={() => togglePibOpen(item.id)}>
+                      <div className="ga-pib-meta">
+                        <span className="ga-pib-date">{item.dateLabel}</span>
+                        <span className="ga-badge">{item.category}</span>
+                        {pibQueryActive ? <span className="ga-badge gold">{month.shortLabel}</span> : null}
+                        <span className="ga-pib-ministry">{ex(item.ministry)}</span>
+                      </div>
+                      <div className="ga-pib-title-row">
+                        <strong>{ex(item.title)}</strong>
+                        {open ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                      </div>
+                    </button>
+                    {open ? (
+                      <div className="ga-pib-body">
+                        {hidden ? (
+                          <button type="button" className="ga-pib-mask-box" onClick={() => togglePibReveal(item.id)}>
+                            <EyeOff size={14} /> Self-test active — click to reveal headline, key points, exam angle &amp; trap
+                          </button>
+                        ) : (
+                          <>
+                            <p className="ga-pib-headline">{ex(item.headline)}</p>
+                            <ul className="ga-pib-points">
+                              {item.keyPoints.map((pt, i) => (
+                                <li key={i}>{ex(pt)}</li>
+                              ))}
+                            </ul>
+                            <div className="ga-pib-angle">
+                              <strong>Exam angle</strong>
+                              <p>{ex(item.examAngle)}</p>
+                            </div>
+                            {item.trap ? (
+                              <div className="ga-pib-trap">
+                                <AlertTriangle size={14} />
+                                <span><strong>Exam trap:</strong> {ex(item.trap)}</span>
+                              </div>
+                            ) : null}
+                            <div className="ga-pib-source">
+                              {item.sourceLabel ?? month.sourceLabel} · {month.verifiedAsOf}
+                            </div>
+                          </>
+                        )}
+                      </div>
+                    ) : null}
+                  </article>
+                );
+              })}
+            </div>
+          ) : null}
+
+          {pibQueryActive && pibFilteredWatch.length > 0 ? (
+            <div className="ga-pib-watch-grid">
+              {pibFilteredWatch.map(({ month, watch }) => {
+                const hidden = pibMask && !pibRevealed.has(watch.id);
+                const seen = new Set<string>();
+                const ex = (t: string) => expandGaAbbreviations(t, { seen });
+                return (
+                  <article key={watch.id} className="ga-pib-watch-card">
+                    <div className="ga-pib-meta">
+                      <span className="ga-badge gold">Watchlist · {month.shortLabel}</span>
+                      <span className="ga-pib-ministry">{ex(watch.expectedWindow)}</span>
+                    </div>
+                    <strong>{ex(watch.title)}</strong>
+                    <span className="ga-pib-stream">{ex(watch.stream)}</span>
+                    {hidden ? (
+                      <button type="button" className="ga-pib-mask-box" onClick={() => togglePibReveal(watch.id)}>
+                        <EyeOff size={14} /> Self-test active — click to reveal why it matters &amp; what to watch
+                      </button>
+                    ) : (
+                      <>
+                        <p><strong>Why it matters:</strong> {ex(watch.whyItMatters)}</p>
+                        <p><strong>Watch for:</strong> {ex(watch.watchFor)}</p>
+                        {watch.examNote ? (
+                          <div className="ga-pib-note"><Lightbulb size={13} /> <span>{ex(watch.examNote)}</span></div>
+                        ) : null}
+                      </>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+          ) : null}
+
+          {pibResultCount === 0 ? (
+            <div className="ga-box">
+              <p style={{ margin: 0 }}>No PIB releases or watchlist streams match that search/filter.</p>
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+
       {mode === 'revision' ? (
         <div className="ga-stack">
           <div className="ga-rev-grid">
@@ -1311,8 +1699,8 @@ export function GaView({ onAskTutor }: Props) {
 
           <div>
             <div className="ga-sec-head">
-              <h3>6-Month Window ({GA_WINDOW_LABEL})</h3>
-              <span>Verified through 23 Dec 2026 · Final watchlist flagged</span>
+              <h3>Exam Window ({GA_WINDOW_LABEL})</h3>
+              <span>Verified through {GA_PIB_VERIFIED_ASOF} · Final watchlist flagged</span>
             </div>
             <div className="ga-chip-strip">
               {(['All', ...MONTH_ORDER] as const).map((m) => (

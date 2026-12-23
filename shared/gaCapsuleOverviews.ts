@@ -1,5 +1,5 @@
 /**
- * Plain-English "What it is / About this topic" background explanations for ALL 58 GA capsules.
+ * Plain-English "What it is / About this topic" background explanations for ALL 63 GA capsules.
  * Rendered at the top of each capsule (before numbers, updates, and exam traps) on both
  * web and mobile so learners always understand the core scheme, policy, or framework first.
  */
@@ -87,7 +87,7 @@ export const GA_CAPSULE_OVERVIEWS: Record<string, string> = {
   'regulators-aifis-markets-2026':
     'India separates oversight of banking (RBI), stock markets (SEBI), insurance (IRDAI), pensions (PFRDA), and GIFT City offshore finance (IFSCA), while five All-India Financial Institutions (AIFIs) provide long-term refinance for agriculture, MSMEs, trade, housing, and infrastructure.',
   'macro-gdp-forecasts-fy27':
-    'Macroeconomic indicators measure a country’s total output (GDP, GNP, NNP, GVA), inflation (CPI, WPI), and factory activity (IIP, Eight Core, PMI). Global agencies periodically update their growth forecasts for India based on domestic demand and global risks.',
+    'Macroeconomic indicators measure a country’s total output (GDP, GNP, NNP, GVA), inflation (CPI, WPI), and production activity (IIP, the nine Core Industries on the 2022-23 base, the trial Services Production Index and PMI). Global agencies periodically update their growth forecasts for India based on domestic demand and global risks.',
   'budget-fiscal-tax-gst-h2-2026':
     'Deficit ratios tell you how much more a government spends than it earns—helping track debt sustainability—while GST is India’s unified indirect tax on goods and services. This note covers Budget 2026–27 deficit definitions, key tax reforms, and late-2026 GST trends.',
   'external-bop-fdi-ftas-2026':
@@ -99,7 +99,7 @@ export const GA_CAPSULE_OVERVIEWS: Record<string, string> = {
   'scheme-green-edrive-hydrogen':
     'To cut oil imports and carbon emissions, India subsidises electric vehicles and public chargers under PM E-DRIVE while building domestic green-hydrogen production and electrolyser manufacturing through the National Green Hydrogen Mission. Also notes Mission Shakti for women’s safety and empowerment.',
   'scheme-agri-rural-infra-suite':
-    'A core overview of schemes protecting farmer incomes and building rural/urban basics: affordable crop insurance (PMFBY), cheap short-term farm credit (KCC), post-harvest storage loans (AIF), 100-day rural wage jobs (MGNREGA), multimodal logistics (Gati Shakti), and piped water/sewerage (JJM, AMRUT 2.0).',
+    'A core overview of schemes protecting farmer incomes and building rural/urban basics: affordable crop insurance (PMFBY), cheap short-term farm credit (KCC), post-harvest storage loans (AIF), 125-day guaranteed rural wage jobs under VB-G RAM G (from 1 July 2026), multimodal logistics (Gati Shakti), and piped water/sewerage (JJM, AMRUT 2.0).',
   'ca-july-1-18-2026':
     'A consolidated digest of key national, economic, index, diplomatic, and sports developments between 1 July and 18 July 2026—bridging June GST revenue, NATO, Wimbledon, India’s UNSC campaign launch, and NITI Aayog’s Investment Friendliness Index.',
   'report-obicus-global-top3-2026':
@@ -119,5 +119,15 @@ export const GA_CAPSULE_OVERVIEWS: Record<string, string> = {
   'static-banks-committees-2026':
     'Quick-recall static anchors covering the headquarters and current heads of India’s major public and private sector banks, alongside landmark government/RBI committees that shaped modern Indian banking reforms.',
   'tracker-dec24-jan18-pending':
-    'A transparent pre-exam checklist covering items scheduled between 24 Dec 2026 and 18 Jan 2027—events that have not occurred yet as of 23 Dec 2026—so you can refresh only verified releases without studying guessed future facts.',
+    'A transparent pre-exam checklist covering items scheduled between 24 Dec 2026 and 18 Jan 2027—events that have not occurred yet as of 24 Dec 2026—so you can refresh only verified releases without studying guessed future facts.',
+  'static-geography-culture-anchors':
+    'Current-linked geography and culture anchors: India’s newest UNESCO World Heritage Site (Sarnath), UNESCO Intangible Cultural Heritage (Henna), UN Tourism’s Best Tourism Village (Dholavira), Ramsar wetlands, Biosphere Reserves and GI tags—with the static place facts exams pair them with.',
+  'static-finance-instruments-anchors':
+    'The evergreen banking rules behind 2026’s headlines: what TReDS and CGTMSE do (and do not do), what Payments Banks can accept, the IRDAI free-look period, the revised EPFO wage ceiling, the IDBI Bank strategic sale, RRB capital structure and the HLC on Banking.',
+  'scheme-pib-flagship-2026':
+    'A scheme-card pack for Cabinet-approved missions of July–December 2026: VB-G RAM G, Modified UDAN, PM Surya Sarovar, Samudra Manthan, PM-VBRY, revamped Khelo India, PM Samajik Sahayata Yojana, PM Viksit Gram Swaraj Yojana, PM-DevINE 2.0, Stand-Up India and DDU-GKY 2.0—with outlays, ministries and numbers examiners swap.',
+  'report-pib-reports-2026':
+    'Publisher-and-number cards for reports released in the H2 2026 PIB stream: UNDP’s Human Development Report 2026 (India’s first “high human development” year), National Health Accounts 2023-24, DRI’s Smuggling in India Report and NITI Aayog’s Trade Watch—plus the new trial Services Production Index.',
+  'ca-gapfill-h2-2026':
+    'A closing roundup of December 2026 high-yield current affairs: the Constitution (107th Amendment) Act, the BBNJ High Seas Treaty, India’s FTA and trade deals with the EU, US and Canada, the first commercial NdFeB rare-earth magnet plant, India’s Climate Finance Taxonomy and the expanded rare-diseases list.',
 };
