@@ -255,7 +255,7 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
       'IRDAI (Hyderabad, 1999/2000): Chair Ajay Seth. Insurance regulator; vision “Insurance for All by 2047”; 30-day free-look period.',
       'PFRDA (New Delhi, 2003/2013): Chair Sivasubramanian Ramann. Pension regulator (NPS, APY, NPS Vatsalya).',
       'IFSCA (GIFT City, Gandhinagar, 2020): Chair K. Rajaraman. Unified IFSC regulator.',
-      '5 AIFIs: NABARD (Mumbai, Chair Shaji K.V.), SIDBI (Lucknow, CMD Manoj Mittal), EXIM Bank (Mumbai, MD Harsha Bangari / addl. charge Tarun Sharma), NHB (New Delhi, MD Sanjay Shukla), NaBFID (Mumbai, MD Rajkiran Rai G., infra DFI).',
+      '5 AIFIs: NABARD (Mumbai, Chair Shaji K.V.), SIDBI (Lucknow, CMD Manoj Mittal), EXIM Bank (Mumbai, DMD Tarun Sharma holding addl. charge as MD after Harsha Bangari’s tenure ended Sep 2026), NHB (New Delhi, MD Sanjay Shukla), NaBFID (Mumbai, MD Rajkiran Rai G., infra DFI).',
       'Key Market Instruments: TREPS (Tri-Party Repo, replaced CBLO, operated by CCIL), Commercial Paper (CP: corporates, 7d–1yr, min ₹5L), Certificate of Deposit (CD: banks/AIFIs, min ₹5L), Sovereign Green Bonds (SGrB), Corporate Bonds, Sovereign Gold Bonds (SGB — 8-yr tenor, 2.5% interest p.a.).',
     ],
     recallPairs: [
