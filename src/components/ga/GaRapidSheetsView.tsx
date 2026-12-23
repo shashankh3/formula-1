@@ -3,6 +3,7 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import * as Haptics from 'expo-haptics';
 import { Eye, EyeOff, Search, X } from 'lucide-react-native';
 import { GA_ACRONYM_FACTS, GA_NUMBER_FACTS, GA_REPORT_MATRIX } from '../../../shared/gaData';
+import { expandGaAbbreviations } from '../../../shared/gaAbbreviations';
 import { Colors, Radii } from '../../theme/colors';
 
 type SheetTab = 'numbers' | 'acronyms' | 'reports';
@@ -171,8 +172,8 @@ export default function GaRapidSheetsView() {
                     <Text style={styles.numCat}>
                       {row.category.toUpperCase()} · {row.verifiedAsOf}
                     </Text>
-                    <Text style={styles.numItem}>{row.item}</Text>
-                    <Text style={styles.numNote}>{row.note}</Text>
+                    <Text style={styles.numItem}>{expandGaAbbreviations(row.item)}</Text>
+                    <Text style={styles.numNote}>{expandGaAbbreviations(row.note)}</Text>
                   </View>
                   <View style={[styles.valBadge, isHidden && styles.valBadgeHidden]}>
                     <Text style={[styles.valBadgeTxt, isHidden && styles.valBadgeHiddenTxt]}>
@@ -213,7 +214,7 @@ export default function GaRapidSheetsView() {
                 ) : (
                   <Text style={styles.acrFull}>{row.fullForm}</Text>
                 )}
-                <Text style={styles.acrCtx}>{row.oneLineContext}</Text>
+                <Text style={styles.acrCtx}>{expandGaAbbreviations(row.oneLineContext)}</Text>
               </Pressable>
             );
           })}
@@ -231,19 +232,19 @@ export default function GaRapidSheetsView() {
                 style={styles.repCard}
               >
                 <View style={styles.repTop}>
-                  <Text style={styles.repName}>{row.report}</Text>
+                  <Text style={styles.repName}>{expandGaAbbreviations(row.report)}</Text>
                   <Text style={styles.repYear}>{row.year}</Text>
                 </View>
                 <View style={styles.repMetaRow}>
                   <View style={styles.repTag}>
                     <Text style={styles.repTagTxt}>
-                      {isHidden ? 'Tap publisher?' : row.publisher}
+                      {isHidden ? 'Tap publisher?' : expandGaAbbreviations(row.publisher)}
                     </Text>
                   </View>
                   <Text style={styles.repFreq}>{row.frequency}</Text>
                 </View>
                 <Text style={styles.repStat}>
-                  {isHidden ? 'Tap to reveal India rank / stat' : row.indiaStat}
+                  {isHidden ? 'Tap to reveal India rank / stat' : expandGaAbbreviations(row.indiaStat)}
                 </Text>
                 <Text style={styles.repBench}>{row.benchmark}</Text>
               </Pressable>

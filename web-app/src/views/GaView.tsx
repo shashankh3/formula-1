@@ -35,6 +35,7 @@ import {
   GA_NUMBER_FACTS,
   GA_REPORT_MATRIX,
 } from '../../../shared/gaData';
+import { expandGaAbbreviations } from '../../../shared/gaAbbreviations';
 import {
   addDaysToIsoDate,
   buildGaQuizSession,
@@ -574,17 +575,24 @@ export function GaView({ onAskTutor }: Props) {
                   <div className="ga-caselet-title">
                     {q.caseletTitle ?? 'Caselet Passage'}
                   </div>
-                  <p>{q.caseletPassage}</p>
+                  <p>{expandGaAbbreviations(q.caseletPassage)}</p>
                 </div>
               ) : null}
 
-              <h3 className="ga-q-prompt">{q.prompt}</h3>
+              <h3 className="ga-q-prompt">
+                {q.format === 'acronym' ? q.prompt : expandGaAbbreviations(q.prompt)}
+              </h3>
 
               {q.statements?.length ? (
                 <div className="ga-statements">
-                  {q.statements.map((st, idx) => (
-                    <div key={idx}>{st}</div>
-                  ))}
+                  {(() => {
+                    const stSeen = new Set<string>();
+                    return q.statements.map((st, idx) => (
+                      <div key={idx}>
+                        {q.format === 'acronym' ? st : expandGaAbbreviations(st, { seen: stSeen })}
+                      </div>
+                    ));
+                  })()}
                 </div>
               ) : null}
 
@@ -641,10 +649,10 @@ export function GaView({ onAskTutor }: Props) {
                     </strong>
                     <span>{q.sourceLabel} · Verified {q.verifiedAsOf}</span>
                   </div>
-                  <p>{q.explanation}</p>
+                  <p>{expandGaAbbreviations(q.explanation)}</p>
                   {q.trapNote ? (
                     <div className="ga-trap">
-                      <AlertTriangle size={14} /> <span>{q.trapNote}</span>
+                      <AlertTriangle size={14} /> <span>{expandGaAbbreviations(q.trapNote)}</span>
                     </div>
                   ) : null}
                   <button type="button" className="btn btn-dark btn-sm" onClick={openTutor}>
@@ -782,7 +790,7 @@ export function GaView({ onAskTutor }: Props) {
                 <div className="ga-mpc-grid">
                   {LIVE_MPC_SNAPSHOT.metrics.map((m) => (
                     <div key={m.label} className="ga-mpc-cell">
-                      <span className="lbl">{m.label}</span>
+                      <span className="lbl">{expandGaAbbreviations(m.label)}</span>
                       <strong className="tabular">{m.value}</strong>
                       <span className="delta">{m.delta}</span>
                     </div>
@@ -956,6 +964,8 @@ export function GaView({ onAskTutor }: Props) {
             const meta = GA_PILLAR_MAP[activeCapsule.pillar];
             const isRead = readSet.has(activeCapsule.id);
             const isSaved = bmCapSet.has(activeCapsule.id);
+            const capSeen = new Set<string>();
+            const ex = (t: string) => expandGaAbbreviations(t, { seen: capSeen });
             return (
               <article className="ga-reader-pane">
                 <div className="ga-reader-head">
@@ -973,8 +983,8 @@ export function GaView({ onAskTutor }: Props) {
                       </>
                     ) : null}
                     <span className="ga-reader-src">Verified {activeCapsule.verifiedAsOf} · {activeCapsule.sourceLabel}</span>
-                    <h3>{activeCapsule.title}</h3>
-                    <p>{activeCapsule.tagline}</p>
+                    <h3>{ex(activeCapsule.title)}</h3>
+                    <p>{ex(activeCapsule.tagline)}</p>
                   </div>
                   <div className="ga-reader-btns">
                     <button
@@ -1030,34 +1040,34 @@ export function GaView({ onAskTutor }: Props) {
                 {activeCapsule.rbiLens ? (
                   <div className="ga-box">
                     <h4><Landmark size={15} /> RBI Circular 3-Lens Breakdown</h4>
-                    <div className="ga-kv"><span>What Changed</span><p>{activeCapsule.rbiLens.whatChanged}</p></div>
-                    <div className="ga-kv"><span>Why It Matters</span><p>{activeCapsule.rbiLens.whyItMatters}</p></div>
-                    <div className="ga-kv"><span>Who Is Affected</span><p>{activeCapsule.rbiLens.whoIsAffected}</p></div>
+                    <div className="ga-kv"><span>What Changed</span><p>{ex(activeCapsule.rbiLens.whatChanged)}</p></div>
+                    <div className="ga-kv"><span>Why It Matters</span><p>{ex(activeCapsule.rbiLens.whyItMatters)}</p></div>
+                    <div className="ga-kv"><span>Who Is Affected</span><p>{ex(activeCapsule.rbiLens.whoIsAffected)}</p></div>
                   </div>
                 ) : null}
 
                 {activeCapsule.schemeCard ? (
                   <div className="ga-box amber">
                     <h4><FileText size={15} /> Scheme Profile Card</h4>
-                    <div className="ga-kv"><span>Launch / Period</span><p>{recallMode && !revealed.has('sc-l') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-l')}>Click to reveal</button> : activeCapsule.schemeCard.launchYear}</p></div>
-                    <div className="ga-kv"><span>Ministry</span><p>{recallMode && !revealed.has('sc-m') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-m')}>Click to reveal</button> : activeCapsule.schemeCard.ministry}</p></div>
-                    <div className="ga-kv"><span>Objective</span><p>{activeCapsule.schemeCard.objective}</p></div>
-                    <div className="ga-kv"><span>Limit / Target</span><p>{recallMode && !revealed.has('sc-t') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-t')}>Click to reveal</button> : activeCapsule.schemeCard.limitOrTarget}</p></div>
-                    {activeCapsule.schemeCard.outlay ? <div className="ga-kv"><span>Total Outlay / Corpus</span><p>{recallMode && !revealed.has('sc-o') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-o')}>Click to reveal</button> : activeCapsule.schemeCard.outlay}</p></div> : null}
-                    {activeCapsule.schemeCard.tenure ? <div className="ga-kv"><span>Tenure</span><p>{activeCapsule.schemeCard.tenure}</p></div> : null}
-                    {activeCapsule.schemeCard.eligibility ? <div className="ga-kv"><span>Eligibility</span><p>{activeCapsule.schemeCard.eligibility}</p></div> : null}
-                    {activeCapsule.schemeCard.subsidyOrRatio ? <div className="ga-kv"><span>Subsidy / Ratio</span><p>{activeCapsule.schemeCard.subsidyOrRatio}</p></div> : null}
-                    {activeCapsule.schemeCard.implementingAgency ? <div className="ga-kv"><span>Implementing Agency</span><p>{activeCapsule.schemeCard.implementingAgency}</p></div> : null}
-                    {activeCapsule.schemeCard.recentUpdate ? <div className="ga-kv"><span>Recent Update</span><p>{activeCapsule.schemeCard.recentUpdate}</p></div> : null}
+                    <div className="ga-kv"><span>Launch / Period</span><p>{recallMode && !revealed.has('sc-l') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-l')}>Click to reveal</button> : ex(activeCapsule.schemeCard.launchYear)}</p></div>
+                    <div className="ga-kv"><span>Ministry</span><p>{recallMode && !revealed.has('sc-m') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-m')}>Click to reveal</button> : ex(activeCapsule.schemeCard.ministry)}</p></div>
+                    <div className="ga-kv"><span>Objective</span><p>{ex(activeCapsule.schemeCard.objective)}</p></div>
+                    <div className="ga-kv"><span>Limit / Target</span><p>{recallMode && !revealed.has('sc-t') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-t')}>Click to reveal</button> : ex(activeCapsule.schemeCard.limitOrTarget)}</p></div>
+                    {activeCapsule.schemeCard.outlay ? <div className="ga-kv"><span>Total Outlay / Corpus</span><p>{recallMode && !revealed.has('sc-o') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-o')}>Click to reveal</button> : ex(activeCapsule.schemeCard.outlay)}</p></div> : null}
+                    {activeCapsule.schemeCard.tenure ? <div className="ga-kv"><span>Tenure</span><p>{ex(activeCapsule.schemeCard.tenure)}</p></div> : null}
+                    {activeCapsule.schemeCard.eligibility ? <div className="ga-kv"><span>Eligibility</span><p>{ex(activeCapsule.schemeCard.eligibility)}</p></div> : null}
+                    {activeCapsule.schemeCard.subsidyOrRatio ? <div className="ga-kv"><span>Subsidy / Ratio</span><p>{ex(activeCapsule.schemeCard.subsidyOrRatio)}</p></div> : null}
+                    {activeCapsule.schemeCard.implementingAgency ? <div className="ga-kv"><span>Implementing Agency</span><p>{ex(activeCapsule.schemeCard.implementingAgency)}</p></div> : null}
+                    {activeCapsule.schemeCard.recentUpdate ? <div className="ga-kv"><span>Recent Update</span><p>{ex(activeCapsule.schemeCard.recentUpdate)}</p></div> : null}
                   </div>
                 ) : null}
 
                 {activeCapsule.reportCard ? (
                   <div className="ga-box blue">
                     <h4><ShieldCheck size={15} /> Report / Index Profile</h4>
-                    <div className="ga-kv"><span>Publisher</span><p>{recallMode && !revealed.has('rp-p') ? <button className="ga-mask-pill" onClick={() => toggleReveal('rp-p')}>Click to reveal</button> : activeCapsule.reportCard.publisher}</p></div>
-                    <div className="ga-kv"><span>Frequency</span><p>{activeCapsule.reportCard.frequency}</p></div>
-                    <div className="ga-kv"><span>India / Headline</span><p>{recallMode && !revealed.has('rp-s') ? <button className="ga-mask-pill" onClick={() => toggleReveal('rp-s')}>Click to reveal</button> : activeCapsule.reportCard.indiaRankOrKeyStat}</p></div>
+                    <div className="ga-kv"><span>Publisher</span><p>{recallMode && !revealed.has('rp-p') ? <button className="ga-mask-pill" onClick={() => toggleReveal('rp-p')}>Click to reveal</button> : ex(activeCapsule.reportCard.publisher)}</p></div>
+                    <div className="ga-kv"><span>Frequency</span><p>{ex(activeCapsule.reportCard.frequency)}</p></div>
+                    <div className="ga-kv"><span>India / Headline</span><p>{recallMode && !revealed.has('rp-s') ? <button className="ga-mask-pill" onClick={() => toggleReveal('rp-s')}>Click to reveal</button> : ex(activeCapsule.reportCard.indiaRankOrKeyStat)}</p></div>
                   </div>
                 ) : null}
 
@@ -1075,8 +1085,8 @@ export function GaView({ onAskTutor }: Props) {
                             className={`ga-recall-cell ${hidden ? 'hidden' : ''}`}
                             onClick={() => recallMode && toggleReveal(key)}
                           >
-                            <span>{pair.label}</span>
-                            <strong className="tabular">{hidden ? 'Click to reveal' : pair.value}</strong>
+                            <span>{ex(pair.label)}</span>
+                            <strong className="tabular">{hidden ? 'Click to reveal' : ex(pair.value)}</strong>
                           </button>
                         );
                       })}
@@ -1088,7 +1098,7 @@ export function GaView({ onAskTutor }: Props) {
                   <h4><CheckCircle2 size={15} /> High-Yield Exam Facts</h4>
                   <ul className="ga-facts">
                     {activeCapsule.keyFacts.map((f, idx) => (
-                      <li key={idx}>{f}</li>
+                      <li key={idx}>{ex(f)}</li>
                     ))}
                   </ul>
                 </div>
@@ -1098,7 +1108,7 @@ export function GaView({ onAskTutor }: Props) {
                     <h4><AlertTriangle size={15} /> RBI Examiner Traps</h4>
                     <ul className="ga-facts">
                       {activeCapsule.examTraps.map((t, idx) => (
-                        <li key={idx}>{t}</li>
+                        <li key={idx}>{ex(t)}</li>
                       ))}
                     </ul>
                   </div>
@@ -1107,7 +1117,7 @@ export function GaView({ onAskTutor }: Props) {
                 {activeCapsule.paper2Utility ? (
                   <div className="ga-paper2-box">
                     <h4><FileText size={15} /> Paper II Descriptive English Utility</h4>
-                    <p>{activeCapsule.paper2Utility.essayAngle}</p>
+                    <p>{ex(activeCapsule.paper2Utility.essayAngle)}</p>
                     <div className="ga-kw-row">
                       {activeCapsule.paper2Utility.keywords.map((kw) => (
                         <span key={kw} className="ga-kw-chip">{kw}</span>
@@ -1120,7 +1130,7 @@ export function GaView({ onAskTutor }: Props) {
                   <Lightbulb size={18} />
                   <div>
                     <span>MEMORY HOOK</span>
-                    <strong>{activeCapsule.memoryHook}</strong>
+                    <strong>{ex(activeCapsule.memoryHook)}</strong>
                   </div>
                 </div>
 
@@ -1202,13 +1212,13 @@ export function GaView({ onAskTutor }: Props) {
                       return (
                         <tr key={row.id} onClick={() => sheetMask && toggleSheetReveal(row.id)} className={sheetMask ? 'clickable' : ''}>
                           <td><span className="ga-badge">{row.category}</span></td>
-                          <td><strong>{row.item}</strong></td>
+                          <td><strong>{expandGaAbbreviations(row.item)}</strong></td>
                           <td>
                             <span className={`ga-val-pill tabular ${hidden ? 'masked' : ''}`}>
                               {hidden ? 'Reveal?' : row.value}
                             </span>
                           </td>
-                          <td>{row.note}</td>
+                          <td>{expandGaAbbreviations(row.note)}</td>
                           <td className="dim">{row.verifiedAsOf}</td>
                         </tr>
                       );
@@ -1235,7 +1245,7 @@ export function GaView({ onAskTutor }: Props) {
                       {row.focusLetter ? <span className="ga-badge gold">“{row.focusLetter}” = {hidden ? '???' : row.focusMeaning}</span> : null}
                     </div>
                     <p className={hidden ? 'masked-txt' : ''}>{hidden ? 'Click to reveal full form' : row.fullForm}</p>
-                    <span className="ctx">{row.oneLineContext}</span>
+                    <span className="ctx">{expandGaAbbreviations(row.oneLineContext)}</span>
                   </button>
                 );
               })}
@@ -1253,10 +1263,10 @@ export function GaView({ onAskTutor }: Props) {
                     const hidden = sheetMask && !sheetRevealed.has(row.id);
                     return (
                       <tr key={row.id} onClick={() => sheetMask && toggleSheetReveal(row.id)} className={sheetMask ? 'clickable' : ''}>
-                        <td><strong>{row.report}</strong></td>
-                        <td>{hidden ? <span className="ga-val-pill masked">Reveal?</span> : row.publisher}</td>
+                        <td><strong>{expandGaAbbreviations(row.report)}</strong></td>
+                        <td>{hidden ? <span className="ga-val-pill masked">Reveal?</span> : expandGaAbbreviations(row.publisher)}</td>
                         <td>{row.frequency}</td>
-                        <td>{hidden ? <span className="ga-val-pill masked">Reveal?</span> : <strong className="ok-txt">{row.indiaStat}</strong>}</td>
+                        <td>{hidden ? <span className="ga-val-pill masked">Reveal?</span> : <strong className="ok-txt">{expandGaAbbreviations(row.indiaStat)}</strong>}</td>
                         <td className="dim">{row.year}</td>
                       </tr>
                     );

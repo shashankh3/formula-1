@@ -31,6 +31,7 @@ import {
   GaSessionConfig,
   scoreGaSession,
 } from '../../../shared/gaEngine';
+import { expandGaAbbreviations } from '../../../shared/gaAbbreviations';
 import { GaQuestion } from '../../../shared/gaTypes';
 import { AiQuestionContext } from '../../../shared/types';
 import { Colors, Radii } from '../../theme/colors';
@@ -389,18 +390,23 @@ export default function GaQuizModal({
                 <Text style={styles.caseletTitle}>
                   {(q.caseletTitle ?? 'CASELET PASSAGE').toUpperCase()}
                 </Text>
-                <Text style={styles.caseletBody}>{q.caseletPassage}</Text>
+                <Text style={styles.caseletBody}>{expandGaAbbreviations(q.caseletPassage)}</Text>
               </View>
             ) : null}
-            <Text style={styles.prompt}>{q.prompt}</Text>
+            <Text style={styles.prompt}>
+              {q.format === 'acronym' ? q.prompt : expandGaAbbreviations(q.prompt)}
+            </Text>
 
             {q.statements && q.statements.length > 0 ? (
               <View style={styles.statementBox}>
-                {q.statements.map((st, sIdx) => (
-                  <Text key={sIdx} style={styles.statementTxt}>
-                    {st}
-                  </Text>
-                ))}
+                {(() => {
+                  const stSeen = new Set<string>();
+                  return q.statements.map((st, sIdx) => (
+                    <Text key={sIdx} style={styles.statementTxt}>
+                      {q.format === 'acronym' ? st : expandGaAbbreviations(st, { seen: stSeen })}
+                    </Text>
+                  ));
+                })()}
               </View>
             ) : null}
 
@@ -488,11 +494,11 @@ export default function GaQuizModal({
                 </Text>
                 <Text style={styles.ratSrc}>{q.sourceLabel}</Text>
               </View>
-              <Text style={styles.ratBody}>{q.explanation}</Text>
+              <Text style={styles.ratBody}>{expandGaAbbreviations(q.explanation)}</Text>
               {q.trapNote ? (
                 <View style={styles.trapBox}>
                   <AlertTriangle size={13} color="#92400E" strokeWidth={2.4} />
-                  <Text style={styles.trapBoxTxt}>{q.trapNote}</Text>
+                  <Text style={styles.trapBoxTxt}>{expandGaAbbreviations(q.trapNote)}</Text>
                 </View>
               ) : null}
               <Pressable onPress={triggerAskTutor} style={styles.aiBtn}>

@@ -31,6 +31,7 @@ import {
   Zap,
 } from 'lucide-react-native';
 import { ALL_GA_CAPSULES, ALL_GA_QUESTIONS } from '../../shared/gaData';
+import { expandGaAbbreviations } from '../../shared/gaAbbreviations';
 import {
   buildGaQuizSession,
   computeGaReadiness,
@@ -429,7 +430,7 @@ export default function GeneralAwarenessScreen() {
               <View style={styles.mpcTickerRow}>
                 {LIVE_MPC_SNAPSHOT.metrics.slice(0, mpcExpanded ? 6 : 3).map((m) => (
                   <View key={m.label} style={styles.mpcChip}>
-                    <Text style={styles.mpcChipLbl}>{m.label}</Text>
+                    <Text style={styles.mpcChipLbl}>{expandGaAbbreviations(m.label)}</Text>
                     <Text style={styles.mpcChipVal}>{m.value}</Text>
                     <Text style={styles.mpcChipDelta}>{m.delta}</Text>
                   </View>

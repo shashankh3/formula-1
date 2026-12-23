@@ -33,6 +33,7 @@ import {
   recencyWindowLabel,
   resolveRecencyWindow,
 } from '../../../shared/gaEngine';
+import { expandGaAbbreviations } from '../../../shared/gaAbbreviations';
 import { GaCapsule, GaPillarId } from '../../../shared/gaTypes';
 import { Colors, Radii } from '../../theme/colors';
 
@@ -75,6 +76,8 @@ export default function GaCapsuleReaderModal({
 
   if (!capsule) return null;
   const meta = GA_PILLAR_MAP[capsule.pillar];
+  const capSeen = new Set<string>();
+  const ex = (t: string) => expandGaAbbreviations(t, { seen: capSeen });
 
   const toggleReveal = (key: string) => {
     Haptics.selectionAsync().catch(() => {});
@@ -203,8 +206,8 @@ export default function GaCapsuleReaderModal({
                 </View>
               ) : null}
             </View>
-            <Text style={styles.title}>{capsule.title}</Text>
-            <Text style={styles.tagline}>{capsule.tagline}</Text>
+            <Text style={styles.title}>{ex(capsule.title)}</Text>
+            <Text style={styles.tagline}>{ex(capsule.tagline)}</Text>
             {recallMode ? (
               <View style={styles.recallHint}>
                 <EyeOff size={13} color={Colors.navyMid} />
@@ -224,17 +227,17 @@ export default function GaCapsuleReaderModal({
               </View>
               <View style={styles.lensRow}>
                 <Text style={styles.lensLabel}>WHAT CHANGED</Text>
-                <Text style={styles.lensBody}>{capsule.rbiLens.whatChanged}</Text>
+                <Text style={styles.lensBody}>{ex(capsule.rbiLens.whatChanged)}</Text>
               </View>
               <View style={styles.lensDivider} />
               <View style={styles.lensRow}>
                 <Text style={styles.lensLabel}>WHY IT MATTERS</Text>
-                <Text style={styles.lensBody}>{capsule.rbiLens.whyItMatters}</Text>
+                <Text style={styles.lensBody}>{ex(capsule.rbiLens.whyItMatters)}</Text>
               </View>
               <View style={styles.lensDivider} />
               <View style={styles.lensRow}>
                 <Text style={styles.lensLabel}>WHO IS AFFECTED</Text>
-                <Text style={styles.lensBody}>{capsule.rbiLens.whoIsAffected}</Text>
+                <Text style={styles.lensBody}>{ex(capsule.rbiLens.whoIsAffected)}</Text>
               </View>
             </View>
           ) : null}
@@ -275,9 +278,9 @@ export default function GaCapsuleReaderModal({
                 <View key={row.k} style={styles.kvRow}>
                   <Text style={styles.kvLabel}>{row.label}</Text>
                   {row.k === 'launch' || row.k === 'ministry' || row.k === 'limit' || row.k === 'outlay' ? (
-                    renderRecallValue(`sc:${row.k}`, row.val)
+                    renderRecallValue(`sc:${row.k}`, ex(row.val))
                   ) : (
-                    <Text style={styles.kvBody}>{row.val}</Text>
+                    <Text style={styles.kvBody}>{ex(row.val)}</Text>
                   )}
                 </View>
               ))}
@@ -305,9 +308,9 @@ export default function GaCapsuleReaderModal({
                 <View key={row.k} style={styles.kvRow}>
                   <Text style={styles.kvLabel}>{row.label}</Text>
                   {row.k === 'pub' || row.k === 'stat' ? (
-                    renderRecallValue(`rp:${row.k}`, row.val)
+                    renderRecallValue(`rp:${row.k}`, ex(row.val))
                   ) : (
-                    <Text style={styles.kvBody}>{row.val}</Text>
+                    <Text style={styles.kvBody}>{ex(row.val)}</Text>
                   )}
                 </View>
               ))}
@@ -324,8 +327,8 @@ export default function GaCapsuleReaderModal({
               <View style={styles.recallGrid}>
                 {capsule.recallPairs.map((pair, idx) => (
                   <View key={idx} style={styles.recallGridItem}>
-                    <Text style={styles.recallGridLabel}>{pair.label}</Text>
-                    {renderRecallValue(`pair:${idx}`, pair.value)}
+                    <Text style={styles.recallGridLabel}>{ex(pair.label)}</Text>
+                    {renderRecallValue(`pair:${idx}`, ex(pair.value))}
                   </View>
                 ))}
               </View>
@@ -342,7 +345,7 @@ export default function GaCapsuleReaderModal({
               {capsule.keyFacts.map((fact, idx) => (
                 <View key={idx} style={styles.bulletRow}>
                   <View style={[styles.bulletDot, { backgroundColor: meta.color }]} />
-                  <Text style={styles.bulletTxt}>{fact}</Text>
+                  <Text style={styles.bulletTxt}>{ex(fact)}</Text>
                 </View>
               ))}
             </View>
@@ -357,7 +360,7 @@ export default function GaCapsuleReaderModal({
               </View>
               {capsule.examTraps.map((trap, idx) => (
                 <Text key={idx} style={styles.trapTxt}>
-                  • {trap}
+                  • {ex(trap)}
                 </Text>
               ))}
             </View>
@@ -373,7 +376,7 @@ export default function GaCapsuleReaderModal({
                 </Text>
               </View>
               <Text style={[styles.kvBody, { color: '#3B0764' }]}>
-                {capsule.paper2Utility.essayAngle}
+                {ex(capsule.paper2Utility.essayAngle)}
               </Text>
               <View style={styles.badgeRow}>
                 {capsule.paper2Utility.keywords.map((kw) => (
@@ -393,7 +396,7 @@ export default function GaCapsuleReaderModal({
             <Lightbulb size={16} color={Colors.reserveGoldBright} strokeWidth={2.4} />
             <View style={{ flex: 1 }}>
               <Text style={styles.memoryTag}>MEMORY HOOK</Text>
-              <Text style={styles.memoryTxt}>{capsule.memoryHook}</Text>
+              <Text style={styles.memoryTxt}>{ex(capsule.memoryHook)}</Text>
             </View>
           </View>
 
