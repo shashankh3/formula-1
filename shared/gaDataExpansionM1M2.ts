@@ -2,7 +2,7 @@ import { GaCapsule, GaQuestion } from './gaTypes';
 
 /**
  * Module 1 (Units 1–6) & Module 2 (Units 7–10) expansion covering:
- * - Rolling 6-month window: 18 Jul 2026 – 18 Jan 2027 (verified through 23 Dec 2026)
+ * - Rolling window: 1 Jul 2026 – 18 Jan 2027 (verified through 23 Dec 2026)
  * - Evergreen policy, acts, regulatory architecture & flagship central schemes
  */
 export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
@@ -79,6 +79,43 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
       keywords: ['calibrated tightening', 'LAF corridor', 'transmission lag', 'headline vs core CPI', 'durable liquidity'],
     },
     memoryHook: 'Aug 5.25 → Oct 5.50 → Dec 6.00. VRR = Inject, VRRR = Absorb, MSS = Sterilise FX.',
+  },
+
+  // UNIT 3 (1–18 July 2026): RBI Effective Dates & SNFA IRACP Rules
+  {
+    id: 'rbi-july-1-18-2026',
+    pillar: 'rbi-mpc',
+    moduleId: 'module-1',
+    unitId: 3,
+    recencyWindow: 'rolling_6_months',
+    title: 'RBI 1–18 July 2026 Circulars & SNFA Rules',
+    tagline: 'Uniform deposit rates • Lending vs shares/REITs • IRACP SNFA (16 Jul)',
+    priority: 'very-high',
+    sourceKind: 'current',
+    monthBucket: 'Jul 2026',
+    verifiedAsOf: '18 Jul 2026',
+    sourceLabel: 'rbi.org.in (Jul 2026 Directions)',
+    rbiLens: {
+      whatChanged: 'On 1 Jul 2026, RBI operationalised uniform retail term deposit interest rates across branches, revised lending-against-securities norms, and updated Responsible Business Conduct directions. On 16 Jul 2026, RBI issued IRACP amendments on Specified Non-Financial Assets (SNFAs).',
+      whyItMatters: 'Prevents upfront recognition of unrealised interest on repossessed immovable assets (SNFAs) and removes arbitrary branch-level rate disparity on retail FDs.',
+      whoIsAffected: 'Commercial Banks, NBFCs, AIFIs, SFBs, LABs, RRBs, and capital-market borrowers.',
+    },
+    keyFacts: [
+      'Uniform Deposit Interest Rates (w.e.f. 1 Jul 2026): Banks must offer identical interest rates across ALL branches for retail term deposits of similar amounts accepted on the same date, with transparent advance website disclosures.',
+      'Bank Lending Against Shares & Securities (w.e.f. 1 Jul 2026, deferred from 1 Apr): Enhanced limits against shares, mutual fund units & REIT/InvIT units; regulatory caps removed on lending against listed debt securities; principle-based acquisition financing framework.',
+      'Responsible Business Conduct Directions (updated 1 Jul 2026): Refreshed fair-practices, customer rights & grievance-redressal instructions across SCBs, SFBs, LABs & RRBs.',
+      'FEMA Rationalisation (Jul 2026): Obsolete legacy FEMA 1999 circulars pruned/withdrawn.',
+      'IRACP – Specified Non-Financial Assets / SNFA (issued 16 Jul 2026; effective 1 Oct 2026): Immovable assets acquired in full/part satisfaction of borrower claims. Accrued unrealised interest CANNOT be recognised upfront; legacy unrealised income (as of 30 Sep 2026) must be reversed via P&L by 30 Sep 2027. Realised income goes under “non-interest / other income”.',
+    ],
+    recallPairs: [
+      { label: 'Uniform Retail FD Rule', value: 'w.e.f. 1 Jul 2026' },
+      { label: 'SNFA Amendment Issued', value: '16 Jul 2026 (eff. 1 Oct)' },
+      { label: 'Legacy SNFA Reversal By', value: '30 Sep 2027' },
+    ],
+    examTraps: [
+      'SNFA amendment was ISSUED 16 July 2026, became EFFECTIVE 1 October 2026, and legacy reversal deadline is 30 September 2027 — keep all three dates straight!',
+    ],
+    memoryHook: '1 Jul = Uniform FD + Shares/REIT lending + RBC. 16 Jul = SNFA (eff 1 Oct, reverse by 30 Sep 27).',
   },
 
   // UNIT 3: Master Directions, Digital Lending, Governance & Viksit Bharat Panel
@@ -574,6 +611,55 @@ export const GA_M1M2_EXPANSION_QUESTIONS: GaQuestion[] = [
     sourceLabel: 'rbi.org.in (DL Directions & RBI/2025-26/61)',
     verifiedAsOf: '23 Dec 2026',
     capsuleId: 'banking-psl-sfb-pca-narcl',
+  },
+  // 1–18 July 2026 RBI Circulars & SNFA
+  {
+    id: 'ga-jul-1',
+    pillar: 'rbi-mpc',
+    moduleId: 'module-1',
+    unitId: 3,
+    recencyWindow: 'rolling_6_months',
+    format: 'statement',
+    sourceKind: 'current',
+    monthBucket: 'Jul 2026',
+    difficulty: 3,
+    prompt: 'With reference to RBI’s 16 July 2026 IRACP amendment directions on Specified Non-Financial Assets (SNFAs), consider the following statements:',
+    statements: [
+      'I. An SNFA is an immovable asset acquired by a lender in full or part satisfaction of its claims on a borrower.',
+      'II. Accrued but unrealised interest from the extinguished loan may be recognised upfront as interest income upon acquiring the SNFA.',
+      'III. Any legacy unrealised income already recognised on SNFAs outstanding as of 30 September 2026 must be reversed through P&L by 30 September 2027.',
+    ],
+    options: ['Only I and II', 'Only I and III', 'Only II and III', 'Only I', 'All I, II and III'],
+    correctIndex: 1,
+    explanation: 'Statements I and III are correct (effective 1 Oct 2026). Statement II is FALSE: accrued unrealised interest CANNOT be recognised upfront; subsequently realised SNFA income must go under “non-interest / other income”.',
+    sourceLabel: 'rbi.org.in (16 Jul 2026)',
+    verifiedAsOf: '16 Jul 2026',
+    capsuleId: 'rbi-july-1-18-2026',
+  },
+  {
+    id: 'ga-jul-2',
+    pillar: 'banking-markets',
+    moduleId: 'module-1',
+    unitId: 3,
+    recencyWindow: 'rolling_6_months',
+    format: 'odd-one-out',
+    sourceKind: 'current',
+    monthBucket: 'Jul 2026',
+    difficulty: 2,
+    negativeStem: true,
+    prompt: 'Which of the following is NOT true about the revised RBI norms that came into effect on 1 July 2026?',
+    options: [
+      'Banks must offer uniform interest rates across all branches for similar retail term deposits accepted on the same date',
+      'Limits were enhanced for bank lending against shares, mutual fund units, and REIT/InvIT units',
+      'Regulatory caps were removed on bank lending against listed debt securities',
+      'Commercial banks are now permitted to offer higher secret FD rates selectively at metro branches',
+      'Updated Responsible Business Conduct directions took effect across SCBs, SFBs, LABs and RRBs',
+    ],
+    correctIndex: 3,
+    explanation: 'Uniform retail term deposit pricing explicitly prohibits branch-level disparity for comparable deposits accepted on the same day.',
+    sourceLabel: 'rbi.org.in / upstox.com',
+    verifiedAsOf: '1 Jul 2026',
+    capsuleId: 'rbi-july-1-18-2026',
   },
   // Unit 1
   {

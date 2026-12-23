@@ -7,11 +7,45 @@ import {
 } from './gaTypes';
 
 /**
- * Module 3 (Units 11–15, rolling 6-month / 4-month CA: 18 Jul – 23 Dec 2026)
+ * Module 3 (Units 11–15, rolling window: 1 Jul – 23 Dec 2026)
  * Module 4 (Units 16–18, current-linked static anchors)
  * Plus explicit Jan 2027 (Pending) tracker for 24 Dec 2026 – 18 Jan 2027.
  */
 export const GA_M3M4_EXPANSION_CAPSULES: GaCapsule[] = [
+  // 1–18 July 2026 National, Global, Index, GST & Sports
+  {
+    id: 'ca-july-1-18-2026',
+    pillar: 'esi-intl',
+    moduleId: 'module-3',
+    unitId: 13,
+    recencyWindow: 'rolling_6_months',
+    title: '1–18 July 2026 Highlights: NITI IFI, SHANTI, NATO & GST',
+    tagline: 'June GST ₹1.95L Cr • 36th NATO Ankara • UNSC SHANTI • NITI IFI (17 Jul)',
+    priority: 'very-high',
+    sourceKind: 'current',
+    monthBucket: 'Jul 2026',
+    verifiedAsOf: '18 Jul 2026',
+    sourceLabel: 'pib.gov.in / mea.gov.in / nato / Wimbledon',
+    keyFacts: [
+      'June 2026 GST Collection (released 1 Jul 2026): Gross ₹1,94,812 crore (+13.9% YoY; import GST ₹60,038 Cr +34.6%, domestic ₹1,34,774 Cr); Net ₹1,62,377 crore (+11.2% YoY, refunds ₹32,436 Cr).',
+      '36th NATO Summit (7–8 Jul 2026, Ankara, Türkiye — Beştepe Presidential Complex): Hosted by President Erdoğan with SG Mark Rutte; defence production & alliance spending focus.',
+      'Wimbledon 2026 (139th ed., 29 Jun–12 Jul 2026): Jannik Sinner def. Alexander Zverev (6–7, 7–6, 6–3, 6–4) for 2nd straight Wimbledon & 5th Slam; Linda Nosková won Women’s Singles.',
+      'India UNSC 2028–29 Campaign (13 Jul 2026, New York): Launched by EAM Dr. S. Jaishankar under theme “SHANTI” (Securing Holistic Advancement through Norms, Trust and Integrity); contesting Asia-Pacific seat (election Jun 2027).',
+      'Tamil novelist Poomani (Sahitya Akademi Awardee, epic novel “Agnaadi”) passed away on 13 Jul 2026.',
+      'India–UK CETA came into force on 15 Jul 2026.',
+      'NITI Aayog Investment Friendliness Index (IFI, released 17 Jul 2026; Budget 2025–26 mandate): Top states — Gujarat, Maharashtra, Tamil Nadu, Goa & Odisha.',
+      'Late-July Cabinet context: BHAVYA Rasayan Scheme (₹3,030 Cr, 3 plug-and-play chemical parks) approved 24 Jul 2026.',
+    ],
+    recallPairs: [
+      { label: 'June 2026 Gross GST (1 Jul)', value: '₹1,94,812 Cr (+13.9%)' },
+      { label: '36th NATO Summit (7–8 Jul)', value: 'Ankara, Türkiye' },
+      { label: 'UNSC 2028–29 Theme (13 Jul)', value: 'SHANTI (EAM Jaishankar)' },
+      { label: 'NITI IFI Release (17 Jul)', value: 'GJ, MH, TN, GA, OD top' },
+    ],
+    examTraps: ['SHANTI = Securing Holistic Advancement through Norms, Trust and Integrity (launched 13 Jul 2026 for UNSC 2028–29).'],
+    memoryHook: '1 Jul GST ₹1.95L Cr · 7–8 Jul NATO Ankara · 12 Jul Sinner · 13 Jul SHANTI · 15 Jul UK CETA · 17 Jul NITI IFI.',
+  },
+
   // UNIT 11: Enterprise Surveys & Top-3 Global Pillars
   {
     id: 'report-obicus-global-top3-2026',
@@ -313,7 +347,7 @@ export const GA_M3M4_EXPANSION_CAPSULES: GaCapsule[] = [
     recallPairs: [
       { label: 'Verified Cutoff Today', value: '23 Dec 2026' },
       { label: 'Exam Date', value: '18 Jan 2027' },
-      { label: '6-Month Window', value: '18 Jul 2026 – 18 Jan 2027' },
+      { label: 'Full Exam Window', value: '1 Jul 2026 – 18 Jan 2027' },
     ],
     memoryHook: 'Never study guessed future news — refresh FSR Dec, TPBI, Dec GST & 1–18 Jan notices as released.',
   },
@@ -374,6 +408,68 @@ export const GA_M3M4_EXPANSION_QUESTIONS: GaQuestion[] = [
     sourceLabel: 'testbook.com / unfccc.int / drishtiias.com',
     verifiedAsOf: '23 Dec 2026',
     capsuleId: 'ca-summits-isro-defence-h2-2026',
+  },
+  // 1–18 July 2026 Current Affairs
+  {
+    id: 'ga-jul-3',
+    pillar: 'esi-intl',
+    moduleId: 'module-3',
+    unitId: 14,
+    recencyWindow: 'rolling_6_months',
+    format: 'acronym',
+    sourceKind: 'current',
+    monthBucket: 'Jul 2026',
+    difficulty: 2,
+    prompt: 'In India’s UNSC 2028–29 campaign theme “SHANTI” (launched on 13 July 2026 by EAM Dr. S. Jaishankar), what does the letter “N” stand for?',
+    options: ['Network', 'Norms', 'Neutrality', 'Nations', 'Navigation'],
+    correctIndex: 1,
+    explanation: 'SHANTI = Securing Holistic Advancement through Norms, Trust and Integrity (India contests the Asia-Pacific seat; elections June 2027).',
+    sourceLabel: 'mea.gov.in (13 Jul 2026)',
+    verifiedAsOf: '13 Jul 2026',
+    capsuleId: 'ca-july-1-18-2026',
+  },
+  {
+    id: 'ga-jul-4',
+    pillar: 'reports-indices',
+    moduleId: 'module-3',
+    unitId: 11,
+    recencyWindow: 'rolling_6_months',
+    format: 'one-liner',
+    sourceKind: 'current',
+    monthBucket: 'Jul 2026',
+    difficulty: 2,
+    prompt: 'Which institution released the “Investment Friendliness Index (IFI)” on 17 July 2026 highlighting Gujarat, Maharashtra, Tamil Nadu, Goa and Odisha among top-performing states?',
+    options: ['DPIIT', 'Reserve Bank of India', 'NITI Aayog', 'Ministry of Finance', '16th Finance Commission'],
+    correctIndex: 2,
+    explanation: 'NITI Aayog released the Investment Friendliness Index (IFI) on 17 July 2026 (mandated at the 9th Governing Council meeting and Budget 2025–26).',
+    sourceLabel: 'pib.gov.in (17 Jul 2026)',
+    verifiedAsOf: '17 Jul 2026',
+    capsuleId: 'ca-july-1-18-2026',
+  },
+  {
+    id: 'ga-jul-5',
+    pillar: 'esi-intl',
+    moduleId: 'module-3',
+    unitId: 14,
+    recencyWindow: 'rolling_6_months',
+    format: 'match',
+    sourceKind: 'current',
+    monthBucket: 'Jul 2026',
+    difficulty: 2,
+    prompt: 'Match the following 1–18 July 2026 events with their exact venue, value, or winner:',
+    matchListTitle: ['July 2026 Event', 'Key Detail'],
+    matchPairs: [
+      { left: 'A. 36th NATO Summit (7–8 Jul)', right: '1. Jannik Sinner (def. Zverev)' },
+      { left: 'B. Wimbledon Men’s Singles (12 Jul)', right: '2. ₹1,94,812 crore (+13.9% YoY)' },
+      { left: 'C. June 2026 Gross GST (rel. 1 Jul)', right: '3. Ankara, Türkiye' },
+      { left: 'D. Sahitya Akademi obit (13 Jul)', right: '4. Poomani (novel: Agnaadi)' },
+    ],
+    options: ['A-3, B-1, C-2, D-4', 'A-1, B-3, C-2, D-4', 'A-3, B-2, C-1, D-4', 'A-3, B-1, C-4, D-2', 'A-2, B-1, C-3, D-4'],
+    correctIndex: 0,
+    explanation: '36th NATO = Ankara, Türkiye (Beştepe Complex); Wimbledon Men’s = Jannik Sinner; June 2026 Gross GST = ₹1,94,812 Cr; Tamil writer Poomani passed away on 13 Jul 2026.',
+    sourceLabel: 'nato / atptour / gst / thehindu',
+    verifiedAsOf: '18 Jul 2026',
+    capsuleId: 'ca-july-1-18-2026',
   },
   // Unit 11
   {
@@ -760,6 +856,7 @@ export const GA_EXTRA_NUMBER_FACTS: GaNumberFact[] = [
   { id: 'nf-51', category: 'Counts', item: 'Maharatna / Navratna CPSEs', value: '14 / 26', note: 'DPE 2026 classification', verifiedAsOf: '23 Dec 2026', priority: 'high' },
   { id: 'nf-52', category: 'Counts', item: 'UNESCO WH / ICH (India)', value: '45 / 17', note: 'Sarnath 45th (Jul 26) · Henna 17th (Dec 26)', verifiedAsOf: 'Dec 2026', priority: 'very-high' },
   { id: 'nf-53', category: 'Counts', item: 'Asian Games / CWG 2026 (India)', value: '85 / 39 medals', note: 'Asiad 4th (21G/27S/37B) · Glasgow CWG', verifiedAsOf: 'Oct 2026', priority: 'high' },
+  { id: 'nf-54', category: 'Budget & Fiscal', item: 'June 2026 Gross GST (rel. 1 Jul)', value: '₹1,94,812 Cr', note: '+13.9% YoY · Net ₹1,62,377 Cr', verifiedAsOf: '1 Jul 2026', priority: 'high' },
 ];
 
 export const GA_EXTRA_ACRONYM_FACTS: GaAcronymFact[] = [
@@ -775,6 +872,8 @@ export const GA_EXTRA_ACRONYM_FACTS: GaAcronymFact[] = [
   { id: 'ac-35', acronym: 'CGTMSE', focusLetter: 'G', focusMeaning: 'Guarantee', fullForm: 'Credit Guarantee Fund Trust for Micro & Small Enterprises', category: 'Schemes', oneLineContext: 'Collateral-free MSE cover up to ₹10 crore' },
   { id: 'ac-36', acronym: 'SIGHT', focusLetter: 'S', focusMeaning: 'Strategic', fullForm: 'Strategic Interventions for Green Hydrogen Transition', category: 'Schemes', oneLineContext: '₹17,490 Cr core pillar of Green H₂ Mission' },
   { id: 'ac-37', acronym: 'DEFA', focusLetter: 'D', focusMeaning: 'Digital', fullForm: 'Digital Economy Framework Agreement', category: 'Reports & Global', oneLineContext: 'Landmark 2026 ASEAN digital trade pact' },
+  { id: 'ac-38', acronym: 'SNFA', focusLetter: 'N', focusMeaning: 'Non-Financial', fullForm: 'Specified Non-Financial Assets', category: 'RBI & Banking', oneLineContext: 'Immovable assets acquired for claims (RBI IRACP 16 Jul 2026)' },
+  { id: 'ac-39', acronym: 'SHANTI', focusLetter: 'N', focusMeaning: 'Norms', fullForm: 'Securing Holistic Advancement through Norms, Trust and Integrity', category: 'Reports & Global', oneLineContext: 'India’s UNSC 2028–29 campaign theme (13 Jul 2026)' },
 ];
 
 export const GA_EXTRA_REPORT_MATRIX: GaReportMatrixRow[] = [
@@ -782,4 +881,5 @@ export const GA_EXTRA_REPORT_MATRIX: GaReportMatrixRow[] = [
   { id: 'rm-22', report: 'Consumer Confidence Survey', publisher: 'Reserve Bank of India', frequency: 'Bi-monthly', indiaStat: 'CSI & FEI sentiment indices', benchmark: 'Household outlook', year: '2026' },
   { id: 'rm-23', report: 'Global Findex / LPI', publisher: 'World Bank', frequency: 'Periodic', indiaStat: 'Logistics & financial inclusion', benchmark: 'Washington DC', year: 'Latest' },
   { id: 'rm-24', report: 'World Investment Report', publisher: 'UNCTAD', frequency: 'Annual', indiaStat: 'FDI trends (SG #1 India source)', benchmark: 'Geneva', year: '2026' },
+  { id: 'rm-25', report: 'Investment Friendliness Index', publisher: 'NITI Aayog', frequency: 'Inaugural', indiaStat: 'Top: GJ, MH, TN, GA, OD', benchmark: 'Released 17 Jul 2026', year: '2026' },
 ];

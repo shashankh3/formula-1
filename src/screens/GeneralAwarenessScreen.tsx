@@ -333,7 +333,7 @@ export default function GeneralAwarenessScreen() {
             </View>
             <Text style={styles.heroTitle}>General Awareness Desk</Text>
             <Text style={styles.heroSub}>
-              50 Qs · 30m · −⅓ neg · 18 Jul 2026 – 18 Jan 2027
+              50 Qs · 30m · −⅓ neg · 1 Jul 2026 – 18 Jan 2027
             </Text>
           </View>
 
@@ -770,7 +770,7 @@ export default function GeneralAwarenessScreen() {
 
             {/* Current Affairs Timeline */}
             <View style={styles.sectionBlock}>
-              <Text style={styles.secHeading}>6-Month Window (18 Jul – 18 Jan 2027)</Text>
+              <Text style={styles.secHeading}>Exam Window (1 Jul 2026 – 18 Jan 2027)</Text>
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
