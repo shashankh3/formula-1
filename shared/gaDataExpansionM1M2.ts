@@ -514,7 +514,7 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
     },
     keyFacts: [
       'Agri Infra Fund (AIF, 2020): ₹1 lakh crore medium/long-term debt financing facility for post-harvest & community farm assets (3% interest subvention + CGTMSE fee cover up to ₹2 Cr).',
-      'VB-G RAM G (Viksit Bharat–Guarantee for Rozgar and Aajeevika Mission (Gramin) Act, 2025; in force 1 July 2026, MoRD): statutory guarantee of 125 days of unskilled manual wage employment per rural household per FY (⅓ women participation), replacing MGNREGA’s 100-day norm; wage floor ₹300/day, first instalment ₹25,863 Cr released 5 July 2026.',
+      'VB-G RAM G (Viksit Bharat–Guarantee for Rozgar and Ajeevika Mission (Gramin) Act, 2025; in force 1 July 2026, MoRD): statutory guarantee of 125 days of unskilled manual wage employment per rural household per FY (⅓ women participation), replacing MGNREGA’s 100-day norm; interim base wage floor ₹300/day (natl avg ₹327.4), first instalment ₹25,863 Cr released 5 July 2026.',
       'PM Gati Shakti (Oct 2021): National Master Plan integrating 16+ ministries on a GIS platform for multimodal logistics infra.',
       'Jal Jeevan Mission (JJM, Aug 2019, MoJS): Functional Household Tap Connection (FHTC) — 55 lpcd potable water to every rural home.',
       'AMRUT 2.0 (Oct 2021, MoHUA): Universal water supply & sewerage coverage in statutory towns; circular water economy.',

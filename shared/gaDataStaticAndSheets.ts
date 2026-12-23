@@ -471,7 +471,7 @@ export const GA_NUMBER_FACTS: GaNumberFact[] = [
   { id: 'nf-29', category: 'Budget & Fiscal', item: 'Central Debt-to-GDP (BE 26–27)', value: '55.6%', note: 'Down from 56.1% RE FY26', verifiedAsOf: '1 Feb 2026', priority: 'high' },
   { id: 'nf-30', category: 'Budget & Fiscal', item: '16th FC Vertical Devolution', value: '41%', note: 'Divisible pool (2026–31) · ₹9.47L Cr grants', verifiedAsOf: '1 Feb 2026', priority: 'very-high' },
   { id: 'nf-31', category: 'Budget & Fiscal', item: 'RBI FY26 Surplus Transfer', value: '₹2,86,588 Cr', note: 'Record · CRB kept at 6.5%', verifiedAsOf: 'May 2026', priority: 'very-high' },
-  { id: 'nf-32', category: 'Counts', item: 'RRBs in India (Post-2025)', value: '28', note: 'One State, One RRB (1 May 2025) · 50:35:15 equity', verifiedAsOf: 'Aug 2026', priority: 'very-high' },
+  { id: 'nf-32', category: 'Counts', item: 'RRBs in India (Post-2025)', value: '28', note: 'One State, One RRB (1 May 2025) · 50:35:15 (C:SB:S)', verifiedAsOf: 'Aug 2026', priority: 'very-high' },
   { id: 'nf-33', category: 'Counts', item: 'Public Sector Banks (PSBs)', value: '12', note: 'Unchanged since Apr 2020 mergers', verifiedAsOf: 'Oct 2026', priority: 'high' },
   { id: 'nf-34', category: 'Counts', item: 'Ramsar Sites in India', value: '103', note: 'Largest in Asia · Tamil Nadu leads (20)', verifiedAsOf: 'Dec 2026', priority: 'high' },
   { id: 'nf-35', category: 'Counts', item: 'Biosphere Reserves (UNESCO)', value: '18 (13)', note: 'Nilgiri = first in both lists', verifiedAsOf: 'Dec 2026', priority: 'high' },

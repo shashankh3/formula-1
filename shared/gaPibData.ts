@@ -22,7 +22,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     status: 'verified',
     verifiedAsOf: '24 Dec 2026',
     summary:
-      'A heavy Cabinet month: the new rural employment law came into force, the 16th Finance Commission’s local-body grants were notified, Modified UDAN and Semicon 2.0 were cleared, and the Index of Core Industries moved to its 2022-23 base with iron ore as the ninth industry.',
+      'A heavy Cabinet month: the new rural employment law came into force, the 16th Finance Commission’s local-body grants were deliberated, Modified UDAN, Semicon 2.0 and PM Surya Sarovar were cleared, and the Index of Core Industries moved to its 2022-23 base with iron ore as the ninth industry.',
     sourceLabel: 'pib.gov.in · PRID-linked official releases · Ministry cross-checks',
     items: [
       {
@@ -33,10 +33,10 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         ministry: 'Ministry of Rural Development',
         category: 'Schemes & Welfare',
         headline:
-          'The Viksit Bharat–Guarantee for Rozgar and Aajeevika Mission (Gramin) Act, 2025 took effect across India on 1 July 2026: 125 days of wage employment and a ₹300 daily wage floor.',
+          'The Viksit Bharat–Guarantee for Rozgar and Ajeevika Mission (Gramin) Act, 2025 (Act No. 36 of 2025) took effect across India on 1 July 2026: 125 days of wage employment and a ₹300 interim daily wage floor.',
         keyPoints: [
           'Statutory right to 125 days of unskilled manual wage employment per rural household per year, replacing the 100-day MGNREGA entitlement.',
-          'Wage floor fixed at ₹300 per day; the first instalment of ₹25,863 crore was released on 5 July 2026.',
+          'Interim base wage floor fixed at ₹300 per day (national average ₹327.4/day); the first instalment of ₹25,863 crore was released on 5 July 2026.',
           'The Act was a flagship rural welfare reform of 2025 and is implemented through the rural employment machinery of the Ministry of Rural Development.',
         ],
         examAngle:
@@ -57,7 +57,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         keyPoints: [
           'Five-year RLB grant window: 2026-27 to 2030-31, covering all 28 States; basic and performance components are split 80:20.',
           'Chhattisgarh was allocated ₹11,664 crore — one of the State-wise illustrations in the Commission’s recommendations.',
-          'Local-body grants sit alongside the Commission’s vertical devolution of 41% of the divisible pool and its fiscal-consolidation roadmap.',
+          'Local-body grants sit alongside the Commission’s vertical devolution of 41% of the divisible pool (already accepted with Budget 2026–27) and its fiscal-consolidation roadmap; 3 July 2026 was the National Workshop deliberating these grants.',
         ],
         examAngle:
           'Pair the ₹4,35,236 crore RLB figure with Article 280 (Finance Commission), the 41% vertical share and the 80:20 basic-to-performance split.',
@@ -75,7 +75,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         headline:
           'The Prime Minister launched Modified UDAN — branded Viksit UDAN — from Jodhpur on 4 July 2026 with a ₹28,840 crore outlay for FY 2026-27 to FY 2035-36.',
         keyPoints: [
-          'Ten-year programme worth ₹28,840 crore aimed at 100 airstrips/airports and 200 helipads.',
+          'Ten-year programme worth ₹28,840 crore (Cabinet approved 25 March 2026) aimed at 100 airstrips/airports and 200 helipads.',
           'Succeeds the original UDAN regional-connectivity scheme launched in October 2016 (which completed ten years in October 2026 with 687 routes and 1.72 crore passengers).',
           'Focus shifts from short routes to building a fuller regional-aviation network, including helipads and airstrips.',
         ],
@@ -83,7 +83,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
           'Learn the scheme name change (UDAN → Modified UDAN / Viksit UDAN), the ₹28,840 crore figure and the 100 airstrips/airports + 200 helipads target.',
         trap:
           'Do not confuse the 10-year outlay (₹28,840 crore) with the original UDAN’s annual VGF pattern; ₹28,840 crore is the FY27–FY36 envelope.',
-        sourceLabel: 'PIB · 4–17 Jul 2026',
+        sourceLabel: 'PIB · 4 Jul 2026',
       },
       {
         id: 'pib-jul-treds-cpse',
@@ -93,16 +93,16 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         ministry: 'Ministry of Micro, Small & Medium Enterprises',
         category: 'Banking & Markets',
         headline:
-          'A Ministry of MSME notification dated 30 June 2026 requires every operating CPSE to settle invoices from its MSME suppliers through an RBI-authorised TReDS platform.',
+          'A Ministry of MSME notification (S.O. 3507(E)) dated 30 June 2026 requires every operating CPSE to route the settlement of invoices from its MSME suppliers through an RBI-authorised TReDS platform.',
         keyPoints: [
-          'TReDS (Trade Receivables Discounting System) is an RBI-authorised electronic platform for discounting MSME receivables — a financing/collection mechanism, not a lender itself.',
+          'TReDS (Trade Receivables Discounting System) is an RBI-authorised electronic platform (under the PSS Act, 2007) for discounting MSME receivables — discounting remains optional for the MSME supplier, and the platform is not a lender itself.',
           'The 30 June 2026 notification extended mandatory TReDS onboarding to all operating Central Public Sector Enterprises.',
-          'The MSMED (Amendment) Act, 2026 later hardened this architecture with graded penalties and statutory TReDS obligations (in force by 21 December 2026).',
+          'Under S.O. 5575(E), MSMED (Amendment) Act, 2026 Sections 2–7, 11, 13–17 took effect 15 October 2026 and Section 12 on 15 December 2026 (Sections 8–10 remain unnotified; 21 December 2026 was the PIB update).',
         ],
         examAngle:
-          'Likely statement question: TReDS regulator = RBI; users = MSMEs, corporates/CPSEs and financiers; legal hook = MSMED Act, 2006.',
+          'Likely statement question: TReDS regulator/authorisation = RBI (PSS Act, 2007); users = MSMEs, corporates/CPSEs and financiers; CPSE mandate/MSME definition = MSMED Act, 2006.',
         trap:
-          'TReDS does not lend directly and is not run by SIDBI or NPCI — it is a platform regulated under the RBI’s TReDS directions.',
+          'TReDS does not lend directly and is not run by SIDBI or NPCI overall (though SIDBI is a joint promoter of RXIL, one of the authorised platforms).',
         sourceLabel: 'PIB · 10 Jul 2026',
       },
       {
@@ -115,8 +115,8 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         headline:
           'The Union Cabinet approved Semicon 2.0 on 15 July 2026 with a ₹1,27,500 crore outlay to build the full semiconductor value chain in India.',
         keyPoints: [
-          'Six-pillar architecture covering fabrication, display, compound semiconductors, packaging/ATMP, design and talent.',
-          'Aims to support 105 chip-design startups and deepen the design ecosystem alongside fabs and packaging units.',
+          'Six official pillars: Design, Machines and Materials, Setting up more Fabs (silicon, compound, discrete, display), ATMP/OSAT, Research & Development (R&D), and Talent Development.',
+          'Aims to support 200 semiconductor design startups/companies (105 startups/MSMEs were already supported under Semicon 1.0).',
           'In December 2026 the Design Pillar was separately launched with a target of 40% of the global chip-design workforce by 2032.',
         ],
         examAngle:
@@ -153,14 +153,14 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         ministry: 'Ministry of Railways',
         category: 'Science & Tech',
         headline:
-          'The Prime Minister flagged off India’s first hydrogen-powered train at Jind, Haryana on 17 July 2026 for the 90 km Jind–Sonipat route.',
+          'The Prime Minister flagged off India’s first hydrogen-powered train at Jind, Haryana on 17 July 2026 for the 89 km (~90 km) Jind–Sonipat route.',
         keyPoints: [
-          'First hydrogen fuel-cell train in India; route length 90 km within Haryana.',
+          'First hydrogen fuel-cell train in India; reported one-way section length 89 km (~90 km) within Haryana.',
           'Flagged off from Jind, Haryana on 17 July 2026.',
           'Links to the National Green Hydrogen Mission ecosystem and rail decarbonisation.',
         ],
         examAngle:
-          'Place–route matching: hydrogen train = Jind–Sonipat (Haryana), 90 km; green hydrogen = MNRE; railways = Ministry of Railways.',
+          'Place–route matching: hydrogen train = Jind–Sonipat (Haryana), 89 km; green hydrogen = MNRE; railways = Ministry of Railways.',
         trap:
           'The train is hydrogen fuel-cell powered, not a hydrogen-internal-combustion or electric-traction variant.',
         sourceLabel: 'PIB · 17 Jul 2026',
@@ -197,7 +197,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         keyPoints: [
           'Best Feature Film: Article 370 (Hindi); Best Non-Feature Film: Bhangaar; Best Documentary: Ram-Nami.',
           'Best Actor shared by Mammootty and Kartik Aaryan.',
-          'The awards ceremony was held on 22 September 2026, when veteran actor Anant Nag received the Dadasaheb Phalke Award.',
+          'The awards ceremony was held on 22 September 2026 (Ekta Nagar, Gujarat), when veteran actor Anant Nag received the 2024 Dadasaheb Phalke Award (announced 16 September 2026).',
         ],
         examAngle:
           'Awards cluster: 72nd National Film Awards = 2024 films, announced July 2026; Article 370 Best Film; shared Best Actor; Dadasaheb Phalke to Anant Nag.',
@@ -218,7 +218,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
           'Core industries now nine: coal, crude oil, natural gas, refinery products, fertilisers, steel, cement, electricity and iron ore.',
           'New ICI weights (base 2022-23): electricity 30.932%, refinery products 22.572%, steel 17.584%, crude oil 7.430%, coal 5.596%, iron ore 4.905%, cement 4.410%, natural gas 3.841%, fertilisers 2.731%.',
           'The nine industries together account for 32.88% of the weight of items in the IIP (base 2022-23); the old eight-core share was 40.266%.',
-          'The new series is compiled by the Office of the Economic Adviser, DPIIT, and is released with a 20-day lag.',
+          'The new series is compiled by the Office of the Economic Adviser, DPIIT (official sum 100.00%; rounded 3-decimal weights total 100.001%), released on the 20th of the following month (or next working day).',
         ],
         examAngle:
           'Very high-yield update: 8 → 9 industries, base 2011-12 → 2022-23, iron ore weight 4.905%, combined IIP weight 32.88%, largest weight electricity (30.93%).',
@@ -246,44 +246,10 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
           'BHAVYA Rasayan is a chemical-park scheme — not the fertiliser subsidy or the PLI scheme for chemicals.',
         sourceLabel: 'PIB · PRID 2288866',
       },
-    ],
-  },
-  {
-    id: 'aug-2026',
-    month: 'Aug 2026',
-    label: 'August 2026',
-    shortLabel: 'Aug',
-    windowLabel: '1–31 Aug 2026',
-    status: 'verified',
-    verifiedAsOf: '24 Dec 2026',
-    summary:
-      'August’s PIB flow was dominated by flagship scheme milestones (PM-VBRY, PM Surya Ghar, e-Shram, PMJDY, PMFBY), new green/energy missions (PM Surya Sarovar, Samudra Manthan, 300 GW non-fossil), and the Sarnath World Heritage inscription.',
-    sourceLabel: 'pib.gov.in · Ministry releases · PRID cross-checks',
-    items: [
       {
-        id: 'pib-aug-pm-vbry',
-        date: '2026-08-01',
-        dateLabel: '1 Aug 2026',
-        title: 'PM-VBRY completes one year with 72 lakh formal jobs added',
-        ministry: 'Ministry of Labour & Employment',
-        category: 'Schemes & Welfare',
-        headline:
-          'The Pradhan Mantri Viksit Bharat Rozgar Yojana (PM-VBRY) completed one year on 1 August 2026 with ₹99,446 crore of support and over 72 lakh first-time formal employees.',
-        keyPoints: [
-          'Scheme outlay: ₹99,446 crore; over 72 lakh first-time employees added against a two-year target of 3.5 crore jobs.',
-          'Jobs supported through EPFO-registered formal employment; scheme window runs 1 August 2025 to 31 July 2027.',
-          'Targets first-time employees and employers in the formal sector, with the Ministry of Labour & Employment as the nodal ministry.',
-        ],
-        examAngle:
-          'Scheme-card line: PM-VBRY = formal-job subsidy via EPFO, ₹99,446 crore, window 2025–27, target 3.5 crore jobs.',
-        trap:
-          'PM-VBRY is a formal-sector employment incentive linked to EPFO — not a skilling scheme and not the same as PMKVY.',
-        sourceLabel: 'PIB · PRID 2292862',
-      },
-      {
-        id: 'pib-aug-surya-sarovar',
-        date: '2026-08-02',
-        dateLabel: '2 Aug 2026',
+        id: 'pib-jul-surya-sarovar',
+        date: '2026-07-31',
+        dateLabel: '31 Jul 2026',
         title: 'PM Surya Sarovar Yojana approved for 5,000 MW floating solar',
         ministry: 'Ministry of New & Renewable Energy',
         category: 'Schemes & Welfare',
@@ -300,42 +266,76 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
           'PM Surya Sarovar (floating solar) vs PM Surya Ghar (rooftop solar) vs PM-KUSUM (pumps/agri solar) — three different schemes.',
         sourceLabel: 'PIB · PRID 2292433',
       },
+    ],
+  },
+  {
+    id: 'aug-2026',
+    month: 'Aug 2026',
+    label: 'August 2026',
+    shortLabel: 'Aug',
+    windowLabel: '1–31 Aug 2026',
+    status: 'verified',
+    verifiedAsOf: '24 Dec 2026',
+    summary:
+      'August’s PIB flow was dominated by flagship scheme milestones (PM-VBRY, PM Surya Ghar, e-Shram, PMJDY, PMFBY), Cabinet rollouts (Khelo India + ANSFs, Samudra Manthan), 300 GW non-fossil power, MPMS notification, Sarnath’s World Heritage listing, and Q1 FY27 GDP on 31 August.',
+    sourceLabel: 'pib.gov.in · Ministry releases · PRID cross-checks',
+    items: [
+      {
+        id: 'pib-aug-pm-vbry',
+        date: '2026-08-01',
+        dateLabel: '1 Aug 2026',
+        title: 'PM-VBRY completes one year with 72 lakh+ first-time formal employees',
+        ministry: 'Ministry of Labour & Employment',
+        category: 'Schemes & Welfare',
+        headline:
+          'The Pradhan Mantri Viksit Bharat Rojgar Yojana (PM-VBRY) completed one year on 1 August 2026, carrying a total two-year outlay of ₹99,446 crore and crossing 72 lakh first-time formal employees.',
+        keyPoints: [
+          'Total two-year outlay: ₹99,446 crore; over 72 lakh first-time employees added against a two-year target of 3.5 crore total jobs (including 1.92 crore first-time employees).',
+          'Jobs supported through EPFO-registered formal employment; scheme window runs 1 August 2025 to 31 July 2027.',
+          'Targets first-time employees (Part A) and employers (Part B) in the formal sector, with the Ministry of Labour & Employment as the nodal ministry.',
+        ],
+        examAngle:
+          'Scheme-card line: PM-VBRY = formal-job subsidy via EPFO, ₹99,446 crore 2-year outlay, window 2025–27, target 3.5 crore total (1.92 crore first-time).',
+        trap:
+          'PM-VBRY is a formal-sector employment incentive linked to EPFO — not a skilling scheme and not the same as PMKVY.',
+        sourceLabel: 'PIB · PRID 2292862',
+      },
       {
         id: 'pib-aug-khelo-india',
-        date: '2026-08-03',
-        dateLabel: '3 Aug 2026',
-        title: 'Revamped Khelo India gets ₹36,441 crore along with ANSF',
+        date: '2026-08-01',
+        dateLabel: '1 Aug 2026',
+        title: 'Revamped Khelo India gets ₹36,441 crore along with ANSFs',
         ministry: 'Ministry of Youth Affairs & Sports',
         category: 'Sports & Awards',
         headline:
-          'The Union Cabinet approved a revamped Khelo India scheme which, together with an enhanced Assistance to National Sports Federations (ANSF) component, carries a combined outlay of ₹36,441 crore for 2026-27 to 2030-31.',
+          'The Union Cabinet approved (31 July 2026; PIB 1 August) a revamped Khelo India scheme which, together with an enhanced Assistance to National Sports Federations (ANSFs) component, carries a combined outlay of ₹36,441 crore for 2026-27 to 2030-31.',
         keyPoints: [
           'Combined outlay: ₹36,441 crore for the five-year period 2026-27 to 2030-31.',
-          'Covers both the revamped Khelo India scheme and enhanced Assistance to National Sports Federations (ANSF).',
+          'Covers both the revamped Khelo India scheme and enhanced Assistance to National Sports Federations (ANSFs).',
           'Ministry: Youth Affairs & Sports; aligns with the 16th Finance Commission cycle.',
         ],
         examAngle:
-          'Number + period: ₹36,441 crore (2026-27 to 2030-31), combining Khelo India and ANSF.',
+          'Number + period: ₹36,441 crore (2026-27 to 2030-31), combining Khelo India and ANSFs.',
         trap:
-          'The ₹36,441 crore is the combined Khelo India + ANSF envelope, not Khelo India alone.',
+          'The ₹36,441 crore is the combined Khelo India + ANSFs envelope, not Khelo India alone.',
         sourceLabel: 'PIB · PRID 2293143',
       },
       {
         id: 'pib-aug-samudra-manthan',
-        date: '2026-08-03',
-        dateLabel: '3 Aug 2026',
-        title: 'Samudra Manthan offshore exploration scheme targets 600 MMTOE',
+        date: '2026-08-01',
+        dateLabel: '1 Aug 2026',
+        title: 'Samudra Manthan offshore exploration targets 600 MMTOE reserve accretion',
         ministry: 'Ministry of Petroleum & Natural Gas',
         category: 'Economy & Finance',
         headline:
-          'Samudra Manthan, the National Offshore Exploration Scheme, was approved on 31 July 2026 with a Phase-I outlay of ₹84,084 crore up to FY 2030-31 to open India’s deepwater and ultra-deepwater hydrocarbon basins.',
+          'Samudra Manthan, the National Offshore Exploration Scheme, was approved on 31 July 2026 (PIB 1 August) with a Phase-I outlay of ₹84,084 crore up to FY 2030-31 to open India’s deepwater and ultra-deepwater hydrocarbon basins.',
         keyPoints: [
           'Phase-I outlay: ₹84,084 crore up to 31 March 2031 (FY 2030-31).',
-          'Target: 600 MMTOE (million metric tonnes of oil equivalent) from offshore exploration.',
+          'Target: over 600 MMTOE of reserve accretion (resource base 1.6B → 2.2B TOE; annual domestic output target 62 → 80 MMTOE/yr).',
           'Focus on deepwater and ultra-deepwater basins; Ministry of Petroleum & Natural Gas is the nodal ministry.',
         ],
         examAngle:
-          'Scheme name + outlay + target: Samudra Manthan = ₹84,084 crore, Phase-I to FY31, 600 MMTOE, offshore deepwater.',
+          'Scheme name + outlay + target: Samudra Manthan = ₹84,084 crore, Phase-I to FY31, 600 MMTOE reserve accretion, offshore deepwater.',
         trap:
           'Do not mix Samudra Manthan (offshore exploration) with Deep Ocean Mission (polymetallic nodules) or the coastal mission.',
         sourceLabel: 'PIB · PRID 2292841',
@@ -345,14 +345,14 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         date: '2026-08-04',
         dateLabel: '4 Aug 2026',
         title: 'India’s GI products cross 800; Uttar Pradesh leads with 81',
-        ministry: 'Department for Promotion of Industry & Internal Trade (DPIIT)',
+        ministry: 'DPIIT, Ministry of Commerce & Industry',
         category: 'Governance & Polity',
         headline:
           'India’s Geographical Indication (GI) registrations crossed 800 in August 2026, with Uttar Pradesh leading the state tally at 81 GI products.',
         keyPoints: [
           'Total GI products crossed 800; Uttar Pradesh held the largest state share with 81 registrations.',
-          'GI tags are granted under the Geographical Indications of Goods (Registration and Protection) Act, 1999.',
-          'They protect regional agricultural, handicraft and manufactured products from unauthorised commercial use.',
+          'GI tags are granted under the Geographical Indications of Goods (Registration and Protection) Act, 1999 (in force 15 Sep 2003; GI Registry HQ in Chennai).',
+          'They protect regional agricultural, natural or manufactured goods from unauthorised commercial use.',
         ],
         examAngle:
           'Static + current bridge: GI Act 1999, DPIIT/Chennai-headquartered GI Registry, 800+ products, top state Uttar Pradesh (81).',
@@ -377,7 +377,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         examAngle:
           'Numbers for scheme cards: PM Surya Ghar = 1 crore target, 50.06 lakh installed by Aug 2026, 14.8 GW, subsidy up to ₹78,000.',
         trap:
-          '50.06 lakh is the August 2026 milestone, not the 1 crore target; by 18 Dec 2026 new applications were paused as the pipeline hit 1 crore.',
+          '50.06 lakh is the August 2026 milestone, not the 1 crore target; on 18 Dec 2026 only fresh direct (non-ULA) portal applications (72L cap) were temporarily paused, while Utility-Led Aggregation (ULA, ~28L allocation) continued.',
         sourceLabel: 'PIB · 4 Aug 2026',
       },
       {
@@ -385,20 +385,40 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         date: '2026-08-09',
         dateLabel: '9 Aug 2026',
         title: 'India crosses 300 GW non-fossil power capacity',
-        ministry: 'Ministry of New & Renewable Energy / Ministry of Power',
+        ministry: 'Ministry of New & Renewable Energy',
         category: 'Environment & Ecology',
         headline:
           'India crossed 300 GW of non-fossil-fuel installed electricity generation capacity as on 31 July 2026 — over 60% of the 500 GW target for 2030.',
         keyPoints: [
-          'As on 31 July 2026, non-fossil capacity exceeded 300 GW.',
-          'That is more than 60% of the 500 GW non-fossil capacity target for 2030.',
-          'Total installed power capacity was later reported at 552 GW in August 2026, with non-fossil share above 54% of the total.',
+          'As on 31 July 2026, non-fossil capacity exceeded 300 GW (300.50 GW).',
+          'That is 60.1% (over 60%) of the 500 GW non-fossil capacity target for 2030.',
+          'Total installed power capacity stood at ~552 GW (reported in the 9 August release and 13 August backgrounder), with non-fossil share above 54%.',
         ],
         examAngle:
-          'Milestone pair: 300 GW non-fossil (61% of the 500 GW 2030 goal); total capacity 552 GW; 2030 target = 500 GW non-fossil.',
+          'Milestone pair: 300.50 GW non-fossil (60.1% of the 500 GW 2030 goal); total capacity ~552 GW; 2030 target = 500 GW non-fossil.',
         trap:
           'The 500 GW target is for non-fossil capacity by 2030 — not total capacity and not just solar.',
         sourceLabel: 'PIB · 9 & 13 Aug 2026',
+      },
+      {
+        id: 'pib-aug-mpms',
+        date: '2026-08-21',
+        dateLabel: '21 Aug 2026',
+        title: 'Mobile Phone Manufacturing Scheme notified with ₹62,500 crore outlay',
+        ministry: 'Ministry of Electronics & Information Technology',
+        category: 'Industry & Trade',
+        headline:
+          'MeitY notified the Mobile Phone Manufacturing Scheme (MPMS) on 21 August 2026 with a ₹62,500 crore outlay to succeed the electronics PLI scheme.',
+        keyPoints: [
+          'Approved by the Union Cabinet on 15 July 2026 and notified on 21 August 2026.',
+          'Outlay: ₹62,500 crore; successor to the electronics PLI scheme for mobile phones.',
+          'Anchors the electronics manufacturing push alongside Semicon 2.0 and the ECMS (Electronics Components Manufacturing Scheme).',
+        ],
+        examAngle:
+          'Scheme succession: Mobile Phone Manufacturing Scheme (MPMS) = ₹62,500 crore, MeitY, notified 21 Aug 2026; successor to mobile PLI.',
+        trap:
+          'MPMS is not a semiconductor fab scheme; it targets mobile-phone manufacturing and exports.',
+        sourceLabel: 'PIB · 21 Aug 2026',
       },
       {
         id: 'pib-aug-rrb-profit',
@@ -412,10 +432,10 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         keyPoints: [
           'RRB consolidated net profit FY26: ₹10,176 crore (record) vs ₹6,820 crore in FY25.',
           'Post the “One State, One RRB” consolidation effective 1 May 2025, India has 28 RRBs.',
-          'Capital structure of RRBs: Centre 50%, State government 35%, sponsor bank 15%.',
+          'Capital structure of RRBs (RRB Act, 1976): Centre 50%, Sponsor Bank 35%, State government 15%.',
         ],
         examAngle:
-          'Banking awareness link: RRBs = 28 after 2025 consolidation; RRB Act 1976; 50:35:15 equity; record ₹10,176 crore FY26 profit.',
+          'Banking awareness link: RRBs = 28 after 2025 consolidation; RRB Act 1976; 50:15:35 equity (Centre:State:Sponsor Bank); record ₹10,176 crore FY26 profit.',
         trap:
           '₹10,176 crore is RRB net profit for FY26, not PSB profit; do not confuse with RBI’s ₹2,86,588 crore surplus transfer.',
         sourceLabel: 'PIB · 25 Aug 2026',
@@ -428,10 +448,10 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         ministry: 'Ministry of Labour & Employment',
         category: 'Schemes & Welfare',
         headline:
-          'The e-Shram portal completed five years on 26 August 2026 with 31.89 crore registered unorganised workers — India’s first Aadhaar-authenticated National Database of Unorganised Workers (NDUW).',
+          'The e-Shram portal completed five years on 26 August 2026 with 31.89 crore registered unorganised workers (as of 18 August 2026) — India’s first Aadhaar-authenticated National Database of Unorganised Workers (NDUW).',
         keyPoints: [
           'Launched 26 August 2021; five years completed on 26 August 2026.',
-          '31.89 crore unorganised workers registered on the portal.',
+          '31.89 crore unorganised workers registered on the portal (as of 18 August 2026).',
           'Functions as the National Database of Unorganised Workers (NDUW) with Aadhaar authentication and a 12-digit UAN.',
         ],
         examAngle:
@@ -457,7 +477,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         examAngle:
           'Static + current: Sarnath (Varanasi, UP) = 45th Indian WHS; 48th WHC session = Busan; site linked to Buddha’s first sermon.',
         trap:
-          'Sarnath became the 45th WHS in 2026 — do not confuse it with the 44th site (Moidams, 2024) or with Hoysala temples (2023).',
+          'UNESCO sequence: 42nd Hoysala Temples (2023) → 43rd Moidams (2024) → 44th Maratha Military Landscapes of India (2025) → 45th Sarnath (2026).',
         sourceLabel: 'PIB · 26 Aug 2026',
       },
       {
@@ -468,17 +488,17 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         ministry: 'Department of Financial Services, Ministry of Finance',
         category: 'Banking & Markets',
         headline:
-          'The Pradhan Mantri Jan Dhan Yojana completed 12 years on 27 August 2026 with 59.09 crore accounts, ₹3.17 lakh crore in deposits and 41.29 crore RuPay cards.',
+          'The Pradhan Mantri Jan Dhan Yojana completed 12 years on 28 August 2026 (DFS press release 27 August; snapshot as of 19 August 2026) with 59.09 crore accounts, ₹3.17 lakh crore in deposits and 41.29 crore RuPay cards.',
         keyPoints: [
           'Launched 28 August 2014 as the National Mission for Financial Inclusion under DFS, Ministry of Finance.',
-          '12-year milestone: 59.09 crore accounts, ₹3.17 lakh crore deposits, 41.29 crore RuPay cards.',
+          '12-year milestone (as of 19 Aug 2026): 59.09 crore accounts, ₹3.17 lakh crore deposits, 41.29 crore RuPay cards.',
           'Core pillars: universal banking access, RuPay card, overdraft facility after satisfactory operation, and DBT routing.',
         ],
         examAngle:
           'Financial-inclusion numbers: PMJDY launched 28 Aug 2014; 59.09 crore accounts; ₹3.17 lakh crore deposits; 41.29 crore RuPay cards.',
         trap:
           'PMJDY was launched in 2014 (not 2015) and is run by DFS, Ministry of Finance — not by RBI directly.',
-        sourceLabel: 'PIB · 27 Aug 2026',
+        sourceLabel: 'PIB · 27–28 Aug 2026',
       },
       {
         id: 'pib-aug-pmfby-decade',
@@ -488,11 +508,11 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         ministry: 'Ministry of Agriculture & Farmers Welfare',
         category: 'Schemes & Welfare',
         headline:
-          'A PIB backgrounder on 29 August 2026 recorded that from Kharif 2016 to Rabi 2025-26, over 92.46 crore farmer applications were insured under PMFBY and over 26.33 crore claims exceeded ₹2.06 lakh crore.',
+          'A PIB backgrounder on 29 August 2026 recorded that from Kharif 2016 to Rabi 2025-26, over 92.46 crore farmer applications were insured under PMFBY and over 26.33 crore farmer applications were paid claims exceeding ₹2.06 lakh crore.',
         keyPoints: [
           'PMFBY launched in 2016; coverage from Kharif 2016 to Rabi 2025-26: 92.46 crore applications insured.',
-          'Claims paid to over 26.33 crore applications exceeded ₹2.06 lakh crore.',
-          'Farmer premium caps: 2% Kharif, 1.5% Rabi, 5% annual commercial/horticultural crops.',
+          'Claims paid to over 26.33 crore farmer applications exceeded ₹2.06 lakh crore.',
+          'Farmer premium caps: 2% Kharif, 1.5% Rabi (foodgrain & oilseed crops), 5% annual commercial/horticultural crops.',
         ],
         examAngle:
           'Scheme-decade numbers + premium rates: 2% Kharif, 1.5% Rabi, 5% commercial; 92.46 crore applications; ₹2.06 lakh crore claims.',
@@ -501,24 +521,24 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         sourceLabel: 'PIB · 29 Aug 2026',
       },
       {
-        id: 'pib-aug-mpms',
-        date: '2026-08-21',
-        dateLabel: '21 Aug 2026',
-        title: 'Mobile Phone Manufacturing Scheme notified with ₹62,500 crore outlay',
-        ministry: 'Ministry of Electronics & Information Technology',
-        category: 'Industry & Trade',
+        id: 'pib-sep-q1-gdp',
+        date: '2026-08-31',
+        dateLabel: '31 Aug 2026',
+        title: 'Q1 FY27 GDP grows 7.8% under the 2022-23 base series',
+        ministry: 'Ministry of Statistics & Programme Implementation (MoSPI)',
+        category: 'Economy & Finance',
         headline:
-          'MeitY notified the Mobile Phone Manufacturing Scheme (MPMS) on 21 August 2026 with a ₹62,500 crore outlay to succeed the electronics PLI scheme.',
+          'Real GDP grew 7.8% in Q1 FY 2026-27 to ₹81.36 lakh crore (from 6.9% a year ago) under the revised 2022-23 base series, while nominal GDP rose 10.3% to ₹88.27 lakh crore; investment surged 11.9%.',
         keyPoints: [
-          'Approved by the Union Cabinet on 15 July 2026 and notified on 21 August 2026.',
-          'Outlay: ₹62,500 crore; successor to the electronics PLI scheme for mobile phones.',
-          'Anchors the electronics manufacturing push alongside Semicon 2.0 and the ECMS component scheme.',
+          'Real GDP growth Q1 FY27: 7.8% (₹81.36 lakh crore) vs 6.9% in Q1 FY26 (constant 2022-23 prices).',
+          'Nominal GDP growth: 10.3% to ₹88.27 lakh crore.',
+          'Gross fixed capital formation/investment growth: 11.9%; MoSPI released the print on 31 August 2026.',
         ],
         examAngle:
-          'Scheme succession: Mobile Phone Manufacturing Scheme (MPMS) = ₹62,500 crore, MeitY, notified 21 Aug 2026; successor to mobile PLI.',
+          'Headline macro numbers: Q1 FY27 real GDP 7.8%, nominal 10.3%, investment 11.9%; Q2 FY27 followed at 7.9% real.',
         trap:
-          'MPMS is not a semiconductor fab scheme; it targets mobile-phone manufacturing and exports.',
-        sourceLabel: 'PIB · 21 Aug 2026',
+          '7.8% is Q1 FY27 real growth; 7.9% is Q2 FY27; do not swap the quarters or quote nominal as real.',
+        sourceLabel: 'PIB · 31 Aug 2026',
       },
     ],
   },
@@ -531,7 +551,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     status: 'verified',
     verifiedAsOf: '24 Dec 2026',
     summary:
-      'September pivoted from diplomacy (SCO Bishkek, 18th BRICS Summit in New Delhi) to hard economics: Q1 FY27 GDP at 7.8%, August CPI at 4.82% with WPI at 9.92%, Rabi MSP 2027-28, and Green Energy Corridor Phase-III.',
+      'September pivoted from diplomacy (SCO Bishkek, 18th BRICS Summit in New Delhi) to hard economics: August CPI at 4.82% with WPI at 9.92%, CGTMSE-on-TReDS, H2 borrowing, Rabi MSP 2027-28, and Green Energy Corridor Phase-III.',
     sourceLabel: 'pib.gov.in · MoSPI · CCEA releases',
     items: [
       {
@@ -546,32 +566,12 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         keyPoints: [
           'Venue: Bishkek, Kyrgyz Republic; the 25th anniversary of the Shanghai Cooperation Organisation.',
           '28 documents adopted, including the Bishkek Declaration.',
-          'English was added as an official working language, and the SCO chairmanship passed to Pakistan.',
+          'English was added as an official and working language, and the SCO chairmanship passed to Pakistan.',
         ],
         examAngle:
-          'Summit matching: 26th SCO → Bishkek (Kyrgyzstan); Bishkek Declaration; English as official working language; next chair Pakistan.',
+          'Summit matching: 26th SCO → Bishkek (Kyrgyzstan); Bishkek Declaration; English as an official and working language; next chair Pakistan.',
         trap:
           'The 26th SCO Heads of State summit was in Bishkek 2026 — do not mix it with the 2025 Tianjin summit hosted by China.',
-        sourceLabel: 'PIB · 1 Sep 2026',
-      },
-      {
-        id: 'pib-sep-q1-gdp',
-        date: '2026-09-01',
-        dateLabel: '1 Sep 2026',
-        title: 'Q1 FY27 GDP grows 7.8% under the upward-revised series',
-        ministry: 'Ministry of Statistics & Programme Implementation (MoSPI)',
-        category: 'Economy & Finance',
-        headline:
-          'Real GDP grew 7.8% in Q1 FY 2026-27 to ₹81.36 lakh crore (from 6.9% a year ago), while nominal GDP rose 10.3% to ₹88.27 lakh crore; investment surged 11.9%.',
-        keyPoints: [
-          'Real GDP growth Q1 FY27: 7.8% (₹81.36 lakh crore) vs 6.9% in Q1 FY26.',
-          'Nominal GDP growth: 10.3% to ₹88.27 lakh crore.',
-          'Gross fixed capital formation/investment growth: 11.9%; the print came with an upward-revised GDP series.',
-        ],
-        examAngle:
-          'Headline macro numbers: Q1 FY27 real GDP 7.8%, nominal 10.3%, investment 11.9%; Q2 FY27 followed at 7.9% real.',
-        trap:
-          '7.8% is Q1 FY27 real growth; 7.9% is Q2 FY27; do not swap the quarters or quote nominal as real.',
         sourceLabel: 'PIB · 1 Sep 2026',
       },
       {
@@ -584,9 +584,9 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         headline:
           'ISRO’s GSLV-F17 launched EOS-05 on 4 September 2026 — described by the Prime Minister as India’s first-ever imaging satellite from geosynchronous orbit.',
         keyPoints: [
-          'Launch vehicle: GSLV-F17; satellite: EOS-05.',
+          'Launch vehicle: GSLV-F17; satellite: EOS-05 (GISAT-1A).',
           'First Indian imaging satellite placed in geosynchronous orbit.',
-          'The mission strengthens India’s earth-observation and strategic surveillance capability.',
+          'Strengthens real-time monitoring of cyclones, floods, forest fires, weather, agriculture and forestry.',
         ],
         examAngle:
           'Launch–payload matching: GSLV-F17 → EOS-05 (geosynchronous imaging); later GSLV-F18 → NVS-03 (NavIC, 30 Oct 2026).',
@@ -624,8 +624,8 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         headline:
           'Retail inflation (CPI) rose to 4.82% in August 2026 from 4.45% in July, while wholesale inflation (WPI) climbed to 9.92%, PIB data showed on 14 September 2026.',
         keyPoints: [
-          'CPI inflation August 2026: 4.82% (July 2026: 4.45%), within the RBI’s 4% ± 2% tolerance band.',
-          'WPI inflation August 2026: 9.92%.',
+          'CPI inflation August 2026: 4.82% (July 2026: 4.45%), within the RBI’s 4% ± 2% tolerance band (base 2024=100).',
+          'WPI inflation August 2026: 9.92% (base 2022–23=100).',
           'CPI is compiled by NSO (MoSPI); WPI by the Office of the Economic Adviser, DPIIT.',
         ],
         examAngle:
@@ -638,14 +638,14 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         id: 'pib-sep-ddu-gky-2',
         date: '2026-09-19',
         dateLabel: '19 Sep 2026',
-        title: 'DDU-GKY 2.0 starts training in 14 States from October 2026',
+        title: 'DDU-GKY 2.0 starts training in 14 States/UTs from October 2026',
         ministry: 'Ministry of Rural Development',
         category: 'Schemes & Welfare',
         headline:
-          'The Ministry of Rural Development rolled out DDU-GKY 2.0 from October 2026 in 14 States, beginning with 1,164 batches covering 34,920 youth and targeting 3,57,112 placements by 31 December 2027.',
+          'The Ministry of Rural Development rolled out DDU-GKY 2.0 from October 2026 in 14 States/UTs (13 States + Puducherry), beginning with 1,164 batches covering 34,920 youth and targeting 3,57,112 rural youth trained by 31 December 2027.',
         keyPoints: [
-          'DDU-GKY 2.0 rollout from October 2026; 14 States; first tranche of 1,164 batches and 34,920 youth.',
-          'Target: 3,57,112 rural youth trained/placed by 31 December 2027.',
+          'DDU-GKY 2.0 rollout from October 2026; 14 States/UTs (13 States + Puducherry); first tranche of 1,164 batches and 34,920 youth.',
+          'Target: 3,57,112 rural youth trained by 31 December 2027.',
           'DDU-GKY completed 12 years in September 2026 with 18.47 lakh youth trained and 12.43 lakh placed.',
         ],
         examAngle:
@@ -662,11 +662,11 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         ministry: 'Ministry of Environment, Forest & Climate Change',
         category: 'Environment & Ecology',
         headline:
-          'On World Rhino Day (22 September 2026) the Prime Minister announced Project Rhino, giving rhino range States financial and technical support for protection, habitat management, genetic improvement and population studies.',
+          'On World Rhino Day (22 September 2026) the Prime Minister shared the initiation of Project Rhino, giving rhino range States financial and technical support for protection, habitat management, genetic improvement and population studies.',
         keyPoints: [
-          'Launched on World Rhino Day, 22 September 2026.',
+          'Announced on World Rhino Day, 22 September 2026.',
           'Support to rhino range States across protection, habitat management, genetic improvement and population estimation.',
-          'India’s major rhino strongholds: Kaziranga, Manas and Orang (Assam), Jaldapara/Gorumara (West Bengal) and Dudhwa (UP).',
+          'India’s major rhino range States: Assam (~80% of global population — Kaziranga, Manas, Orang), West Bengal (Jaldapara/Gorumara), Uttar Pradesh (Dudhwa) and Bihar.',
         ],
         examAngle:
           'Species-project mapping: Project Rhino (2026) vs Project Tiger (1973), Project Elephant (1992), Project Cheetah (2022), Project Dolphin (2020).',
@@ -682,14 +682,14 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         ministry: 'Ministry of MSME / CGTMSE',
         category: 'Banking & Markets',
         headline:
-          'CGTMSE credit guarantee cover became available on the three TReDS platforms — M1xchange, RXIL and DTX (KredX) — on 25 September 2026, with 75% cover on MSE invoice discounting.',
+          'CGTMSE credit guarantee cover became available on three of the four active RBI-authorised TReDS platforms — M1xchange, RXIL and DTX (KredX) (Invoicemart is the fourth) — on 25 September 2026, with 75% cover of the amount in default for MSE-to-MSE invoice discounting.',
         keyPoints: [
-          'Covers invoice discounting of MSEs on three TReDS platforms: M1xchange, RXIL and DTX (KredX).',
-          'Guarantee cover: 75% of the invoice-discounting exposure.',
+          'Covers MSE-to-MSE invoice discounting (both buyer and seller must be MSEs; revolving caps ₹10 crore buyer / ₹2 crore seller) on three TReDS platforms: M1xchange, RXIL and DTX (KredX).',
+          'Guarantee cover: 75% of the amount in default.',
           'Introduced under a Special Provision announced in the Union Budget 2026-27.',
         ],
         examAngle:
-          'Institutional chain: TReDS (RBI-authorised platform) + CGTMSE (credit guarantee) + 75% cover for MSE invoice discounting.',
+          'Institutional chain: TReDS (four active RBI-authorised platforms) + CGTMSE (credit guarantee) + 75% cover of amount in default for MSE-to-MSE discounting.',
         trap:
           'CGTMSE does not lend to MSEs; it guarantees credit, and the guarantee now additionally covers TReDS invoice discounting.',
         sourceLabel: 'PIB · 25 Sep 2026',
@@ -698,40 +698,40 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         id: 'pib-sep-h2-borrowing',
         date: '2026-09-25',
         dateLabel: '25 Sep 2026',
-        title: 'Centre lowers full-year dated borrowing to ₹15.99 lakh crore',
+        title: 'Centre lowers full-year dated borrowing to ₹15,99,506 crore',
         ministry: 'Ministry of Finance / RBI',
         category: 'Economy & Finance',
         headline:
-          'The Government said on 25 September 2026 it will borrow ₹7,86,000 crore through dated securities in H2 FY27, lowering the full-year dated borrowing to ₹15.99 lakh crore; the H2 plan includes ₹15,000 crore of Sovereign Green Bonds.',
+          'The Government said on 25 September 2026 it will borrow ₹7,86,000 crore through dated securities in H2 FY27, lowering full-year dated borrowing to ₹15,99,506 crore (~₹16.00 lakh crore, down from BE ₹17.20 lakh crore); H2 includes ₹15,000 crore of Sovereign Green Bonds.',
         keyPoints: [
-          'H2 FY27 (Oct 2026–Mar 2027) dated borrowing: ₹7,86,000 crore.',
-          'Full-year FY27 dated borrowing revised lower to ₹15.99 lakh crore.',
+          'H2 FY27 (Oct 2026–Mar 2027) dated borrowing: ₹7,86,000 crore (23 weekly auctions).',
+          'Full-year FY27 dated borrowing revised lower to ₹15,99,506 crore (~₹16.00 lakh crore rounded, down from BE ₹17,20,000 crore).',
           '₹15,000 crore of Sovereign Green Bonds included in the H2 issuance plan.',
         ],
         examAngle:
-          'Fiscal-market link: H2 borrowing ₹7.86 lakh crore; full-year ₹15.99 lakh crore; SGrB component ₹15,000 crore.',
+          'Fiscal-market link: H2 borrowing ₹7.86 lakh crore; full-year ₹15,99,506 crore (~₹16.00 lakh crore); SGrB component ₹15,000 crore.',
         trap:
-          '₹7.86 lakh crore is only the H2 dated borrowing; the full-year figure is ₹15.99 lakh crore.',
+          '₹7.86 lakh crore is only the H2 dated borrowing; the full-year figure is ₹15,99,506 crore (~₹16.00 lakh crore rounded).',
         sourceLabel: 'PIB · 25 Sep 2026',
       },
       {
         id: 'pib-sep-pm-rkvy',
         date: '2026-09-29',
         dateLabel: '29 Sep 2026',
-        title: 'PM-RKVY sanctions ₹1,200 crore to 10 States; Khet Bachao Abhiyan from 22 October',
+        title: 'PM-RKVY sanctions ₹1,281 crore to 10 States; Khet Bachao Abhiyan from 22 October',
         ministry: 'Ministry of Agriculture & Farmers Welfare',
         category: 'Schemes & Welfare',
         headline:
-          'PM-RKVY sanctioned ₹1,200 crore to 10 States, and a nationwide Khet Bachao Abhiyan was announced for 22 October–30 November 2026 to promote soil-health-card-based balanced fertiliser use.',
+          'PM-RKVY sanctioned ₹1,281 crore (>₹1,200 crore) to 10 States, and a nationwide 40-day Khet Bachao Abhiyan was announced for 22 October–30 November 2026 to promote soil-health-card-based balanced fertiliser use.',
         keyPoints: [
-          'PM-RKVY (PM Rashtriya Krishi Vikas Yojana) sanctioned ₹1,200 crore to 10 States.',
-          'Khet Bachao Abhiyan: 22 October–30 November 2026; soil health and balanced fertiliser campaign.',
+          'PM-RKVY (PM Rashtriya Krishi Vikas Yojana) sanctioned ₹1,281 crore to 10 States.',
+          'Khet Bachao Abhiyan Rabi 2026: 22 October–30 November 2026 (40-day campaign; followed an initial June 2026 ICAR phase).',
           'Announced at the National Agriculture Conference – Rabi Campaign 2026.',
         ],
         examAngle:
-          'Scheme consolidation: PM-RKVY merged the former RKVY and other agri-development schemes; ₹1,200 crore to 10 States in Sep 2026.',
+          'Scheme consolidation: PM-RKVY merged the former RKVY and other agri-development schemes (Oct 2024 alongside Krishonnati Yojana); ₹1,281 crore to 10 States in Sep 2026.',
         trap:
-          'PM-RKVY is a State-facing agriculture development umbrella; Khet Bachao Abhiyan is a two-month soil-health campaign, not a new scheme.',
+          'PM-RKVY is a State-facing agriculture development umbrella; Khet Bachao Abhiyan is a 40-day soil-health campaign, not a new scheme.',
         sourceLabel: 'PIB · 29 Sep & 2 Nov 2026',
       },
       {
@@ -759,14 +759,14 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         date: '2026-09-30',
         dateLabel: '30 Sep 2026',
         title: 'Cabinet approves Green Energy Corridor Phase-III with 50 GWh storage',
-        ministry: 'Ministry of Power',
+        ministry: 'Ministry of New & Renewable Energy (MNRE)',
         category: 'Environment & Ecology',
         headline:
           'The Union Cabinet approved Green Energy Corridor Phase-III on 30 September 2026 with a total outlay of ₹1,86,405 crore (₹54,082 crore central financial assistance) for 135 GW renewable-energy evacuation and 50 GWh battery storage.',
         keyPoints: [
           'Total outlay: ₹1,86,405 crore; Central Financial Assistance: ₹54,082 crore.',
-          'Targets intra-state transmission for evacuating up to 135 GW of renewable energy and 50 GWh of battery energy storage.',
-          'GEC-I and GEC-II focused on inter-state and intra-state transmission; Phase-III scales the intra-state network.',
+          'Targets intra-state transmission for evacuating up to 135 GW of renewable energy and 50 GWh of battery energy storage (target FY 2032–33).',
+          'GEC-I covered inter-state and intra-state transmission, whereas GEC-II (7 States, 20 GW) was approved specifically as an intra-state (InSTS) scheme (separate 13 GW Ladakh ISTS extension added later).',
         ],
         examAngle:
           'Number-limit set: GEC-III = ₹1,86,405 crore total, ₹54,082 crore CFA, 135 GW RE evacuation, 50 GWh BESS.',
@@ -798,9 +798,9 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         headline:
           'PIB confirmed on 1 October 2026 that PM E-DRIVE now has an outlay of ₹11,900 crore (enhanced from ₹10,900 crore) and runs up to 31 March 2028.',
         keyPoints: [
-          'Scheme outlay: ₹11,900 crore; extended tenure to 31 March 2028.',
+          'Scheme outlay: ₹11,900 crore (enhancement notified via S.O. 4424(E), 10 Aug 2026); extended tenure to 31 March 2028.',
           'Covers e-2Ws, e-3Ws, e-ambulances, e-trucks, e-buses and public charging stations.',
-          'Nodal ministry: Heavy Industries; successor to FAME-II.',
+          'Nodal ministry: Heavy Industries; succeeded interim EMPS 2024 / FAME-II.',
         ],
         examAngle:
           'Compare old and new: PM E-DRIVE outlay raised from ₹10,900 crore to ₹11,900 crore; tenure to 31 March 2028.',
@@ -818,15 +818,15 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         headline:
           'The 57th GST Council meeting on 8 October 2026 recommended removing arrest provisions (omitting Section 69), raising the prosecution threshold from ₹1 crore to ₹5 crore, and cutting the general penalty from ₹25,000 to ₹10,000.',
         keyPoints: [
-          'Arrest provisions removed by omitting Section 69; prosecution threshold raised from ₹1 crore to ₹5 crore.',
-          'General penalty reduced from ₹25,000 to ₹10,000.',
+          'Recommended removing arrest provisions (omitting Section 69) and raising the prosecution threshold (Section 132) from ₹1 crore to ₹5 crore.',
+          'Recommended reducing the general penalty (Section 125) from ₹25,000 to ₹10,000.',
           'Wider input tax credit (ITC), smoother refunds and simplified registration norms were also recommended.',
-          'Recommendations of the GST Council are implemented through Central and State notifications.',
+          'Statutory changes (Secs 69, 132, 125) require parliamentary/state legislative amendments — the CGST (Amendment) Bill, 2026 was introduced in Lok Sabha on 21 Dec 2026 (proposed eff. 1 Apr 2027); interim CBIC instructions (02/2026-GST) restricted field arrests.',
         ],
         examAngle:
-          'Council + numbers: 57th GST Council (Oct 2026) — Sec 69 omitted, prosecution ₹1 cr → ₹5 cr, general penalty ₹25,000 → ₹10,000.',
+          'Council + numbers: 57th GST Council (Oct 2026) — recommended Sec 69 omitted, Sec 132 prosecution ₹1 cr → ₹5 cr, Sec 125 general penalty ₹25,000 → ₹10,000.',
         trap:
-          'The prosecution threshold is now ₹5 crore (not ₹1 crore), and the general penalty is ₹10,000 (not ₹25,000).',
+          'These are Council recommendations — NOT yet law as of 24 Dec 2026 (CGST Amendment Bill, 2026 introduced 21 Dec 2026; proposed commencement 1 Apr 2027).',
         sourceLabel: 'PIB · PRID 2320934',
       },
       {
@@ -840,8 +840,8 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
           'The Union Cabinet on 14 October 2026 renamed the National Social Assistance Programme (NSAP) as Pradhan Mantri Samajik Sahayata Yojana and continued it for 2026-27 to 2030-31 with a ₹53,428 crore outlay.',
         keyPoints: [
           'NSAP is now PM Samajik Sahayata Yojana; outlay ₹53,428 crore for 2026-27 to 2030-31.',
-          'Disability pension norms were eased under the continuation.',
-          'NSAP’s components include Indira Gandhi National Old Age Pension, Indira Gandhi National Widow Pension, Indira Gandhi National Disability Pension and National Family Benefit Scheme.',
+          'Disability pension norms eased: benchmark lowered from 80% to 40%, minimum age removed (from birth), central assistance revised (₹375/mo 0–79, ₹625/mo 80+).',
+          'Renamed sub-schemes: IGNOAPS → PM Vridhavastha Pension Yojana, IGNWPS → PM Vidhawa Pension Yojana, IGNDPS → PM Divyangjan Pension Yojana, NFBS → PM Parivar Labh Yojana. The 5th component, Annapurna Scheme, retained its name.',
         ],
         examAngle:
           'Name-change question: NSAP → PM Samajik Sahayata Yojana; ₹53,428 crore; Ministry of Rural Development; 2026-31.',
@@ -861,7 +861,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         keyPoints: [
           'Buyer: 10955230 Canada Inc. (Fairfax Financial Holdings unit); stake: 60.72% (GoI 30.48% + LIC 30.24%).',
           'Consideration: ₹52,878.08 crore — India’s first strategic privatisation of a bank.',
-          'Residual government holding after the sale: GoI about 15% and LIC about 19%, with management control transferring to the buyer.',
+          'Residual government holding after the sale: GoI about 15% and LIC about 19%, with management control transferring (subject to RBI “fit and proper” approval; RBI had already reclassified IDBI as a private sector bank for regulatory purposes on 21 Jan 2019).',
         ],
         examAngle:
           'Deal card: IDBI Bank strategic sale → Fairfax unit; 60.72% for ₹52,878 crore; GoI+LIC stake; first bank privatisation.',
@@ -881,7 +881,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         keyPoints: [
           'New sites: Sukhna Wetland (Chandigarh) and Sauj Jheel (Uttar Pradesh).',
           'India: 103 Ramsar Sites, over 13.87 lakh hectares — largest network in Asia and third-largest globally.',
-          'Tamil Nadu leads the state tally with 20 sites; Sundarbans is the largest protected wetland area.',
+          'Tamil Nadu leads the state tally with 20 sites; Sundarban Wetland (4,230 sq km, West Bengal) is the largest Ramsar site in India.',
         ],
         examAngle:
           'Ramsar number set: 103 sites; Sukhna + Sauj Jheel the latest; TN 20; India #1 Asia, #3 world.',
@@ -899,9 +899,9 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         headline:
           'NPPA’s gazette notification of 17 October 2026 capped the trade margin on 137 non-scheduled anti-cancer drugs at 30% of MRP under Paragraph 19 of the DPCO, 2013, effective 9 November 2026.',
         keyPoints: [
-          '137 non-scheduled anti-cancer drugs brought under a 30% trade-margin cap (on MRP).',
+          '137 non-scheduled anti-cancer drugs brought under a 30% trade-margin cap (on MRP excluding GST; S.O. 5690(E), 17 Oct 2026).',
           'Legal basis: Paragraph 19 of the Drugs (Prices Control) Order, 2013; NPPA issued the notification on 17 October 2026.',
-          'Revised prices apply from 9 November 2026; estimated annual savings around ₹2,500 crore for patients.',
+          'Revised prices apply from 9 November 2026; post-implementation PIB estimates put annual patient savings at over ₹3,500 crore (~₹3,540–₹3,541 crore, revised up from initial ₹2,500 crore estimate).',
         ],
         examAngle:
           'Regulator + instrument: NPPA (under DPCO 2013, Para 19) caps trade margin; 137 anti-cancer drugs; 30%; effective 9 Nov 2026.',
@@ -926,7 +926,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         examAngle:
           'Anniversary number set: UDAN 2016 → 10 years in 2026; 687 routes/95 aerodromes/1.72 crore passengers; successor Modified UDAN.',
         trap:
-          'UDAN was launched on 21 October 2016 — not 2015 — and its successor is Modified UDAN, not “UDAN 2.0”.',
+          'UDAN was launched on 21 October 2016 — not 2015 — and its 2026 successor is Modified UDAN / Viksit UDAN (“UDAN 2.0” / RCS 2.0 referred only to the 2nd bidding round in 2018).',
         sourceLabel: 'PIB · 20 Oct 2026',
       },
       {
@@ -937,16 +937,16 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         ministry: 'Ministry of Panchayati Raj',
         category: 'Schemes & Welfare',
         headline:
-          'The Union Cabinet approved the Pradhan Mantri Viksit Gram Swaraj Yojana (PM VGSY) on 28 October 2026 — a ₹7,395.55 crore Centrally Sponsored Scheme for panchayats during 2026-27 to 2030-31.',
+          'The Union Cabinet approved the Pradhan Mantri Viksit Gram Swaraj Yojana (PM-VGSY) on 28 October 2026 — a ₹7,395.55 crore Centrally Sponsored Scheme for panchayats during 2026-27 to 2030-31.',
         keyPoints: [
-          'Outlay: ₹7,395.55 crore for 2026-27 to 2030-31, matching the 16th Finance Commission cycle.',
-          'Centrally Sponsored Scheme under the Ministry of Panchayati Raj.',
+          'Outlay: ₹7,395.55 crore (Central ₹4,869.48 Cr + State ₹2,526.07 Cr) for 2026-27 to 2030-31, matching the 16th Finance Commission cycle.',
+          'Centrally Sponsored Scheme under the Ministry of Panchayati Raj (succeeds revamped RGSA).',
           'Targets strengthening gram panchayat governance, planning and service delivery.',
         ],
         examAngle:
-          'New-scheme card: PM VGSY = ₹7,395.55 crore, Ministry of Panchayati Raj, CSS, 2026-31 (16th FC cycle).',
+          'New-scheme card: PM-VGSY = ₹7,395.55 crore, Ministry of Panchayati Raj, CSS, 2026-31 (16th FC cycle).',
         trap:
-          'PM VGSY is a Panchayati Raj scheme; do not confuse it with PM-DevINE (North East) or PM Samajik Sahayata Yojana (rural development).',
+          'PM-VGSY is a Panchayati Raj scheme; do not confuse it with PM-DevINE 2.0 (North East) or PM Samajik Sahayata Yojana (rural development).',
         sourceLabel: 'PIB · 28 Oct 2026',
       },
       {
@@ -993,20 +993,20 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         id: 'pib-oct-epfo-ceiling',
         date: '2026-10-31',
         dateLabel: '31 Oct 2026',
-        title: 'EPFO wage ceiling raised to ₹25,000; social-security coverage 68.4%',
+        title: 'EPFO wage ceiling raised to ₹25,000; overall social protection 68.4%',
         ministry: 'Ministry of Labour & Employment / EPFO',
         category: 'Economy & Finance',
         headline:
-          'PIB confirmed on 31 October 2026 that the EPFO wage ceiling for mandatory coverage has been raised from ₹15,000 to ₹25,000 per month — the first revision since September 2014 — taking social-security coverage to 68.4%.',
+          'PIB confirmed on 31 October 2026 that the EPFO wage ceiling for mandatory coverage has been raised from ₹15,000 to ₹25,000 per month — the first revision since September 2014 — expected to add 51 lakh+ employees; separately, India’s overall social protection coverage reached 68.4%.',
         keyPoints: [
-          'Mandatory EPFO coverage ceiling: ₹25,000/month, up from ₹15,000 (first revision since September 2014).',
-          'Approved by the Union Cabinet in September 2026 (gazette notification S.O. 5109(E) dated 17 September 2026).',
-          'Coverage now 68.4% of eligible employees; over 51 lakh additional employees expected to come under EPF.',
+          'Mandatory EPFO coverage ceiling: ₹25,000/month, up from ₹15,000 (first revision since September 2014); over 51 lakh additional employees expected under EPF.',
+          'Notified under Code on Social Security, 2020 (gazette notification S.O. 5109(E) dated 17 September 2026).',
+          'Separately, India’s overall population-wide social protection coverage reached 68.4% (>1 billion people across formal & welfare schemes — up from 64.3% in 2025 and 19% in 2015).',
         ],
         examAngle:
-          'Very high-yield number: EPFO wage ceiling ₹15,000 → ₹25,000; first revision since 2014; coverage 68.4%; employer 12% + employee 12%.',
+          'Very high-yield numbers: EPFO wage ceiling ₹15,000 → ₹25,000 (first since 2014; employer 12% + employee 12%); overall India social protection = 68.4% of population.',
         trap:
-          '₹25,000 is the monthly wage ceiling for mandatory EPFO coverage, not the minimum wage or the ESIC ceiling.',
+          'Do NOT call 68.4% the share of EPFO-eligible employees — it is India’s overall population-wide social protection coverage across all schemes. ₹25,000 is the mandatory EPF wage ceiling, not minimum wage or ESIC ceiling.',
         sourceLabel: 'PIB · 31 Oct 2026',
       },
       {
@@ -1021,7 +1021,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         keyPoints: [
           'Committee: High Level Committee on Banking for Viksit Bharat; constituted 30 October 2026.',
           'Chair: former CVC Suresh N. Patel.',
-          'Mandate: suggest a banking-sector roadmap for Viksit Bharat, including consolidation, governance, technology and credit delivery.',
+          'Mandate (6-month tenure): roadmap covering global competitiveness/prudential norms, regulatory & legal frameworks (incl. RRBs & cooperative banks), long-term & cost of capital, AI/digital innovation & cybersecurity, talent, and PSL/Lead Bank credit delivery.',
         ],
         examAngle:
           'Committee-chair matching: HLC on Banking for Viksit Bharat = Suresh N. Patel; compare with Narasimham, Nachiket Mor, Urjit Patel and Bimal Jalan committees.',
@@ -1053,7 +1053,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         headline:
           'India was elected President of the International Solar Alliance (ISA) for a third consecutive term at the 9th ISA Assembly in New Delhi, and committed USD 25 million to the Africa Solar Facility; France was re-elected Co-President.',
         keyPoints: [
-          '9th ISA Assembly held alongside the Bharat Renewable Energy Summit (BRES) 2026 in New Delhi.',
+          '9th ISA Assembly held alongside the Bharat Renewable Energy Summit & Expo 2026 (2–5 Nov 2026) in New Delhi.',
           'India: President for a third consecutive term; France: re-elected Co-President.',
           'India committed USD 25 million to the Africa Solar Facility.',
         ],
@@ -1108,19 +1108,19 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         date: '2026-11-11',
         dateLabel: '11 Nov 2026',
         title: 'Stand-Up India extended to 2031 with ₹4,111 crore guarantee corpus',
-        ministry: 'Ministry of Finance / SIDBI',
+        ministry: 'Department of Financial Services, Ministry of Finance (SIDBI operates Stand-Up Mitra)',
         category: 'Schemes & Welfare',
         headline:
           'The Union Cabinet continued Stand-Up India for five years up to 31 March 2031 with a ₹4,111 crore credit guarantee corpus and a target of at least 2.5 lakh additional women, SC and ST entrepreneurs.',
         keyPoints: [
           'Extension: up to 31 March 2031; credit guarantee corpus: ₹4,111 crore.',
           'Target: at least 2.5 lakh additional women, SC and ST entrepreneurs.',
-          'Launched 5 April 2016; bank loans of ₹10 lakh to ₹1 crore for greenfield enterprises with at least one SC/ST and one woman borrower per bank branch.',
+          'Launched 5 April 2016; bank loans above ₹10 lakh up to ₹1 crore for greenfield enterprises with at least one SC/ST and one woman borrower per bank branch.',
         ],
         examAngle:
-          'Scheme extension: Stand-Up India → 31 Mar 2031, ₹4,111 crore corpus, 2.5 lakh new entrepreneurs; greenfield ₹10 lakh–₹1 crore loans.',
+          'Scheme extension: Stand-Up India → 31 Mar 2031, ₹4,111 crore corpus, 2.5 lakh new entrepreneurs; greenfield loans above ₹10 lakh–₹1 crore.',
         trap:
-          'Stand-Up India is for GREENFIELD enterprises only; loans are ₹10 lakh–₹1 crore, distinct from Mudra’s Shishu/Kishor/Tarun categories.',
+          'Stand-Up India is for GREENFIELD enterprises only; loans are above ₹10 lakh up to ₹1 crore, distinct from Mudra’s Shishu/Kishor/Tarun categories.',
         sourceLabel: 'PIB · PRID 2334978',
       },
       {
@@ -1145,23 +1145,23 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
       },
       {
         id: 'pib-nov-nbs-rabi',
-        date: '2026-11-12',
-        dateLabel: '12 Nov 2026',
+        date: '2026-11-11',
+        dateLabel: '11 Nov 2026',
         title: 'Cabinet fixes NBS rates for Rabi 2026-27; outlay rises 64% to about ₹62,370 crore',
         ministry: 'Ministry of Chemicals & Fertilizers',
         category: 'Economy & Finance',
         headline:
-          'The Cabinet approved Nutrient Based Subsidy (NBS) rates for Rabi 2026-27 on 12 November 2026, covering 28 P&K grades with an estimated outlay of about ₹62,370 crore — 64% higher than Rabi 2025-26’s ₹37,952 crore.',
+          'The Cabinet approved Nutrient Based Subsidy (NBS) rates for Rabi 2026-27 on 11 November 2026 (follow-up PIB feature 12 Nov), covering 28 P&K grades with an estimated outlay of about ₹62,370 crore — 64% higher than Rabi 2025-26’s ₹37,952 crore.',
         keyPoints: [
           'Coverage: 28 Phosphatic and Potassic (P&K) fertiliser grades.',
-          'Nitrogen (N) subsidy: ₹94.21/kg; Phosphorus (P): ₹66.11/kg.',
-          'Estimated Rabi 2026-27 outlay: about ₹62,370 crore, up 64% from ₹37,952 crore in Rabi 2025-26.',
+          'Subsidy rates (₹/kg): Nitrogen (N) ₹94.21, Phosphorus (P) ₹66.11, Potash (K) ₹2.38, Sulphur (S) ₹10.42.',
+          'Estimated Rabi 2026-27 outlay: ₹62,370.02 crore (~₹62,370 Cr), up 64% from ₹37,952.29 crore in Rabi 2025-26.',
         ],
         examAngle:
-          'Subsidy numbers: NBS Rabi 2026-27 = 28 grades, ~₹62,370 crore, N ₹94.21/kg, P ₹66.11/kg; urea remains under price control, not NBS.',
+          'Subsidy numbers: NBS Rabi 2026-27 (approved 11 Nov) = 28 grades, ~₹62,370 crore, N ₹94.21/kg, P ₹66.11/kg, K ₹2.38/kg, S ₹10.42/kg; urea remains under price control.',
         trap:
           'NBS covers P&K fertilisers (28 grades), not urea; do not attach the ₹62,370 crore figure to the urea subsidy.',
-        sourceLabel: 'PIB · 12 Nov 2026',
+        sourceLabel: 'PIB · 11–12 Nov 2026',
       },
       {
         id: 'pib-nov-asean-eas',
@@ -1175,7 +1175,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         keyPoints: [
           'Venue: Manila, Philippines; ASEAN chairship 2026: Philippines.',
           '23rd ASEAN–India Summit adopted a joint statement on cooperation in disaster management.',
-          'The 21st East Asia Summit (EAS) was held alongside; India also pushed maritime cooperation and e-visa facilitation for ASEAN tourists.',
+          'The 21st East Asia Summit (EAS) was held alongside; India also pushed maritime cooperation and proposed free e-visas for ASEAN tourists.',
         ],
         examAngle:
           'Summit matching: 23rd India–ASEAN + 21st EAS → Manila (2026); ASEAN chair = Philippines; India–ASEAN ties upgraded to Comprehensive Strategic Partnership in 2022.',
@@ -1193,7 +1193,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         headline:
           'MoSPI estimated Q2 FY 2026-27 real GDP growth at 7.9% (₹81.39 lakh crore) and nominal growth at 12.5% (₹89.84 lakh crore), while releasing the first trial Overall Index of Services Production (base 2024-25) at 8.6% for September 2026.',
         keyPoints: [
-          'Q2 FY27 real GDP growth: 7.9% (₹81.39 lakh crore vs ₹75.41 lakh crore); nominal growth: 12.5% to ₹89.84 lakh crore.',
+          'Q2 FY27 real GDP growth: 7.9% (₹81.39 lakh crore vs ₹75.41 lakh crore, base 2022-23); nominal growth: 12.5% to ₹89.84 lakh crore.',
           'First trial Overall Index of Services Production (ISP), base 2024-25, released on 30 November 2026: index 127.7 in September 2026, up 8.6% YoY.',
           'ISP complements IIP (industry) and CPI/WPI (prices) in tracking services output.',
         ],
@@ -1251,36 +1251,36 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         ministry: 'Ministry of Housing & Urban Affairs',
         category: 'Governance & Polity',
         headline:
-          'In Swachh Survekshan 2025-26, Navi Mumbai topped the Super Swachh League and Visakhapatnam led among million-plus cities, the Ministry of Housing & Urban Affairs announced on 11 November 2026.',
+          'In Swachh Survekshan 2025-26 (10th edition), Navi Mumbai topped the Super Swachh League and Greater Visakhapatnam (GVMC) led the separate Million-Plus (>10 lakh) cities bracket, MoHUA presented on 11 November 2026.',
         keyPoints: [
-          'Top city in the Super Swachh League: Navi Mumbai.',
-          'Leader among million-plus cities: Visakhapatnam.',
-          'Swachh Survekshan is the annual cleanliness survey under Swachh Bharat Mission–Urban; 2025-26 edition results were released in November 2026.',
+          'Top city in the Super Swachh League: Navi Mumbai (followed by Surat, Vijayawada).',
+          'Leader in the separate Million-Plus (>10 lakh) cities bracket: Greater Visakhapatnam (GVMC) (followed by Jabalpur, Lucknow).',
+          'Swachh Survekshan is the annual cleanliness survey under Swachh Bharat Mission–Urban; 2025-26 (10th edition) awards were presented on 11 November 2026.',
         ],
         examAngle:
-          'Ranking pair: Swachh Survekshan 2025-26 → Navi Mumbai (Super Swachh League), Visakhapatnam (million-plus leader).',
+          'Ranking pair: Swachh Survekshan 2025-26 (10th ed.) → Navi Mumbai (Super Swachh League), Greater Visakhapatnam (Million-Plus).',
         trap:
-          'Navi Mumbai topped the Super Swachh League category — not necessarily the entire million-plus category, where Visakhapatnam led.',
+          'Super Swachh League and Million-Plus (>10 lakh) are separate brackets — Navi Mumbai topped the former and Greater Visakhapatnam (GVMC) topped the latter.',
         sourceLabel: 'PIB · 11 Nov 2026',
       },
       {
         id: 'pib-nov-iffi-57',
         date: '2026-11-28',
         dateLabel: '28 Nov 2026',
-        title: '57th IFFI: “Aquí” wins Golden Peacock; Rishab Shetty Best Actor',
+        title: '57th IFFI: “Aquí” wins Golden Peacock; Rishab Shetty Best Actor (Male)',
         ministry: 'Ministry of Information & Broadcasting / ESG',
         category: 'Sports & Awards',
         headline:
-          'At the 57th International Film Festival of India (IFFI), “Aquí” won the Golden Peacock for Best Film and Rishab Shetty was named Best Actor.',
+          'At the 57th International Film Festival of India (IFFI), “Aquí” won the Golden Peacock for Best Film and Rishab Shetty won the Silver Peacock for Best Actor (Male) for “Kantara: A Legend – Chapter 1”.',
         keyPoints: [
-          '57th IFFI Golden Peacock (Best Film): “Aquí”.',
-          'Best Actor: Rishab Shetty.',
+          '57th IFFI Golden Peacock (Best Film): “Aquí” (Portuguese-French, dir. Tiago Guedes).',
+          'Silver Peacock for Best Actor (Male): Rishab Shetty (“Kantara: A Legend – Chapter 1”).',
           'IFFI is held annually in Goa; the Golden Peacock is its top international competition award.',
         ],
         examAngle:
-          'Awards pairing: 57th IFFI Golden Peacock = “Aquí”; Best Actor = Rishab Shetty; venue Goa.',
+          'Awards pairing: 57th IFFI Golden Peacock = “Aquí”; Silver Peacock Best Actor (Male) = Rishab Shetty; venue Goa.',
         trap:
-          'Golden Peacock is the IFFI award; the Dadasaheb Phalke Award is a separate National Film Award (Anant Nag, 2026).',
+          'Golden Peacock is the IFFI award; the Dadasaheb Phalke Award is a separate National Film Award (Anant Nag — 2024 award, presented 22 Sep 2026).',
         sourceLabel: 'PIB · 28 Nov 2026',
       },
     ],
@@ -1294,25 +1294,25 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     status: 'verified',
     verifiedAsOf: '24 Dec 2026',
     summary:
-      'December packed constitutional history (107th Amendment Act), the India–EU FTA signing, India–US interim trade agreement and India–Canada CEPA conclusion, the HDR 2026 high-human-development milestone, the UN Tourism award for Dholavira and the MSMED Amendment Act coming into force.',
+      'December packed constitutional history (107th Amendment Act), the India–EU FTA signing, India–US interim trade agreement and India–Canada CEPA conclusion, the HDR 2026 high-human-development milestone, the UN Tourism award for Dholavira and the MSMED Amendment Act status update.',
     sourceLabel: 'pib.gov.in · President’s assent · Ministry releases',
     items: [
       {
         id: 'pib-dec-107th-amendment',
         date: '2026-12-12',
         dateLabel: '12 Dec 2026',
-        title: 'Constitution (107th Amendment) Act enacted: 850-seat Lok Sabha, women’s quota via delimitation',
+        title: 'Constitution (107th Amendment) Act enacted: 850-seat Lok Sabha ceiling, women’s quota',
         ministry: 'Ministry of Law & Justice / Parliament',
         category: 'Governance & Polity',
         headline:
-          'The President gave assent on 12 December 2026 to the Constitution (107th Amendment) Act, 2026, the Delimitation Act, 2026 and the Union Territories Laws (Amendment) Act, 2026 — raising Lok Sabha seats to 850 and operationalising women’s reservation through delimitation.',
+          'The President gave assent on 12 December 2026 to the Constitution (107th Amendment) Act, 2026, the Delimitation (Second) Act, 2026 and the Union Territories Laws (Amendment) Second Act, 2026 — raising the Lok Sabha constitutional ceiling to 850 seats and operationalising women’s reservation through delimitation.',
         keyPoints: [
-          'Lok Sabha to have 850 seats after the delimitation; the Constitution (107th Amendment) Act received presidential assent on 12 December 2026.',
-          'Women’s reservation is to kick in after the delimitation exercise (through the linked Article 334A mechanism).',
-          'The Lok Sabha passed the linked 132nd Amendment Bill on 1 December 2026 and the Rajya Sabha on 3 December 2026; the Bill became the 107th Amendment Act.',
+          'Constitutional maximum ceiling under Art. 81 raised from 550 to 850 (States max 815, UTs max 35; actual uniform 50% expansion ≈ 815 from 543; inter-state freeze extended to 2051); assent received 12 December 2026.',
+          'Women’s reservation (33%) takes effect after the delimitation exercise through the linked Article 334A mechanism.',
+          'Lok Sabha passed the linked 132nd Amendment Bill on 1 December 2026 and Rajya Sabha on 3 December 2026; the Bill became the 107th Amendment Act.',
         ],
         examAngle:
-          'Expect a statement question on the Bill number vs Act number: 132nd Amendment Bill → Constitution (107th Amendment) Act, 2026; 850 Lok Sabha seats; women’s quota post-delimitation.',
+          'Expect a statement question on Bill vs Act number: 132nd Amendment Bill → Constitution (107th Amendment) Act, 2026; 850-seat ceiling (uniform 50% expansion); women’s quota post-delimitation.',
         trap:
           'The Bill was called the 132nd Amendment Bill, but the enacted law is the 107th Amendment Act — do not write “132nd Amendment Act”.',
         sourceLabel: 'PIB · 1, 3, 12 Dec 2026',
@@ -1322,12 +1322,12 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         date: '2026-12-02',
         dateLabel: '1–2 Dec 2026',
         title: 'HDR 2026: India enters “high human development” category for the first time',
-        ministry: 'UNDP / MoSPI (NITI Aayog coordination)',
+        ministry: 'UNDP',
         category: 'Reports & Data',
         headline:
           'UNDP’s Human Development Report 2026, released on 1 December 2026, placed India in the “high human development” category for the first time with an HDI of 0.700 and rank 127 out of 193 countries.',
         keyPoints: [
-          'India’s HDI for 2025: 0.700; rank 127 out of 193 (up from 130th in HDR 2025).',
+          'India’s HDI for 2025: 0.700; rank 127 out of 193 (up from 130th / HDI 0.685 in HDR 2025).',
           'First time India is classified in the “high human development” group (previously medium human development).',
           'HDI combines life expectancy, education (mean/expected years of schooling) and GNI per capita (PPP).',
         ],
@@ -1341,40 +1341,40 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         id: 'pib-dec-msmed-act',
         date: '2026-12-21',
         dateLabel: '21 Dec 2026',
-        title: 'MSMED (Amendment) Act, 2026 in force: TReDS compulsory for CPSEs, graded penalties',
+        title: 'MSMED (Amendment) Act, 2026 status update: TReDS mandate & graded civil penalties',
         ministry: 'Ministry of Micro, Small & Medium Enterprises',
         category: 'Banking & Markets',
         headline:
-          'The MSMED (Amendment) Act, 2026 came into force on 21 December 2026 — Sections 2–7, 11 and 13–17 from 15 October and Section 12 from 15 December 2026 — making TReDS settlement compulsory for CPSEs and introducing graded penalties.',
+          'A PIB/Rajya Sabha update on 21 December 2026 summarised MSMED (Amendment) Act, 2026 implementation: via S.O. 5575(E), Sections 2–7, 11 and 13–17 started 15 October and Section 12 started 15 December 2026 (Sections 8–10 remain unnotified), reinforcing CPSE TReDS routing and graded civil penalties.',
         keyPoints: [
-          'Sections 2–7, 11 and 13–17 came into force on 15 October 2026; Section 12 on 15 December 2026; PIB notified full operation on 21 December 2026.',
-          'Operating CPSEs must settle MSME supplier invoices through RBI-authorised TReDS platforms (notification of 30 June 2026).',
-          'Introduces graded penalties for delayed payment and strengthens the MSMED Act, 2006 framework.',
+          'Under S.O. 5575(E) (12 Oct 2026), Sections 2–7, 11 and 13–17 took effect 15 October 2026 and Section 12 on 15 December 2026; Sections 8–10 remain unnotified (21 Dec was only the PIB/Rajya Sabha update).',
+          'Operating CPSEs must route settlement of MSME supplier invoices through RBI-authorised TReDS platforms (notification of 30 June 2026).',
+          'Replaces criminal penalties with graded civil penalties for non-disclosure/technical defaults (e.g., Sec 22 annual statements) and strengthens the MSMED Act, 2006 framework.',
         ],
         examAngle:
-          'Current + static bridge: MSMED Act 2006 amended in 2026; TReDS mandatory; MSME classification thresholds; Ministry of MSME.',
+          'Current + static bridge: MSMED Act 2006 amended in 2026; TReDS mandatory; graded civil penalties for non-disclosure/technical defaults; Ministry of MSME.',
         trap:
-          'The Amendment Act was not brought into force on a single date — different sections were notified on 15 October, 15 December and 21 December 2026.',
+          'The Amendment Act was NOT brought into full force on 21 Dec 2026 — S.O. 5575(E) commenced sections on 15 Oct and 15 Dec 2026 (Sections 8–10 still unnotified), and 21 Dec was only the PIB update.',
         sourceLabel: 'PIB · 21 Dec 2026',
       },
       {
         id: 'pib-dec-pm-devine-2',
         date: '2026-12-09',
         dateLabel: '9 Dec 2026',
-        title: 'Cabinet merges North-East schemes into PM-DevINE 2.0 with ₹30,000 crore',
+        title: 'Cabinet clears ₹30,000 Cr MDoNER package; creates PM-DevINE 2.0',
         ministry: 'Ministry of Development of North Eastern Region (MDoNER)',
         category: 'Schemes & Welfare',
         headline:
-          'The Union Cabinet on 9 December 2026 approved the continuation of MDoNER’s Central Sector Schemes for the 16th Finance Commission cycle (FY 2026-27 to FY 2030-31) with a ₹30,000 crore outlay, merging PM-DevINE, NESIDS (Roads) and NESIDS-OTRI into PM-DevINE 2.0.',
+          'The Union Cabinet on 9 December 2026 approved the continuation of MDoNER’s 100% Central Sector Schemes (PM-DevINE 2.0, Schemes of NEC and Special Development Packages) for FY 2026-27 to FY 2030-31 with a ₹30,000 crore envelope, merging PM-DevINE, NESIDS (Roads) and NESIDS-OTRI into PM-DevINE 2.0.',
         keyPoints: [
-          'PM-DevINE 2.0 integrates PM-DevINE, NESIDS (Roads) and NESIDS-OTRI; total outlay ₹30,000 crore for FY 2026-27 to FY 2030-31.',
-          'Initial outlay of ₹20,000 crore, with ₹10,000 crore that may be considered in the third year by Cabinet-empowered authorities.',
-          'All three components continue as 100% Centrally Sponsored/central sector schemes; includes NEC schemes and Special Development Packages.',
+          '₹30,000 crore covers MDoNER’s Central Sector Schemes collectively (PM-DevINE 2.0 + SoNEC + SDPs) for FY 2026-27 to FY 2030-31; PM-DevINE 2.0 merges PM-DevINE, NESIDS (Roads) and NESIDS-OTRI.',
+          'Initial outlay of ₹20,000 crore, with up to ₹10,000 crore that may be considered in the third year by Cabinet-empowered authorities.',
+          'All are 100% centrally funded Central Sector Schemes — NOT Centrally Sponsored Schemes (CSS).',
         ],
         examAngle:
-          'Scheme integration: PM-DevINE 2.0 = merger of PM-DevINE + NESIDS (Roads) + NESIDS-OTRI; ₹30,000 crore; MDoNER; 16th FC cycle.',
+          'Scheme integration: PM-DevINE 2.0 = merger of PM-DevINE + NESIDS (Roads) + NESIDS-OTRI; ₹30,000 crore envelope (with SoNEC & SDPs); MDoNER; 16th FC cycle.',
         trap:
-          'PM-DevINE 2.0 is for the North Eastern Region, not the PM-DevINE “1.0” scheme; do not conflict with PM Viksit Gram Swaraj Yojana (Panchayati Raj).',
+          'PM-DevINE 2.0 replaces original PM-DevINE and is a 100% Central Sector Scheme for the North Eastern Region; do not confuse with PM-VGSY (Panchayati Raj CSS).',
         sourceLabel: 'PIB · 9 Dec 2026',
       },
       {
@@ -1388,11 +1388,11 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
           'The Union Cabinet approved India’s ratification of the BBNJ Agreement — the “High Seas Treaty” — on 10 December 2026; it is the third implementing agreement under UNCLOS and entered into force internationally on 17 January 2026.',
         keyPoints: [
           'BBNJ Agreement (Biodiversity Beyond National Jurisdiction) is the third implementing agreement under UNCLOS, after the 1994 Part XI agreement and the 1995 Fish Stocks Agreement.',
-          'Entered into force internationally on 17 January 2026, 120 days after the 60th ratification.',
-          'Covers marine genetic resources, area-based management tools (including MPAs), environmental impact assessments and capacity building.',
+          'Entered into force internationally on 17 January 2026 (120 days after the 60th ratification); UN Treaty Collection records India’s ratification instrument deposited 4 December 2026 (Cabinet approved 10 Dec; enters into force for India 3 January 2027).',
+          'Covers marine genetic resources, area-based management tools (including MPAs), environmental impact assessments, capacity building and transfer of marine technology.',
         ],
         examAngle:
-          'Treaty card: BBNJ = High Seas Treaty, third UNCLOS implementing agreement, in force 17 Jan 2026; India’s Cabinet ratified 10 Dec 2026.',
+          'Treaty card: BBNJ = High Seas Treaty, third UNCLOS implementing agreement, global entry 17 Jan 2026; India instrument deposited 4 Dec 2026 (Cabinet approval 10 Dec; eff. for India 3 Jan 2027).',
         trap:
           'BBNJ is not the Biodiversity Convention (CBD) and not a climate treaty; it regulates areas beyond national jurisdiction under UNCLOS.',
         sourceLabel: 'PIB · PRID 2347874',
@@ -1419,20 +1419,20 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
       },
       {
         id: 'pib-dec-canada-cepa',
-        date: '2026-12-13',
-        dateLabel: '13 Dec 2026',
+        date: '2026-12-12',
+        dateLabel: '12–13 Dec 2026',
         title: 'India–Canada CEPA negotiations concluded; Canada to eliminate tariffs on 97.77% lines',
         ministry: 'Ministry of Commerce & Industry',
         category: 'International',
         headline:
-          'India and Canada concluded negotiations for the Comprehensive Economic Partnership Agreement (CEPA) on 13 December 2026 — Canada will eliminate tariffs on 97.77% of tariff lines covering 99.64% of trade value; signing is planned for 2027.',
+          'India and Canada concluded negotiations for the Comprehensive Economic Partnership Agreement (CEPA) on 12 December 2026 (joint statement 13 December) — Canada will eliminate tariffs on 97.77% of tariff lines covering 99.64% of trade value; signing is planned for 2027.',
         keyPoints: [
           'Canada to eliminate tariffs on 97.77% of tariff lines covering 99.64% of trade value; signing targeted for 2027.',
           'Negotiations formally began on 2 March 2026 after the November 2025 announcement; PM Modi’s Canada visit on 11–12 December 2026 produced 21 outcomes.',
           'Canadian market opening highlighted for textiles/apparel (USD 15.89 bn), gems & jewellery (USD 21.67 bn) and leather/footwear.',
         ],
         examAngle:
-          'FTA tracker: India–Canada CEPA concluded 13 Dec 2026 (signed in 2027); 97.77% tariff lines / 99.64% trade value; annual summits agreed.',
+          'FTA tracker: India–Canada CEPA concluded 12 Dec 2026 (joint statement 13 Dec; signing in 2027); 97.77% tariff lines / 99.64% trade value; annual summits agreed.',
         trap:
           'The CEPA was concluded (negotiations finished) in December 2026 — it was not yet in force, and signing was planned for 2027.',
         sourceLabel: 'PIB · PRID 2348984',
@@ -1447,7 +1447,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         headline:
           'India and the United States announced the substantial conclusion of an Interim Bilateral Trade Agreement on 15 December 2026, aiming to take bilateral trade to USD 500 billion by 2030.',
         keyPoints: [
-          'Goal: bilateral trade of USD 500 billion by 2030; agreement takes effect after the final text is signed and domestic legal procedures are completed.',
+          'Goal: bilateral trade of USD 500 billion by 2030 (separate from India’s stated intent to purchase USD 500 billion of US products over 5 years); takes effect after final text signature and legal procedures.',
           'India protected sensitive agriculture items including dairy, meat/poultry, GM foods, maize, cereals, millets, ethanol and tobacco.',
           'The interim deal is a step towards a fuller trade agreement; PIB release PRID 2349658.',
         ],
@@ -1459,7 +1459,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
       },
       {
         id: 'pib-dec-rare-earth-magnet',
-        date: '2026-12-15',
+        date: '2026-12-14',
         dateLabel: '14–15 Dec 2026',
         title: 'India’s first commercial sintered rare-earth magnet plant opens near Hyderabad',
         ministry: 'Ministry of Heavy Industries',
@@ -1485,14 +1485,14 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         ministry: 'Ministry of Commerce & Industry',
         category: 'International',
         headline:
-          'India and the European Union signed their Free Trade Agreement in Brussels on 16 December 2026 — almost 11 months after negotiations ended on 27 January 2026 — with the EU set to cut or eliminate tariffs on 96.6% of goods exports and around €4 billion in annual duty savings.',
+          'India and the European Union signed their Free Trade Agreement in Brussels on 16 December 2026 — almost 11 months after negotiations ended on 27 January 2026 — with India cutting/eliminating tariffs on 96.6% of EU goods exports (~€4 billion annual duty savings for EU exporters) and the EU granting preferential access on 99.5% of India’s export value.',
         keyPoints: [
           'Signed in Brussels on 16 December 2026, almost 11 months after talks concluded on 27 January 2026.',
-          'EU will cut or eliminate tariffs on 96.6% of India’s goods exports, saving an estimated €4 billion a year in duties.',
+          'India will cut or eliminate tariffs on 96.6% of EU goods exports to India (saving EU exporters ~€4 billion/year in duties); the EU grants preferential access covering 99.5% of India’s export value (~97% of EU tariff lines).',
           'India and the EU also agreed on Horizon Europe association for research collaboration; ratification is pending.',
         ],
         examAngle:
-          'Signing date + coverage: India–EU FTA signed 16 Dec 2026 (Brussels); 96.6% of goods exports; ~€4 bn annual duty savings; Horizon Europe association.',
+          'Signing date + coverage (don’t swap sides!): India cuts on 96.6% of EU goods exports (~€4 bn EU exporter savings); EU covers 99.5% of India’s export value; Horizon Europe association.',
         trap:
           'The FTA was signed in December 2026, but it is not yet in force and still needs ratification — do not say “effective 16 December 2026”.',
         sourceLabel: 'PIB · 16 Dec 2026',
@@ -1560,7 +1560,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         whyItMatters:
           'These are the last full-month data prints before the 18 January exam and can shift the inflation-growth narrative around the 64th MPC’s December rate hike.',
         watchFor:
-          'December CPI vs October’s 6.09% and the 6% tolerance ceiling; December WPI vs 9.92% (Aug); IIP and nine-core output with the new 2022-23 base; December GST gross/net collections; trade deficit; fiscal deficit print.',
+          'December CPI vs November’s 6.17% (prov.; Oct 6.09%) and the 6% tolerance ceiling; December WPI vs November’s 11.92% (Oct 12.29%); IIP and nine-core output with the new 2022-23 base; December GST gross/net collections; trade deficit; fiscal deficit print.',
         examNote: 'Only released numbers are facts — do not memorise estimates or forecasts as actuals.',
       },
       {
@@ -1593,19 +1593,19 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         whyItMatters:
           'Day-theme and award questions are cheap marks, but several major events fall on or after exam day and must be kept separate.',
         watchFor:
-          'Pravasi Bharatiya Divas; National Youth Day (12 Jan, Swami Vivekananda’s birth anniversary); Army Day (15 Jan); National Startup Day (16 Jan). Post-exam: Republic Day (26 Jan) and Padma Awards (25 Jan).',
+          '19th Pravasi Bharatiya Divas (7–9 Jan 2027, Kolkata); National Youth Day (12 Jan, Swami Vivekananda’s birth anniversary); Army Day (15 Jan); National Startup Day (16 Jan). Post-exam: Padma Awards (25 Jan) and Republic Day (26 Jan).',
         examNote: 'Post-exam events (Padma Awards, Republic Day) are outside the 18 Jan exam window; do not prepare them as pre-exam facts.',
       },
       {
         id: 'pib-watch-jan-wef',
         title: 'WEF Davos Annual Meeting 2027 and global meetings',
-        expectedWindow: '19–23 January 2027 (after exam)',
+        expectedWindow: '18–22 January 2027 (starts on exam day)',
         stream: 'World Economic Forum / Ministry of External Affairs',
         whyItMatters:
-          'WEF Davos is a favourite source for global-risk, AI-governance and India-investment questions, but it starts after the 18 January exam.',
+          'WEF Davos is a favourite source for global-risk, AI-governance and India-investment questions; the 2027 meeting starts on exam day (18 January 2027).',
         watchFor:
           'Theme and India delegation; WEF Global Risks Report 2027; UK’s G20 presidency agenda for 2027; IMF World Economic Outlook update.',
-        examNote: 'Flagged post-exam: only December 2026 and earlier Global Risks / WEF outputs are examinable.',
+        examNote: 'Starts on exam day (18 Jan 2027) — only December 2026 and earlier Global Risks / WEF outputs are pre-exam examinable.',
       },
       {
         id: 'pib-watch-jan-budget-eco',
@@ -1637,7 +1637,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         whyItMatters:
           'Policy follow-through (design pillar, rare-earth magnets, VGF storage) is likely to generate January PIB releases linking to 2026 schemes.',
         watchFor:
-          'New approved semiconductor units/design startups; critical mineral processing awards; grid-scale storage bids; commercial ramp-up of the Hyderabad NdFeB magnet plant; PM Surya Ghar pipeline beyond the 1 crore pause.',
+          'New approved semiconductor units/design startups; critical mineral processing awards; grid-scale storage bids; commercial ramp-up of the Hyderabad NdFeB magnet plant; PM Surya Ghar pipeline beyond the direct (non-ULA) 1 crore pause.',
         examNote: 'Prefer scheme architecture/outlay facts from 2026 over unverified January execution claims.',
       },
     ],
