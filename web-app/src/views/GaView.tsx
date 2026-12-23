@@ -42,10 +42,13 @@ import {
   computeNextSrsEntry,
   GA_PILLARS,
   GA_PILLAR_MAP,
+  GA_WINDOW_LABEL,
   GaSessionConfig,
   getDaysToExam,
   getLocalIsoDate,
   LIVE_MPC_SNAPSHOT,
+  recencyWindowLabel,
+  resolveRecencyWindow,
   scoreGaSession,
 } from '../../../shared/gaEngine';
 import type {
@@ -53,6 +56,7 @@ import type {
   GaMonthBucket,
   GaPillarId,
   GaQuestion,
+  GaRecencyWindow,
   GaStudyState,
 } from '../../../shared/gaTypes';
 import type { AiQuestionContext } from '../../../shared/types';
@@ -64,6 +68,7 @@ type GaMode = 'command' | 'capsules' | 'sheets' | 'revision';
 type SheetTab = 'numbers' | 'acronyms' | 'reports';
 
 const MONTH_ORDER: GaMonthBucket[] = [
+  'Jan 2027 (Pending)',
   'Dec 2026',
   'Nov 2026',
   'Oct 2026',
@@ -134,6 +139,8 @@ function formatLabel(format: GaQuestion['format']): string {
   switch (format) {
     case 'statement':
       return 'Multi-Statement';
+    case 'caselet':
+      return 'Caselet';
     case 'match':
       return 'Match Pairs';
     case 'odd-one-out':
@@ -162,6 +169,7 @@ export function GaView({ onAskTutor }: Props) {
 
   // Capsules
   const [pillarFilter, setPillarFilter] = useState<GaPillarId | 'all'>('all');
+  const [windowFilter, setWindowFilter] = useState<GaRecencyWindow | 'all'>('all');
   const [capSearch, setCapSearch] = useState('');
   const [activeCapsuleId, setActiveCapsuleId] = useState<string>(ALL_GA_CAPSULES[0].id);
   const [recallMode, setRecallMode] = useState(false);
@@ -216,6 +224,7 @@ export function GaView({ onAskTutor }: Props) {
     const q = capSearch.trim().toLowerCase();
     return ALL_GA_CAPSULES.filter((c) => {
       if (pillarFilter !== 'all' && c.pillar !== pillarFilter) return false;
+      if (windowFilter !== 'all' && resolveRecencyWindow(c) !== windowFilter) return false;
       if (!q) return true;
       return (
         c.title.toLowerCase().includes(q) ||
@@ -224,7 +233,7 @@ export function GaView({ onAskTutor }: Props) {
         c.keyFacts.some((f) => f.toLowerCase().includes(q))
       );
     });
-  }, [pillarFilter, capSearch]);
+  }, [pillarFilter, windowFilter, capSearch]);
 
   const activeCapsule: GaCapsule | null =
     filteredCapsules.find((c) => c.id === activeCapsuleId) ??
@@ -560,6 +569,15 @@ export function GaView({ onAskTutor }: Props) {
                 </div>
               </div>
 
+              {q.caseletPassage ? (
+                <div className="ga-caselet">
+                  <div className="ga-caselet-title">
+                    {q.caseletTitle ?? 'Caselet Passage'}
+                  </div>
+                  <p>{q.caseletPassage}</p>
+                </div>
+              ) : null}
+
               <h3 className="ga-q-prompt">{q.prompt}</h3>
 
               {q.statements?.length ? (
@@ -711,7 +729,7 @@ export function GaView({ onAskTutor }: Props) {
           <h2>General Awareness Desk</h2>
           <p>
             Built strictly on the 2026–27 RBI Grade A pattern: 50 Qs · 30 min · −⅓ negative ·
-            verified Dec 2026 MPC, Union Budget 2026–27, 16th Finance Commission &amp; global indices.
+            window {GA_WINDOW_LABEL} (verified through 23 Dec 2026 + evergreen policy).
           </p>
         </div>
         <div className="ga-hero-right">
@@ -734,7 +752,7 @@ export function GaView({ onAskTutor }: Props) {
           [
             { id: 'command', label: 'Command Center' },
             { id: 'capsules', label: `Capsules (${ALL_GA_CAPSULES.length})` },
-            { id: 'sheets', label: 'Rapid Sheets (80)' },
+            { id: 'sheets', label: `Rapid Sheets (${GA_NUMBER_FACTS.length + GA_ACRONYM_FACTS.length + GA_REPORT_MATRIX.length})` },
             { id: 'revision', label: `Revise & CA (${readiness.dueSrsCount})` },
           ] as const
         ).map((t) => (
@@ -796,8 +814,8 @@ export function GaView({ onAskTutor }: Props) {
 
             <button type="button" className="ga-action-tile" onClick={() => launchQuiz('statements')}>
               <span className="ga-tile-icon navy"><Layers size={18} /></span>
-              <strong>Statement &amp; Match</strong>
-              <span>Hard multi-statement Qs</span>
+              <strong>Stmt, Match &amp; Caselet</strong>
+              <span>Hard analytical Qs</span>
             </button>
 
             <button type="button" className="ga-action-tile" onClick={() => launchQuiz('rescue')}>
@@ -874,6 +892,25 @@ export function GaView({ onAskTutor }: Props) {
               ) : null}
             </div>
             <div className="ga-chip-strip">
+              {(
+                [
+                  { id: 'all', label: 'All Windows' },
+                  { id: 'rolling_6_months', label: '6-Mo CA' },
+                  { id: 'rolling_4_months', label: '4-Mo CA' },
+                  { id: 'evergreen_policy', label: 'Evergreen' },
+                ] as const
+              ).map((wf) => (
+                <button
+                  key={wf.id}
+                  type="button"
+                  className={`ga-filter-chip ${windowFilter === wf.id ? 'active' : ''}`}
+                  onClick={() => setWindowFilter(wf.id)}
+                >
+                  {wf.label}
+                </button>
+              ))}
+            </div>
+            <div className="ga-chip-strip">
               <button
                 type="button"
                 className={`ga-filter-chip ${pillarFilter === 'all' ? 'active' : ''}`}
@@ -925,7 +962,16 @@ export function GaView({ onAskTutor }: Props) {
                   <div>
                     <span className="ga-badge" style={{ background: meta.softBg, color: meta.color, borderColor: meta.border }}>
                       {meta.shortLabel} · {activeCapsule.monthBucket}
+                    </span>{' '}
+                    <span className="ga-badge gold">
+                      {recencyWindowLabel(resolveRecencyWindow(activeCapsule))}
                     </span>
+                    {activeCapsule.unitId ? (
+                      <>
+                        {' '}
+                        <span className="ga-badge">Unit {activeCapsule.unitId}</span>
+                      </>
+                    ) : null}
                     <span className="ga-reader-src">Verified {activeCapsule.verifiedAsOf} · {activeCapsule.sourceLabel}</span>
                     <h3>{activeCapsule.title}</h3>
                     <p>{activeCapsule.tagline}</p>
@@ -992,11 +1038,17 @@ export function GaView({ onAskTutor }: Props) {
 
                 {activeCapsule.schemeCard ? (
                   <div className="ga-box amber">
-                    <h4><FileText size={15} /> 5-Point Scheme Card</h4>
+                    <h4><FileText size={15} /> Scheme Profile Card</h4>
                     <div className="ga-kv"><span>Launch / Period</span><p>{recallMode && !revealed.has('sc-l') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-l')}>Click to reveal</button> : activeCapsule.schemeCard.launchYear}</p></div>
                     <div className="ga-kv"><span>Ministry</span><p>{recallMode && !revealed.has('sc-m') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-m')}>Click to reveal</button> : activeCapsule.schemeCard.ministry}</p></div>
                     <div className="ga-kv"><span>Objective</span><p>{activeCapsule.schemeCard.objective}</p></div>
                     <div className="ga-kv"><span>Limit / Target</span><p>{recallMode && !revealed.has('sc-t') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-t')}>Click to reveal</button> : activeCapsule.schemeCard.limitOrTarget}</p></div>
+                    {activeCapsule.schemeCard.outlay ? <div className="ga-kv"><span>Total Outlay / Corpus</span><p>{recallMode && !revealed.has('sc-o') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-o')}>Click to reveal</button> : activeCapsule.schemeCard.outlay}</p></div> : null}
+                    {activeCapsule.schemeCard.tenure ? <div className="ga-kv"><span>Tenure</span><p>{activeCapsule.schemeCard.tenure}</p></div> : null}
+                    {activeCapsule.schemeCard.eligibility ? <div className="ga-kv"><span>Eligibility</span><p>{activeCapsule.schemeCard.eligibility}</p></div> : null}
+                    {activeCapsule.schemeCard.subsidyOrRatio ? <div className="ga-kv"><span>Subsidy / Ratio</span><p>{activeCapsule.schemeCard.subsidyOrRatio}</p></div> : null}
+                    {activeCapsule.schemeCard.implementingAgency ? <div className="ga-kv"><span>Implementing Agency</span><p>{activeCapsule.schemeCard.implementingAgency}</p></div> : null}
+                    {activeCapsule.schemeCard.recentUpdate ? <div className="ga-kv"><span>Recent Update</span><p>{activeCapsule.schemeCard.recentUpdate}</p></div> : null}
                   </div>
                 ) : null}
 
@@ -1049,6 +1101,18 @@ export function GaView({ onAskTutor }: Props) {
                         <li key={idx}>{t}</li>
                       ))}
                     </ul>
+                  </div>
+                ) : null}
+
+                {activeCapsule.paper2Utility ? (
+                  <div className="ga-paper2-box">
+                    <h4><FileText size={15} /> Paper II Descriptive English Utility</h4>
+                    <p>{activeCapsule.paper2Utility.essayAngle}</p>
+                    <div className="ga-kw-row">
+                      {activeCapsule.paper2Utility.keywords.map((kw) => (
+                        <span key={kw} className="ga-kw-chip">{kw}</span>
+                      ))}
+                    </div>
                   </div>
                 ) : null}
 
@@ -1229,8 +1293,8 @@ export function GaView({ onAskTutor }: Props) {
 
           <div>
             <div className="ga-sec-head">
-              <h3>4–6 Month Current Affairs Timeline</h3>
-              <span>Jump straight into any capsule</span>
+              <h3>6-Month Window ({GA_WINDOW_LABEL})</h3>
+              <span>Verified through 23 Dec 2026 · Final watchlist flagged</span>
             </div>
             <div className="ga-chip-strip">
               {(['All', ...MONTH_ORDER] as const).map((m) => (

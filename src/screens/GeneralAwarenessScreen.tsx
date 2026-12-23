@@ -64,6 +64,7 @@ import {
 type GaMode = 'command' | 'capsules' | 'sheets' | 'revision';
 
 const MONTH_ORDER: GaMonthBucket[] = [
+  'Jan 2027 (Pending)',
   'Dec 2026',
   'Nov 2026',
   'Oct 2026',
@@ -332,7 +333,7 @@ export default function GeneralAwarenessScreen() {
             </View>
             <Text style={styles.heroTitle}>General Awareness Desk</Text>
             <Text style={styles.heroSub}>
-              50 Qs · 30 min · −⅓ negative · Verified Dec 2026
+              50 Qs · 30m · −⅓ neg · 18 Jul 2026 – 18 Jan 2027
             </Text>
           </View>
 
@@ -484,8 +485,8 @@ export default function GeneralAwarenessScreen() {
                 <View style={[styles.drillIcon, { backgroundColor: Colors.navyTint }]}>
                   <Layers size={16} color={Colors.navyDeep} strokeWidth={2.4} />
                 </View>
-                <Text style={styles.drillTitle}>Stmt & Match</Text>
-                <Text style={styles.drillSub}>Hard multi-statement</Text>
+                <Text style={styles.drillTitle}>Stmt & Caselet</Text>
+                <Text style={styles.drillSub}>Analytical & match Qs</Text>
               </Pressable>
 
               <Pressable
@@ -769,7 +770,7 @@ export default function GeneralAwarenessScreen() {
 
             {/* Current Affairs Timeline */}
             <View style={styles.sectionBlock}>
-              <Text style={styles.secHeading}>4–6 Month Current Affairs Timeline</Text>
+              <Text style={styles.secHeading}>6-Month Window (18 Jul – 18 Jan 2027)</Text>
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}

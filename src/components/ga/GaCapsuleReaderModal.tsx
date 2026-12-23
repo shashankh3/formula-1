@@ -28,7 +28,11 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react-native';
-import { GA_PILLAR_MAP } from '../../../shared/gaEngine';
+import {
+  GA_PILLAR_MAP,
+  recencyWindowLabel,
+  resolveRecencyWindow,
+} from '../../../shared/gaEngine';
 import { GaCapsule, GaPillarId } from '../../../shared/gaTypes';
 import { Colors, Radii } from '../../theme/colors';
 
@@ -188,9 +192,16 @@ export default function GaCapsuleReaderModal({
                     { color: capsule.sourceKind === 'current' ? '#92400E' : Colors.slateMuted },
                   ]}
                 >
-                  {capsule.sourceKind === 'current' ? 'CURRENT AFFAIRS' : 'STATIC CORE'}
+                  {recencyWindowLabel(resolveRecencyWindow(capsule)).toUpperCase()}
                 </Text>
               </View>
+              {capsule.unitId ? (
+                <View style={[styles.pillBadge, { backgroundColor: '#F1F5F9', borderColor: '#CBD5E1' }]}>
+                  <Text style={[styles.pillBadgeTxt, { color: Colors.slateMuted }]}>
+                    UNIT {capsule.unitId}
+                  </Text>
+                </View>
+              ) : null}
             </View>
             <Text style={styles.title}>{capsule.title}</Text>
             <Text style={styles.tagline}>{capsule.tagline}</Text>
@@ -242,13 +253,28 @@ export default function GaCapsuleReaderModal({
                 { k: 'ministry', label: 'Ministry', val: capsule.schemeCard.ministry },
                 { k: 'objective', label: 'Objective', val: capsule.schemeCard.objective },
                 { k: 'limit', label: 'Limit / Target', val: capsule.schemeCard.limitOrTarget },
+                ...(capsule.schemeCard.outlay
+                  ? [{ k: 'outlay', label: 'Total Outlay / Corpus', val: capsule.schemeCard.outlay }]
+                  : []),
+                ...(capsule.schemeCard.tenure
+                  ? [{ k: 'tenure', label: 'Tenure', val: capsule.schemeCard.tenure }]
+                  : []),
+                ...(capsule.schemeCard.eligibility
+                  ? [{ k: 'elig', label: 'Eligibility', val: capsule.schemeCard.eligibility }]
+                  : []),
+                ...(capsule.schemeCard.subsidyOrRatio
+                  ? [{ k: 'subsidy', label: 'Subsidy / Ratio', val: capsule.schemeCard.subsidyOrRatio }]
+                  : []),
+                ...(capsule.schemeCard.implementingAgency
+                  ? [{ k: 'agency', label: 'Implementing Agency', val: capsule.schemeCard.implementingAgency }]
+                  : []),
                 ...(capsule.schemeCard.recentUpdate
                   ? [{ k: 'update', label: 'Recent Update', val: capsule.schemeCard.recentUpdate }]
                   : []),
               ].map((row) => (
                 <View key={row.k} style={styles.kvRow}>
                   <Text style={styles.kvLabel}>{row.label}</Text>
-                  {row.k === 'launch' || row.k === 'ministry' || row.k === 'limit' ? (
+                  {row.k === 'launch' || row.k === 'ministry' || row.k === 'limit' || row.k === 'outlay' ? (
                     renderRecallValue(`sc:${row.k}`, row.val)
                   ) : (
                     <Text style={styles.kvBody}>{row.val}</Text>
@@ -334,6 +360,31 @@ export default function GaCapsuleReaderModal({
                   • {trap}
                 </Text>
               ))}
+            </View>
+          ) : null}
+
+          {/* Paper II Descriptive Utility */}
+          {capsule.paper2Utility ? (
+            <View style={[styles.structuredCard, { backgroundColor: '#F5F3FF', borderColor: '#DDD6FE' }]}>
+              <View style={styles.sectionHead}>
+                <FileText size={16} color="#5B21B6" strokeWidth={2.3} />
+                <Text style={[styles.sectionTitle, { color: '#4C1D95' }]}>
+                  Paper II Essay / Precis Utility
+                </Text>
+              </View>
+              <Text style={[styles.kvBody, { color: '#3B0764' }]}>
+                {capsule.paper2Utility.essayAngle}
+              </Text>
+              <View style={styles.badgeRow}>
+                {capsule.paper2Utility.keywords.map((kw) => (
+                  <View
+                    key={kw}
+                    style={[styles.pillBadge, { backgroundColor: '#FFFFFF', borderColor: '#C4B5FD' }]}
+                  >
+                    <Text style={[styles.pillBadgeTxt, { color: '#5B21B6' }]}>{kw}</Text>
+                  </View>
+                ))}
+              </View>
             </View>
           ) : null}
 

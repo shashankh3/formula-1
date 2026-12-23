@@ -75,7 +75,8 @@ export const GA_REPORTS_CA_CAPSULES: GaCapsule[] = [
       'World Press Freedom Index 2026 (RSF, Paris, Apr 2026): India 157th / 180 (down from 151st in 2025; Norway #1).',
       'Corruption Perceptions Index 2025 (Transparency International): India 91st / 182 (score 39/100; up from 96th).',
       'Human Development Index 2025 (UNDP): India 130th / 193 (value 0.685).',
-      'Global Gender Gap Index 2025 (WEF): India 131st / 148. Global Hunger Index 2025: 102nd / 123.',
+      'Global Gender Gap Index 2026 (WEF): India 131st / 145 (score 64.5%). Top 3: #1 Iceland (17th straight yr, ~93%), #2 Finland (87.2%), #3 Norway (85.7%).',
+      'Global Hunger Index 2026 (Welthungerhilfe / Concern): India 100th / 122 (score 24.1, “Serious” category; child wasting ~19%, stunting 29.3%, undernourishment 9.8%).',
       'World Happiness Report 2026: India 116th / 147. Henley Passport Index (Aug 2026): 81st / 199 (56 destinations). Global Firepower 2026: 4th / 145.',
     ],
     recallPairs: [
@@ -85,7 +86,7 @@ export const GA_REPORTS_CA_CAPSULES: GaCapsule[] = [
       { label: 'HDI 2025 (UNDP)', value: '130th / 193 (0.685)' },
       { label: 'CPI 2025 (TI)', value: '91st / 182' },
     ],
-    memoryHook: 'GII 38 · CCPI 28 · Firepower 4 · Henley 81 · CPI 91 · GHI 102 · Happiness 116 · HDI 130 · Gender 131 · Press 157.',
+    memoryHook: 'GII 38 · CCPI 28 · Firepower 4 · Henley 81 · CPI 91 · GHI 100 · Happiness 116 · HDI 130 · Gender 131 · Press 157.',
   },
   {
     id: 'report-imf-wb-wef-publishers',

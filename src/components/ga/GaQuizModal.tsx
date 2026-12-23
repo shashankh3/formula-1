@@ -48,6 +48,8 @@ function formatTag(format: GaQuestion['format']): string {
   switch (format) {
     case 'statement':
       return 'MULTI-STATEMENT';
+    case 'caselet':
+      return 'CASELET';
     case 'match':
       return 'MATCH PAIRS';
     case 'odd-one-out':
@@ -382,6 +384,14 @@ export default function GaQuizModal({
 
           {/* Question Sheet */}
           <View style={styles.questionCard}>
+            {q.caseletPassage ? (
+              <View style={styles.caseletBox}>
+                <Text style={styles.caseletTitle}>
+                  {(q.caseletTitle ?? 'CASELET PASSAGE').toUpperCase()}
+                </Text>
+                <Text style={styles.caseletBody}>{q.caseletPassage}</Text>
+              </View>
+            ) : null}
             <Text style={styles.prompt}>{q.prompt}</Text>
 
             {q.statements && q.statements.length > 0 ? (
@@ -828,6 +838,27 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: Colors.slateText,
     lineHeight: 22.5,
+  },
+  caseletBox: {
+    backgroundColor: '#FFFCF0',
+    borderRadius: 11,
+    borderLeftWidth: 3.5,
+    borderLeftColor: '#B45309',
+    borderWidth: 1,
+    borderColor: '#F2D070',
+    padding: 11,
+    gap: 5,
+  },
+  caseletTitle: {
+    fontSize: 10,
+    fontWeight: '900',
+    color: '#92400E',
+    letterSpacing: 0.5,
+  },
+  caseletBody: {
+    fontSize: 13,
+    color: Colors.slateText,
+    lineHeight: 19.5,
   },
   statementBox: {
     backgroundColor: '#F8FAFC',

@@ -12,6 +12,7 @@ export type GaPriority = 'very-high' | 'high' | 'medium';
 
 export type GaQuestionFormat =
   | 'statement'
+  | 'caselet'
   | 'match'
   | 'odd-one-out'
   | 'number-limit'
@@ -22,7 +23,21 @@ export type GaQuestionFormat =
 
 export type GaSourceKind = 'static' | 'current';
 
+export type GaRecencyWindow =
+  | 'rolling_6_months'
+  | 'rolling_4_months'
+  | 'evergreen_policy';
+
+export type GaModuleId = 'module-1' | 'module-2' | 'module-3' | 'module-4';
+
+export type GaUnitId =
+  | 1 | 2 | 3 | 4 | 5 | 6
+  | 7 | 8 | 9 | 10
+  | 11 | 12 | 13 | 14 | 15
+  | 16 | 17 | 18;
+
 export type GaMonthBucket =
+  | 'Jan 2027 (Pending)'
   | 'Dec 2026'
   | 'Nov 2026'
   | 'Oct 2026'
@@ -49,7 +64,17 @@ export interface GaSchemeCard {
   ministry: string;
   objective: string;
   limitOrTarget: string;
+  outlay?: string;
+  tenure?: string;
+  eligibility?: string;
+  subsidyOrRatio?: string;
+  implementingAgency?: string;
   recentUpdate?: string;
+}
+
+export interface GaPaper2Utility {
+  essayAngle: string;
+  keywords: string[];
 }
 
 export interface GaReportCard {
@@ -70,6 +95,9 @@ export interface GaRbiLens {
 export interface GaCapsule {
   id: string;
   pillar: GaPillarId;
+  moduleId?: GaModuleId;
+  unitId?: GaUnitId;
+  recencyWindow?: GaRecencyWindow;
   title: string;
   tagline: string;
   priority: GaPriority;
@@ -83,6 +111,7 @@ export interface GaCapsule {
   schemeCard?: GaSchemeCard;
   reportCard?: GaReportCard;
   rbiLens?: GaRbiLens;
+  paper2Utility?: GaPaper2Utility;
   memoryHook: string;
   relatedTopicTag?: string;
 }
@@ -95,11 +124,16 @@ export interface GaMatchPair {
 export interface GaQuestion {
   id: string;
   pillar: GaPillarId;
+  moduleId?: GaModuleId;
+  unitId?: GaUnitId;
+  recencyWindow?: GaRecencyWindow;
   format: GaQuestionFormat;
   sourceKind: GaSourceKind;
   monthBucket: GaMonthBucket;
   difficulty: 1 | 2 | 3;
   negativeStem?: boolean;
+  caseletTitle?: string;
+  caseletPassage?: string;
   prompt: string;
   statements?: string[];
   matchListTitle?: [string, string];
@@ -111,6 +145,7 @@ export interface GaQuestion {
   sourceLabel: string;
   verifiedAsOf: string;
   capsuleId?: string;
+  paper2Utility?: GaPaper2Utility;
 }
 
 export interface GaNumberFact {

@@ -1,17 +1,73 @@
 import {
   GaAttemptEntry,
   GaMockRecord,
+  GaModuleId,
   GaPillarId,
   GaPillarMeta,
   GaQuestion,
+  GaRecencyWindow,
   GaScoreSummary,
   GaStudyState,
+  GaUnitId,
 } from './gaTypes';
 
 export const RBI_GRADE_A_EXAM_DATE = '2027-01-18';
+export const GA_WINDOW_START = '2026-07-18';
+export const GA_WINDOW_VERIFIED_THROUGH = '2026-12-23';
+export const GA_WINDOW_LABEL = '18 Jul 2026 – 18 Jan 2027';
 export const RBI_GA_NEGATIVE_PENALTY = 1 / 3; // Official Paper I −⅓ negative marking
 export const RBI_GA_MOCK_COUNT = 50;
 export const RBI_GA_MOCK_SECONDS = 30 * 60; // 30 minutes sectional time
+
+export const GA_MODULES: { id: GaModuleId; label: string; weightLabel: string; targetQs: string }[] = [
+  { id: 'module-1', label: 'RBI, Banking & Financial Awareness', weightLabel: '35%–40%', targetQs: '~18–20 Qs' },
+  { id: 'module-2', label: 'Indian Economy, Fiscal Policy & Schemes', weightLabel: '25%–30%', targetQs: '~12–15 Qs' },
+  { id: 'module-3', label: 'National & International Current Affairs', weightLabel: '20%–25%', targetQs: '~10–12 Qs' },
+  { id: 'module-4', label: 'Current-Linked Static GK', weightLabel: '10%–15%', targetQs: '~5–7 Qs' },
+];
+
+export const GA_UNITS: { id: GaUnitId; moduleId: GaModuleId; pillar: GaPillarId; title: string; defaultWindow: GaRecencyWindow }[] = [
+  { id: 1, moduleId: 'module-1', pillar: 'rbi-mpc', title: 'RBI Core Mandate, Structure & Acts', defaultWindow: 'evergreen_policy' },
+  { id: 2, moduleId: 'module-1', pillar: 'rbi-mpc', title: 'Monetary Policy & Liquidity Framework', defaultWindow: 'rolling_6_months' },
+  { id: 3, moduleId: 'module-1', pillar: 'rbi-mpc', title: 'RBI Circulars, Master Directions & Updates', defaultWindow: 'rolling_6_months' },
+  { id: 4, moduleId: 'module-1', pillar: 'banking-markets', title: 'Banking Structure, Operations & Prudential Norms', defaultWindow: 'evergreen_policy' },
+  { id: 5, moduleId: 'module-1', pillar: 'payments-cbdc', title: 'Payment Systems & Digital Public Infrastructure', defaultWindow: 'rolling_6_months' },
+  { id: 6, moduleId: 'module-1', pillar: 'banking-markets', title: 'Financial Markets & Regulatory Bodies', defaultWindow: 'evergreen_policy' },
+  { id: 7, moduleId: 'module-2', pillar: 'budget-survey', title: 'Macroeconomic Indicators & National Income', defaultWindow: 'rolling_6_months' },
+  { id: 8, moduleId: 'module-2', pillar: 'budget-survey', title: 'Union Budget, Economic Survey & Fiscal Architecture', defaultWindow: 'evergreen_policy' },
+  { id: 9, moduleId: 'module-2', pillar: 'esi-intl', title: 'External Sector & International Finance', defaultWindow: 'rolling_6_months' },
+  { id: 10, moduleId: 'module-2', pillar: 'govt-schemes', title: 'Central Government Schemes', defaultWindow: 'evergreen_policy' },
+  { id: 11, moduleId: 'module-3', pillar: 'reports-indices', title: 'Flagship Reports, Rankings & Indices', defaultWindow: 'rolling_6_months' },
+  { id: 12, moduleId: 'module-3', pillar: 'banking-markets', title: 'Banking, Corporate & Multilateral Deals', defaultWindow: 'rolling_6_months' },
+  { id: 13, moduleId: 'module-3', pillar: 'esi-intl', title: 'National, State & Cabinet Affairs', defaultWindow: 'rolling_6_months' },
+  { id: 14, moduleId: 'module-3', pillar: 'esi-intl', title: 'International Summits, Defence & Sci-Tech', defaultWindow: 'rolling_4_months' },
+  { id: 15, moduleId: 'module-3', pillar: 'esi-intl', title: 'Appointments, Awards, Sports & Misc. News', defaultWindow: 'rolling_4_months' },
+  { id: 16, moduleId: 'module-4', pillar: 'esi-intl', title: 'International Orgs & Financial Groupings', defaultWindow: 'evergreen_policy' },
+  { id: 17, moduleId: 'module-4', pillar: 'banking-markets', title: 'Banking & Economic Static Anchors', defaultWindow: 'evergreen_policy' },
+  { id: 18, moduleId: 'module-4', pillar: 'static-gk', title: 'Geography & Cultural Anchors (News-Linked)', defaultWindow: 'evergreen_policy' },
+];
+
+export function resolveRecencyWindow(item: {
+  recencyWindow?: GaRecencyWindow;
+  sourceKind: 'static' | 'current';
+  pillar: GaPillarId;
+}): GaRecencyWindow {
+  if (item.recencyWindow) return item.recencyWindow;
+  if (item.sourceKind === 'static') return 'evergreen_policy';
+  if (item.pillar === 'esi-intl') return 'rolling_4_months';
+  return 'rolling_6_months';
+}
+
+export function recencyWindowLabel(w: GaRecencyWindow): string {
+  switch (w) {
+    case 'rolling_6_months':
+      return '6-Mo Window';
+    case 'rolling_4_months':
+      return '4-Mo CA';
+    default:
+      return 'Evergreen Policy';
+  }
+}
 
 export const GA_PILLARS: GaPillarMeta[] = [
   {
@@ -123,7 +179,7 @@ export const LIVE_MPC_SNAPSHOT = {
     { label: 'Repo Rate', value: '6.00%', delta: '+50 bps' },
     { label: 'SDF (Floor)', value: '5.75%', delta: 'Repo − 25 bps' },
     { label: 'MSF / Bank Rate', value: '6.25%', delta: 'Repo + 25 bps' },
-    { label: 'CRR', value: '3.00%', delta: '99% daily min' },
+    { label: 'CRR', value: '3.00%', delta: '90% daily min (1 Dec)' },
     { label: 'SLR', value: '18.00%', delta: 'Unchanged' },
     { label: 'FY27 GDP / CPI', value: '7.5% / 5.3%', delta: 'Oct CPI 6.1%' },
   ],
@@ -282,7 +338,7 @@ export function buildGaQuizSession(params: {
   }
 
   if (mode === 'statements') {
-    const hardFormats = new Set(['statement', 'match', 'odd-one-out', 'policy-impact']);
+    const hardFormats = new Set(['statement', 'caselet', 'match', 'odd-one-out', 'policy-impact']);
     const pool = seededShuffle(
       allQuestions.filter((q) => hardFormats.has(q.format)),
       seed
@@ -290,8 +346,8 @@ export function buildGaQuizSession(params: {
     const picked = pool.slice(0, params.count ?? 12);
     return {
       id: `ga-stmt-${seed}`,
-      title: 'Statement & Match Mastery',
-      subtitle: `${picked.length} hard multi-statement / match / NOT Qs`,
+      title: 'Statement, Match & Caselet',
+      subtitle: `${picked.length} analytical statement / caselet / match / NOT Qs`,
       mode,
       timeLimitSec: params.untimed ? null : picked.length * 45,
       questions: picked,
