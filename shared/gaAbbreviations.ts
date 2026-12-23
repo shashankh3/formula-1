@@ -428,9 +428,10 @@ function escapeRegex(str: string): string {
 }
 
 // Longest-first order so e.g. `PMAY-G` matches before `PMAY`, `BRBNMPL` before `BR`.
+// Uses a capturing prefix group instead of lookbehind for universal WebKit/Hermes/ES5 safety.
 const SORTED_ABBR_KEYS = Object.keys(GA_ABBREVIATIONS).sort((a, b) => b.length - a.length);
 const ABBR_REGEX = new RegExp(
-  `(?<![A-Za-z0-9/_-])(${SORTED_ABBR_KEYS.map(escapeRegex).join('|')})(?![A-Za-z0-9/_-])(?!\\.[A-Za-z0-9])`,
+  `(^|[^A-Za-z0-9/_-])(${SORTED_ABBR_KEYS.map(escapeRegex).join('|')})(?![A-Za-z0-9/_-])(?!\\.[A-Za-z0-9])`,
   'g'
 );
 
@@ -450,38 +451,41 @@ export function expandGaAbbreviations(
   const seen = opts?.seen ?? new Set<string>();
   const skip = opts?.skipTerms ? new Set(opts.skipTerms) : null;
 
-  return text.replace(ABBR_REGEX, (match, _g1, offset: number, source: string) => {
+  return text.replace(ABBR_REGEX, (fullMatch, prefix: string, match: string, offset: number, source: string) => {
     const full = GA_ABBREVIATIONS[match];
-    if (!full) return match;
-    if (skip?.has(match)) return match;
+    if (!full) return fullMatch;
+    if (skip?.has(match)) return fullMatch;
 
     // Normalize plural/singular key for deduplication (e.g. SCB & SCBs share one expansion per block).
     const dedupKey = match.endsWith('s') && GA_ABBREVIATIONS[match.slice(0, -1)]
       ? match.slice(0, -1)
       : match;
-    if (seen.has(dedupKey) || seen.has(match)) return match;
+    if (seen.has(dedupKey) || seen.has(match)) return fullMatch;
 
-    // Already expanded right after? e.g. `CRR (Cash Reserve Ratio)` or `SFB (Small Finance Bank)`
-    const after = source.slice(offset + match.length);
-    if (/^\s*\(/.test(after)) {
+    const matchStart = offset + prefix.length;
+    const after = source.slice(matchStart + match.length);
+    const firstWord = full.split(' ')[0].toLowerCase().replace(/[^a-z]/g, '');
+
+    // Already expanded right after? e.g. `CRR (Cash Reserve Ratio)` — only skip if paren holds its full form
+    const afterParen = /^\s*\(([^)]+)\)/.exec(after);
+    if (afterParen && firstWord.length >= 3 && afterParen[1].toLowerCase().includes(firstWord)) {
       seen.add(dedupKey);
-      return match;
+      return fullMatch;
     }
 
     // Already inside parentheses right after its own expansion? e.g. `Cash Reserve Ratio (CRR)`
-    const before = source.slice(Math.max(0, offset - 6), offset);
+    const before = source.slice(Math.max(0, matchStart - 6), matchStart);
     if (/\(\s*$/.test(before)) {
-      const earlier = source.slice(Math.max(0, offset - full.length - 20), offset).toLowerCase();
-      const firstWord = full.split(' ')[0].toLowerCase();
+      const earlier = source.slice(Math.max(0, matchStart - full.length - 20), matchStart).toLowerCase();
       if (firstWord.length >= 3 && earlier.includes(firstWord)) {
         seen.add(dedupKey);
-        return match;
+        return fullMatch;
       }
     }
 
     seen.add(dedupKey);
     seen.add(match);
-    return `${match} (${full})`;
+    return `${prefix}${match} (${full})`;
   });
 }
 
