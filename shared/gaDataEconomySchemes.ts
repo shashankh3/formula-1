@@ -17,7 +17,7 @@ export const GA_ECONOMY_CAPSULES: GaCapsule[] = [
       'Public Capital Expenditure: ₹12.2 lakh crore (up ~9% from ₹11.2L Cr FY26 BE).',
       'Fiscal Deficit (BE 2026–27): 4.3% of GDP (down from 4.4% in FY26 RE & CGA provisional actuals of ₹15.19L Cr).',
       'Central Debt-to-GDP ratio: 55.6% in BE 2026–27 (vs 56.1% in FY26 RE).',
-      'Market Borrowings: Gross ₹17.2 lakh crore; Net (dated securities) ₹11.7 lakh crore.',
+      'Market Borrowings (BE 2026–27): Gross ₹17.2 lakh crore (later revised lower in Sep 2026 to ₹15,99,506 Cr / ~₹16.00L Cr following G-Sec switches); Net (dated securities) ₹11.7 lakh crore.',
     ],
     recallPairs: [
       { label: 'Fiscal Deficit FY27 BE', value: '4.3% of GDP' },

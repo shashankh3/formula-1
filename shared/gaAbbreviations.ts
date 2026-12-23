@@ -132,7 +132,7 @@ export const GA_ABBREVIATIONS: Record<string, string> = {
   PMLA: 'Prevention of Money Laundering Act',
   PSS: 'Payment and Settlement Systems Act',
   NI: 'Negotiable Instruments Act',
-  BBB: 'Banks Board Bureau',
+  BBB: 'Banks Board Bureau — replaced by FSIB, 2022',
   CVC: 'Central Vigilance Commissioner',
   CMD: 'Chairman and Managing Director',
   DMD: 'Deputy Managing Director',
@@ -198,8 +198,8 @@ export const GA_ABBREVIATIONS: Record<string, string> = {
   CBLO: 'Collateralised Borrowing and Lending Obligation',
   'G-Sec': 'Government Security',
   'G-Secs': 'Government Securities',
-  SDL: 'State Development Loan',
-  SDLs: 'State Development Loans',
+  SDL: 'State Development Loan — renamed SGS, 2022',
+  SDLs: 'State Development Loans — renamed SGS, 2022',
   'T-Bill': 'Treasury Bill',
   'T-Bills': 'Treasury Bills',
   CP: 'Commercial Paper',
@@ -303,7 +303,8 @@ export const GA_ABBREVIATIONS: Record<string, string> = {
   'AB-PMJAY': 'Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana',
   PMJAY: 'Pradhan Mantri Jan Arogya Yojana',
   'PM-KUSUM': 'Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyan',
-  'PM-Surya': 'Pradhan Mantri Surya Ghar',
+  'PM-Surya Ghar': 'Pradhan Mantri Surya Ghar',
+  'PM E-DRIVE': 'Pradhan Mantri Electric Drive Revolution in Innovative Vehicle Enhancement',
   'E-DRIVE': 'Electric Drive Revolution in Innovative Vehicle Enhancement',
   SIGHT: 'Strategic Interventions for Green Hydrogen Transition',
   JJM: 'Jal Jeevan Mission',
@@ -485,8 +486,20 @@ export function expandGaAbbreviations(
 
     seen.add(dedupKey);
     seen.add(match);
+    // Avoid duplicated trailing noun when text already reads e.g. `NI Act`, `PSS Act`, `IFSC Code`.
+    const nextWord = /^\s+([A-Za-z]+)/.exec(after)?.[1];
+    const fullWords = full.split(/\s+/);
+    const lastFullWord = fullWords[fullWords.length - 1];
+    if (
+      nextWord &&
+      lastFullWord &&
+      lastFullWord.toLowerCase() === nextWord.toLowerCase() &&
+      /^(act|code)$/i.test(nextWord)
+    ) {
+      return `${prefix}${match} (${fullWords.slice(0, -1).join(' ')})`;
+    }
     return `${prefix}${match} (${full})`;
-  });
+  }).replace(/\bMAB \(Man and the Biosphere\) Biosphere\b/g, 'MAB Biosphere (Man and the Biosphere)');
 }
 
 /**

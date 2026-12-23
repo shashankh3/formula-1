@@ -435,7 +435,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
           'Capital structure of RRBs (RRB Act, 1976): Centre 50%, Sponsor Bank 35%, State government 15%.',
         ],
         examAngle:
-          'Banking awareness link: RRBs = 28 after 2025 consolidation; RRB Act 1976; 50:15:35 equity (Centre:State:Sponsor Bank); record ₹10,176 crore FY26 profit.',
+          'Banking awareness link: RRBs = 28 after 2025 consolidation; RRB Act 1976; 50:35:15 equity (Centre:Sponsor Bank:State); record ₹10,176 crore FY26 profit.',
         trap:
           '₹10,176 crore is RRB net profit for FY26, not PSB profit; do not confuse with RBI’s ₹2,86,588 crore surplus transfer.',
         sourceLabel: 'PIB · 25 Aug 2026',

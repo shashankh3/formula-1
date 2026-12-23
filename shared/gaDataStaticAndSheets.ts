@@ -498,9 +498,9 @@ export const GA_ACRONYM_FACTS: GaAcronymFact[] = [
   { id: 'ac-18', acronym: 'ULPIN', focusLetter: 'L', focusMeaning: 'Land', fullForm: 'Unique Land Parcel Identification Number', category: 'Payments & Tech', oneLineContext: '14-character alphanumeric “Bhu-Aadhaar” land identifier' },
   { id: 'ac-19', acronym: 'PM-KUSUM', focusLetter: 'U', focusMeaning: 'Urja', fullForm: 'PM Kisan Urja Suraksha evam Utthaan Mahabhiyan', category: 'Schemes', oneLineContext: 'MNRE solar pump & feeder scheme (Components A/B/C)' },
   { id: 'ac-20', acronym: 'PMGSY', focusLetter: 'S', focusMeaning: 'Sadak', fullForm: 'Pradhan Mantri Gram Sadak Yojana', category: 'Schemes', oneLineContext: 'All-weather rural road connectivity (MoRD, 2000)' },
-  { id: 'ac-21', acronym: 'APMC', focusLetter: 'P', focusMeaning: 'Produce', fullForm: 'Agricultural Produce Market Committee', category: 'Schemes', oneLineContext: 'State-level regulated agricultural market board' },
+  { id: 'ac-21', acronym: 'APMC', focusLetter: 'P', focusMeaning: 'Produce', fullForm: 'Agricultural Produce Market Committee', category: 'Schemes', oneLineContext: 'State statutory agricultural market board (not a central scheme)' },
   { id: 'ac-22', acronym: 'ABHA', focusLetter: 'H', focusMeaning: 'Health', fullForm: 'Ayushman Bharat Health Account', category: 'Schemes', oneLineContext: '14-digit digital health ID under ABDM' },
-  { id: 'ac-23', acronym: 'ULIP', focusLetter: 'I', focusMeaning: 'Insurance', fullForm: 'Unit Linked Insurance Plan', category: 'RBI & Banking', oneLineContext: 'Hybrid insurance + market-linked investment product' },
+  { id: 'ac-23', acronym: 'ULIP', focusLetter: 'I', focusMeaning: 'Insurance', fullForm: 'Unit Linked Insurance Plan', category: 'RBI & Banking', oneLineContext: 'IRDAI-regulated insurance + market-linked investment product' },
   { id: 'ac-24', acronym: 'FSDC', focusLetter: 'S', focusMeaning: 'Stability', fullForm: 'Financial Stability and Development Council', category: 'Reports & Global', oneLineContext: 'Apex body chaired by FM; sub-committee issues FSR' },
   { id: 'ac-25', acronym: 'FATF', focusLetter: 'A', focusMeaning: 'Action', fullForm: 'Financial Action Task Force', category: 'Reports & Global', oneLineContext: 'Paris-based anti-money laundering & terror financing watchdog' },
 ];
