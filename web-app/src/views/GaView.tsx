@@ -36,6 +36,7 @@ import {
   GA_REPORT_MATRIX,
 } from '../../../shared/gaData';
 import { expandGaAbbreviations } from '../../../shared/gaAbbreviations';
+import { GA_CAPSULE_OVERVIEWS } from '../../../shared/gaCapsuleOverviews';
 import {
   addDaysToIsoDate,
   buildGaQuizSession,
@@ -1036,6 +1037,13 @@ export function GaView({ onAskTutor }: Props) {
                     </button>
                   </div>
                 </div>
+
+                {(activeCapsule.overview ?? GA_CAPSULE_OVERVIEWS[activeCapsule.id]) ? (
+                  <div className="ga-overview-box">
+                    <h4><BookOpen size={15} /> About This Topic</h4>
+                    <p>{ex(activeCapsule.overview ?? GA_CAPSULE_OVERVIEWS[activeCapsule.id] ?? '')}</p>
+                  </div>
+                ) : null}
 
                 {activeCapsule.rbiLens ? (
                   <div className="ga-box">

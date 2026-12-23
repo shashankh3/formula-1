@@ -17,6 +17,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Bookmark,
+  BookOpen,
   CheckCircle2,
   Eye,
   EyeOff,
@@ -34,6 +35,7 @@ import {
   resolveRecencyWindow,
 } from '../../../shared/gaEngine';
 import { expandGaAbbreviations } from '../../../shared/gaAbbreviations';
+import { GA_CAPSULE_OVERVIEWS } from '../../../shared/gaCapsuleOverviews';
 import { GaCapsule, GaPillarId } from '../../../shared/gaTypes';
 import { Colors, Radii } from '../../theme/colors';
 
@@ -217,6 +219,19 @@ export default function GaCapsuleReaderModal({
               </View>
             ) : null}
           </View>
+
+          {/* About This Topic (Core Context) */}
+          {(capsule.overview ?? GA_CAPSULE_OVERVIEWS[capsule.id]) ? (
+            <View style={[styles.structuredCard, { backgroundColor: '#F0F9FF', borderColor: '#BAE6FD', borderLeftWidth: 4, borderLeftColor: '#0369A1' }]}>
+              <View style={styles.sectionHead}>
+                <BookOpen size={16} color="#0369A1" strokeWidth={2.3} />
+                <Text style={[styles.sectionTitle, { color: '#0C4A6E' }]}>About This Topic</Text>
+              </View>
+              <Text style={[styles.kvBody, { color: '#0F172A' }]}>
+                {ex(capsule.overview ?? GA_CAPSULE_OVERVIEWS[capsule.id] ?? '')}
+              </Text>
+            </View>
+          ) : null}
 
           {/* RBI 3-Lens Card */}
           {capsule.rbiLens ? (

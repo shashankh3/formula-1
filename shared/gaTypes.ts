@@ -100,6 +100,7 @@ export interface GaCapsule {
   recencyWindow?: GaRecencyWindow;
   title: string;
   tagline: string;
+  overview?: string;
   priority: GaPriority;
   sourceKind: GaSourceKind;
   monthBucket: GaMonthBucket;
