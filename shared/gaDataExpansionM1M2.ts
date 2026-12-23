@@ -23,7 +23,7 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
     keyFacts: [
       'RBI Central Board (s.8, RBI Act 1934): Official Directors = Governor + max 4 Deputy Governors. Non-official Directors = 10 GoI-nominated + 2 GoI officials + 4 Local Board directors (Mumbai, Kolkata, Chennai, New Delhi). Total max = 21.',
       '4 Deputy Governors as of Dec 2026: Dr. Poonam Gupta (Monetary Policy), Shri Shirish Chandra Murmu (Regulation & Enforcement), Shri Rohit Jain (assumed 4 May 2026; Markets/IT/Fintech/DEIO), Shri Swaminathan Janakiraman (re-appointed Jun 2026; Supervision/Legal).',
-      '5 Wholly-Owned Subsidiaries: (1) DICGC (1961, deposit insurance up to ₹5L), (2) BRBNMPL (1995, Mysuru & Salboni presses), (3) ReBIT (2016, IT & cybersecurity), (4) IFTAS (financial messaging/SFMS & tech), (5) RBIH (2020–21, Reserve Bank Innovation Hub, Bengaluru).',
+      '5 Wholly-Owned Subsidiaries: (1) DICGC (Act 1961; DIC 1962, merged as DICGC 15 Jul 1978; deposit insurance up to ₹5L), (2) BRBNMPL (1995, Mysuru & Salboni presses), (3) ReBIT (2016, IT & cybersecurity), (4) IFTAS (financial messaging/SFMS & tech), (5) RBIH (incorporated 2020, launched Mar 2022, Bengaluru).',
       'Clean Note Policy: Prohibits stapling of note packets (use paper bands); mandates Note Sorting Machines at chests; counterfeit notes MUST be impounded (never returned to customer); public can exchange soiled/mutilated notes across branches.',
     ],
     recallPairs: [
@@ -54,7 +54,7 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
     sourceLabel: 'rbi.org.in (MPC Statements Aug/Oct/Dec 2026)',
     rbiLens: {
       whatChanged: 'Across H2 2026, RBI executed a sharp pivot: Aug 2026 held Repo at 5.25% (Neutral); Oct 2026 hiked +25 bps to 5.50% (shifted to Calibrated Tightening); Dec 2026 hiked +50 bps to 6.00% (+75 bps cumulative in H2 2026).',
-      whyItMatters: 'Strong GDP prints (Q1 FY27: 7.8%; Q2 FY27: 7.9%) paired with West Asia crude shocks pushed Oct 2026 CPI to 6.1%, forcing front-loaded tightening.',
+      whyItMatters: 'Q1 FY27 GDP (7.8%) and Aug CPI (~4.8%) drove Oct’s +25 bps move; then Q2 FY27 GDP (7.9%) and West Asia crude shocks pushing Oct CPI (released mid-Nov) to 6.1% forced Dec’s front-loaded +50 bps hike.',
       whoIsAffected: 'Short-term call money rates, G-Sec yields, EBLR loan pricing, and banking system liquidity.',
     },
     keyFacts: [
@@ -89,33 +89,34 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
     unitId: 3,
     recencyWindow: 'rolling_6_months',
     title: 'RBI 1–18 July 2026 Circulars & SNFA Rules',
-    tagline: 'Uniform deposit rates • Lending vs shares/REITs • IRACP SNFA (16 Jul)',
+    tagline: 'Lending vs shares/REITs (1 Jul) • SNFA (16 Jul) • Uniform FD (issued 30 Jul, eff. 1 Oct)',
     priority: 'very-high',
     sourceKind: 'current',
     monthBucket: 'Jul 2026',
-    verifiedAsOf: '18 Jul 2026',
+    verifiedAsOf: '23 Dec 2026',
     sourceLabel: 'rbi.org.in (Jul 2026 Directions)',
     rbiLens: {
-      whatChanged: 'On 1 Jul 2026, RBI operationalised uniform retail term deposit interest rates across branches, revised lending-against-securities norms, and updated Responsible Business Conduct directions. On 16 Jul 2026, RBI issued IRACP amendments on Specified Non-Financial Assets (SNFAs).',
+      whatChanged: 'On 1 Jul 2026, RBI operationalised revised lending-against-securities norms and updated Responsible Business Conduct directions. On 16 Jul 2026, it issued IRACP amendments on SNFAs (eff. 1 Oct). On 30 Jul 2026 (RBI/2026-27/214 & 219), it issued Uniform Deposit Interest Rate rules effective 1 Oct 2026.',
       whyItMatters: 'Prevents upfront recognition of unrealised interest on repossessed immovable assets (SNFAs) and removes arbitrary branch-level rate disparity on retail FDs.',
       whoIsAffected: 'Commercial Banks, NBFCs, AIFIs, SFBs, LABs, RRBs, and capital-market borrowers.',
     },
     keyFacts: [
-      'Uniform Deposit Interest Rates (w.e.f. 1 Jul 2026): Banks must offer identical interest rates across ALL branches for retail term deposits of similar amounts accepted on the same date, with transparent advance website disclosures.',
+      'Uniform Deposit Interest Rates (issued 30 Jul 2026, RBI/2026-27/214 & 219; w.e.f. 1 Oct 2026): Banks must offer identical interest rates across ALL branches for retail term deposits of similar amounts accepted on the same date, with daily advance bulk-deposit website disclosures.',
       'Bank Lending Against Shares & Securities (w.e.f. 1 Jul 2026, deferred from 1 Apr): Enhanced limits against shares, mutual fund units & REIT/InvIT units; regulatory caps removed on lending against listed debt securities; principle-based acquisition financing framework.',
       'Responsible Business Conduct Directions (updated 1 Jul 2026): Refreshed fair-practices, customer rights & grievance-redressal instructions across SCBs, SFBs, LABs & RRBs.',
-      'FEMA Rationalisation (Jul 2026): Obsolete legacy FEMA 1999 circulars pruned/withdrawn.',
+      'FEMA Rationalisation (24 Jun & Sep 2026): A.P. (DIR Series) Circular No. 18 (24 Jun 2026) withdrew 732 defunct legacy circulars; Circular No. 21 (Sep 2026) pruned further.',
       'IRACP – Specified Non-Financial Assets / SNFA (issued 16 Jul 2026; effective 1 Oct 2026): Immovable assets acquired in full/part satisfaction of borrower claims. Accrued unrealised interest CANNOT be recognised upfront; legacy unrealised income (as of 30 Sep 2026) must be reversed via P&L by 30 Sep 2027. Realised income goes under “non-interest / other income”.',
     ],
     recallPairs: [
-      { label: 'Uniform Retail FD Rule', value: 'w.e.f. 1 Jul 2026' },
+      { label: 'Uniform Retail FD Rule', value: 'Issued 30 Jul · eff. 1 Oct 2026' },
       { label: 'SNFA Amendment Issued', value: '16 Jul 2026 (eff. 1 Oct)' },
       { label: 'Legacy SNFA Reversal By', value: '30 Sep 2027' },
     ],
     examTraps: [
       'SNFA amendment was ISSUED 16 July 2026, became EFFECTIVE 1 October 2026, and legacy reversal deadline is 30 September 2027 — keep all three dates straight!',
+      'Uniform FD Directions were issued 30 July 2026 (NOT 1 July) and took effect 1 October 2026.',
     ],
-    memoryHook: '1 Jul = Uniform FD + Shares/REIT lending + RBC. 16 Jul = SNFA (eff 1 Oct, reverse by 30 Sep 27).',
+    memoryHook: '1 Jul = Shares/REIT lending + RBC. 16 Jul = SNFA. 30 Jul = Uniform FD (both eff. 1 Oct).',
   },
 
   // UNIT 3: Master Directions, Digital Lending, Governance & Viksit Bharat Panel
@@ -139,7 +140,7 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
     },
     keyFacts: [
       'Digital Lending Directions: Mandatory Key Fact Statement (KFS) with APR; direct loan disbursal to borrower account (no LSP pool accounts); Default Loss Guarantee (DLG/FLDG) capped at 5% of loan portfolio; verified Digital Lending Apps (DLAs) directory on RBI CIMS portal.',
-      'Dec 2026 Governance Amendments: Harmonised control functions & governance across NBFCs, ARCs, CICs, SFBs, Payments Banks, LABs, UCBs & Rural Co-op Banks.',
+      'Dec 2026 Governance Amendments (issued 22 Dec 2026): 11 final directions harmonising control functions (risk, compliance, audit) across NBFCs, ARCs, CICs, SFBs, Payments Banks, LABs, UCBs & RCBs (eff. 1 Apr 2027 for banks/SFBs/PBs/LABs/RRBs/UCBs/NBFCs; 1 Jul 2027 for RCBs/ARCs/CICs/AIFIs).',
       'Commercial Banks – Miscellaneous Supervisory Directions, 2026: Empowers RBI officers with “read-only” IT system access & strengthens end-use-of-funds monitoring.',
       'High-Level Committee on Banking for Viksit Bharat (constituted Oct 2026, announced in Budget 2026–27): Chair Shri Suresh N. Patel (former CVC); members incl. RBI DG Shirish Chandra Murmu, Padmaja Chunduru & N.S. Vishwanathan.',
       'CBDC two tracks: Wholesale (e₹-W, pilot Nov 2022 — interbank G-Sec settlement) vs Retail (e₹-R, pilot Dec 2022 — tokenised cash, interoperable with UPI QR, 0% interest).',
@@ -176,13 +177,13 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
     verifiedAsOf: '23 Dec 2026',
     sourceLabel: 'rbi.org.in (RBI/2025-26/61 & Basel III)',
     keyFacts: [
-      'Domestic SCBs & Foreign Banks (≥20 branches) PSL: 40% of ANBC or CEOBSE (higher). Sub-targets: Agriculture 18% (Small & Marginal Farmers 10%), Weaker Sections 12%, Micro Enterprises 7.5%. Foreign Banks (<20 branches): 40% (32% exports + 8% other).',
+      'Domestic SCBs & Foreign Banks (≥20 branches) PSL: 40% of ANBC or CEOBE (higher). Sub-targets: Agriculture 18% (Small & Marginal Farmers 10%), Weaker Sections 12%, Micro Enterprises 7.5%. Foreign Banks (<20 branches): 40% (up to 32% exports + not less than 8% any other priority sector).',
       'Small Finance Banks (SFBs) PSL REVISED (RBI/2025-26/61, w.e.f. FY25–26): Overall target cut from 75% to 60% of ANBC/CEOBE — 40% mandatory sub-sectors + 20% competitive-advantage flexible share (down from 35%).',
       'PSL Shortfall Tools: PSLCs (Priority Sector Lending Certificates — tradeable on RBI e-Kuber; no credit risk transfer) & RIDF (Rural Infrastructure Development Fund, managed by NABARD).',
       'SFB vs Payments Bank Capital: SFB min paid-up capital = ₹200 Cr (on-tap), CRAR = 15%, lends to priority sectors. Payments Bank min capital = ₹100 Cr, CRAR = 15%, max deposit ₹2L/customer, ZERO lending/credit cards.',
-      'Bad Bank (NARCL–IDRCL): NARCL acquires legacy NPAs with 15% cash + 85% Security Receipts (SRs, GoI-guaranteed); IDRCL acts as operational debt-resolution manager.',
+      'Bad Bank (NARCL–IDRCL): NARCL acquires legacy NPAs with 15% cash + 85% Security Receipts (SRs, originally backed by ₹30,600 Cr 5-yr GoI guarantee, Sep 2021–Sep 2026); IDRCL acts as operational debt-resolution manager.',
       'Full Basel III Ratios (India): CET-1 = 5.5% (+2.5% CCB = 8%), Tier-1 = 7%, Tier-2 = 2%, Total CRAR = 9% (+2.5% CCB = 11.5%). Leverage Ratio = 3.5% (4% for D-SIBs). LCR ≥ 100% (30-day stress). NSFR ≥ 100% (1-year stable funding).',
-      'PCA (Prompt Corrective Action) triggers monitor: Capital (CRAR), Asset Quality (NNPA), Leverage Ratio (note: Profitability/ROA retained for context/legacy watch). Restricts dividends, branch expansion, high-risk loans.',
+      'PCA (Prompt Corrective Action) triggers for SCBs monitor strictly 3 parameters: Capital (CRAR), Asset Quality (NNPA), and Leverage (Tier-1 Leverage Ratio). ROA/Profitability was REMOVED in the Nov 2021 revision (eff. 1 Jan 2022). Excludes SFBs, PBs & RRBs.',
     ],
     recallPairs: [
       { label: 'Domestic SCB PSL / SMF', value: '40% / 10% (Agri 18%)' },
@@ -216,7 +217,7 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
       'UPI Lite (on-device PIN-less small payments): ₹1,000 per transaction; ₹5,000 max wallet balance. Does NOT count toward ₹1L daily P2P bank limit.',
       'UPI 123PAY (feature phones via IVR / missed call / app / sound-based): ₹10,000 per transaction limit.',
       'UPI Circle (delegated payments): Partial (approval each txn) or Full delegation. Expanded to trusted IoT/software profiles (typical cap: ₹5,000/txn, ₹15,000/month).',
-      'Standard UPI cap: ₹1L/day P2P; verified high-value categories (tax, IPO/capital markets, insurance, hospitals, education): up to ₹5L/txn. New UPI user first 24 hrs: ₹5,000 cap.',
+      'Standard UPI cap: ₹1L/day P2P; verified high-value categories (tax, IPO/capital markets, insurance, hospitals, education): up to ₹5L/txn (NPCI OC-185B eff. 15 Sep 2025: up to ₹10L/day aggregate for capital markets, insurance & tax/GeM; ₹6L/day CC bills). New UPI user first 24 hrs: ₹5,000 cap.',
       'International UPI (NIPL): Cross-border QR links incl. Cambodia (KHQR), ongoing real-time linkage work with Eurosystem TIPS; UPI One World prepaid wallets for foreign travellers visiting India.',
       'Other NPCI & DPI rails: RuPay (cards), BBPS / Bharat BillPay (bill payments), NETC (FASTag tolling), CTS (Cheque Truncation System), Account Aggregator (AA — RBI-licensed NBFC-AA consent framework), ONDC (open commerce), OCEN (Open Credit Enablement Network).',
     ],
@@ -256,7 +257,7 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
       'PFRDA (New Delhi, 2003/2013): Chair Sivasubramanian Ramann. Pension regulator (NPS, APY, NPS Vatsalya).',
       'IFSCA (GIFT City, Gandhinagar, 2020): Chair K. Rajaraman. Unified IFSC regulator.',
       '5 AIFIs: NABARD (Mumbai, Chair Shaji K.V.), SIDBI (Lucknow, CMD Manoj Mittal), EXIM Bank (Mumbai, DMD Tarun Sharma holding addl. charge as MD after Harsha Bangari’s tenure ended Sep 2026), NHB (New Delhi, MD Sanjay Shukla), NaBFID (Mumbai, MD Rajkiran Rai G., infra DFI).',
-      'Key Market Instruments: TREPS (Tri-Party Repo, replaced CBLO, operated by CCIL), Commercial Paper (CP: corporates, 7d–1yr, min ₹5L), Certificate of Deposit (CD: banks/AIFIs, min ₹5L), Sovereign Green Bonds (SGrB), Corporate Bonds, Sovereign Gold Bonds (SGB — 8-yr tenor, 2.5% interest p.a.).',
+      'Key Market Instruments: TREPS (Tri-Party Repo, replaced CBLO, operated by CCIL), Commercial Paper (CP: corporates, 7d–1yr, min ₹5L), Certificate of Deposit (CD: SCBs/RRBs/SFBs, min ₹5L; AIFIs separate Umbrella Limit), Sovereign Green Bonds (SGrB), Corporate Bonds, Sovereign Gold Bonds (SGB — 8-yr tenor, 2.5% interest p.a.; fresh primary tranches discontinued after Feb 2024).',
     ],
     recallPairs: [
       { label: 'SEBI Chair', value: 'Tuhin Kanta Pandey' },
@@ -287,8 +288,8 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
     sourceLabel: 'RBI / IMF / WB / ADB / OECD / Rating Agencies',
     keyFacts: [
       'National Income Identities: GNP = GDP + NFIA (Net Factor Income from Abroad). NNP = GNP − Depreciation. NNP at Factor Cost = National Income. GVA (Basic Prices) + Net Taxes on Products = GDP (Market Prices). Real GDP uses constant base-year prices.',
-      'Key Macro Releases: CPI (Combined/Rural/Urban) & IIP (Index of Industrial Production, now 9 Core Industries with 32.88% weight in IIP — base 2022-23, iron ore added as the 9th with 4.905% ICI weight) released by NSO (MoSPI); WPI & 9 Core released by Office of Economic Adviser (DPIIT, Commerce Min); PMI compiled by S&P Global.',
-      'FY 2026–27 GDP Forecasts compared: RBI (Dec 2026) = 7.5% | OECD = 7.1%–7.5% | World Bank = 7.1% | ADB = 7.0%–7.1% | Moody’s = 7.0% | S&P = 7.0% (medium-term 7.2%) | Fitch = 6.9% | IMF = 6.5%–7.0% | Economic Survey (Jan 2026) = 6.8%–7.2%.',
+      'Key Macro Releases: CPI (revised base 2024=100, eff. Feb 2026) & IIP (9 Core Industries, 32.88% weight in IIP — base 2022-23, iron ore 9th at 4.905% ICI weight) released by NSO (MoSPI); WPI (revised base 2022-23, 957 items) & 9 Core released by Office of Economic Adviser (DPIIT, Commerce Min); GDP also moved to 2022-23 base in Feb 2026; PMI compiled by S&P Global.',
+      'FY 2026–27 GDP Forecasts compared: RBI (Dec 2026) = 7.5% | OECD = 7.5% (up from 7.1%) | World Bank = 7.1% | ADB = 7.1% | Moody’s = 7.0% | S&P = 7.0% (medium-term 7.2%) | IMF WEO = 7.0% | Fitch = 6.9%–7.0% | Economic Survey (Jan 2026) = 6.8%–7.2%.',
       'Q1 FY27 Real GDP = 7.8%; Q2 FY27 Real GDP = 7.9%. Oct 2026 Headline CPI breached 6% to 6.1%.',
     ],
     recallPairs: [
@@ -322,7 +323,7 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
       'Deficit Definitions: Fiscal Deficit = Total Exp − Non-debt Receipts (4.3% BE FY27). Revenue Deficit = Revenue Exp − Revenue Receipts (1.5% BE FY27, same as FY26 RE). Primary Deficit = Fiscal Deficit − Interest Payments. Effective Revenue Deficit = RD − Grants for creation of capital assets.',
       'Debt Glide Path: Central outstanding liabilities BE FY27 = 55.6% of GDP; medium-term goal ≈ 50% by March 2031 (16th FC roadmap: Union FD 3.5% by FY31, States 3% GSDP).',
       'Income Tax Proposals (Budget 26–27): NO change in personal income tax slabs. New Income Tax Act, 2025 effective April 2026 with simplified forms/rules.',
-      'Key Direct/Market Tax Shifts: Tax holiday until 2047 for foreign firms offering global cloud services via Indian data centres (Indian reseller); IFSC tax holiday doubled from 10 to 20 years; Share buybacks taxed as capital gains (effective promoter rates: 22% corporate / 30% non-corporate); STT on options raised 0.1% → 0.15%.',
+      'Key Direct/Market Tax Shifts: Tax holiday until 2047 for foreign firms offering global cloud services via Indian data centres (Indian reseller); IFSC tax holiday doubled from 10 to 20 years; Share buybacks taxed as capital gains (effective promoter rates: 22% corporate / 30% non-corporate); STT (w.e.f. 1 Apr 2026): options sale 0.1%→0.15%, options exercise 0.125%→0.15%, futures 0.02%→0.05%.',
       'GST H2 2026 Milestones: Oct 2026 gross GST = ₹2,31,290 crore (+22.9% YoY; net ₹2,03,356 Cr). Nov 2026 gross GST = ₹2,16,548 crore (+27.2% YoY; net ₹1,77,682 Cr; domestic ₹1.52L Cr, import GST ₹64,697 Cr).',
       'Interest payments consume ~26% of total Union expenditure (~40% of revenue receipts).',
     ],
@@ -354,7 +355,7 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
     sourceLabel: 'rbi.org.in / pib.gov.in / dpiit.gov.in',
     keyFacts: [
       'Landmark 2026 Trade Pacts: (1) India–Oman CEPA in force 1 Jun 2026; (2) India–UK CETA in force 15 Jul 2026; (3) India–New Zealand FTA in force 20 Oct 2026; (4) India–EU Free Trade Agreement SIGNED 16 Dec 2026 (ratification pending for 2027); Canada CEPA talks concluded Dec 2026.',
-      'Q1 FY27 BoP (Apr–Jun 2026): CAD $3.1 Bn (~0.5% of GDP); overall BoP deficit $8.1 Bn.',
+      'Q1 FY27 BoP (Apr–Jun 2026): CAD $4.2 Bn (~0.5% of GDP); overall BoP deficit $8.1 Bn.',
       'Q2 FY27 BoP (Jul–Sep 2026): CAD $19.2 Bn (~2.0% of GDP); merchandise deficit $88.6 Bn; net services receipts $53.9 Bn; personal remittances $39.3 Bn; FX reserves increased $74.9 Bn (BoP basis).',
       'FDI Trends: Gross FDI inflows crossed US$ 94 Bn in FY25–26. Top FDI source country = Singapore (~34–37% equity share), #2 USA (~16–19%), followed by Mauritius, UAE, Netherlands/Japan. Top sectors: Computer Software/Hardware & Services.',
       'Trade Partners (2026): China reclaimed #1 overall trading partner spot (~$151.1 Bn bilateral, wide trade deficit). USA remains #1 single export destination & largest bilateral trade surplus. H1 FY27 ASEAN exports surged +58% ($28.06 Bn).',
@@ -403,7 +404,7 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
       implementingAgency: 'SCBs, RRBs, SFBs, MFIs, NBFCs (refinance: MUDRA Ltd)',
     },
     keyFacts: [
-      'Stand-Up India (5 Apr 2016, MoF): Bank loans ₹10 lakh to ₹1 crore to at least 1 SC/ST borrower AND 1 woman borrower per bank branch for GREENFIELD enterprises (trading, services, manufacturing, agri-allied).',
+      'Stand-Up India (5 Apr 2016, MoF; extended to 31 Mar 2031): Bank loans ₹10 lakh to ₹1 crore to at least 1 SC/ST borrower AND 1 woman borrower per bank branch for GREENFIELD enterprises (trading, services, manufacturing, agri-allied).',
       'Mahila Samman Savings Certificate (MSSC, 2023–25 window): 2-year deposit, max ₹2 lakh, 7.5% fixed interest (note: subscription window closed Mar 2025).',
     ],
     recallPairs: [
@@ -509,7 +510,7 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
       outlay: 'PM-KISAN extended 5 yrs (₹3.15L Cr, 2026); AIF ₹1L Cr financing facility',
       tenure: 'Multi-year / Ongoing',
       eligibility: 'All farmers incl. tenant/sharecroppers (PMFBY voluntary for non-loanee).',
-      subsidyOrRatio: 'KCC interest subvention: effective 4% p.a. on timely repayment (up to ₹3L)',
+      subsidyOrRatio: 'KCC interest subvention: effective 4% p.a. on timely repayment (operational MISS cap ₹3L; collateral-free ₹2L; Budget 25–26 announced ₹5L)',
       implementingAgency: 'Banks, NABARD, MoRD, State Nodal Agencies',
     },
     keyFacts: [
@@ -543,7 +544,7 @@ export const GA_M1M2_EXPANSION_QUESTIONS: GaQuestion[] = [
     monthBucket: 'Dec 2026',
     difficulty: 3,
     caseletTitle: 'RBI Policy Pivot & Liquidity Operations (Aug–Dec 2026)',
-    caseletPassage: 'In August 2026, the MPC held the repo rate at 5.25% with a Neutral stance. As Q1 FY27 real GDP printed at 7.8% and crude-driven risks lifted October CPI to 6.1%, the MPC hiked +25 bps in October (switching to Calibrated Tightening) and +50 bps on 4 December 2026. Parallelly, RBI raised minimum daily CRR maintenance from 90% to 99% effective 16 October 2026 (circular 290), then reverted it back to 90% effective 1 December 2026 (circular 310) as liquidity moved into deficit.',
+    caseletPassage: 'In August 2026, the MPC held the repo rate at 5.25% with a Neutral stance. Following Q1 FY27 real GDP (7.8%) and August CPI (~4.8%), the MPC hiked +25 bps on 5–7 October (switching to Calibrated Tightening); then Q2 FY27 GDP (7.9%) and October CPI at 6.1% (released mid-Nov) prompted +50 bps on 4 December 2026. Parallelly, RBI raised minimum daily CRR maintenance from 90% to 99% effective 16 October 2026 (circular 290, 9 Oct), then reverted it back to 90% effective 1 December 2026 (circular 310, 27 Nov) as liquidity moved into deficit.',
     prompt: 'Based on the passage and RBI statutory norms, which of the following statements is CORRECT?',
     options: [
       'Cumulative repo rate hike across H2 2026 was 50 bps',
@@ -648,13 +649,13 @@ export const GA_M1M2_EXPANSION_QUESTIONS: GaQuestion[] = [
     monthBucket: 'Jul 2026',
     difficulty: 2,
     negativeStem: true,
-    prompt: 'Which of the following is NOT true about the revised RBI norms that came into effect on 1 July 2026?',
+    prompt: 'Which of the following is NOT true about the revised RBI norms issued or effective in July 2026 (incl. Uniform FD rules issued 30 Jul, eff. 1 Oct 2026)?',
     options: [
-      'Banks must offer uniform interest rates across all branches for similar retail term deposits accepted on the same date',
-      'Limits were enhanced for bank lending against shares, mutual fund units, and REIT/InvIT units',
-      'Regulatory caps were removed on bank lending against listed debt securities',
+      'Banks must offer uniform interest rates across all branches for similar retail term deposits accepted on the same date (w.e.f. 1 Oct 2026)',
+      'Limits were enhanced for bank lending against shares, mutual fund units, and REIT/InvIT units (w.e.f. 1 Jul 2026)',
+      'Regulatory caps were removed on bank lending against listed debt securities (w.e.f. 1 Jul 2026)',
       'Commercial banks are now permitted to offer higher secret FD rates selectively at metro branches',
-      'Updated Responsible Business Conduct directions took effect across SCBs, SFBs, LABs and RRBs',
+      'Updated Responsible Business Conduct directions took effect across SCBs, SFBs, LABs and RRBs (1 Jul 2026)',
     ],
     correctIndex: 3,
     explanation: 'Uniform retail term deposit pricing explicitly prohibits branch-level disparity for comparable deposits accepted on the same day.',
@@ -756,7 +757,7 @@ export const GA_M1M2_EXPANSION_QUESTIONS: GaQuestion[] = [
     prompt: 'Consider the following statements regarding NARCL–IDRCL (India’s bad-bank resolution structure):',
     statements: [
       'I. NARCL acquires stressed legacy NPAs using 15% cash and 85% Security Receipts (SRs).',
-      'II. Security Receipts issued by NARCL carry a Government of India guarantee.',
+      'II. Security Receipts issued by NARCL under its legacy ₹30,600 Cr 5-year framework carried a Government of India guarantee (Sep 2021–Sep 2026).',
       'III. IDRCL acts solely as the statutory regulator replacing RBI for ARCs.',
     ],
     options: ['Only I and II', 'Only II and III', 'Only I and III', 'Only I', 'All I, II and III'],
@@ -950,7 +951,7 @@ export const GA_M1M2_EXPANSION_QUESTIONS: GaQuestion[] = [
     ],
     options: ['Only I and II', 'Only I and III', 'Only II and III', 'Only I', 'All I, II and III'],
     correctIndex: 1,
-    explanation: 'Statements I and III are correct (IFSC tax holiday also rose 10 → 20 yrs; STT on options rose 0.1% → 0.15%). Statement II is FALSE: NO changes were made to personal income tax slabs.',
+    explanation: 'Statements I and III are correct (IFSC tax holiday also rose 10 → 20 yrs; STT w.e.f. 1 Apr 2026: options sale 0.1% → 0.15%, exercise 0.125% → 0.15%, futures 0.02% → 0.05%). Statement II is FALSE: NO changes were made to personal income tax slabs.',
     sourceLabel: 'prsindia.org / indiabudget.gov.in',
     verifiedAsOf: '1 Feb 2026',
     capsuleId: 'budget-fiscal-tax-gst-h2-2026',

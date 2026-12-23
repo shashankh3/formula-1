@@ -22,7 +22,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     status: 'verified',
     verifiedAsOf: '24 Dec 2026',
     summary:
-      'A heavy Cabinet month: the new rural employment law came into force, the 16th Finance Commission’s local-body grants were deliberated, Modified UDAN, Semicon 2.0 and PM Surya Sarovar were cleared, and the Index of Core Industries moved to its 2022-23 base with iron ore as the ninth industry.',
+      'A heavy Cabinet month: the new rural employment law came into force, the 16th Finance Commission’s local-body grants were deliberated, Modified UDAN was launched (cleared 25 Mar), Semicon 2.0 and PM Surya Sarovar were cleared, and the Index of Core Industries moved to its 2022-23 base with iron ore as the ninth industry.',
     sourceLabel: 'pib.gov.in · PRID-linked official releases · Ministry cross-checks',
     items: [
       {
@@ -162,7 +162,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         examAngle:
           'Place–route matching: hydrogen train = Jind–Sonipat (Haryana), 89 km; green hydrogen = MNRE; railways = Ministry of Railways.',
         trap:
-          'The train is hydrogen fuel-cell powered, not a hydrogen-internal-combustion or electric-traction variant.',
+          'The train is hydrogen fuel-cell powered (generating onboard electricity for motors), not a hydrogen-ICE or overhead-electrified (OHE) variant.',
         sourceLabel: 'PIB · 17 Jul 2026',
       },
       {
@@ -254,7 +254,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         ministry: 'Ministry of New & Renewable Energy',
         category: 'Schemes & Welfare',
         headline:
-          'The Government approved the Pradhan Mantri Surya Sarovar Yojana (PM-SSY) on 31 July 2026 — a ₹5,070 crore scheme for 5,000 MW of floating solar photovoltaic capacity with co-located storage.',
+          'The Union Cabinet approved the Pradhan Mantri Surya Sarovar Yojana (PM-SSY) on 31 July 2026 — a ₹5,070 crore scheme for 5,000 MW of floating solar photovoltaic capacity with co-located storage.',
         keyPoints: [
           'Target: 5,000 MW floating solar PV with co-located energy storage (minimum 2-hour storage; 10,000 MWh).',
           'Outlay: ₹5,070 crore; NISE assessed a floating-solar potential of 102.18 GWp.',
@@ -377,7 +377,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         examAngle:
           'Numbers for scheme cards: PM Surya Ghar = 1 crore target, 50.06 lakh installed by Aug 2026, 14.8 GW, subsidy up to ₹78,000.',
         trap:
-          '50.06 lakh is the August 2026 milestone, not the 1 crore target; on 18 Dec 2026 only fresh direct (non-ULA) portal applications (72L cap) were temporarily paused, while Utility-Led Aggregation (ULA, ~28L allocation) continued.',
+          '50.06 lakh is the August 2026 milestone, not the 1 crore target; by 22 Dec 2026 (PIB 23 Dec) it reached 75.13 lakh households (~22 GW). On 18 Dec 2026 only fresh direct (non-ULA) portal applications (72L cap) were temporarily paused, while Utility-Led Aggregation (ULA, ~28L allocation) continued.',
         sourceLabel: 'PIB · 4 Aug 2026',
       },
       {
@@ -395,7 +395,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
           'Total installed power capacity stood at ~552 GW (reported in the 9 August release and 13 August backgrounder), with non-fossil share above 54%.',
         ],
         examAngle:
-          'Milestone pair: 300.50 GW non-fossil (60.1% of the 500 GW 2030 goal); total capacity ~552 GW; 2030 target = 500 GW non-fossil.',
+          'Milestone pair: 300.50 GW non-fossil (60.1% of the 500 GW 2030 goal as of 31 Jul 2026; reached 318.48 GW by 30 Nov 2026 — 309.70 GW RE + ~8.78 GW nuclear); total capacity ~552 GW.',
         trap:
           'The 500 GW target is for non-fossil capacity by 2030 — not total capacity and not just solar.',
         sourceLabel: 'PIB · 9 & 13 Aug 2026',
@@ -629,7 +629,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
           'CPI is compiled by NSO (MoSPI); WPI by the Office of the Economic Adviser, DPIIT.',
         ],
         examAngle:
-          'Direction check: CPI 4.45% → 4.82%; WPI at 9.92%; then Sept CPI 5.54% and Oct CPI 6.09% (above the band).',
+          'Direction check: CPI 4.45% → 4.82%; WPI at 9.92%; then Sept CPI 5.54%, Oct CPI 6.09%, and Nov CPI 6.17% (prov., 14 Dec 2026 — 2nd straight month above the band).',
         trap:
           'CPI and WPI are compiled by different agencies; do not swap 4.82% (CPI) with 9.92% (WPI).',
         sourceLabel: 'PIB · 14 Sep 2026',
@@ -666,7 +666,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         keyPoints: [
           'Announced on World Rhino Day, 22 September 2026.',
           'Support to rhino range States across protection, habitat management, genetic improvement and population estimation.',
-          'India’s major rhino range States: Assam (~80% of global population — Kaziranga, Manas, Orang), West Bengal (Jaldapara/Gorumara), Uttar Pradesh (Dudhwa) and Bihar.',
+          'India’s major rhino range States: Assam (~80% of global greater one-horned rhino population — Kaziranga, Manas, Orang), West Bengal (Jaldapara/Gorumara), Uttar Pradesh (Dudhwa) and Bihar.',
         ],
         examAngle:
           'Species-project mapping: Project Rhino (2026) vs Project Tiger (1973), Project Elephant (1992), Project Cheetah (2022), Project Dolphin (2020).',
@@ -682,7 +682,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         ministry: 'Ministry of MSME / CGTMSE',
         category: 'Banking & Markets',
         headline:
-          'CGTMSE credit guarantee cover became available on three of the four active RBI-authorised TReDS platforms — M1xchange, RXIL and DTX (KredX) (Invoicemart is the fourth) — on 25 September 2026, with 75% cover of the amount in default for MSE-to-MSE invoice discounting.',
+          'CGTMSE credit guarantee cover became available on three RBI-authorised TReDS platforms — M1xchange, RXIL and DTX (KredX) (Invoicemart is the fourth active platform in late 2026 after C2treds surrendered its CoA on 30 Oct 2026) — on 25 September 2026, with 75% cover of the amount in default for MSE-to-MSE invoice discounting.',
         keyPoints: [
           'Covers MSE-to-MSE invoice discounting (both buyer and seller must be MSEs; revolving caps ₹10 crore buyer / ₹2 crore seller) on three TReDS platforms: M1xchange, RXIL and DTX (KredX).',
           'Guarantee cover: 75% of the amount in default.',
@@ -702,7 +702,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         ministry: 'Ministry of Finance / RBI',
         category: 'Economy & Finance',
         headline:
-          'The Government said on 25 September 2026 it will borrow ₹7,86,000 crore through dated securities in H2 FY27, lowering full-year dated borrowing to ₹15,99,506 crore (~₹16.00 lakh crore, down from BE ₹17.20 lakh crore); H2 includes ₹15,000 crore of Sovereign Green Bonds.',
+          'The Government said on 25 September 2026 it will borrow ₹7,86,000 crore through dated securities in H2 FY27, keeping full-year dated borrowing at ₹15,99,506 crore (~₹16.00 lakh crore, lower than BE ₹17.20 lakh crore following earlier G-Sec switches); H2 includes ₹15,000 crore of Sovereign Green Bonds.',
         keyPoints: [
           'H2 FY27 (Oct 2026–Mar 2027) dated borrowing: ₹7,86,000 crore (23 weekly auctions).',
           'Full-year FY27 dated borrowing revised lower to ₹15,99,506 crore (~₹16.00 lakh crore rounded, down from BE ₹17,20,000 crore).',
@@ -901,7 +901,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         keyPoints: [
           '137 non-scheduled anti-cancer drugs brought under a 30% trade-margin cap (on MRP excluding GST; S.O. 5690(E), 17 Oct 2026).',
           'Legal basis: Paragraph 19 of the Drugs (Prices Control) Order, 2013; NPPA issued the notification on 17 October 2026.',
-          'Revised prices apply from 9 November 2026; post-implementation PIB estimates put annual patient savings at over ₹3,500 crore (~₹3,540–₹3,541 crore, revised up from initial ₹2,500 crore estimate).',
+          'Revised prices apply from 9 November 2026; post-implementation PIB estimates put annual patient savings at over ₹3,500 crore (~₹3,540.38 crore across 121 drugs / 1,364 formulations reported so far, revised up from initial ₹2,500 crore estimate).',
         ],
         examAngle:
           'Regulator + instrument: NPPA (under DPCO 2013, Para 19) caps trade margin; 137 anti-cancer drugs; 30%; effective 9 Nov 2026.',
@@ -1040,7 +1040,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     status: 'verified',
     verifiedAsOf: '24 Dec 2026',
     summary:
-      'November’s big PIB themes were energy storage and critical minerals (VGF 92 GWh, lithium–nickel capex support), manufacturing (CIE, NIPU-2026), financial inclusion (Stand-Up India), Q2 GDP at 7.9% and the first trial Services Production Index.',
+      'November’s big PIB themes were energy storage and critical minerals (VGF 92 GWh, lithium–nickel capex support), manufacturing (CIE, NIPU-2026), financial inclusion (Stand-Up India), Q2 GDP at 7.9% and the first trial Overall Services Production Index.',
     sourceLabel: 'pib.gov.in · CCEA · MoSPI · ISA Assembly',
     items: [
       {
@@ -1187,7 +1187,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         id: 'pib-nov-q2-gdp-isp',
         date: '2026-11-30',
         dateLabel: '30 Nov 2026',
-        title: 'Q2 FY27 GDP grows 7.9%; MoSPI launches first trial Services Production Index',
+        title: 'Q2 FY27 GDP grows 7.9%; MoSPI launches first trial Overall Services Production Index',
         ministry: 'Ministry of Statistics & Programme Implementation (MoSPI)',
         category: 'Reports & Data',
         headline:
@@ -1440,12 +1440,12 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
       {
         id: 'pib-dec-us-interim',
         date: '2026-12-15',
-        dateLabel: '15 Dec 2026',
+        dateLabel: '14–15 Dec 2026',
         title: 'India–US announce substantial conclusion of Interim Bilateral Trade Agreement',
         ministry: 'Ministry of Commerce & Industry',
         category: 'International',
         headline:
-          'India and the United States announced the substantial conclusion of an Interim Bilateral Trade Agreement on 15 December 2026, aiming to take bilateral trade to USD 500 billion by 2030.',
+          'India and the United States announced the substantial conclusion of an Interim Bilateral Trade Agreement on 14–15 December 2026 (PIB 15 Dec), aiming to take bilateral trade to USD 500 billion by 2030.',
         keyPoints: [
           'Goal: bilateral trade of USD 500 billion by 2030 (separate from India’s stated intent to purchase USD 500 billion of US products over 5 years); takes effect after final text signature and legal procedures.',
           'India protected sensitive agriculture items including dairy, meat/poultry, GM foods, maize, cereals, millets, ethanol and tobacco.',
@@ -1605,7 +1605,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
           'WEF Davos is a favourite source for global-risk, AI-governance and India-investment questions; the 2027 meeting starts on exam day (18 January 2027).',
         watchFor:
           'Theme and India delegation; WEF Global Risks Report 2027; UK’s G20 presidency agenda for 2027; IMF World Economic Outlook update.',
-        examNote: 'Starts on exam day (18 Jan 2027) — only December 2026 and earlier Global Risks / WEF outputs are pre-exam examinable.',
+        examNote: 'Davos starts on exam day (18 Jan 2027), though WEF’s Global Risks Report 2027 is scheduled for release on 13 Jan 2027 (5 days pre-exam) — track that release if published on time.',
       },
       {
         id: 'pib-watch-jan-budget-eco',
@@ -1637,7 +1637,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         whyItMatters:
           'Policy follow-through (design pillar, rare-earth magnets, VGF storage) is likely to generate January PIB releases linking to 2026 schemes.',
         watchFor:
-          'New approved semiconductor units/design startups; critical mineral processing awards; grid-scale storage bids; commercial ramp-up of the Hyderabad NdFeB magnet plant; PM Surya Ghar pipeline beyond the direct (non-ULA) 1 crore pause.',
+          'New approved semiconductor units/design startups; critical mineral processing awards; grid-scale storage bids; commercial ramp-up of the Hyderabad NdFeB magnet plant; PM Surya Ghar pipeline beyond the 1 crore overall pipeline (direct non-ULA paused at 72 lakh; ~28 lakh ULA sanctioned; portal reopening slot 4 Jan 2027).',
         examNote: 'Prefer scheme architecture/outlay facts from 2026 over unverified January execution claims.',
       },
     ],

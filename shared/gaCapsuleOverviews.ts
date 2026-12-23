@@ -87,7 +87,7 @@ export const GA_CAPSULE_OVERVIEWS: Record<string, string> = {
   'regulators-aifis-markets-2026':
     'India separates oversight of banking (RBI), stock markets (SEBI), insurance (IRDAI), pensions (PFRDA), and GIFT City offshore finance (IFSCA), while five All-India Financial Institutions (AIFIs) provide long-term refinance for agriculture, MSMEs, trade, housing, and infrastructure.',
   'macro-gdp-forecasts-fy27':
-    'Macroeconomic indicators measure a country’s total output (GDP, GNP, NNP, GVA), inflation (CPI, WPI), and production activity (IIP, the nine Core Industries on the 2022-23 base, the trial Services Production Index and PMI). Global agencies periodically update their growth forecasts for India based on domestic demand and global risks.',
+    'Macroeconomic indicators measure a country’s total output (GDP, GNP, NNP, GVA), inflation (CPI, WPI), and production activity (IIP, the nine Core Industries on the 2022-23 base, the trial Overall Services Production Index and PMI). Global agencies periodically update their growth forecasts for India based on domestic demand and global risks.',
   'budget-fiscal-tax-gst-h2-2026':
     'Deficit ratios tell you how much more a government spends than it earns—helping track debt sustainability—while GST is India’s unified indirect tax on goods and services. This note covers Budget 2026–27 deficit definitions, key tax reforms, and late-2026 GST trends.',
   'external-bop-fdi-ftas-2026':
@@ -127,7 +127,7 @@ export const GA_CAPSULE_OVERVIEWS: Record<string, string> = {
   'scheme-pib-flagship-2026':
     'A scheme-card pack for Cabinet-approved missions of July–December 2026: VB-G RAM G, Modified UDAN, PM Surya Sarovar, Samudra Manthan, PM-VBRY, revamped Khelo India, PM Samajik Sahayata Yojana, PM Viksit Gram Swaraj Yojana, PM-DevINE 2.0, Stand-Up India and DDU-GKY 2.0—with outlays, ministries and numbers examiners swap.',
   'report-pib-reports-2026':
-    'Publisher-and-number cards for reports released in the H2 2026 PIB stream: UNDP’s Human Development Report 2026 (India’s first “high human development” year), National Health Accounts 2023-24, DRI’s Smuggling in India Report and NITI Aayog’s Trade Watch—plus the new trial Services Production Index.',
+    'Publisher-and-number cards for reports released in the H2 2026 PIB stream: UNDP’s Human Development Report 2026 (India’s first “high human development” year), National Health Accounts 2023-24, DRI’s Smuggling in India Report and NITI Aayog’s Trade Watch—plus the new trial Overall Services Production Index.',
   'ca-gapfill-h2-2026':
     'A closing roundup of December 2026 high-yield current affairs: the Constitution (107th Amendment) Act, the BBNJ High Seas Treaty, India’s FTA and trade deals with the EU, US and Canada, the first commercial NdFeB rare-earth magnet plant, India’s Climate Finance Taxonomy and the expanded rare-diseases list.',
 };

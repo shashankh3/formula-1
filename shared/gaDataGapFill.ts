@@ -28,7 +28,7 @@ export const GA_GAPFILL_CAPSULES: GaCapsule[] = [
       'Henna: Rituals, Aesthetic and Social Practices — multinational UNESCO Intangible Cultural Heritage (ICH) element (originally inscribed 2024, UAE-led) extended to include India on 3 December 2026 at the 21st ICH Committee session in Xiamen, China, making it India’s 17th ICH element.',
       'Ramsar tally 103 after Sukhna Wetland (Chandigarh) and Sauj Jheel (Uttar Pradesh) on 15 October 2026; area 13.87+ lakh hectares; Tamil Nadu leads with 20 sites; India is #1 in Asia and #3 globally.',
       'Biosphere Reserves: 18 in India, 13 in UNESCO’s MAB network; Nilgiri (1986) was India’s first Biosphere Reserve and the first Indian entry in the UNESCO network.',
-      'Geographical Indications: India crossed 800 GI products in August 2026; Uttar Pradesh leads the state tally with 81 registrations under the GI Act, 1999.',
+      'Geographical Indications: India reported over 800 registered GI products in an August 2026 DPIIT/PIB release; Uttar Pradesh leads the state tally with 81 registrations under the GI Act, 1999.',
       'Quick static anchors: largest freshwater lake — Wular (J&K); largest brackish-water lagoon — Chilika (Odisha); largest mangrove forest — Sundarbans (West Bengal); longest river — Ganga; highest dam — Tehri (Bhagirathi).',
     ],
     recallPairs: [
@@ -61,10 +61,10 @@ export const GA_GAPFILL_CAPSULES: GaCapsule[] = [
     keyFacts: [
       'TReDS (Trade Receivables Discounting System): RBI-authorised (PSS Act, 2007) electronic platform for discounting MSME invoices; operating CPSEs must route settlement of MSME supplier invoices through TReDS (MSME S.O. 3507(E), 30 June 2026). Under S.O. 5575(E), MSMED (Amendment) Act, 2026 Sections 2–7, 11, 13–17 took effect 15 Oct 2026 and Section 12 on 15 Dec 2026 (Sections 8–10 remain unnotified; 21 Dec 2026 was the PIB update), replacing criminal penalties for non-disclosure/technical defaults with graded civil penalties.',
       'CGTMSE guarantee cover became live on three of the four active RBI-authorised TReDS platforms — M1xchange, RXIL and DTX (KredX) (Invoicemart is the fourth) — on 25 September 2026, providing 75% cover of the amount in default strictly on MSE-to-MSE invoice discounting (revolving caps ₹10 Cr buyer / ₹2 Cr seller) under a Union Budget 2026-27 special provision.',
-      'Payments Banks: can accept demand deposits (savings/current) up to ₹2 lakh per customer, issue ATM/debit cards and offer remittances; CANNOT lend/advance credit, issue credit cards, or accept time deposits/NBFC deposits.',
+      'Payments Banks: can accept demand deposits (savings/current) up to ₹2 lakh per customer, issue ATM/debit cards and offer remittances; CANNOT lend/advance credit, issue credit cards, accept time deposits or NRI deposits, or set up subsidiaries for NBFC activities.',
       'Insurance free-look period: IRDAI norm allows 30 days from receipt of the policy document for a policyholder to cancel a new life/health policy and get a refund after deducting proportionate risk premium and expenses.',
       'EPFO wage ceiling for mandatory coverage raised from ₹15,000 to ₹25,000 per month (first revision since September 2014; S.O. 5109(E) dated 17 September 2026; PIB 31 October 2026), expected to add 51 lakh+ employees. Separately, India’s overall population-wide social protection coverage reached 68.4% (>1 billion people across all formal and welfare schemes, up from 64.3% in 2025 and 19% in 2015).',
-      'IDBI Bank strategic sale: CCEA approved Fairfax unit 10955230 Canada Inc. as buyer of 60.72% (GoI 30.48% + LIC 30.24%) for ₹52,878.08 crore on 14 October 2026 — India’s first bank privatisation; residual GoI ~15% and LIC ~19%.',
+      'IDBI Bank strategic sale: CCEA approved Fairfax unit 10955230 Canada Inc. as buyer of 60.72% (GoI 30.48% + LIC 30.24%) for ₹52,878.08 crore on 14 October 2026 — first strategic privatisation of a state-and-LIC-controlled bank (RBI reclassified it private in Jan 2019; deal subject to RBI/regulatory approvals); residual GoI 15% and LIC 19%.',
       'Regional Rural Banks: 28 RRBs after the 4th amalgamation phase (“One State, One RRB”, effective 1 May 2025); equity 50% Centre : 35% sponsor bank : 15% State; record consolidated net profit ₹10,176 crore in FY 2025-26.',
       'High Level Committee on Banking for Viksit Bharat constituted on 30 October 2026 under former Central Vigilance Commissioner Suresh N. Patel.',
     ],
@@ -90,7 +90,7 @@ export const GA_GAPFILL_CAPSULES: GaCapsule[] = [
     unitId: 10,
     recencyWindow: 'rolling_6_months',
     title: 'PIB Flagship Scheme Cards (H2 2026)',
-    tagline: 'VB-G RAM G ₹300/125 days • Modified UDAN ₹28,840 Cr • PM Surya Sarovar ₹5,070 Cr • PM-DevINE 2.0 ₹30,000 Cr',
+    tagline: 'VB-G RAM G ₹300/125 days • Modified UDAN ₹28,840 Cr • PM Surya Sarovar ₹5,070 Cr • MDoNER 3-Scheme Envelope ₹30,000 Cr',
     priority: 'very-high',
     sourceKind: 'current',
     monthBucket: 'Dec 2026',
@@ -115,7 +115,7 @@ export const GA_GAPFILL_CAPSULES: GaCapsule[] = [
       'PM Surya Sarovar Yojana (approved & PIB 31 July 2026): ₹5,070 crore for 5,000 MW floating solar PV with co-located storage (minimum 2-hour storage / 10,000 MWh); NISE potential 102.18 GWp.',
       'Samudra Manthan — National Offshore Exploration Scheme (approved 31 July 2026, PIB 1 August): Phase-I outlay ₹84,084 crore up to 31 March 2031; target over 600 MMTOE of reserve accretion from deepwater/ultra-deepwater basins.',
       'PM-VBRY (Pradhan Mantri Viksit Bharat Rojgar Yojana): ₹99,446 crore two-year outlay; completed one year on 1 August 2026 with 72 lakh+ first-time formal employees (2-year target: 3.5 Cr total jobs incl. 1.92 Cr first-time); window 1 August 2025–31 July 2027.',
-      'Revamped Khelo India + ANSFs (approved 31 July 2026, PIB 1 August): combined ₹36,441 crore for 2026-27 to 2030-31; PM Surya Ghar crossed 50.06 lakh installations/14.8 GW by August 2026 and temporarily paused fresh direct (non-ULA) portal applications in December 2026 as the pipeline hit 1 crore (ULA continued).',
+      'Revamped Khelo India + ANSFs (approved 31 July 2026, PIB 1 August): combined ₹36,441 crore for 2026-27 to 2030-31; PM Surya Ghar reached 75.13 lakh beneficiary households (~22 GW) by 22 Dec 2026 (up from 50.06 lakh / 14.8 GW in Aug 2026) and paused fresh direct (non-ULA) portal applications on 18 Dec 2026 as the pipeline hit 1 crore (72L direct + 28L ULA).',
       'PM Samajik Sahayata Yojana (14 October 2026): NSAP renamed (sub-schemes renamed PM Vridhavastha, PM Vidhawa, PM Divyangjan & PM Parivar Labh; Annapurna retained) and continued for 2026-27 to 2030-31 with ₹53,428 crore; disability benchmark lowered 80% → 40%.',
       'PM-VGSY / PM Viksit Gram Swaraj Yojana (28 October 2026): ₹7,395.55 crore Centrally Sponsored Scheme for panchayats, 2026-27 to 2030-31; Ministry of Panchayati Raj.',
       'PM-DevINE 2.0 (9 December 2026, MDoNER): ₹30,000 crore envelope covering MDoNER’s 100% Central Sector Schemes (PM-DevINE 2.0 + SoNEC + SDPs) for FY 2026-27 to FY 2030-31 (₹20,000 crore initial + up to ₹10,000 crore in year 3); PM-DevINE 2.0 merges PM-DevINE, NESIDS (Roads) and NESIDS-OTRI.',
@@ -127,7 +127,7 @@ export const GA_GAPFILL_CAPSULES: GaCapsule[] = [
       { label: 'Modified UDAN', value: '₹28,840 Cr · FY27–FY36 · 100 airstrips + 200 helipads' },
       { label: 'PM Surya Sarovar', value: '₹5,070 Cr · 5,000 MW floating solar + storage' },
       { label: 'Samudra Manthan', value: '₹84,084 Cr · 600 MMTOE · Phase-I to FY31' },
-      { label: 'PM-DevINE 2.0', value: '₹30,000 Cr · MDoNER · 2026–31' },
+      { label: 'MDoNER Envelope (incl. PM-DevINE 2.0)', value: '₹30,000 Cr (₹20k init + ₹10k cond.) · 2026–31' },
       { label: 'PM Samajik Sahayata Yojana', value: 'Renamed NSAP · ₹53,428 Cr' },
       { label: 'PM VGSY', value: '₹7,395.55 Cr · Panchayati Raj · 2026–31' },
     ],
@@ -273,7 +273,7 @@ export const GA_GAPFILL_QUESTIONS: GaQuestion[] = [
       'A-1, B-2, C-4, D-3',
       'A-2, B-4, C-1, D-3',
       'A-2, B-1, C-3, D-4',
-      'A-2, B-1, C-4, D-5',
+      'A-4, B-1, C-2, D-3',
     ],
     correctIndex: 0,
     explanation:
@@ -294,7 +294,7 @@ export const GA_GAPFILL_QUESTIONS: GaQuestion[] = [
     difficulty: 2,
     prompt: 'Consider the following statements about India’s cultural recognitions in 2026:',
     statements: [
-      'I. “Henna: Rituals, Aesthetic and Social Practices” was inscribed on UNESCO’s Intangible Cultural Heritage list at Xiamen, taking India’s ICH tally to 17.',
+      'I. “Henna: Rituals, Aesthetic and Social Practices” was extended to include India on UNESCO’s Intangible Cultural Heritage list at Xiamen, taking India’s ICH tally to 17.',
       'II. Dholavira, a Harappan site in Gujarat, was named UN Tourism’s Best Tourism Village 2026.',
       'III. Ahobilam in Andhra Pradesh was inscribed as a UNESCO World Heritage Site in 2026.',
     ],
@@ -413,7 +413,7 @@ export const GA_GAPFILL_QUESTIONS: GaQuestion[] = [
     ],
     correctIndex: 0,
     explanation:
-      'TReDS = Trade Receivables Discounting System — an RBI-authorised electronic platform where MSME invoices are discounted; CPSEs must use it to settle MSME supplier invoices.',
+      'TReDS = Trade Receivables Discounting System — an RBI-authorised electronic platform where MSME invoices are discounted; operating CPSEs must use it to settle MSME supplier invoices.',
     sourceLabel: 'RBI / MSME Ministry',
     verifiedAsOf: '24 Dec 2026',
     capsuleId: 'static-finance-instruments-anchors',
@@ -428,7 +428,7 @@ export const GA_GAPFILL_QUESTIONS: GaQuestion[] = [
     sourceKind: 'current',
     monthBucket: 'Static Core',
     difficulty: 1,
-    prompt: 'What is the revised monthly wage ceiling for mandatory EPFO coverage (notified September 2026; effective PIB update October 2026)?',
+    prompt: 'What is the revised monthly wage ceiling for mandatory EPFO coverage (notified & effective 17 September 2026; PIB update 31 October 2026)?',
     options: ['₹15,000', '₹18,000', '₹21,000', '₹25,000', '₹30,000'],
     correctIndex: 3,
     explanation:
@@ -451,7 +451,7 @@ export const GA_GAPFILL_QUESTIONS: GaQuestion[] = [
     options: ['7 days', '15 days', '21 days', '30 days', '45 days'],
     correctIndex: 3,
     explanation:
-      'IRDAI allows a 30-day free-look period from receipt of the policy document; on cancellation the insurer refunds the premium after deducting proportionate risk premium and expenses.',
+      'IRDAI allows a 30-day free-look period from receipt of the policy document for new individual life and health policies (term ≥ 1 yr); on cancellation the insurer refunds the premium after deducting proportionate risk premium and expenses.',
     sourceLabel: 'IRDAI',
     verifiedAsOf: '24 Dec 2026',
     capsuleId: 'static-finance-instruments-anchors',
@@ -527,7 +527,7 @@ export const GA_GAPFILL_QUESTIONS: GaQuestion[] = [
     sourceKind: 'current',
     monthBucket: 'Dec 2026',
     difficulty: 1,
-    prompt: 'What is the total approved outlay of PM-DevINE 2.0 for the 16th Finance Commission cycle (FY 2026-27 to FY 2030-31)?',
+    prompt: 'What is the total potential combined envelope (initial + conditional Year-3 tranche) for MDoNER’s 100% Central Sector Schemes including PM-DevINE 2.0 (FY 2026-27 to FY 2030-31)?',
     options: ['₹10,000 crore', '₹20,000 crore', '₹30,000 crore', '₹50,000 crore', '₹84,084 crore'],
     correctIndex: 2,
     explanation:
@@ -581,7 +581,7 @@ export const GA_GAPFILL_QUESTIONS: GaQuestion[] = [
     prompt: 'Consider the following statements about VB-G RAM G, which replaced MGNREGA:',
     statements: [
       'I. It guarantees 125 days of wage employment per rural household per year.',
-      'II. It fixed the daily wage floor at ₹300, with the first instalment of ₹25,863 crore released on 5 July 2026.',
+      'II. It fixed the interim daily base wage floor at ₹300, with the first instalment of ₹25,863 crore released on 5 July 2026.',
       'III. The Act came into force on 1 July 2026 under the Ministry of Rural Development.',
     ],
     options: [
@@ -593,7 +593,7 @@ export const GA_GAPFILL_QUESTIONS: GaQuestion[] = [
     ],
     correctIndex: 3,
     explanation:
-      'All three are correct: VB-G RAM G (2025 Act) came into force on 1 July 2026, guarantees 125 days of employment with a ₹300/day wage floor, and released its first instalment of ₹25,863 crore on 5 July 2026.',
+      'All three are correct: VB-G RAM G (2025 Act) came into force on 1 July 2026, guarantees 125 days of employment with a ₹300/day interim base wage floor, and released its first instalment of ₹25,863 crore on 5 July 2026.',
     trapNote: '100 days was the old MGNREGA entitlement; do not use it for VB-G RAM G.',
     sourceLabel: 'PIB 1 & 5 Jul 2026',
     verifiedAsOf: '24 Dec 2026',
@@ -759,7 +759,7 @@ export const GA_GAPFILL_QUESTIONS: GaQuestion[] = [
     sourceKind: 'current',
     monthBucket: 'Nov 2026',
     difficulty: 2,
-    prompt: 'Consider the following statements about the release of India’s first Overall Index of Services Production (ISP):',
+    prompt: 'Consider the following statements about MoSPI’s 30 November 2026 macroeconomic releases (Overall ISP and Q2 FY27 GDP):',
     statements: [
       'I. It was released on a trial basis with base year 2024-25.',
       'II. The index stood at 127.7 in September 2026, up 8.6% year-on-year.',
@@ -813,7 +813,7 @@ export const GA_GAPFILL_QUESTIONS: GaQuestion[] = [
     prompt: 'Consider the following statements about the Constitution (107th Amendment) Act, 2026:',
     statements: [
       'I. The Lok Sabha passed the linked 132nd Amendment Bill on 1 December 2026 and the Rajya Sabha on 3 December 2026.',
-      'II. The Act received presidential assent on 12 December 2026 and raises the Lok Sabha constitutional ceiling to 850 seats (uniform 50% expansion post-delimitation).',
+      'II. The Act received presidential assent on 12 December 2026 and raises the Lok Sabha constitutional ceiling from 550 to 850 seats (815 States + 35 UTs; ~50% expansion of existing 543 elected seats post-delimitation).',
       'III. Women’s reservation is to take effect after delimitation through Article 334A.',
     ],
     options: ['Only I and II', 'Only II and III', 'Only I and III', 'Only I', 'All I, II and III'],
@@ -878,7 +878,7 @@ export const GA_GAPFILL_QUESTIONS: GaQuestion[] = [
     ],
     correctIndex: 1,
     explanation:
-      'BBNJ entered into force on 17 January 2026 — 120 days after the 60th ratification. India’s Union Cabinet approved ratification on 10 December 2026; the EU FTA was signed on 16 December 2026.',
+      'BBNJ entered into force globally on 17 January 2026 — 120 days after the 60th ratification. India deposited its instrument on 4 December 2026 (Cabinet approval announced 10 December 2026; enters into force for India 3 January 2027); the EU FTA was signed on 16 December 2026.',
     trapNote: '17 January 2026 = global entry into force; 10 December 2026 = India’s Cabinet ratification approval.',
     sourceLabel: 'PIB PRID 2347874',
     verifiedAsOf: '24 Dec 2026',
