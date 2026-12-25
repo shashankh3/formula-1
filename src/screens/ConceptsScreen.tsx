@@ -65,6 +65,8 @@ function ConceptsScreen() {
   const [study, setStudy] = useState<ConceptStudyState>(DEFAULT_STUDY_STATE);
   const studyRef = React.useRef<ConceptStudyState>(DEFAULT_STUDY_STATE);
   studyRef.current = study;
+  const conceptSyncRef = React.useRef(conceptSync);
+  conceptSyncRef.current = conceptSync;
   const noteTimersRef = React.useRef<Record<string, ReturnType<typeof setTimeout>>>({});
   const scrollTimersRef = React.useRef<Record<string, ReturnType<typeof setTimeout>>>({});
   const [hubMode, setHubMode] = useState<HubMode>('chapters');
@@ -77,7 +79,10 @@ function ConceptsScreen() {
   useEffect(() => {
     let alive = true;
     loadConceptStudyState().then((loaded) => {
-      if (alive) setStudy(loaded);
+      if (alive && !conceptSyncRef.current) {
+        studyRef.current = loaded;
+        setStudy(loaded);
+      }
     });
     return () => {
       alive = false;
@@ -87,16 +92,20 @@ function ConceptsScreen() {
   // Apply fresh cloud state whenever pulled from server (e.g., chapter marked read on website)
   useEffect(() => {
     if (!conceptSync) return;
-    setStudy((prev) => ({
-      ...prev,
-      readIds: conceptSync.readIds,
-      bookmarkedIds: conceptSync.bookmarkedIds,
-      starredRuleKeys: conceptSync.starredRuleKeys,
-      notes: conceptSync.notes,
-      scrollPctByLesson: conceptSync.scrollPctByLesson,
-      masteredQuizIds: conceptSync.masteredQuizIds,
-      lastLessonId: conceptSync.lastLessonId ?? prev.lastLessonId,
-    }));
+    setStudy((prev) => {
+      const next: ConceptStudyState = {
+        ...prev,
+        readIds: conceptSync.readIds,
+        bookmarkedIds: conceptSync.bookmarkedIds,
+        starredRuleKeys: conceptSync.starredRuleKeys,
+        notes: conceptSync.notes,
+        scrollPctByLesson: conceptSync.scrollPctByLesson,
+        masteredQuizIds: conceptSync.masteredQuizIds,
+        lastLessonId: conceptSync.lastLessonId ?? prev.lastLessonId,
+      };
+      studyRef.current = next;
+      return next;
+    });
   }, [conceptSync]);
 
   useEffect(() => {
@@ -108,11 +117,10 @@ function ConceptsScreen() {
 
   const updateStudy = useCallback(
     (updater: (prev: ConceptStudyState) => ConceptStudyState, immediate = false) => {
-      setStudy((prev) => {
-        const next = updater(prev);
-        saveConceptStudyState(next, immediate);
-        return next;
-      });
+      const next = updater(studyRef.current);
+      studyRef.current = next;
+      saveConceptStudyState(next, immediate);
+      setStudy(next);
     },
     []
   );

@@ -89,6 +89,10 @@ export default function GeneralAwarenessScreen() {
 
   const [mode, setMode] = useState<GaMode>('command');
   const [study, setStudy] = useState<GaStudyState>(DEFAULT_GA_STUDY_STATE);
+  const studyRef = React.useRef<GaStudyState>(DEFAULT_GA_STUDY_STATE);
+  studyRef.current = study;
+  const gaSyncRef = React.useRef(gaSync);
+  gaSyncRef.current = gaSync;
   const [mpcExpanded, setMpcExpanded] = useState(false);
   const noteTimersRef = React.useRef<Record<string, ReturnType<typeof setTimeout>>>({});
 
@@ -106,7 +110,10 @@ export default function GeneralAwarenessScreen() {
   useEffect(() => {
     let alive = true;
     loadGaStudyState().then((loaded) => {
-      if (alive) setStudy(loaded);
+      if (alive && !gaSyncRef.current) {
+        studyRef.current = loaded;
+        setStudy(loaded);
+      }
     });
     return () => {
       alive = false;
@@ -116,7 +123,7 @@ export default function GeneralAwarenessScreen() {
   // Keep UI instantly updated whenever cloud sync pulls fresh GA state from another device
   useEffect(() => {
     if (!gaSync) return;
-    setStudy({
+    const next: GaStudyState = {
       readCapsuleIds: gaSync.readCapsuleIds,
       bookmarkedCapsuleIds: gaSync.bookmarkedCapsuleIds,
       bookmarkedQuestionIds: gaSync.bookmarkedQuestionIds,
@@ -126,7 +133,9 @@ export default function GeneralAwarenessScreen() {
       lastStudiedDate: gaSync.lastStudiedDate,
       gaStreak: gaSync.gaStreak,
       lastPlayedMockSeed: gaSync.lastPlayedMockSeed,
-    });
+    };
+    studyRef.current = next;
+    setStudy(next);
   }, [gaSync]);
 
   useEffect(() => {
@@ -135,15 +144,18 @@ export default function GeneralAwarenessScreen() {
     };
   }, []);
 
+  const commitStudy = useCallback((next: GaStudyState, immediate = false) => {
+    studyRef.current = next;
+    saveGaStudyState(next, immediate);
+    setStudy(next);
+  }, []);
+
   const updateStudy = useCallback(
     (updater: (prev: GaStudyState) => GaStudyState, immediate = false) => {
-      setStudy((prev) => {
-        const next = updater(prev);
-        saveGaStudyState(next, immediate);
-        return next;
-      });
+      const next = updater(studyRef.current);
+      commitStudy(next, immediate);
     },
-    []
+    [commitStudy]
   );
 
   const readSet = useMemo(() => new Set(study.readCapsuleIds), [study.readCapsuleIds]);
@@ -227,71 +239,63 @@ export default function GeneralAwarenessScreen() {
 
   const handleToggleRead = useCallback(
     (id: string) => {
-      let ops: SyncOp[] = [];
-      updateStudy(
-        (prev) => {
-          const exists = prev.readCapsuleIds.includes(id);
-          const nextRead = exists
-            ? prev.readCapsuleIds.filter((x) => x !== id)
-            : [...prev.readCapsuleIds, id];
-          const streakUpdate = exists ? null : touchGaStreak(prev);
-          ops = [{ scope: 'ga_read', id, value: !exists }];
-          if (streakUpdate && streakUpdate.lastStudiedDate && streakUpdate.gaStreak) {
-            ops.push({
-              scope: 'ga_streak',
-              lastStudiedDate: streakUpdate.lastStudiedDate,
-              gaStreak: streakUpdate.gaStreak,
-            });
-          }
-          return { ...prev, ...(streakUpdate ?? {}), readCapsuleIds: nextRead };
-        },
-        true
-      );
-      if (ops.length > 0) emitSyncOps(ops);
+      const prev = studyRef.current;
+      const exists = prev.readCapsuleIds.includes(id);
+      const nextVal = !exists;
+      const nextRead = exists
+        ? prev.readCapsuleIds.filter((x) => x !== id)
+        : [...prev.readCapsuleIds, id];
+      const streakUpdate = exists ? null : touchGaStreak(prev);
+      const ops: SyncOp[] = [{ scope: 'ga_read', id, value: nextVal }];
+      if (streakUpdate && streakUpdate.lastStudiedDate && streakUpdate.gaStreak) {
+        ops.push({
+          scope: 'ga_streak',
+          lastStudiedDate: streakUpdate.lastStudiedDate,
+          gaStreak: streakUpdate.gaStreak,
+        });
+      }
+      commitStudy({ ...prev, ...(streakUpdate ?? {}), readCapsuleIds: nextRead }, true);
+      emitSyncOps(ops);
     },
-    [updateStudy, emitSyncOps]
+    [commitStudy, emitSyncOps]
   );
 
   const handleToggleBookmarkCapsule = useCallback(
     (id: string) => {
-      let nextVal = true;
-      updateStudy(
-        (prev) => {
-          const exists = prev.bookmarkedCapsuleIds.includes(id);
-          nextVal = !exists;
-          return {
-            ...prev,
-            bookmarkedCapsuleIds: exists
-              ? prev.bookmarkedCapsuleIds.filter((x) => x !== id)
-              : [...prev.bookmarkedCapsuleIds, id],
-          };
+      const prev = studyRef.current;
+      const exists = prev.bookmarkedCapsuleIds.includes(id);
+      const nextVal = !exists;
+      commitStudy(
+        {
+          ...prev,
+          bookmarkedCapsuleIds: exists
+            ? prev.bookmarkedCapsuleIds.filter((x) => x !== id)
+            : [...prev.bookmarkedCapsuleIds, id],
         },
         true
       );
       emitSyncOps([{ scope: 'ga_bookmark_capsule', id, value: nextVal }]);
     },
-    [updateStudy, emitSyncOps]
+    [commitStudy, emitSyncOps]
   );
 
   const handleToggleBookmarkQuestion = useCallback(
     (id: string) => {
-      let nextVal = true;
-      updateStudy(
-        (prev) => {
-          const exists = prev.bookmarkedQuestionIds.includes(id);
-          nextVal = !exists;
-          return {
-            ...prev,
-            bookmarkedQuestionIds: exists
-              ? prev.bookmarkedQuestionIds.filter((x) => x !== id)
-              : [...prev.bookmarkedQuestionIds, id],
-          };
+      const prev = studyRef.current;
+      const exists = prev.bookmarkedQuestionIds.includes(id);
+      const nextVal = !exists;
+      commitStudy(
+        {
+          ...prev,
+          bookmarkedQuestionIds: exists
+            ? prev.bookmarkedQuestionIds.filter((x) => x !== id)
+            : [...prev.bookmarkedQuestionIds, id],
         },
         true
       );
       emitSyncOps([{ scope: 'ga_bookmark_question', id, value: nextVal }]);
     },
-    [updateStudy, emitSyncOps]
+    [commitStudy, emitSyncOps]
   );
 
   const handleChangeNote = useCallback(
@@ -319,66 +323,63 @@ export default function GeneralAwarenessScreen() {
       const { session, answersById, elapsedById, totalTimeSec } = params;
       const summary = scoreGaSession(session.questions, answersById);
       const today = getLocalIsoDate();
-      let ops: SyncOp[] = [];
+      const prev = studyRef.current;
+      const nextAttempts = { ...prev.attemptsByQuestion };
+      const attemptOps: SyncOp[] = [];
+      for (const q of session.questions) {
+        const chosen = answersById[q.id];
+        if (chosen === undefined || chosen === null) continue;
+        const isCorrect = chosen === q.correctIndex;
+        const entry = computeNextSrsEntry({
+          prev: nextAttempts[q.id],
+          questionId: q.id,
+          chosenIndex: chosen,
+          isCorrect,
+          responseTimeMs: elapsedById[q.id] ?? 0,
+          todayIso: today,
+        });
+        nextAttempts[q.id] = entry;
+        attemptOps.push({ scope: 'ga_attempt', attempt: entry });
+      }
 
-      updateStudy(
-        (prev) => {
-          const nextAttempts = { ...prev.attemptsByQuestion };
-          const attemptOps: SyncOp[] = [];
-          for (const q of session.questions) {
-            const chosen = answersById[q.id];
-            if (chosen === undefined || chosen === null) continue;
-            const isCorrect = chosen === q.correctIndex;
-            const entry = computeNextSrsEntry({
-              prev: nextAttempts[q.id],
-              questionId: q.id,
-              chosenIndex: chosen,
-              isCorrect,
-              responseTimeMs: elapsedById[q.id] ?? 0,
-              todayIso: today,
-            });
-            nextAttempts[q.id] = entry;
-            attemptOps.push({ scope: 'ga_attempt', attempt: entry });
-          }
+      const newRecord = {
+        id: session.id,
+        title: session.title,
+        mode: session.mode,
+        pillarId: session.pillarId,
+        date: today,
+        total: summary.total,
+        correct: summary.correct,
+        wrong: summary.wrong,
+        skipped: summary.skipped,
+        netMarks: summary.netMarks,
+        accuracyPct: summary.accuracyPct,
+        timeTakenSec: totalTimeSec,
+      };
 
-          const newRecord = {
-            id: session.id,
-            title: session.title,
-            mode: session.mode,
-            pillarId: session.pillarId,
-            date: today,
-            total: summary.total,
-            correct: summary.correct,
-            wrong: summary.wrong,
-            skipped: summary.skipped,
-            netMarks: summary.netMarks,
-            accuracyPct: summary.accuracyPct,
-            timeTakenSec: totalTimeSec,
-          };
+      const streakUpdate = touchGaStreak(prev, today);
+      const ops: SyncOp[] = [
+        ...attemptOps,
+        { scope: 'ga_mock', record: newRecord },
+        {
+          scope: 'ga_streak',
+          lastStudiedDate: streakUpdate.lastStudiedDate ?? today,
+          gaStreak: streakUpdate.gaStreak,
+        },
+      ];
 
-          const streakUpdate = touchGaStreak(prev, today);
-          ops = [
-            ...attemptOps,
-            { scope: 'ga_mock', record: newRecord },
-            {
-              scope: 'ga_streak',
-              lastStudiedDate: streakUpdate.lastStudiedDate ?? today,
-              gaStreak: streakUpdate.gaStreak,
-            },
-          ];
-
-          return {
-            ...prev,
-            ...streakUpdate,
-            attemptsByQuestion: nextAttempts,
-            mockHistory: [newRecord, ...prev.mockHistory].slice(0, 30),
-          };
+      commitStudy(
+        {
+          ...prev,
+          ...streakUpdate,
+          attemptsByQuestion: nextAttempts,
+          mockHistory: [newRecord, ...prev.mockHistory].slice(0, 30),
         },
         true
       );
       if (ops.length > 0) emitSyncOps(ops);
     },
-    [updateStudy, emitSyncOps]
+    [commitStudy, emitSyncOps]
   );
 
   const wrongQuestions = useMemo(

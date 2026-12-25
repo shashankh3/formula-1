@@ -300,6 +300,8 @@ export function DailyCoachProvider({ children }: { children: React.ReactNode }) 
   const gaLaunchSeqRef = useRef(1);
   const lastForegroundSyncRef = useRef(0);
   const applyingServerMetaRef = useRef(false);
+  const pendingSyncOpsRef = useRef<SyncOp[]>([]);
+  const isFlushingSyncOpsRef = useRef(false);
 
   const openGaDrill = useCallback((mode: GaMockRecord['mode'], pillarId?: GaPillarId) => {
     setGaLaunchRequest({ id: gaLaunchSeqRef.current++, mode, pillarId });
@@ -329,27 +331,46 @@ export function DailyCoachProvider({ children }: { children: React.ReactNode }) 
     [hydrateSyncedMeta]
   );
 
-  const emitSyncOps = useCallback(
-    (ops: SyncOp[]) => {
-      if (ops.length === 0) return;
-      pushSyncState({ ops })
-        .then(async (nextState) => {
-          setConceptSync(nextState.concept);
-          setGaSync(nextState.ga);
-          setLastSyncedAt(nextState.updatedAt || new Date().toISOString());
+  const flushSyncQueue = useCallback(async () => {
+    if (isFlushingSyncOpsRef.current) return;
+    isFlushingSyncOpsRef.current = true;
+    try {
+      while (pendingSyncOpsRef.current.length > 0) {
+        const batch = pendingSyncOpsRef.current.splice(0, pendingSyncOpsRef.current.length);
+        try {
+          const nextState = await pushSyncState({ ops: batch });
+          if (pendingSyncOpsRef.current.length === 0) {
+            await applyServerConceptState(nextState.concept);
+            applyServerGaState(nextState.ga);
+            setConceptSync(nextState.concept);
+            setGaSync(nextState.ga);
+            setLastSyncedAt(nextState.updatedAt || new Date().toISOString());
+          }
           setSyncState('synced');
-          const nextA = await fetchNeonAnalytics(getLocalCalendarDate()).catch(() => null);
-          if (nextA) setAnalytics(nextA);
-        })
-        .catch(async () => {
-          await enqueueOfflineSyncOps(ops);
+          fetchNeonAnalytics(getLocalCalendarDate())
+            .then((nextA) => setAnalytics(nextA))
+            .catch(() => {});
+        } catch {
+          await enqueueOfflineSyncOps(batch);
           const q = await getOfflineQueue();
           const s = await getOfflineSyncOps();
           setPendingQueueCount(q.length + s.length);
           setSyncState('offline');
-        });
+          break;
+        }
+      }
+    } finally {
+      isFlushingSyncOpsRef.current = false;
+    }
+  }, []);
+
+  const emitSyncOps = useCallback(
+    (ops: SyncOp[]) => {
+      if (ops.length === 0) return;
+      pendingSyncOpsRef.current.push(...ops);
+      flushSyncQueue();
     },
-    []
+    [flushSyncQueue]
   );
 
   const openSensei = useCallback((question?: AiQuestionContext | null) => {
@@ -428,6 +449,7 @@ export function DailyCoachProvider({ children }: { children: React.ReactNode }) 
       }
 
       const remainingAttempts = await flushOfflineAttempts();
+      await flushSyncQueue();
       await flushOfflineSyncOps().catch(() => null);
       const remainingOps = await getOfflineSyncOps();
       setPendingQueueCount(remainingAttempts + remainingOps.length);
@@ -546,7 +568,7 @@ export function DailyCoachProvider({ children }: { children: React.ReactNode }) 
     } finally {
       setLoading(false);
     }
-  }, [applyServerSyncSnapshot, getSnapshot, sumPendingTotals]);
+  }, [applyServerSyncSnapshot, flushSyncQueue, getSnapshot, sumPendingTotals]);
 
   useEffect(() => {
     if (initializedRef.current) return;

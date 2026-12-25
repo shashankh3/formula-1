@@ -201,6 +201,8 @@ export function GaView({
   onAskTutor,
 }: Props) {
   const [study, setStudy] = useState<GaStudyState>(() => loadWebGaStudy());
+  const studyRef = useRef<GaStudyState>(study);
+  studyRef.current = study;
   const noteTimersRef = useRef<Record<string, number>>({});
   const [mode, setMode] = useState<GaMode>('command');
 
@@ -218,6 +220,7 @@ export function GaView({
       gaStreak: syncedStudy.gaStreak,
       lastPlayedMockSeed: syncedStudy.lastPlayedMockSeed,
     };
+    studyRef.current = next;
     setStudy(next);
     saveWebGaStudy(next);
   }, [syncedStudy]);
@@ -280,13 +283,16 @@ export function GaView({
   const elapsedByIdRef = useRef<Record<string, number>>({});
   const completedRef = useRef(false);
 
-  const updateStudy = useCallback((updater: (prev: GaStudyState) => GaStudyState) => {
-    setStudy((prev) => {
-      const next = updater(prev);
-      saveWebGaStudy(next);
-      return next;
-    });
+  const commitStudy = useCallback((next: GaStudyState) => {
+    studyRef.current = next;
+    saveWebGaStudy(next);
+    setStudy(next);
   }, []);
+
+  const updateStudy = useCallback((updater: (prev: GaStudyState) => GaStudyState) => {
+    const next = updater(studyRef.current);
+    commitStudy(next);
+  }, [commitStudy]);
 
   const readSet = useMemo(() => new Set(study.readCapsuleIds), [study.readCapsuleIds]);
   const bmCapSet = useMemo(() => new Set(study.bookmarkedCapsuleIds), [study.bookmarkedCapsuleIds]);
@@ -446,57 +452,55 @@ export function GaView({
     setSubmitted(true);
     const summary = scoreGaSession(session.questions, answers);
     const today = getLocalIsoDate();
-    let ops: SyncOp[] = [];
-    updateStudy((prev) => {
-      const nextAttempts = { ...prev.attemptsByQuestion };
-      const attemptOps: SyncOp[] = [];
-      for (const q of session.questions) {
-        const picked = answers[q.id];
-        if (picked === undefined || picked === null) continue;
-        const entry = computeNextSrsEntry({
-          prev: nextAttempts[q.id],
-          questionId: q.id,
-          chosenIndex: picked,
-          isCorrect: picked === q.correctIndex,
-          responseTimeMs: elapsedByIdRef.current[q.id] ?? 0,
-          todayIso: today,
-        });
-        nextAttempts[q.id] = entry;
-        attemptOps.push({ scope: 'ga_attempt', attempt: entry });
-      }
-      const newRecord = {
-        id: session.id,
-        title: session.title,
-        mode: session.mode,
-        pillarId: session.pillarId,
-        date: today,
-        total: summary.total,
-        correct: summary.correct,
-        wrong: summary.wrong,
-        skipped: summary.skipped,
-        netMarks: summary.netMarks,
-        accuracyPct: summary.accuracyPct,
-        timeTakenSec: elapsedSec,
-      };
-      const streakUpd = touchStreak(prev, today);
-      ops = [
-        ...attemptOps,
-        { scope: 'ga_mock', record: newRecord },
-        {
-          scope: 'ga_streak',
-          lastStudiedDate: streakUpd.lastStudiedDate,
-          gaStreak: streakUpd.gaStreak,
-        },
-      ];
-      return {
-        ...prev,
-        ...streakUpd,
-        attemptsByQuestion: nextAttempts,
-        mockHistory: [newRecord, ...prev.mockHistory].slice(0, 30),
-      };
+    const prev = studyRef.current;
+    const nextAttempts = { ...prev.attemptsByQuestion };
+    const attemptOps: SyncOp[] = [];
+    for (const q of session.questions) {
+      const picked = answers[q.id];
+      if (picked === undefined || picked === null) continue;
+      const entry = computeNextSrsEntry({
+        prev: nextAttempts[q.id],
+        questionId: q.id,
+        chosenIndex: picked,
+        isCorrect: picked === q.correctIndex,
+        responseTimeMs: elapsedByIdRef.current[q.id] ?? 0,
+        todayIso: today,
+      });
+      nextAttempts[q.id] = entry;
+      attemptOps.push({ scope: 'ga_attempt', attempt: entry });
+    }
+    const newRecord = {
+      id: session.id,
+      title: session.title,
+      mode: session.mode,
+      pillarId: session.pillarId,
+      date: today,
+      total: summary.total,
+      correct: summary.correct,
+      wrong: summary.wrong,
+      skipped: summary.skipped,
+      netMarks: summary.netMarks,
+      accuracyPct: summary.accuracyPct,
+      timeTakenSec: elapsedSec,
+    };
+    const streakUpd = touchStreak(prev, today);
+    const ops: SyncOp[] = [
+      ...attemptOps,
+      { scope: 'ga_mock', record: newRecord },
+      {
+        scope: 'ga_streak',
+        lastStudiedDate: streakUpd.lastStudiedDate,
+        gaStreak: streakUpd.gaStreak,
+      },
+    ];
+    commitStudy({
+      ...prev,
+      ...streakUpd,
+      attemptsByQuestion: nextAttempts,
+      mockHistory: [newRecord, ...prev.mockHistory].slice(0, 30),
     });
     if (ops.length > 0) onEmitSyncOps(ops);
-  }, [session, qIdx, answers, elapsedSec, updateStudy, onEmitSyncOps]);
+  }, [session, qIdx, answers, elapsedSec, commitStudy, onEmitSyncOps]);
 
   useEffect(() => {
     if (!session || submitted) return;
@@ -778,13 +782,14 @@ export function GaView({
                     className={`ga-icon-toggle ${bmQSet.has(q.id) ? 'active' : ''}`}
                     title="Bookmark question"
                     onClick={() => {
-                      const nextVal = !study.bookmarkedQuestionIds.includes(q.id);
-                      updateStudy((prev) => ({
+                      const prev = studyRef.current;
+                      const nextVal = !prev.bookmarkedQuestionIds.includes(q.id);
+                      commitStudy({
                         ...prev,
                         bookmarkedQuestionIds: nextVal
                           ? [...prev.bookmarkedQuestionIds, q.id]
                           : prev.bookmarkedQuestionIds.filter((id) => id !== q.id),
-                      }));
+                      });
                       onEmitSyncOps([{ scope: 'ga_bookmark_question', id: q.id, value: nextVal }]);
                     }}
                   >
@@ -1289,13 +1294,14 @@ export function GaView({
                   type="button"
                   className={`btn btn-sm ${isSaved ? 'btn-dark' : 'btn-ghost'}`}
                   onClick={() => {
-                    const nextVal = !study.bookmarkedCapsuleIds.includes(activeCapsule.id);
-                    updateStudy((p) => ({
-                      ...p,
+                    const prev = studyRef.current;
+                    const nextVal = !prev.bookmarkedCapsuleIds.includes(activeCapsule.id);
+                    commitStudy({
+                      ...prev,
                       bookmarkedCapsuleIds: nextVal
-                        ? [...p.bookmarkedCapsuleIds, activeCapsule.id]
-                        : p.bookmarkedCapsuleIds.filter((x) => x !== activeCapsule.id),
-                    }));
+                        ? [...prev.bookmarkedCapsuleIds, activeCapsule.id]
+                        : prev.bookmarkedCapsuleIds.filter((x) => x !== activeCapsule.id),
+                    });
                     onEmitSyncOps([{ scope: 'ga_bookmark_capsule', id: activeCapsule.id, value: nextVal }]);
                   }}
                 >
@@ -1305,27 +1311,26 @@ export function GaView({
                   type="button"
                   className={`btn btn-sm ${isRead ? 'btn-primary' : 'btn-ghost'}`}
                   onClick={() => {
-                    const ops: SyncOp[] = [];
-                    updateStudy((p) => {
-                      const has = p.readCapsuleIds.includes(activeCapsule.id);
-                      const stUpd = has ? null : touchStreak(p);
-                      ops.push({ scope: 'ga_read', id: activeCapsule.id, value: !has });
-                      if (stUpd) {
-                        ops.push({
-                          scope: 'ga_streak',
-                          lastStudiedDate: stUpd.lastStudiedDate,
-                          gaStreak: stUpd.gaStreak,
-                        });
-                      }
-                      return {
-                        ...p,
-                        ...(stUpd ?? {}),
-                        readCapsuleIds: has
-                          ? p.readCapsuleIds.filter((x) => x !== activeCapsule.id)
-                          : [...p.readCapsuleIds, activeCapsule.id],
-                      };
+                    const prev = studyRef.current;
+                    const has = prev.readCapsuleIds.includes(activeCapsule.id);
+                    const nextVal = !has;
+                    const stUpd = has ? null : touchStreak(prev);
+                    const ops: SyncOp[] = [{ scope: 'ga_read', id: activeCapsule.id, value: nextVal }];
+                    if (stUpd) {
+                      ops.push({
+                        scope: 'ga_streak',
+                        lastStudiedDate: stUpd.lastStudiedDate,
+                        gaStreak: stUpd.gaStreak,
+                      });
+                    }
+                    commitStudy({
+                      ...prev,
+                      ...(stUpd ?? {}),
+                      readCapsuleIds: has
+                        ? prev.readCapsuleIds.filter((x) => x !== activeCapsule.id)
+                        : [...prev.readCapsuleIds, activeCapsule.id],
                     });
-                    if (ops.length > 0) onEmitSyncOps(ops);
+                    onEmitSyncOps(ops);
                   }}
                 >
                   <CheckCircle2 size={14} /> {isRead ? 'Completed' : 'Mark Read'}

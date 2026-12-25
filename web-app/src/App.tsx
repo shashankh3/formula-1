@@ -158,6 +158,14 @@ export function App() {
   const [gaLaunchReq, setGaLaunchReq] = useState<GaLaunchRequestWeb | null>(null);
   const gaLaunchSeqRef = useRef(1);
   const lastFocusPullRef = useRef(0);
+  const readIdsRef = useRef<string[]>(readIds);
+  const pinnedIdsRef = useRef<string[]>(pinnedIds);
+  const matchBestsRef = useRef<Record<string, number>>(matchBests);
+  readIdsRef.current = readIds;
+  pinnedIdsRef.current = pinnedIds;
+  matchBestsRef.current = matchBests;
+  const pendingSyncOpsRef = useRef<SyncOp[]>([]);
+  const isFlushingSyncRef = useRef(false);
 
   const [targetDeckId, setTargetDeckId] = useState<string | null>(null);
   const [targetChapterId, setTargetChapterId] = useState<string | null>(null);
@@ -167,6 +175,9 @@ export function App() {
     saveGaSyncLocal(state.ga);
     savePinnedCards(state.pinnedCardIds);
     saveMatchBests(state.levelBests);
+    readIdsRef.current = state.concept.readIds;
+    pinnedIdsRef.current = state.pinnedCardIds;
+    matchBestsRef.current = state.levelBests;
     setReadIds(state.concept.readIds);
     setGaSync(state.ga);
     setPinnedIds(state.pinnedCardIds);
@@ -219,7 +230,37 @@ export function App() {
     hydrate();
   }, [hydrate]);
 
+  const flushSyncQueue = useCallback(async () => {
+    if (isFlushingSyncRef.current) return;
+    isFlushingSyncRef.current = true;
+    try {
+      while (pendingSyncOpsRef.current.length > 0) {
+        const batch = pendingSyncOpsRef.current.splice(0, pendingSyncOpsRef.current.length);
+        try {
+          const nextState = await pushSyncState({ ops: batch });
+          if (pendingSyncOpsRef.current.length === 0) {
+            applyServerSync(nextState);
+          }
+          fetchAnalytics()
+            .then((analyticsRes) => {
+              if (analyticsRes) setAnalytics(analyticsRes);
+            })
+            .catch(() => {});
+        } catch {
+          enqueueOfflineSyncOps(batch);
+          break;
+        }
+      }
+    } finally {
+      isFlushingSyncRef.current = false;
+    }
+  }, [applyServerSync]);
+
   const pullLatestSync = useCallback(async () => {
+    if (isFlushingSyncRef.current || pendingSyncOpsRef.current.length > 0) {
+      await flushSyncQueue();
+      return;
+    }
     try {
       await flushOfflineAttempts().catch(() => {});
       await flushOfflineSyncOps().catch(() => null);
@@ -227,7 +268,9 @@ export function App() {
         fetchSyncState(),
         fetchAnalytics().catch(() => null),
       ]);
-      applyServerSync(syncState);
+      if (pendingSyncOpsRef.current.length === 0 && !isFlushingSyncRef.current) {
+        applyServerSync(syncState);
+      }
       if (analyticsRes) {
         setAnalytics(analyticsRes);
         setPlayer(analyticsRes.player);
@@ -236,7 +279,7 @@ export function App() {
     } catch {
       // keep existing state when offline
     }
-  }, [applyServerSync]);
+  }, [applyServerSync, flushSyncQueue]);
 
   // Automatically pull updates from phone when user switches back to this tab
   useEffect(() => {
@@ -256,17 +299,10 @@ export function App() {
   const emitSyncOps = useCallback(
     (ops: SyncOp[]) => {
       if (ops.length === 0) return;
-      pushSyncState({ ops })
-        .then(async (nextState) => {
-          applyServerSync(nextState);
-          const analyticsRes = await fetchAnalytics().catch(() => null);
-          if (analyticsRes) setAnalytics(analyticsRes);
-        })
-        .catch(() => {
-          enqueueOfflineSyncOps(ops);
-        });
+      pendingSyncOpsRef.current.push(...ops);
+      flushSyncQueue();
     },
-    [applyServerSync]
+    [flushSyncQueue]
   );
 
   // Global Cmd/Ctrl+K shortcut for Command Palette
@@ -404,14 +440,13 @@ export function App() {
 
   const handleTogglePin = useCallback(
     (cardId: string) => {
-      let nextVal = true;
-      setPinnedIds((prev) => {
-        const exists = prev.includes(cardId);
-        nextVal = !exists;
-        const next = exists ? prev.filter((id) => id !== cardId) : [...prev, cardId];
-        savePinnedCards(next);
-        return next;
-      });
+      const prev = pinnedIdsRef.current;
+      const exists = prev.includes(cardId);
+      const nextVal = !exists;
+      const next = exists ? prev.filter((id) => id !== cardId) : [...prev, cardId];
+      pinnedIdsRef.current = next;
+      savePinnedCards(next);
+      setPinnedIds(next);
       emitSyncOps([{ scope: 'pinned_card', id: cardId, value: nextVal }]);
     },
     [emitSyncOps]
@@ -419,16 +454,15 @@ export function App() {
 
   const handleToggleRead = useCallback(
     (chapterId: string) => {
-      let nextVal = true;
-      setReadIds((prev) => {
-        const exists = prev.includes(chapterId);
-        nextVal = !exists;
-        const next = exists ? prev.filter((id) => id !== chapterId) : [...prev, chapterId];
-        saveReadChapters(next);
-        const concept = loadConceptSyncLocal();
-        saveConceptSyncLocal({ ...concept, readIds: next, updatedAt: new Date().toISOString() });
-        return next;
-      });
+      const prev = readIdsRef.current;
+      const exists = prev.includes(chapterId);
+      const nextVal = !exists;
+      const next = exists ? prev.filter((id) => id !== chapterId) : [...prev, chapterId];
+      readIdsRef.current = next;
+      saveReadChapters(next);
+      const concept = loadConceptSyncLocal();
+      saveConceptSyncLocal({ ...concept, readIds: next, updatedAt: new Date().toISOString() });
+      setReadIds(next);
       emitSyncOps([{ scope: 'concept_read', id: chapterId, value: nextVal }]);
     },
     [emitSyncOps]
@@ -436,16 +470,16 @@ export function App() {
 
   const handleRecordMatchBest = useCallback(
     (deckId: string, pairs: number) => {
-      setMatchBests((prev) => {
-        const current = prev[deckId] ?? 0;
-        const best = Math.max(current, pairs);
-        const next = { ...prev, [deckId]: best };
-        saveMatchBests(next);
-        syncDojo({ levelBests: next, matchRun: { topicId: deckId, pairsMatched: pairs } }).catch(
-          () => {}
-        );
-        return next;
-      });
+      const prev = matchBestsRef.current;
+      const current = prev[deckId] ?? 0;
+      const best = Math.max(current, pairs);
+      const next = { ...prev, [deckId]: best };
+      matchBestsRef.current = next;
+      saveMatchBests(next);
+      setMatchBests(next);
+      syncDojo({ levelBests: next, matchRun: { topicId: deckId, pairsMatched: pairs } }).catch(
+        () => {}
+      );
       emitSyncOps([{ scope: 'match_best', topicId: deckId, best: pairs }]);
     },
     [emitSyncOps]
