@@ -184,7 +184,7 @@ export const GA_ABBREVIATIONS: Record<string, string> = {
   DBT: 'Direct Benefit Transfer',
   IVR: 'Interactive Voice Response',
   IoT: 'Internet of Things',
-  P2P: 'Peer-to-Peer',
+  P2P: 'Person-to-Person',
   P2M: 'Person-to-Merchant',
   TIPS: 'TARGET Instant Payment Settlement',
   SWIFT: 'Society for Worldwide Interbank Financial Telecommunication',
@@ -306,14 +306,19 @@ export const GA_ABBREVIATIONS: Record<string, string> = {
   AIF: 'Agriculture Infrastructure Fund',
   MGNREGA: 'Mahatma Gandhi National Rural Employment Guarantee Act',
   'PM-KISAN': 'Pradhan Mantri Kisan Samman Nidhi',
+  'PM–KISAN': 'Pradhan Mantri Kisan Samman Nidhi',
   PMAY: 'Pradhan Mantri Awas Yojana',
   'PMAY-G': 'Pradhan Mantri Awas Yojana – Gramin',
+  'PMAY–G': 'Pradhan Mantri Awas Yojana – Gramin',
   'PMAY-U': 'Pradhan Mantri Awas Yojana – Urban',
+  'PMAY–U': 'Pradhan Mantri Awas Yojana – Urban',
   PMGSY: 'Pradhan Mantri Gram Sadak Yojana',
   PMKVY: 'Pradhan Mantri Kaushal Vikas Yojana',
   'AB-PMJAY': 'Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana',
+  'AB–PMJAY': 'Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana',
   PMJAY: 'Pradhan Mantri Jan Arogya Yojana',
   'PM-KUSUM': 'Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyan',
+  'PM–KUSUM': 'Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyan',
   'PM-Surya Ghar': 'Pradhan Mantri Surya Ghar: Muft Bijli Yojana',
   'PM–Surya Ghar': 'Pradhan Mantri Surya Ghar: Muft Bijli Yojana',
   'PM Surya Ghar': 'Pradhan Mantri Surya Ghar: Muft Bijli Yojana',
@@ -471,12 +476,31 @@ function resolveContextualExpansion(
     if (/^\s+(?:food|foods|crop|crops|seed|seeds|maize|soy|soya|cotton|mustard|oil|corn|organism|variet)/i.test(afterCtx)) {
       return 'Genetically Modified';
     }
+  } else if (match === 'FC') {
+    if (/\b(?:ILDC|SC|OpRisk|Operational Risk|Business Indicator|Financial Component)\b/i.test(`${beforeCtx} ${afterCtx}`) || /^\s*\(?\s*Financial\b/i.test(afterCtx)) {
+      return 'Financial Component';
+    }
+  } else if (match === 'DG') {
+    if (/\b(?:WTO|WHO|UNESCO|ILO|UNCTAD|WIPO|FAO|Ngozi|Tedros|Director)\b/i.test(`${beforeCtx} ${afterCtx}`)) {
+      return 'Director-General';
+    }
+  } else if (match === 'IFSC') {
+    if (/\b(?:GIFT|IFSCA|Gandhinagar|offshore|tax holiday|holiday|SEZ|hub|banking unit|IBU|authority|centre|center)\b/i.test(`${beforeCtx} ${afterCtx}`)) {
+      return 'International Financial Services Centre';
+    }
+  } else if (match === 'CPI') {
+    if (/\b(?:Transparency|Corruption|91st|96th|182|score\s*39|TI)\b/i.test(`${beforeCtx} ${afterCtx}`)) {
+      return 'Corruption Perceptions Index';
+    }
   } else if (match === 'RE') {
     if (
       /(?:\d+(?:\.\d+)?\s*(?:GW|MW|kW|TW)|Bharat|solar|wind|clean)\s*$/i.test(beforeCtx) ||
       /^\s+(?:Summit|capacity|evacuation|target|grid|power|energy|generation|park|corridor|auction|tariff|install|share|expansion|transition|sector|project|addition)/i.test(afterCtx)
     ) {
       return 'Renewable Energy';
+    }
+    if (/\b(?:30d|ombudsman|RB-IOS|grievance|complaint|window|reply|regulated)\b/i.test(`${beforeCtx} ${afterCtx}`)) {
+      return 'Regulated Entity';
     }
   } else if (match === 'FD') {
     if (
@@ -486,9 +510,10 @@ function resolveContextualExpansion(
       return 'Fixed Deposit';
     }
   } else if (match === 'OD') {
+    const stateCode = '(?:GJ|MH|TN|GA|KL|KA|AP|TS|UP|MP|RJ|WB|BR|HR|PB|UK|HP|JH|CG|AS|NL|SK|MN|TR|ML|MZ|AR|DL)';
     if (
-      /(?:GJ|MH|TN|GA|KL|KA|AP|TS|UP|MP|RJ|WB|BR|HR|PB|UK|HP|JH|CG|AS|NL|SK|MN|TR|ML|MZ|AR|DL)\s*[,·/]\s*$/i.test(beforeCtx) ||
-      /^\s*[,·/]\s*(?:GJ|MH|TN|GA|KL|KA|AP|TS|UP|MP|RJ|WB|BR|HR|PB|UK|HP|JH|CG|AS)\b/.test(afterCtx)
+      new RegExp(`${stateCode}(?:\\s+\\d+(?:\\.\\d+)?)?\\s*[,·/:]\\s*$`, 'i').test(beforeCtx) ||
+      new RegExp(`^\\s*(?:\\d+(?:\\.\\d+)?\\s*)?[,·/]\\s*${stateCode}\\b`, 'i').test(afterCtx)
     ) {
       return 'Odisha';
     }
@@ -497,9 +522,14 @@ function resolveContextualExpansion(
       return 'Singapore';
     }
   } else if (match === 'CA') {
-    if (/(?:Doctors\s*\/\s*|ICAI\s+|chartered\s+)$/i.test(beforeCtx) || /^\s+Day\b/i.test(afterCtx)) {
+    if (/(?:ICAI\s+|chartered\s+)$/i.test(beforeCtx) || /^\s+Day\b/i.test(afterCtx)) {
       return 'Chartered Accountants';
     }
+  } else if (match === 'P2P') {
+    if (/\b(?:UPI|NPCI|P2M|limit|cap|merchant|bank)\b/i.test(`${beforeCtx} ${afterCtx}`) && !/\bNBFC[-–]?P2P\b/i.test(`${beforeCtx}${match}${afterCtx}`)) {
+      return 'Person-to-Person';
+    }
+    return 'Peer-to-Peer';
   } else if (match === 'SHANTI') {
     if (/^\s+(?:Act|Bill)\b/i.test(afterCtx) || /\b(?:nuclear|atomic|reactor|AERB)\b/i.test(`${beforeCtx} ${afterCtx}`)) {
       return 'Sustainable Harnessing and Advancement of Nuclear Energy for Transforming India';
@@ -513,7 +543,7 @@ function resolveContextualExpansion(
       return 'Investment and Credit Company';
     }
   } else if (match === 'DPI') {
-    if (/(?:536\.85|516\.76|493\.22|Digital Payments|Mar(?:ch)?\s*2026|base\s*Mar)/i.test(`${beforeCtx} ${afterCtx}`)) {
+    if (/(?:536\.85|516\.76|493\.22|Digital Payments|Mar(?:ch)?\s*2026|base\s*(?:Mar|2018)|half-yearly)/i.test(`${beforeCtx} ${afterCtx}`)) {
       return 'Digital Payments Index';
     }
   } else if (
@@ -554,6 +584,15 @@ export function expandGaAbbreviations(
         : match;
 
     const matchStart = offset + prefix.length;
+    // Never inject nested parentheses when the abbreviation already sits inside `(...)`.
+    let parenDepth = 0;
+    for (let i = 0; i < matchStart; i++) {
+      const ch = source[i];
+      if (ch === '(') parenDepth++;
+      else if (ch === ')' && parenDepth > 0) parenDepth--;
+    }
+    if (parenDepth > 0) return fullMatch;
+
     const beforeCtx = source.slice(Math.max(0, matchStart - 80), matchStart);
     const after = source.slice(matchStart + match.length);
     const afterCtx = after.slice(0, 80);
@@ -567,6 +606,17 @@ export function expandGaAbbreviations(
 
     const firstWordNorm = normForMatch(full.split(' ')[0]);
     const fullNormPrefix = normForMatch(full).slice(0, 12);
+
+    // Already expanded right after via punctuation (`ACR: Full Form`, `ACR — Full Form`, `ACR = Full Form`)?
+    const afterDef = /^\s*[:=—–-]\s*([A-Za-z][^\n.;|]{3,90})/.exec(after);
+    if (afterDef) {
+      const defNorm = normForMatch(afterDef[1]);
+      if (fullNormPrefix.length >= 8 && defNorm.startsWith(fullNormPrefix)) {
+        seen.add(seenKey);
+        if (full === baseFull) seen.add(match);
+        return fullMatch;
+      }
+    }
 
     // Already expanded right after? e.g. `CRR (Cash Reserve Ratio)` — normalize both sides for hyphens/accents.
     const afterParen = /^\s*\(([^)]+)\)/.exec(after);
@@ -596,7 +646,7 @@ export function expandGaAbbreviations(
 
     seen.add(seenKey);
     if (full === baseFull) seen.add(match);
-    // Avoid duplicated trailing noun when text already reads e.g. `NI Act`, `PSS Act`, `IFSC Code`.
+    // Avoid duplicated trailing noun when text already reads e.g. `NI Act`, `PSS Act`, `IFSC Code`, `GIFT City`.
     const nextWord = /^\s+([A-Za-z]+)/.exec(after)?.[1];
     const fullWords = full.split(/\s+/);
     const lastFullWord = fullWords[fullWords.length - 1];
@@ -604,12 +654,15 @@ export function expandGaAbbreviations(
       nextWord &&
       lastFullWord &&
       lastFullWord.toLowerCase() === nextWord.toLowerCase() &&
-      /^(act|code)$/i.test(nextWord)
+      /^(act|code|city)$/i.test(nextWord)
     ) {
       return `${prefix}${match} (${fullWords.slice(0, -1).join(' ')})`;
     }
     return `${prefix}${match} (${full})`;
-  }).replace(/\bMAB \(Man and the Biosphere\) Biosphere\b/g, 'MAB Biosphere (Man and the Biosphere)');
+  })
+    .replace(/\bMAB \(Man and the Biosphere\) Biosphere\b/g, 'MAB Biosphere (Man and the Biosphere)')
+    .replace(/\bGIFT \(Gujarat International Finance Tec-City\) City\b/g, 'GIFT City (Gujarat International Finance Tec-City)')
+    .replace(/\bDoctors\/CA\b(?! \()/g, 'Doctors/CA (Chartered Accountants)');
 }
 
 /**

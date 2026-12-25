@@ -20,7 +20,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     shortLabel: 'Jul',
     windowLabel: '1–31 Jul 2026',
     status: 'verified',
-    verifiedAsOf: '24 Dec 2026',
+    verifiedAsOf: '25 Dec 2026',
     summary:
       'A heavy Cabinet month: the new rural employment law came into force, the 16th Finance Commission’s local-body grants were deliberated, Modified UDAN was launched (cleared 25 Mar), Semicon 2.0 and PM Surya Sarovar were cleared, and the Index of Core Industries moved to its 2022-23 base with iron ore as the ninth industry.',
     sourceLabel: 'pib.gov.in · PRID-linked official releases · Ministry cross-checks',
@@ -275,7 +275,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     shortLabel: 'Aug',
     windowLabel: '1–31 Aug 2026',
     status: 'verified',
-    verifiedAsOf: '24 Dec 2026',
+    verifiedAsOf: '25 Dec 2026',
     summary:
       'August’s PIB flow was dominated by flagship scheme milestones (PM-VBRY, PM Surya Ghar, e-Shram, PMJDY, PMFBY), Cabinet rollouts (Khelo India + ANSFs, Samudra Manthan), 300 GW non-fossil power, MPMS notification, Sarnath’s World Heritage listing, and Q1 FY27 GDP on 31 August.',
     sourceLabel: 'pib.gov.in · Ministry releases · PRID cross-checks',
@@ -549,7 +549,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     shortLabel: 'Sep',
     windowLabel: '1–30 Sep 2026',
     status: 'verified',
-    verifiedAsOf: '24 Dec 2026',
+    verifiedAsOf: '25 Dec 2026',
     summary:
       'September pivoted from diplomacy (SCO Bishkek, 18th BRICS Summit in New Delhi) to hard economics: August CPI at 4.82% with WPI at 9.92%, CGTMSE-on-TReDS, H2 borrowing, Rabi MSP 2027-28, and Green Energy Corridor Phase-III.',
     sourceLabel: 'pib.gov.in · MoSPI · CCEA releases',
@@ -783,9 +783,9 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     shortLabel: 'Oct',
     windowLabel: '1–31 Oct 2026',
     status: 'verified',
-    verifiedAsOf: '24 Dec 2026',
+    verifiedAsOf: '25 Dec 2026',
     summary:
-      'October delivered the 57th GST Council package, the IDBI Bank strategic sale, the 103rd Ramsar site, NPPA’s 30% trade-margin cap on cancer drugs, the EPFO wage-ceiling hike and a new banking-reform committee.',
+      'October delivered the 57th GST Council package, the IDBI Bank strategic sale, two new Ramsar sites taking India to 103 (Sukhna & Sauj Jheel), NPPA’s 30% trade-margin cap on cancer drugs, the EPFO wage-ceiling hike and a new banking-reform committee.',
     sourceLabel: 'pib.gov.in · GST Council · CCEA · DPIIT',
     items: [
       {
@@ -970,6 +970,25 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         sourceLabel: 'PIB · 30 Oct 2026',
       },
       {
+        id: 'pib-oct-hlc-banking',
+        date: '2026-10-30',
+        dateLabel: '30 Oct 2026',
+        title: 'High Level Committee on Banking for Viksit Bharat constituted under Suresh N. Patel',
+        ministry: 'Ministry of Finance',
+        category: 'Banking & Markets',
+        headline:
+          'The Government constituted the High Level Committee on Banking for Viksit Bharat on 30 October 2026, chaired by former Central Vigilance Commissioner Suresh N. Patel.',
+        keyPoints: [
+          'Committee: High Level Committee on Banking for Viksit Bharat; constituted 30 October 2026.',
+          'Chair: former CVC Suresh N. Patel.',
+          'Mandate (6-month tenure): roadmap covering global competitiveness/prudential norms, regulatory & legal frameworks (incl. RRBs & cooperative banks), long-term & cost of capital, AI/digital innovation & cybersecurity, talent, and PSL/Lead Bank credit delivery.',
+        ],
+        examAngle:
+          'Committee-chair matching: HLC on Banking for Viksit Bharat = Suresh N. Patel; compare with Narasimham, Nachiket Mor, Urjit Patel and Bimal Jalan committees.',
+        trap:
+          'Suresh N. Patel is a former Central Vigilance Commissioner, not a former RBI Governor; the committee is not the same as the Financial Sector Legislative Reforms Commission.',
+        sourceLabel: 'PIB · 30 Oct 2026',
+      },      {
         id: 'pib-oct-gslv-f18',
         date: '2026-10-31',
         dateLabel: '30–31 Oct 2026',
@@ -1009,26 +1028,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
           'Do NOT call 68.4% the share of EPFO-eligible employees — it is India’s overall population-wide social protection coverage across all schemes. ₹25,000 is the mandatory EPF wage ceiling, not minimum wage or ESIC ceiling.',
         sourceLabel: 'PIB · 31 Oct 2026',
       },
-      {
-        id: 'pib-oct-hlc-banking',
-        date: '2026-10-30',
-        dateLabel: '30 Oct 2026',
-        title: 'High Level Committee on Banking for Viksit Bharat constituted under Suresh N. Patel',
-        ministry: 'Ministry of Finance',
-        category: 'Banking & Markets',
-        headline:
-          'The Government constituted the High Level Committee on Banking for Viksit Bharat on 30 October 2026, chaired by former Central Vigilance Commissioner Suresh N. Patel.',
-        keyPoints: [
-          'Committee: High Level Committee on Banking for Viksit Bharat; constituted 30 October 2026.',
-          'Chair: former CVC Suresh N. Patel.',
-          'Mandate (6-month tenure): roadmap covering global competitiveness/prudential norms, regulatory & legal frameworks (incl. RRBs & cooperative banks), long-term & cost of capital, AI/digital innovation & cybersecurity, talent, and PSL/Lead Bank credit delivery.',
-        ],
-        examAngle:
-          'Committee-chair matching: HLC on Banking for Viksit Bharat = Suresh N. Patel; compare with Narasimham, Nachiket Mor, Urjit Patel and Bimal Jalan committees.',
-        trap:
-          'Suresh N. Patel is a former Central Vigilance Commissioner, not a former RBI Governor; the committee is not the same as the Financial Sector Legislative Reforms Commission.',
-        sourceLabel: 'PIB · 30 Oct 2026',
-      },
+
     ],
   },
   {
@@ -1038,7 +1038,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     shortLabel: 'Nov',
     windowLabel: '1–30 Nov 2026',
     status: 'verified',
-    verifiedAsOf: '24 Dec 2026',
+    verifiedAsOf: '25 Dec 2026',
     summary:
       'November’s big PIB themes were energy storage and critical minerals (VGF 92 GWh, lithium–nickel capex support), manufacturing (CIE, NIPU-2026), financial inclusion (Stand-Up India), Q2 GDP at 7.9% and the first trial Overall Services Production Index.',
     sourceLabel: 'pib.gov.in · CCEA · MoSPI · ISA Assembly',
@@ -1124,26 +1124,6 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         sourceLabel: 'PIB · PRID 2334978',
       },
       {
-        id: 'pib-nov-cpi-609',
-        date: '2026-11-12',
-        dateLabel: '12 Nov 2026',
-        title: 'October CPI inflation rises to 6.09%, above RBI’s 6% tolerance ceiling',
-        ministry: 'Ministry of Statistics & Programme Implementation (MoSPI)',
-        category: 'Economy & Finance',
-        headline:
-          'CPI inflation (base 2024=100) rose to 6.09% in October 2026 from 5.54% in September, breaching the 6% upper band of the RBI’s 4% ± 2% inflation target.',
-        keyPoints: [
-          'CPI headline inflation October 2026: 6.09% (provisional), up from 5.54% in September 2026.',
-          'Above the 6% upper tolerance limit of the flexible inflation targeting band (4% ± 2%).',
-          'CPI base year: 2024=100; compiled by NSO under MoSPI.',
-        ],
-        examAngle:
-          'Policy link: Oct CPI 6.09% breached the upper band, feeding into the 4 December 2026 MPC decision to hike the repo rate by 50 bps to 6.00%.',
-        trap:
-          '6.09% is October 2026 CPI, not WPI; the repo rate response came at the 64th MPC on 4 December 2026.',
-        sourceLabel: 'PIB · 12 Nov 2026',
-      },
-      {
         id: 'pib-nov-nbs-rabi',
         date: '2026-11-11',
         dateLabel: '11 Nov 2026',
@@ -1164,6 +1144,46 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         sourceLabel: 'PIB · 11–12 Nov 2026',
       },
       {
+        id: 'pib-nov-swachh-survekshan',
+        date: '2026-11-11',
+        dateLabel: '11 Nov 2026',
+        title: 'Swachh Survekshan 2025-26: Navi Mumbai tops Super Swachh League',
+        ministry: 'Ministry of Housing & Urban Affairs',
+        category: 'Governance & Polity',
+        headline:
+          'In Swachh Survekshan 2025-26 (10th edition), Navi Mumbai topped the Super Swachh League and Greater Visakhapatnam (GVMC) led the separate Million-Plus (>10 lakh) cities bracket, MoHUA presented on 11 November 2026.',
+        keyPoints: [
+          'Top city in the Super Swachh League: Navi Mumbai (followed by Surat, Vijayawada).',
+          'Leader in the separate Million-Plus (>10 lakh) cities bracket: Greater Visakhapatnam (GVMC) (followed by Jabalpur, Lucknow).',
+          'Swachh Survekshan is the annual cleanliness survey under Swachh Bharat Mission–Urban; 2025-26 (10th edition) awards were presented on 11 November 2026.',
+        ],
+        examAngle:
+          'Ranking pair: Swachh Survekshan 2025-26 (10th ed.) → Navi Mumbai (Super Swachh League), Greater Visakhapatnam (Million-Plus).',
+        trap:
+          'Super Swachh League and Million-Plus (>10 lakh) are separate brackets — Navi Mumbai topped the former and Greater Visakhapatnam (GVMC) topped the latter.',
+        sourceLabel: 'PIB · 11 Nov 2026',
+      },
+      {
+        id: 'pib-nov-cpi-609',
+        date: '2026-11-12',
+        dateLabel: '12 Nov 2026',
+        title: 'October CPI inflation rises to 6.09%, above RBI’s 6% tolerance ceiling',
+        ministry: 'Ministry of Statistics & Programme Implementation (MoSPI)',
+        category: 'Economy & Finance',
+        headline:
+          'CPI inflation (base 2024=100) rose to 6.09% in October 2026 from 5.54% in September, breaching the 6% upper band of the RBI’s 4% ± 2% inflation target.',
+        keyPoints: [
+          'CPI headline inflation October 2026: 6.09% (provisional), up from 5.54% in September 2026.',
+          'Above the 6% upper tolerance limit of the flexible inflation targeting band (4% ± 2%).',
+          'CPI base year: 2024=100; compiled by NSO under MoSPI.',
+        ],
+        examAngle:
+          'Policy link: Oct CPI 6.09% breached the upper band, feeding into the 4 December 2026 MPC decision to hike the repo rate by 50 bps to 6.00%.',
+        trap:
+          '6.09% is October 2026 CPI, not WPI; the repo rate response came at the 64th MPC on 4 December 2026.',
+        sourceLabel: 'PIB · 12 Nov 2026',
+      },
+      {
         id: 'pib-nov-asean-eas',
         date: '2026-11-17',
         dateLabel: '17 Nov 2026',
@@ -1182,26 +1202,6 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         trap:
           'Do not confuse the 23rd India–ASEAN Summit (Manila) with the 18th BRICS Summit (New Delhi) or the 26th SCO Summit (Bishkek).',
         sourceLabel: 'PIB · 17 Nov 2026',
-      },
-      {
-        id: 'pib-nov-q2-gdp-isp',
-        date: '2026-11-30',
-        dateLabel: '30 Nov 2026',
-        title: 'Q2 FY27 GDP grows 7.9%; MoSPI launches first trial Overall Services Production Index',
-        ministry: 'Ministry of Statistics & Programme Implementation (MoSPI)',
-        category: 'Reports & Data',
-        headline:
-          'MoSPI estimated Q2 FY 2026-27 real GDP growth at 7.9% (₹81.39 lakh crore) and nominal growth at 12.5% (₹89.84 lakh crore), while releasing the first trial Overall Index of Services Production (base 2024-25) at 8.6% for September 2026.',
-        keyPoints: [
-          'Q2 FY27 real GDP growth: 7.9% (₹81.39 lakh crore vs ₹75.41 lakh crore, base 2022-23); nominal growth: 12.5% to ₹89.84 lakh crore.',
-          'First trial Overall Index of Services Production (ISP), base 2024-25, released on 30 November 2026: index 127.7 in September 2026, up 8.6% YoY.',
-          'ISP complements IIP (industry) and CPI/WPI (prices) in tracking services output.',
-        ],
-        examAngle:
-          'New index alert: ISP = Overall Index of Services Production, base 2024-25, trial release, Sep 2026 +8.6%; Q2 FY27 real GDP 7.9%, nominal 12.5%.',
-        trap:
-          '7.9% is Q2 FY27 real GDP growth (7.8% was Q1); the ISP is a trial index with base 2024-25, not 2011-12.',
-        sourceLabel: 'PIB · 30 Nov 2026',
       },
       {
         id: 'pib-nov-cie-scheme',
@@ -1244,26 +1244,6 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         sourceLabel: 'PIB · PRID 2341442',
       },
       {
-        id: 'pib-nov-swachh-survekshan',
-        date: '2026-11-11',
-        dateLabel: '11 Nov 2026',
-        title: 'Swachh Survekshan 2025-26: Navi Mumbai tops Super Swachh League',
-        ministry: 'Ministry of Housing & Urban Affairs',
-        category: 'Governance & Polity',
-        headline:
-          'In Swachh Survekshan 2025-26 (10th edition), Navi Mumbai topped the Super Swachh League and Greater Visakhapatnam (GVMC) led the separate Million-Plus (>10 lakh) cities bracket, MoHUA presented on 11 November 2026.',
-        keyPoints: [
-          'Top city in the Super Swachh League: Navi Mumbai (followed by Surat, Vijayawada).',
-          'Leader in the separate Million-Plus (>10 lakh) cities bracket: Greater Visakhapatnam (GVMC) (followed by Jabalpur, Lucknow).',
-          'Swachh Survekshan is the annual cleanliness survey under Swachh Bharat Mission–Urban; 2025-26 (10th edition) awards were presented on 11 November 2026.',
-        ],
-        examAngle:
-          'Ranking pair: Swachh Survekshan 2025-26 (10th ed.) → Navi Mumbai (Super Swachh League), Greater Visakhapatnam (Million-Plus).',
-        trap:
-          'Super Swachh League and Million-Plus (>10 lakh) are separate brackets — Navi Mumbai topped the former and Greater Visakhapatnam (GVMC) topped the latter.',
-        sourceLabel: 'PIB · 11 Nov 2026',
-      },
-      {
         id: 'pib-nov-iffi-57',
         date: '2026-11-28',
         dateLabel: '28 Nov 2026',
@@ -1282,7 +1262,27 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         trap:
           'Golden Peacock is the IFFI award; the Dadasaheb Phalke Award is a separate National Film Award (Anant Nag — 2024 award, presented 22 Sep 2026).',
         sourceLabel: 'PIB · 28 Nov 2026',
+      },      {
+        id: 'pib-nov-q2-gdp-isp',
+        date: '2026-11-30',
+        dateLabel: '30 Nov 2026',
+        title: 'Q2 FY27 GDP grows 7.9%; MoSPI launches first trial Overall Services Production Index',
+        ministry: 'Ministry of Statistics & Programme Implementation (MoSPI)',
+        category: 'Reports & Data',
+        headline:
+          'MoSPI estimated Q2 FY 2026-27 real GDP growth at 7.9% (₹81.39 lakh crore) and nominal growth at 12.5% (₹89.84 lakh crore), while releasing the first trial Overall Index of Services Production (base 2024-25) at 8.6% for September 2026.',
+        keyPoints: [
+          'Q2 FY27 real GDP growth: 7.9% (₹81.39 lakh crore vs ₹75.41 lakh crore, base 2022-23); nominal growth: 12.5% to ₹89.84 lakh crore.',
+          'First trial Overall Index of Services Production (ISP), base 2024-25, released on 30 November 2026: index 127.7 in September 2026, up 8.6% YoY.',
+          'ISP complements IIP (industry) and CPI/WPI (prices) in tracking services output.',
+        ],
+        examAngle:
+          'New index alert: ISP = Overall Index of Services Production, base 2024-25, trial release, Sep 2026 +8.6%; Q2 FY27 real GDP 7.9%, nominal 12.5%.',
+        trap:
+          '7.9% is Q2 FY27 real GDP growth (7.8% was Q1); the ISP is a trial index with base 2024-25, not 2011-12.',
+        sourceLabel: 'PIB · 30 Nov 2026',
       },
+
     ],
   },
   {
@@ -1290,33 +1290,13 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     month: 'Dec 2026',
     label: 'December 2026',
     shortLabel: 'Dec',
-    windowLabel: '1–24 Dec 2026',
+    windowLabel: '1–25 Dec 2026',
     status: 'verified',
     verifiedAsOf: '25 Dec 2026',
     summary:
       'December packed constitutional history (107th Amendment Act), the India–EU FTA signing, India–US interim trade agreement and India–Canada CEPA conclusion, the HDR 2026 high-human-development milestone, the UN Tourism award for Dholavira and the MSMED Amendment Act status update.',
     sourceLabel: 'pib.gov.in · President’s assent · Ministry releases',
     items: [
-      {
-        id: 'pib-dec-107th-amendment',
-        date: '2026-12-12',
-        dateLabel: '12 Dec 2026',
-        title: 'Constitution (107th Amendment) Act enacted: 850-seat Lok Sabha ceiling, women’s quota',
-        ministry: 'Ministry of Law & Justice / Parliament',
-        category: 'Governance & Polity',
-        headline:
-          'The President gave assent on 12 December 2026 to the Constitution (107th Amendment) Act, 2026, the Delimitation (Second) Act, 2026 and the Union Territories Laws (Amendment) Second Act, 2026 — raising the Lok Sabha constitutional ceiling to 850 seats and operationalising women’s reservation through delimitation.',
-        keyPoints: [
-          'Constitutional maximum ceiling under Art. 81 raised from 550 to 850 (States max 815, UTs max 35; actual uniform 50% expansion ≈ 815–824 with per-state odd-seat rounding from 543; inter-state freeze extended to 2051); assent received 12 December 2026.',
-          'Women’s reservation (33%) takes effect after the delimitation exercise through the linked Article 334A mechanism.',
-          'Lok Sabha passed the linked 132nd Amendment Bill on 1 December 2026 and Rajya Sabha on 3 December 2026; the Bill became the 107th Amendment Act.',
-        ],
-        examAngle:
-          'Expect a statement question on Bill vs Act number: 132nd Amendment Bill → Constitution (107th Amendment) Act, 2026; 850-seat ceiling (uniform 50% expansion); women’s quota post-delimitation.',
-        trap:
-          'The Bill was called the 132nd Amendment Bill, but the enacted law is the 107th Amendment Act — do not write “132nd Amendment Act”.',
-        sourceLabel: 'PIB · 1, 3, 12 Dec 2026',
-      },
       {
         id: 'pib-dec-hdr-2026',
         date: '2026-12-02',
@@ -1336,26 +1316,6 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         trap:
           'India’s HDI is 0.700 and rank 127 in HDR 2026 — not 130 (that was HDR 2025) and not medium human development anymore.',
         sourceLabel: 'PIB · 2 Dec 2026',
-      },
-      {
-        id: 'pib-dec-msmed-act',
-        date: '2026-12-21',
-        dateLabel: '21 Dec 2026',
-        title: 'MSMED (Amendment) Act, 2026 status update: TReDS mandate & graded civil penalties',
-        ministry: 'Ministry of Micro, Small & Medium Enterprises',
-        category: 'Banking & Markets',
-        headline:
-          'A PIB/Rajya Sabha update on 21 December 2026 summarised MSMED (Amendment) Act, 2026 implementation: via S.O. 5575(E), Sections 2–7, 11 and 13–17 started 15 October and Section 12 started 15 December 2026 (Sections 8–10 remain unnotified), reinforcing CPSE TReDS routing and graded civil penalties.',
-        keyPoints: [
-          'Under S.O. 5575(E) (12 Oct 2026), Sections 2–7, 11 and 13–17 took effect 15 October 2026 and Section 12 on 15 December 2026; Sections 8–10 remain unnotified (21 Dec was only the PIB/Rajya Sabha update).',
-          'Operating CPSEs must route settlement of MSME supplier invoices through RBI-authorised TReDS platforms (notification of 30 June 2026).',
-          'Replaces criminal penalties with graded civil penalties for non-disclosure/technical defaults (e.g., Sec 22 annual statements) and strengthens the MSMED Act, 2006 framework.',
-        ],
-        examAngle:
-          'Current + static bridge: MSMED Act 2006 amended in 2026; TReDS mandatory; graded civil penalties for non-disclosure/technical defaults; Ministry of MSME.',
-        trap:
-          'The Amendment Act was NOT brought into full force on 21 Dec 2026 — S.O. 5575(E) commenced sections on 15 Oct and 15 Dec 2026 (Sections 8–10 still unnotified), and 21 Dec was only the PIB update.',
-        sourceLabel: 'PIB · 21 Dec 2026',
       },
       {
         id: 'pib-dec-pm-devine-2',
@@ -1418,6 +1378,26 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         sourceLabel: 'PIB · 11 Dec 2026',
       },
       {
+        id: 'pib-dec-107th-amendment',
+        date: '2026-12-12',
+        dateLabel: '12 Dec 2026',
+        title: 'Constitution (107th Amendment) Act enacted: 850-seat Lok Sabha ceiling, women’s quota',
+        ministry: 'Ministry of Law & Justice / Parliament',
+        category: 'Governance & Polity',
+        headline:
+          'The President gave assent on 12 December 2026 to the Constitution (107th Amendment) Act, 2026, the Delimitation (Second) Act, 2026 and the Union Territories Laws (Amendment) Second Act, 2026 — raising the Lok Sabha constitutional ceiling to 850 seats and operationalising women’s reservation through delimitation.',
+        keyPoints: [
+          'Constitutional maximum ceiling under Art. 81 raised from 550 to 850 (States max 815, UTs max 35; actual uniform 50% expansion ≈ 815–824 with per-state odd-seat rounding from 543; inter-state freeze extended to 2051); assent received 12 December 2026.',
+          'Women’s reservation (33%) takes effect after the delimitation exercise through the linked Article 334A mechanism.',
+          'Lok Sabha passed the linked 132nd Amendment Bill on 1 December 2026 and Rajya Sabha on 3 December 2026; the Bill became the 107th Amendment Act.',
+        ],
+        examAngle:
+          'Expect a statement question on Bill vs Act number: 132nd Amendment Bill → Constitution (107th Amendment) Act, 2026; 850-seat ceiling (uniform 50% expansion); women’s quota post-delimitation.',
+        trap:
+          'The Bill was called the 132nd Amendment Bill, but the enacted law is the 107th Amendment Act — do not write “132nd Amendment Act”.',
+        sourceLabel: 'PIB · 1, 3, 12 Dec 2026',
+      },
+      {
         id: 'pib-dec-canada-cepa',
         date: '2026-12-12',
         dateLabel: '12–13 Dec 2026',
@@ -1438,26 +1418,6 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         sourceLabel: 'PIB · PRID 2348984',
       },
       {
-        id: 'pib-dec-us-interim',
-        date: '2026-12-15',
-        dateLabel: '14–15 Dec 2026',
-        title: 'India–US announce substantial conclusion of Interim Bilateral Trade Agreement',
-        ministry: 'Ministry of Commerce & Industry',
-        category: 'International',
-        headline:
-          'India and the United States announced the substantial conclusion of an Interim Bilateral Trade Agreement on 14–15 December 2026 (PIB 15 Dec), aiming to take bilateral trade to USD 500 billion by 2030.',
-        keyPoints: [
-          'Goal: bilateral trade of USD 500 billion by 2030 (separate from India’s stated intent to purchase USD 500 billion of US products over 5 years); takes effect after final text signature and legal procedures.',
-          'India protected sensitive agriculture items including dairy, meat/poultry, GM foods, maize, cereals, millets, ethanol and tobacco.',
-          'The interim deal is a step towards a fuller trade agreement; PIB release PRID 2349658.',
-        ],
-        examAngle:
-          'Trade-diplomacy card: India–US interim trade agreement (15 Dec 2026), USD 500 bn by 2030, sensitive farm items excluded, not yet in force.',
-        trap:
-          '“Substantial conclusion” is not signature or entry into force; the agreement was still subject to final text and legal procedures.',
-        sourceLabel: 'PIB · PRID 2349658',
-      },
-      {
         id: 'pib-dec-rare-earth-magnet',
         date: '2026-12-14',
         dateLabel: '14–15 Dec 2026',
@@ -1476,6 +1436,26 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         trap:
           'This is a magnet manufacturing plant (NdFeB), not a rare-earth mining or separation plant; it reduces import dependence for permanent magnets.',
         sourceLabel: 'PIB · PRID 2349783',
+      },
+      {
+        id: 'pib-dec-us-interim',
+        date: '2026-12-15',
+        dateLabel: '14–15 Dec 2026',
+        title: 'India–US announce substantial conclusion of Interim Bilateral Trade Agreement',
+        ministry: 'Ministry of Commerce & Industry',
+        category: 'International',
+        headline:
+          'India and the United States announced the substantial conclusion of an Interim Bilateral Trade Agreement on 14–15 December 2026 (PIB 15 Dec), aiming to take bilateral trade to USD 500 billion by 2030.',
+        keyPoints: [
+          'Goal: bilateral trade of USD 500 billion by 2030 (separate from India’s stated intent to purchase USD 500 billion of US products over 5 years); takes effect after final text signature and legal procedures.',
+          'India protected sensitive agriculture items including dairy, meat/poultry, GM foods, maize, cereals, millets, ethanol and tobacco.',
+          'The interim deal is a step towards a fuller trade agreement; PIB release PRID 2349658.',
+        ],
+        examAngle:
+          'Trade-diplomacy card: India–US interim trade agreement (15 Dec 2026), USD 500 bn by 2030, sensitive farm items excluded, not yet in force.',
+        trap:
+          '“Substantial conclusion” is not signature or entry into force; the agreement was still subject to final text and legal procedures.',
+        sourceLabel: 'PIB · PRID 2349658',
       },
       {
         id: 'pib-dec-eu-fta',
@@ -1518,6 +1498,26 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         sourceLabel: 'PIB · 17 Dec 2026',
       },
       {
+        id: 'pib-dec-msmed-act',
+        date: '2026-12-21',
+        dateLabel: '21 Dec 2026',
+        title: 'MSMED (Amendment) Act, 2026 status update: TReDS mandate & graded civil penalties',
+        ministry: 'Ministry of Micro, Small & Medium Enterprises',
+        category: 'Banking & Markets',
+        headline:
+          'A PIB/Rajya Sabha update on 21 December 2026 summarised MSMED (Amendment) Act, 2026 implementation: via S.O. 5575(E), Sections 2–7, 11 and 13–17 started 15 October and Section 12 started 15 December 2026 (Sections 8–10 remain unnotified), reinforcing CPSE TReDS routing and graded civil penalties.',
+        keyPoints: [
+          'Under S.O. 5575(E) (12 Oct 2026), Sections 2–7, 11 and 13–17 took effect 15 October 2026 and Section 12 on 15 December 2026; Sections 8–10 remain unnotified (21 Dec was only the PIB/Rajya Sabha update).',
+          'Operating CPSEs must route settlement of MSME supplier invoices through RBI-authorised TReDS platforms (notification of 30 June 2026).',
+          'Replaces criminal penalties with graded civil penalties for non-disclosure/technical defaults (e.g., Sec 22 annual statements) and strengthens the MSMED Act, 2006 framework.',
+        ],
+        examAngle:
+          'Current + static bridge: MSMED Act 2006 amended in 2026; TReDS mandatory; graded civil penalties for non-disclosure/technical defaults; Ministry of MSME.',
+        trap:
+          'The Amendment Act was NOT brought into full force on 21 Dec 2026 — S.O. 5575(E) commenced sections on 15 Oct and 15 Dec 2026 (Sections 8–10 still unnotified), and 21 Dec was only the PIB update.',
+        sourceLabel: 'PIB · 21 Dec 2026',
+      },
+      {
         id: 'pib-dec-rare-diseases',
         date: '2026-12-22',
         dateLabel: '22 Dec 2026',
@@ -1548,7 +1548,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     status: 'watchlist',
     verifiedAsOf: 'Watchlist as of 25 Dec 2026 — not yet published',
     summary:
-      'No January 2027 PIB release exists yet as of 24 December 2026. This is a watchlist of the release streams most likely to matter between Christmas and exam day (18 January 2027), plus a clear flag on post-exam events that must not be mixed into pre-exam facts.',
+      'No January 2027 PIB release exists yet as of 25 December 2026. This is a watchlist of the release streams most likely to matter between Christmas and exam day (18 January 2027), plus a clear flag on post-exam events that must not be mixed into pre-exam facts.',
     sourceLabel: 'Forward-looking watchlist · no facts asserted',
     items: [],
     watchlist: [

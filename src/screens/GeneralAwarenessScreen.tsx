@@ -101,6 +101,7 @@ export default function GeneralAwarenessScreen() {
   const [pillarFilter, setPillarFilter] = useState<GaPillarId | 'all'>('all');
   const [search, setSearch] = useState('');
   const [activeCapsule, setActiveCapsule] = useState<GaCapsule | null>(null);
+  const [capsuleReturnMode, setCapsuleReturnMode] = useState<'capsules' | 'revision'>('capsules');
 
   // Revision filters
   const [revMonth, setRevMonth] = useState<GaMonthBucket | 'All'>('All');
@@ -121,14 +122,22 @@ export default function GeneralAwarenessScreen() {
     };
   }, []);
 
-  // Keep UI instantly updated whenever cloud sync pulls fresh GA state from another device
+  // Keep UI instantly updated whenever cloud sync pulls fresh GA state from another device,
+  // preserving any in-progress local note whose debounced sync timer has not flushed yet.
   useEffect(() => {
     if (!gaSync) return;
+    const pendingIds = Object.keys(noteTimersRef.current);
+    const mergedNotes = { ...gaSync.notesByCapsule };
+    for (const id of pendingIds) {
+      if (id in studyRef.current.notesByCapsule) {
+        mergedNotes[id] = studyRef.current.notesByCapsule[id];
+      }
+    }
     const next: GaStudyState = {
       readCapsuleIds: gaSync.readCapsuleIds,
       bookmarkedCapsuleIds: gaSync.bookmarkedCapsuleIds,
       bookmarkedQuestionIds: gaSync.bookmarkedQuestionIds,
-      notesByCapsule: gaSync.notesByCapsule,
+      notesByCapsule: mergedNotes,
       attemptsByQuestion: gaSync.attemptsByQuestion,
       mockHistory: gaSync.mockHistory,
       lastStudiedDate: gaSync.lastStudiedDate,
@@ -139,9 +148,21 @@ export default function GeneralAwarenessScreen() {
     setStudy(next);
   }, [gaSync]);
 
+  const emitSyncOpsRef = React.useRef(emitSyncOps);
+  emitSyncOpsRef.current = emitSyncOps;
   useEffect(() => {
     return () => {
-      Object.values(noteTimersRef.current).forEach((t) => clearTimeout(t));
+      const pendingOps: SyncOp[] = [];
+      for (const [id, t] of Object.entries(noteTimersRef.current)) {
+        clearTimeout(t);
+        delete noteTimersRef.current[id];
+        pendingOps.push({
+          scope: 'ga_note',
+          id,
+          text: studyRef.current.notesByCapsule[id] ?? '',
+        });
+      }
+      if (pendingOps.length > 0) emitSyncOpsRef.current(pendingOps);
     };
   }, []);
 
@@ -169,7 +190,7 @@ export default function GeneralAwarenessScreen() {
     [study.bookmarkedQuestionIds]
   );
 
-  const daysToExam = useMemo(() => getDaysToExam(), []);
+  const daysToExam = getDaysToExam();
 
   const readiness = useMemo(
     () =>
@@ -194,15 +215,6 @@ export default function GeneralAwarenessScreen() {
       );
     });
   }, [pillarFilter, search]);
-
-  const activeCapIdx = activeCapsule
-    ? filteredCapsules.findIndex((c) => c.id === activeCapsule.id)
-    : -1;
-  const prevCapsule = activeCapIdx > 0 ? filteredCapsules[activeCapIdx - 1] : null;
-  const nextCapsule =
-    activeCapIdx >= 0 && activeCapIdx < filteredCapsules.length - 1
-      ? filteredCapsules[activeCapIdx + 1]
-      : null;
 
   const launchQuiz = useCallback(
     (
@@ -377,7 +389,7 @@ export default function GeneralAwarenessScreen() {
           ...prev,
           ...streakUpdate,
           attemptsByQuestion: nextAttempts,
-          mockHistory: [newRecord, ...prev.mockHistory].slice(0, 30),
+          mockHistory: [newRecord, ...prev.mockHistory].slice(0, 40),
         },
         true
       );
@@ -390,8 +402,12 @@ export default function GeneralAwarenessScreen() {
     () =>
       ALL_GA_QUESTIONS.filter((q) => {
         const a = study.attemptsByQuestion[q.id];
-        return a && !a.isCorrect;
-      }),
+        return a && a.chosenIndex !== null && !a.isCorrect;
+      }).sort((a, b) =>
+        (study.attemptsByQuestion[b.id]?.answeredAt ?? '').localeCompare(
+          study.attemptsByQuestion[a.id]?.answeredAt ?? ''
+        )
+      ),
     [study.attemptsByQuestion]
   );
 
@@ -409,6 +425,16 @@ export default function GeneralAwarenessScreen() {
       (a, b) => MONTH_ORDER.indexOf(a.monthBucket) - MONTH_ORDER.indexOf(b.monthBucket)
     );
   }, [revMonth]);
+
+  const activeNavList = capsuleReturnMode === 'revision' ? timelineCapsules : filteredCapsules;
+  const effectiveCapIdx = activeCapsule
+    ? activeNavList.findIndex((c) => c.id === activeCapsule.id)
+    : -1;
+  const effPrevCapsule = effectiveCapIdx > 0 ? activeNavList[effectiveCapIdx - 1] : null;
+  const effNextCapsule =
+    effectiveCapIdx >= 0 && effectiveCapIdx < activeNavList.length - 1
+      ? activeNavList[effectiveCapIdx + 1]
+      : null;
 
   return (
     <View style={styles.root}>
@@ -803,6 +829,7 @@ export default function GeneralAwarenessScreen() {
                     key={cap.id}
                     onPress={() => {
                       Haptics.selectionAsync().catch(() => {});
+                      setCapsuleReturnMode('capsules');
                       setActiveCapsule(cap);
                     }}
                     style={styles.capCard}
@@ -955,7 +982,10 @@ export default function GeneralAwarenessScreen() {
                 {timelineCapsules.map((cap) => (
                   <Pressable
                     key={cap.id}
-                    onPress={() => setActiveCapsule(cap)}
+                    onPress={() => {
+                      setCapsuleReturnMode('revision');
+                      setActiveCapsule(cap);
+                    }}
                     style={styles.timelineRow}
                   >
                     <View style={styles.timelineDate}>
@@ -979,8 +1009,8 @@ export default function GeneralAwarenessScreen() {
       {/* Modals */}
       <GaCapsuleReaderModal
         capsule={activeCapsule}
-        prevCapsule={prevCapsule}
-        nextCapsule={nextCapsule}
+        prevCapsule={effPrevCapsule}
+        nextCapsule={effNextCapsule}
         isRead={activeCapsule ? readSet.has(activeCapsule.id) : false}
         isBookmarked={activeCapsule ? bookmarkCapsuleSet.has(activeCapsule.id) : false}
         noteText={activeCapsule ? study.notesByCapsule[activeCapsule.id] ?? '' : ''}

@@ -140,7 +140,7 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
     },
     keyFacts: [
       'Digital Lending Directions: Mandatory Key Fact Statement (KFS) with APR; direct loan disbursal to borrower account (no LSP pool accounts); Default Loss Guarantee (DLG/FLDG) capped at 5% of loan portfolio; verified Digital Lending Apps (DLAs) directory on RBI CIMS portal.',
-      'Dec 2026 Governance Amendments (issued 22 Dec 2026): 11 final directions harmonising control functions (risk, compliance, audit) across NBFCs, ARCs, CICs, SFBs, Payments Banks, LABs, UCBs & RCBs (eff. 1 Apr 2027 for banks/SFBs/PBs/LABs/RRBs/UCBs/NBFCs; 1 Jul 2027 for RCBs/ARCs/CICs/AIFIs).',
+      'Dec 2026 Governance Amendments (issued 22 Dec 2026): 11 final directions harmonising control functions (risk, compliance, audit) across Commercial Banks, SFBs, PBs, LABs, RRBs, UCBs, NBFCs, RCBs, ARCs, CICs & AIFIs (eff. 1 Apr 2027 for banks/SFBs/PBs/LABs/RRBs/UCBs/NBFCs; 1 Jul 2027 for RCBs/ARCs/CICs/AIFIs).',
       'Commercial Banks – Miscellaneous Supervisory Directions, 2026: Empowers RBI officers with “read-only” IT system access & strengthens end-use-of-funds monitoring.',
       'High-Level Committee on Banking for Viksit Bharat (constituted Oct 2026, announced in Budget 2026–27): Chair Shri Suresh N. Patel (former CVC); members incl. RBI DG Shirish Chandra Murmu, Padmaja Chunduru & N.S. Vishwanathan.',
       'CBDC two tracks: Wholesale (e₹-W, pilot Nov 2022 — interbank G-Sec settlement) vs Retail (e₹-R, pilot Dec 2022 — tokenised cash, interoperable with UPI QR, 0% interest).',
@@ -216,7 +216,7 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
     keyFacts: [
       'UPI Lite (on-device PIN-less small payments): ₹1,000 per transaction; ₹5,000 max wallet balance. Does NOT count toward ₹1L daily P2P bank limit.',
       'UPI 123PAY (feature phones via IVR / missed call / app / sound-based): ₹10,000 per transaction limit.',
-      'UPI Circle (delegated payments): Partial (approval each txn) or Full delegation. Expanded to trusted IoT/software profiles (typical cap: ₹5,000/txn, ₹15,000/month).',
+      'UPI Circle (delegated payments): Partial (approval each txn) or Full delegation. Expanded to trusted IoT/software profiles (max regulatory cap: ₹5,000/txn, ₹15,000/month).',
       'Standard UPI cap: ₹1L/day P2P; verified high-value categories (tax, IPO/capital markets, insurance, hospitals, education): up to ₹5L/txn (NPCI OC-185B eff. 15 Sep 2025: up to ₹10L/day aggregate for capital markets, insurance & tax/GeM; ₹6L/day CC bills). New UPI user first 24 hrs: ₹5,000 cap.',
       'International UPI (NIPL): Cross-border QR links incl. Cambodia (KHQR), ongoing real-time linkage work with Eurosystem TIPS; UPI One World prepaid wallets for foreign travellers visiting India.',
       'Other NPCI & DPI rails: RuPay (cards), BBPS / Bharat BillPay (bill payments), NETC (FASTag tolling), CTS (Cheque Truncation System), Account Aggregator (AA — RBI-licensed NBFC-AA consent framework), ONDC (open commerce), OCEN (Open Credit Enablement Network).',
@@ -289,7 +289,7 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
     keyFacts: [
       'National Income Identities: GNP = GDP + NFIA (Net Factor Income from Abroad). NNP = GNP − Depreciation. NNP at Factor Cost = National Income. GVA (Basic Prices) + Net Taxes on Products = GDP (Market Prices). Real GDP uses constant base-year prices.',
       'Key Macro Releases: CPI (revised base 2024=100, eff. Feb 2026) & IIP (9 Core Industries, 32.88% weight in IIP — base 2022-23, iron ore 9th at 4.905% ICI weight) released by NSO (MoSPI); WPI (revised base 2022-23, 957 items) & 9 Core released by Office of Economic Adviser (DPIIT, Commerce Min); GDP also moved to 2022-23 base in Feb 2026; PMI compiled by S&P Global.',
-      'FY 2026–27 GDP Forecasts compared: RBI (Dec 2026) = 7.5% | OECD = 7.5% (up from 7.1%) | World Bank = 7.1% | ADB = 7.1% | Moody’s = 7.0% | S&P = 7.0% (medium-term 7.2%) | IMF WEO = 7.0% | Fitch = 6.9%–7.0% | Economic Survey (Jan 2026) = 6.8%–7.2%.',
+      'FY 2026–27 GDP Forecasts compared: RBI (Dec 2026) = 7.5% | OECD = 7.5% (up from 7.1%) | World Bank = 7.1% | ADB = 7.1% | Moody’s = 7.0% | S&P = 7.0% (medium-term 7.2%) | IMF WEO = 7.0% | Fitch = 6.9% | Economic Survey (Jan 2026) = 6.8%–7.2%.',
       'Q1 FY27 Real GDP = 7.8%; Q2 FY27 Real GDP = 7.9%. Oct 2026 Headline CPI breached 6% to 6.09% (~6.1%, triggering the Dec 4 MPC hike); Nov 2026 CPI printed at 6.17% (prov., mid-Dec 2026).',
     ],
     recallPairs: [
@@ -324,7 +324,7 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
       'Debt Glide Path: Central outstanding liabilities BE FY27 = 55.6% of GDP; medium-term goal ≈ 50% by March 2031 (16th FC roadmap: Union FD 3.5% by FY31, States 3% GSDP).',
       'Income Tax Proposals (Budget 26–27): NO change in personal income tax slabs. New Income Tax Act, 2025 effective April 2026 with simplified forms/rules.',
       'Key Direct/Market Tax Shifts: Tax holiday until 2047 for foreign firms offering global cloud services via Indian data centres (Indian reseller); IFSC tax holiday doubled from 10 to 20 years; Share buybacks taxed as capital gains (effective promoter rates: 22% corporate / 30% non-corporate); STT (w.e.f. 1 Apr 2026): options sale 0.1%→0.15%, options exercise 0.125%→0.15%, futures 0.02%→0.05%.',
-      'GST H2 2026 Milestones: Oct 2026 gross GST = ₹2,31,290 crore (+22.9% YoY; net ₹2,03,356 Cr). Nov 2026 gross GST = ₹2,16,548 crore (+27.2% YoY; net ₹1,77,682 Cr; domestic ₹1.52L Cr, import GST ₹64,697 Cr).',
+      'GST H2 2026 Milestones: Oct 2026 gross GST = ₹2,31,290 crore (+22.9% YoY; net ₹2,03,356 Cr). Nov 2026 gross GST = ₹2,16,548 crore (+27.2% YoY; net ₹1,77,682 Cr; domestic ₹1,51,850 Cr, import GST ₹64,697 Cr).',
       'Interest payments consume ~26% of total Union expenditure (~40% of revenue receipts).',
     ],
     recallPairs: [
@@ -640,7 +640,7 @@ export const GA_M1M2_EXPANSION_QUESTIONS: GaQuestion[] = [
   },
   {
     id: 'ga-jul-2',
-    pillar: 'banking-markets',
+    pillar: 'rbi-mpc',
     moduleId: 'module-1',
     unitId: 3,
     recencyWindow: 'rolling_6_months',
@@ -651,16 +651,16 @@ export const GA_M1M2_EXPANSION_QUESTIONS: GaQuestion[] = [
     negativeStem: true,
     prompt: 'Which of the following is NOT true about the revised RBI norms issued or effective in July 2026 (incl. Uniform FD rules issued 30 Jul, eff. 1 Oct 2026)?',
     options: [
-      'Banks must offer uniform interest rates across all branches for similar retail term deposits accepted on the same date (w.e.f. 1 Oct 2026)',
+      'Banks must offer uniform interest rates across all branches for similar term deposits (incl. bulk) accepted on the same date (w.e.f. 1 Oct 2026)',
       'Limits were enhanced for bank lending against shares, mutual fund units, and REIT/InvIT units (w.e.f. 1 Jul 2026)',
       'Regulatory caps were removed on bank lending against listed debt securities (w.e.f. 1 Jul 2026)',
       'Commercial banks are now permitted to offer higher secret FD rates selectively at metro branches',
       'Updated Responsible Business Conduct directions took effect across SCBs, SFBs, LABs and RRBs (1 Jul 2026)',
     ],
     correctIndex: 3,
-    explanation: 'Uniform retail term deposit pricing explicitly prohibits branch-level disparity for comparable deposits accepted on the same day.',
-    sourceLabel: 'rbi.org.in / upstox.com',
-    verifiedAsOf: '1 Jul 2026',
+    explanation: 'Uniform term deposit pricing (covering retail and bulk deposits) explicitly prohibits branch-level disparity for comparable deposits accepted on the same day.',
+    sourceLabel: 'rbi.org.in (RBI/2026-27/214 & 219)',
+    verifiedAsOf: '30 Jul 2026',
     capsuleId: 'rbi-july-1-18-2026',
   },
   // Unit 1

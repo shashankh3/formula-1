@@ -136,7 +136,7 @@ export const GA_GAPFILL_CAPSULES: GaCapsule[] = [
       'PM Surya Sarovar (floating solar) is different from PM Surya Ghar (rooftop solar) and PM-KUSUM (agri solar pumps).',
       'Modified UDAN outlay is ₹28,840 crore; UDAN at 10 years logged 687 routes and 1.72 crore passengers.',
     ],
-    memoryHook: 'RAM G 125/₹300 · UDAN 28.8k · Sarovar 5,070 · Samudra 84k · DevINE 30k · VGSY 7.4k · NSAP 53.4k.',
+    memoryHook: 'RAM G 125/₹300 · UDAN 28.8k · Sarovar 5,070 · Samudra 84k · MDoNER 30k · VGSY 7.4k · NSAP 53.4k.',
   },
   {
     id: 'report-pib-reports-2026',
@@ -761,8 +761,8 @@ export const GA_GAPFILL_QUESTIONS: GaQuestion[] = [
     difficulty: 2,
     prompt: 'Consider the following statements about MoSPI’s 30 November 2026 macroeconomic releases (Overall ISP and Q2 FY27 GDP):',
     statements: [
-      'I. It was released on a trial basis with base year 2024-25.',
-      'II. The index stood at 127.7 in September 2026, up 8.6% year-on-year.',
+      'I. The Overall ISP was released on a trial basis with base year 2024-25.',
+      'II. The Overall ISP stood at 127.7 in September 2026, up 8.6% year-on-year.',
       'III. Q2 FY27 real GDP growth was 7.9% while nominal GDP growth was 12.5%.',
     ],
     options: ['Only I and II', 'Only II and III', 'Only I and III', 'Only I', 'All I, II and III'],

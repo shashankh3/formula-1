@@ -35,6 +35,7 @@ import { expandGaAbbreviations } from '../../../shared/gaAbbreviations';
 import { GaQuestion } from '../../../shared/gaTypes';
 import { AiQuestionContext } from '../../../shared/types';
 import { Colors, Radii } from '../../theme/colors';
+import AiCoachModal from '../AiCoachModal';
 
 const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
 
@@ -98,10 +99,12 @@ export default function GaQuizModal({
   const [submitted, setSubmitted] = useState(false);
   const [remainingSec, setRemainingSec] = useState<number | null>(null);
   const [elapsedTotal, setElapsedTotal] = useState(0);
+  const [tutorCtx, setTutorCtx] = useState<AiQuestionContext | null>(null);
 
   const qStartRef = useRef<number>(Date.now());
   const elapsedByIdRef = useRef<Record<string, number>>({});
   const completedRef = useRef(false);
+  const questionLockedRef = useRef<Set<string>>(new Set());
 
   const isMockStrict = session?.mode === 'full-mock';
 
@@ -114,9 +117,11 @@ export default function GaQuizModal({
     setSubmitted(false);
     setRemainingSec(session.timeLimitSec);
     setElapsedTotal(0);
+    setTutorCtx(null);
     qStartRef.current = Date.now();
     elapsedByIdRef.current = {};
     completedRef.current = false;
+    questionLockedRef.current = new Set();
   }, [session?.id]);
 
   // Timer tick
@@ -126,11 +131,7 @@ export default function GaQuizModal({
       setElapsedTotal((t) => t + 1);
       setRemainingSec((prev) => {
         if (prev === null) return null;
-        if (prev <= 1) {
-          clearInterval(id);
-          return 0;
-        }
-        return prev - 1;
+        return prev <= 1 ? 0 : prev - 1;
       });
     }, 1000);
     return () => clearInterval(id);
@@ -145,6 +146,10 @@ export default function GaQuizModal({
 
   const recordQuestionTime = (qId?: string) => {
     if (!qId) return;
+    if (questionLockedRef.current.has(qId)) {
+      qStartRef.current = Date.now();
+      return;
+    }
     const delta = Math.max(0, Date.now() - qStartRef.current);
     elapsedByIdRef.current[qId] = (elapsedByIdRef.current[qId] ?? 0) + delta;
     qStartRef.current = Date.now();
@@ -203,6 +208,7 @@ export default function GaQuizModal({
         : Haptics.ImpactFeedbackStyle.Light
     ).catch(() => {});
     recordQuestionTime(q.id);
+    if (!isMockStrict) questionLockedRef.current.add(q.id);
     setAnswers((prev) => ({ ...prev, [q.id]: optIdx }));
   };
 
@@ -217,15 +223,19 @@ export default function GaQuizModal({
   };
 
   const triggerAskTutor = () => {
+    const passageBlock = q.caseletPassage
+      ? `${q.caseletTitle ? `[${q.caseletTitle}] ` : ''}${q.caseletPassage}\n\n`
+      : '';
     const stmtBlock = q.statements ? '\n' + q.statements.join('\n') : '';
     const matchBlock = q.matchPairs
       ? '\n' + q.matchPairs.map((p) => `${p.left} — ${p.right}`).join('\n')
       : '';
-    onAskTutor({
+    // Render AiCoachModal directly inside this Modal so iOS UIKit never drops a sibling presentation.
+    setTutorCtx({
       questionKey: `ga:${q.id}`,
       topicId: `ga-${q.pillar}`,
       subtopic: `RBI Grade A GA · ${meta.shortLabel}`,
-      prompt: `${q.prompt}${stmtBlock}${matchBlock}`,
+      prompt: `${passageBlock}${q.prompt}${stmtBlock}${matchBlock}`,
       options: q.options,
       correctOption: q.options[q.correctIndex],
       chosenOption: hasChosen ? q.options[chosen] : undefined,
@@ -233,6 +243,9 @@ export default function GaQuizModal({
       baseExplanation: `${q.explanation}${q.trapNote ? ` Trap: ${q.trapNote}` : ''} [Source: ${q.sourceLabel}, ${q.verifiedAsOf}]`,
     });
   };
+
+  const qSeen = new Set<string>();
+  const exQ = (t: string) => expandGaAbbreviations(t, { seen: qSeen });
 
   return (
     <Modal visible animationType="slide" presentationStyle="fullScreen" onRequestClose={onClose}>
@@ -325,7 +338,7 @@ export default function GaQuizModal({
               {summary.pillarBreakdown.length > 0 ? (
                 <View style={styles.pillarBreak}>
                   <Text style={styles.pillarBreakTitle}>Section-wise Net Marks (Weakest First)</Text>
-                  {summary.pillarBreakdown.slice(0, 5).map((pb) => (
+                  {summary.pillarBreakdown.map((pb) => (
                     <View key={pb.pillarId} style={styles.pbRow}>
                       <Text style={styles.pbLabel}>{pb.label}</Text>
                       <Text style={styles.pbCounts}>
@@ -390,23 +403,20 @@ export default function GaQuizModal({
                 <Text style={styles.caseletTitle}>
                   {(q.caseletTitle ?? 'CASELET PASSAGE').toUpperCase()}
                 </Text>
-                <Text style={styles.caseletBody}>{expandGaAbbreviations(q.caseletPassage)}</Text>
+                <Text style={styles.caseletBody}>{exQ(q.caseletPassage)}</Text>
               </View>
             ) : null}
             <Text style={styles.prompt}>
-              {q.format === 'acronym' ? q.prompt : expandGaAbbreviations(q.prompt)}
+              {q.format === 'acronym' ? q.prompt : exQ(q.prompt)}
             </Text>
 
             {q.statements && q.statements.length > 0 ? (
               <View style={styles.statementBox}>
-                {(() => {
-                  const stSeen = new Set<string>();
-                  return q.statements.map((st, sIdx) => (
-                    <Text key={sIdx} style={styles.statementTxt}>
-                      {q.format === 'acronym' ? st : expandGaAbbreviations(st, { seen: stSeen })}
-                    </Text>
-                  ));
-                })()}
+                {q.statements.map((st, sIdx) => (
+                  <Text key={sIdx} style={styles.statementTxt}>
+                    {q.format === 'acronym' ? st : exQ(st)}
+                  </Text>
+                ))}
               </View>
             ) : null}
 
@@ -494,11 +504,11 @@ export default function GaQuizModal({
                 </Text>
                 <Text style={styles.ratSrc}>{q.sourceLabel}</Text>
               </View>
-              <Text style={styles.ratBody}>{expandGaAbbreviations(q.explanation)}</Text>
+              <Text style={styles.ratBody}>{exQ(q.explanation)}</Text>
               {q.trapNote ? (
                 <View style={styles.trapBox}>
                   <AlertTriangle size={13} color="#92400E" strokeWidth={2.4} />
-                  <Text style={styles.trapBoxTxt}>{expandGaAbbreviations(q.trapNote)}</Text>
+                  <Text style={styles.trapBoxTxt}>{exQ(q.trapNote)}</Text>
                 </View>
               ) : null}
               <Pressable onPress={triggerAskTutor} style={styles.aiBtn}>
@@ -616,6 +626,12 @@ export default function GaQuizModal({
             </View>
           </View>
         </Modal>
+
+        <AiCoachModal
+          visible={tutorCtx !== null}
+          onClose={() => setTutorCtx(null)}
+          questionContext={tutorCtx}
+        />
       </View>
     </Modal>
   );

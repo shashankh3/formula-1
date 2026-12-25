@@ -17,7 +17,7 @@ export const GA_CAPSULE_OVERVIEWS: Record<string, string> = {
   'rbi-currency-foundations':
     'As India’s central bank, RBI manages the nation’s monetary system, issues banknotes (except the ₹1 note issued by the Ministry of Finance), holds gold and forex reserves, and transfers its annual net surplus (after keeping risk buffers) to the Government of India.',
   'rbi-ombudsman-2026':
-    'A free, single-window grievance redressal scheme by RBI (“One Nation, One Ombudsman”) where customers of banks, RRBs, cooperative banks, eligible NBFCs, PPIs, and CICs can complain against poor or unfair service—such as delayed/failed UPI or ATM transactions, wrong charges, or mis-selling—if the lender fails to resolve it within 30 days. It unified the older separate banking, NBFC, and digital ombudsman schemes.',
+    'A free, single-window grievance redressal scheme by RBI (“One Nation, One Ombudsman”) where customers of banks, RRBs, eligible cooperative banks, eligible NBFCs, PPIs, and CICs can complain against poor or unfair service—such as delayed/failed UPI or ATM transactions, wrong charges, or mis-selling—if the lender fails to resolve it within 30 days. It unified the older separate banking, NBFC, and digital ombudsman schemes.',
   'basel-iii-dsib':
     'Basel III is a global set of banking safety rules drafted after the 2008 financial crisis to ensure banks hold enough loss-absorbing capital and liquid cash to survive recessions. D-SIBs are India’s “too-big-to-fail” banks whose collapse would hurt the whole economy, so they must hold extra capital.',
   'rrb-consolidation-2025':
@@ -95,7 +95,7 @@ export const GA_CAPSULE_OVERVIEWS: Record<string, string> = {
   'scheme-pmmy-mudra-tarun-plus':
     'PMMY (MUDRA) helps small non-farm businesses—like shops, tailors, food stalls, and micro-units—get collateral-free bank loans across four size tiers (Shishu to Tarun Plus). Alongside it, Stand-Up India specifically funds new (greenfield) ventures led by SC/ST and women entrepreneurs.',
   'scheme-pm-vishwakarma-cgtmse':
-    'India’s MSME toolkit supports traditional artisans with skill training, toolkits, and cheap loans (PM Vishwakarma), backs collateral-free bank lending to small businesses (CGTMSE), subsidises new micro-units (PMEGP), boosts industrial output (PLI), and nurtures early startups (Startup India).',
+    'India’s MSME toolkit supports traditional artisans with skill training, toolkits, and cheap loans (PM Vishwakarma), backs collateral-free bank lending to small businesses (CGTMSE), subsidises new micro-units (PMEGP), strengthens state MSME programmes (RAMP), boosts industrial output (PLI), and nurtures early startups (Startup India).',
   'scheme-green-edrive-hydrogen':
     'To cut oil imports and carbon emissions, India subsidises electric vehicles and public chargers under PM E-DRIVE while building domestic green-hydrogen production and electrolyser manufacturing through the National Green Hydrogen Mission. Also notes Mission Shakti for women’s safety and empowerment.',
   'scheme-agri-rural-infra-suite':
@@ -119,7 +119,7 @@ export const GA_CAPSULE_OVERVIEWS: Record<string, string> = {
   'static-banks-committees-2026':
     'Quick-recall static anchors covering the headquarters and current heads of India’s major public and private sector banks, alongside landmark government/RBI committees that shaped modern Indian banking reforms.',
   'tracker-dec24-jan18-pending':
-    'A transparent pre-exam checklist covering items scheduled between 24 Dec 2026 and 18 Jan 2027—events that have not occurred yet as of 24 Dec 2026—so you can refresh only verified releases without studying guessed future facts.',
+    'A transparent pre-exam checklist covering items scheduled between 25 Dec 2026 and 18 Jan 2027—events that have not occurred yet as of 25 Dec 2026—so you can refresh only verified releases without studying guessed future facts.',
   'static-geography-culture-anchors':
     'Current-linked geography and culture anchors: India’s newest UNESCO World Heritage Site (Sarnath), UNESCO Intangible Cultural Heritage (Henna), UN Tourism’s Best Tourism Village (Dholavira), Ramsar wetlands, Biosphere Reserves and GI tags—with the static place facts exams pair them with.',
   'static-finance-instruments-anchors':

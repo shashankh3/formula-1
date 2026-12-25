@@ -104,6 +104,7 @@ export default function GaRapidSheetsView() {
               onPress={() => {
                 Haptics.selectionAsync().catch(() => {});
                 setSheet(t.id);
+                setQuery('');
                 setCatFilter('All');
                 setRevealed(new Set());
               }}

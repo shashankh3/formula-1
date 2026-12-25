@@ -331,7 +331,7 @@ function ExamHubScreen() {
                 <View style={{ flex: 1 }}>
                   <Text style={styles.senseiStripTitle}>RBI Grade A General Awareness</Text>
                   <Text style={styles.senseiStripSub}>
-                    50 Qs / 30m mocks · Live Dec 2026 MPC · 100 MCQs & Rapid Sheets
+                    50 Qs / 30m mocks · Live Dec 2026 MPC · 300 MCQs & Rapid Sheets
                   </Text>
                 </View>
                 <ArrowRight size={15} color={Colors.navyDeep} strokeWidth={2.4} />

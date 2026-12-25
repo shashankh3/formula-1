@@ -47,6 +47,7 @@ import {
 import { expandGaAbbreviations } from '../../../shared/gaAbbreviations';
 import { GA_CAPSULE_OVERVIEWS } from '../../../shared/gaCapsuleOverviews';
 import { GaDiagramWeb } from '../components/GaDiagramWeb';
+import { normalizeGaSync } from '../../../shared/syncMerge';
 import {
   addDaysToIsoDate,
   buildGaQuizSession,
@@ -117,19 +118,7 @@ function loadWebGaStudy(): GaStudyState {
   try {
     const raw = window.localStorage.getItem(LS_KEY);
     if (!raw) return DEFAULT_STUDY;
-    const p = JSON.parse(raw) as Partial<GaStudyState>;
-    return {
-      readCapsuleIds: Array.isArray(p.readCapsuleIds) ? p.readCapsuleIds : [],
-      bookmarkedCapsuleIds: Array.isArray(p.bookmarkedCapsuleIds) ? p.bookmarkedCapsuleIds : [],
-      bookmarkedQuestionIds: Array.isArray(p.bookmarkedQuestionIds) ? p.bookmarkedQuestionIds : [],
-      notesByCapsule: p.notesByCapsule && typeof p.notesByCapsule === 'object' ? p.notesByCapsule : {},
-      attemptsByQuestion:
-        p.attemptsByQuestion && typeof p.attemptsByQuestion === 'object' ? p.attemptsByQuestion : {},
-      mockHistory: Array.isArray(p.mockHistory) ? p.mockHistory.slice(0, 30) : [],
-      lastStudiedDate: typeof p.lastStudiedDate === 'string' ? p.lastStudiedDate : null,
-      gaStreak: typeof p.gaStreak === 'number' ? p.gaStreak : 0,
-      lastPlayedMockSeed: typeof p.lastPlayedMockSeed === 'number' ? p.lastPlayedMockSeed : 1,
-    };
+  return normalizeGaSync(JSON.parse(raw));
   } catch {
     return DEFAULT_STUDY;
   }
@@ -208,14 +197,22 @@ export function GaView({
   const noteTimersRef = useRef<Record<string, number>>({});
   const [mode, setMode] = useState<GaMode>('command');
 
-  // Keep UI instantly updated whenever cloud sync pulls fresh GA state from phone
+  // Keep UI instantly updated whenever cloud sync pulls fresh GA state from phone,
+  // preserving any in-progress local note whose debounced sync timer has not flushed yet.
   useEffect(() => {
     if (!syncedStudy) return;
+    const pendingIds = Object.keys(noteTimersRef.current);
+    const mergedNotes = { ...syncedStudy.notesByCapsule };
+    for (const id of pendingIds) {
+      if (id in studyRef.current.notesByCapsule) {
+        mergedNotes[id] = studyRef.current.notesByCapsule[id];
+      }
+    }
     const next: GaStudyState = {
       readCapsuleIds: syncedStudy.readCapsuleIds,
       bookmarkedCapsuleIds: syncedStudy.bookmarkedCapsuleIds,
       bookmarkedQuestionIds: syncedStudy.bookmarkedQuestionIds,
-      notesByCapsule: syncedStudy.notesByCapsule,
+      notesByCapsule: mergedNotes,
       attemptsByQuestion: syncedStudy.attemptsByQuestion,
       mockHistory: syncedStudy.mockHistory,
       lastStudiedDate: syncedStudy.lastStudiedDate,
@@ -227,9 +224,21 @@ export function GaView({
     saveWebGaStudy(next);
   }, [syncedStudy]);
 
+  const onEmitSyncOpsRef = useRef(onEmitSyncOps);
+  onEmitSyncOpsRef.current = onEmitSyncOps;
   useEffect(() => {
     return () => {
-      Object.values(noteTimersRef.current).forEach((t) => window.clearTimeout(t));
+      const pendingOps: SyncOp[] = [];
+      for (const [id, t] of Object.entries(noteTimersRef.current)) {
+        window.clearTimeout(t);
+        delete noteTimersRef.current[id];
+        pendingOps.push({
+          scope: 'ga_note',
+          id,
+          text: studyRef.current.notesByCapsule[id] ?? '',
+        });
+      }
+      if (pendingOps.length > 0) onEmitSyncOpsRef.current(pendingOps);
     };
   }, []);
   const [mpcOpen, setMpcOpen] = useState(false);
@@ -502,7 +511,7 @@ export function GaView({
       ...prev,
       ...streakUpd,
       attemptsByQuestion: nextAttempts,
-      mockHistory: [newRecord, ...prev.mockHistory].slice(0, 30),
+      mockHistory: [newRecord, ...prev.mockHistory].slice(0, 40),
     });
     if (ops.length > 0) onEmitSyncOps(ops);
   }, [session, qIdx, answers, elapsedSec, commitStudy, onEmitSyncOps]);
@@ -649,8 +658,12 @@ export function GaView({
     () =>
       ALL_GA_QUESTIONS.filter((q) => {
         const a = study.attemptsByQuestion[q.id];
-        return a && !a.isCorrect;
-      }),
+        return a && a.chosenIndex !== null && !a.isCorrect;
+      }).sort((a, b) =>
+        (study.attemptsByQuestion[b.id]?.answeredAt ?? '').localeCompare(
+          study.attemptsByQuestion[a.id]?.answeredAt ?? ''
+        )
+      ),
     [study.attemptsByQuestion]
   );
 
@@ -667,6 +680,7 @@ export function GaView({
   // Active CBT Quiz view
   if (session) {
     const q = session.questions[qIdx];
+    if (!q) return null;
     const meta = GA_PILLAR_MAP[q.pillar];
     const chosen = answers[q.id];
     const hasChosen = chosen !== undefined && chosen !== null;
@@ -693,6 +707,9 @@ export function GaView({
     };
 
     const openTutor = () => {
+      const passage = q.caseletPassage
+        ? `${q.caseletTitle ? `[${q.caseletTitle}] ` : ''}${q.caseletPassage}\n\n`
+        : '';
       const stmt = q.statements ? '\n' + q.statements.join('\n') : '';
       const mt = q.matchPairs
         ? '\n' + q.matchPairs.map((p) => `${p.left} — ${p.right}`).join('\n')
@@ -701,7 +718,7 @@ export function GaView({
         questionKey: `ga:${q.id}`,
         topicId: `ga-${q.pillar}`,
         subtopic: `RBI Grade A GA · ${meta.shortLabel}`,
-        prompt: `${q.prompt}${stmt}${mt}`,
+        prompt: `${passage}${q.prompt}${stmt}${mt}`,
         options: q.options,
         correctOption: q.options[q.correctIndex],
         chosenOption: hasChosen ? q.options[chosen] : undefined,
@@ -709,6 +726,9 @@ export function GaView({
         baseExplanation: `${q.explanation}${q.trapNote ? ` Trap: ${q.trapNote}` : ''} [${q.sourceLabel}, ${q.verifiedAsOf}]`,
       });
     };
+
+    const qSeen = new Set<string>();
+    const exQ = (t: string) => expandGaAbbreviations(t, { seen: qSeen });
 
     const gaScaleStyle = {
       '--ga-zoom': READER_SCALE_META[scale].zoom,
@@ -826,24 +846,21 @@ export function GaView({
                   <div className="ga-caselet-title">
                     {q.caseletTitle ?? 'Caselet Passage'}
                   </div>
-                  <p>{expandGaAbbreviations(q.caseletPassage)}</p>
+                  <p>{exQ(q.caseletPassage)}</p>
                 </div>
               ) : null}
 
               <h3 className="ga-q-prompt">
-                {q.format === 'acronym' ? q.prompt : expandGaAbbreviations(q.prompt)}
+                {q.format === 'acronym' ? q.prompt : exQ(q.prompt)}
               </h3>
 
               {q.statements?.length ? (
                 <div className="ga-statements">
-                  {(() => {
-                    const stSeen = new Set<string>();
-                    return q.statements.map((st, idx) => (
-                      <div key={idx}>
-                        {q.format === 'acronym' ? st : expandGaAbbreviations(st, { seen: stSeen })}
-                      </div>
-                    ));
-                  })()}
+                  {q.statements.map((st, idx) => (
+                    <div key={idx}>
+                      {q.format === 'acronym' ? st : exQ(st)}
+                    </div>
+                  ))}
                 </div>
               ) : null}
 
@@ -900,10 +917,10 @@ export function GaView({
                     </strong>
                     <span>{q.sourceLabel} · Verified {q.verifiedAsOf}</span>
                   </div>
-                  <p>{expandGaAbbreviations(q.explanation)}</p>
+                  <p>{exQ(q.explanation)}</p>
                   {q.trapNote ? (
                     <div className="ga-trap">
-                      <AlertTriangle size={14} /> <span>{expandGaAbbreviations(q.trapNote)}</span>
+                      <AlertTriangle size={14} /> <span>{exQ(q.trapNote)}</span>
                     </div>
                   ) : null}
                   <button type="button" className="btn btn-dark btn-sm" onClick={openTutor}>
@@ -1018,7 +1035,7 @@ export function GaView({
                 [
                   { id: 'command', label: 'Command' },
                   { id: 'capsules', label: `Capsules (${ALL_GA_CAPSULES.length})` },
-                  { id: 'sheets', label: `Sheets (${GA_NUMBER_FACTS.length + GA_ACRONYM_FACTS.length + GA_REPORT_MATRIX.length})` },
+                  { id: 'sheets', label: `Sheets (${GA_NUMBER_FACTS.length + GA_ACRONYM_FACTS.length + GA_REPORT_MATRIX.length + GA_ONELINER_FACTS.length})` },
                   { id: 'pib', label: `PIB (${GA_PIB_TOTAL_VERIFIED_ITEMS}+${GA_PIB_TOTAL_WATCH_ITEMS})` },
                   { id: 'revision', label: `Revise (${readiness.dueSrsCount})` },
                 ] as const
@@ -1029,8 +1046,7 @@ export function GaView({
                   className={`ga-tab ${mode === t.id ? 'active' : ''}`}
                   onClick={() => {
                     setMode(t.id);
-                    if (t.id !== 'capsules') setActiveCapsuleId(null);
-                    else setActiveCapsuleId(null);
+                    setActiveCapsuleId(null);
                   }}
                 >
                   {t.label}
@@ -1456,7 +1472,9 @@ export function GaView({
                     <h4><ShieldCheck size={15} /> Report / Index Profile</h4>
                     <div className="ga-kv"><span>Publisher</span><p>{recallMode && !revealed.has('rp-p') ? <button className="ga-mask-pill" onClick={() => toggleReveal('rp-p')}>Click to reveal</button> : ex(activeCapsule.reportCard.publisher)}</p></div>
                     <div className="ga-kv"><span>Frequency</span><p>{ex(activeCapsule.reportCard.frequency)}</p></div>
+                    <div className="ga-kv"><span>Theme / Scope</span><p>{ex(activeCapsule.reportCard.themeOrScope)}</p></div>
                     <div className="ga-kv"><span>India / Headline</span><p>{recallMode && !revealed.has('rp-s') ? <button className="ga-mask-pill" onClick={() => toggleReveal('rp-s')}>Click to reveal</button> : ex(activeCapsule.reportCard.indiaRankOrKeyStat)}</p></div>
+                    {activeCapsule.reportCard.topCountryOrBenchmark ? <div className="ga-kv"><span>Benchmark</span><p>{ex(activeCapsule.reportCard.topCountryOrBenchmark)}</p></div> : null}
                   </div>
                 ) : null}
 
@@ -1573,16 +1591,16 @@ export function GaView({
         <div className="ga-stack">
           <div className="ga-sheet-toolbar">
             <div className="ga-sheet-switch">
-              <button type="button" className={sheet === 'numbers' ? 'active' : ''} onClick={() => { setSheet('numbers'); setSheetCat('All'); setSheetRevealed(new Set()); }}>
+              <button type="button" className={sheet === 'numbers' ? 'active' : ''} onClick={() => { setSheet('numbers'); setSheetQuery(''); setSheetCat('All'); setSheetRevealed(new Set()); }}>
                 Numbers ({GA_NUMBER_FACTS.length})
               </button>
-              <button type="button" className={sheet === 'acronyms' ? 'active' : ''} onClick={() => { setSheet('acronyms'); setSheetRevealed(new Set()); }}>
+              <button type="button" className={sheet === 'acronyms' ? 'active' : ''} onClick={() => { setSheet('acronyms'); setSheetQuery(''); setSheetRevealed(new Set()); }}>
                 Acronyms ({GA_ACRONYM_FACTS.length})
               </button>
-              <button type="button" className={sheet === 'reports' ? 'active' : ''} onClick={() => { setSheet('reports'); setSheetRevealed(new Set()); }}>
+              <button type="button" className={sheet === 'reports' ? 'active' : ''} onClick={() => { setSheet('reports'); setSheetQuery(''); setSheetRevealed(new Set()); }}>
                 Reports ({GA_REPORT_MATRIX.length})
               </button>
-              <button type="button" className={sheet === 'oneliners' ? 'active' : ''} onClick={() => { setSheet('oneliners'); setSheetCat('All'); setSheetRevealed(new Set()); }}>
+              <button type="button" className={sheet === 'oneliners' ? 'active' : ''} onClick={() => { setSheet('oneliners'); setSheetQuery(''); setSheetCat('All'); setSheetRevealed(new Set()); }}>
                 One-Liners ({GA_ONELINER_FACTS.length})
               </button>
             </div>
@@ -1602,6 +1620,9 @@ export function GaView({
                     : 'Search WIPO, GII, FSR, RSF…'
                 }
               />
+              {sheetQuery ? (
+                <button type="button" onClick={() => setSheetQuery('')} aria-label="Clear search"><X size={14} /></button>
+              ) : null}
             </div>
             <button
               type="button"

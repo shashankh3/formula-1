@@ -230,6 +230,33 @@ export function seededShuffle<T>(items: T[], seed: number): T[] {
   return out;
 }
 
+const UNSHUFFLABLE_OPTION_RE =
+  /\b(?:above|below|both|neither|either|none|all\b|only\s+(?:i|ii|iii|iv|1|2|3|4)\b|\([a-e]\))/i;
+
+/**
+ * Deterministically shuffles answer options on a session copy when all options
+ * are independent (never touching "All of the above", "None", statement combos,
+ * or letter-referenced options) to eliminate A/B/C/E answer-position bias.
+ */
+function shuffleQuestionOptions(q: GaQuestion, seed: number): GaQuestion {
+  if (q.options.length < 2) return q;
+  if (q.correctIndex < 0 || q.correctIndex >= q.options.length) return q;
+  if (q.options.some((opt) => UNSHUFFLABLE_OPTION_RE.test(opt))) return q;
+  const indices = seededShuffle(
+    q.options.map((_, i) => i),
+    seed
+  );
+  return {
+    ...q,
+    options: indices.map((i) => q.options[i]),
+    correctIndex: indices.indexOf(q.correctIndex),
+  };
+}
+
+function finalizeSessionQuestions(questions: GaQuestion[], seed: number): GaQuestion[] {
+  return questions.map((q, i) => shuffleQuestionOptions(q, seed + (i + 1) * 7919));
+}
+
 /**
  * Target pillar allocation for a 50-question RBI Grade A Paper I GA mock,
  * mirroring MockMentor's 2026 audit + EduTap/PracticeMock priorities.
@@ -316,7 +343,7 @@ export function buildGaQuizSession(params: {
       subtitle: `${chosen.length} Qs · ${params.untimed ? 'Untimed' : '30:00'} · −⅓ Negative`,
       mode,
       timeLimitSec: params.untimed ? null : RBI_GA_MOCK_SECONDS,
-      questions: seededShuffle(chosen.slice(0, target), seed + 31),
+      questions: finalizeSessionQuestions(seededShuffle(chosen.slice(0, target), seed + 31), seed + 101),
     };
   }
 
@@ -334,7 +361,7 @@ export function buildGaQuizSession(params: {
       mode,
       pillarId,
       timeLimitSec: params.untimed ? null : picked.length * 36,
-      questions: picked,
+      questions: finalizeSessionQuestions(picked, seed + 211),
     };
   }
 
@@ -351,7 +378,7 @@ export function buildGaQuizSession(params: {
       subtitle: `${picked.length} analytical statement / caselet / match / NOT Qs`,
       mode,
       timeLimitSec: params.untimed ? null : picked.length * 45,
-      questions: picked,
+      questions: finalizeSessionQuestions(picked, seed + 307),
     };
   }
 
@@ -368,7 +395,7 @@ export function buildGaQuizSession(params: {
       subtitle: `${picked.length} Qs · Turn weak recalls into +1 marks`,
       mode,
       timeLimitSec: params.untimed ? null : picked.length * 36,
-      questions: picked,
+      questions: finalizeSessionQuestions(picked, seed + 401),
     };
   }
 
@@ -386,7 +413,7 @@ export function buildGaQuizSession(params: {
       subtitle: `${picked.length} Qs · Spaced repetition check`,
       mode,
       timeLimitSec: params.untimed ? null : picked.length * 36,
-      questions: picked,
+      questions: finalizeSessionQuestions(picked, seed + 503),
     };
   }
 
@@ -413,7 +440,7 @@ export function buildGaQuizSession(params: {
       subtitle: `${picked.length} Qs · Recency-first CBT drill · −⅓ Negative`,
       mode,
       timeLimitSec: params.untimed ? null : picked.length * 36,
-      questions: picked,
+      questions: finalizeSessionQuestions(picked, seed + 601),
     };
   }
 
@@ -436,7 +463,7 @@ export function buildGaQuizSession(params: {
       subtitle: `${picked.length} Qs · Master Directions, MPC, Penalties & Indices`,
       mode,
       timeLimitSec: params.untimed ? null : picked.length * 36,
-      questions: picked,
+      questions: finalizeSessionQuestions(picked, seed + 701),
     };
   }
 
@@ -464,7 +491,7 @@ export function buildGaQuizSession(params: {
     subtitle: `${picked.length} Qs · 9:00 clock · −⅓ Negative`,
     mode: 'sprint',
     timeLimitSec: params.untimed ? null : picked.length * 36,
-    questions: picked,
+    questions: finalizeSessionQuestions(picked, seed + 809),
   };
 }
 
@@ -593,10 +620,11 @@ export function computeGaReadiness(params: {
   for (const q of allQuestions) {
     const a = study.attemptsByQuestion[q.id];
     if (!a) continue;
+    if (a.nextDueDate <= today) dueSrsCount += 1;
+    if (a.chosenIndex === null) continue;
     attempted += 1;
     if (a.isCorrect) correct += 1;
     else wrongCount += 1;
-    if (a.nextDueDate <= today) dueSrsCount += 1;
   }
 
   const accuracyPct = attempted > 0 ? Math.round((correct / attempted) * 100) : 0;

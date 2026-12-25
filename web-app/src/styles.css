@@ -7956,3 +7956,12 @@ a {
   white-space: pre-wrap;
   line-height: 1.56;
 }
+
+.ga-hero-left {
+  min-width: 0;
+  flex: 1;
+}
+
+.ga-quiz-main {
+  min-width: 0;
+}

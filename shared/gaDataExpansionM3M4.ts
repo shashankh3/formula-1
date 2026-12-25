@@ -7,9 +7,9 @@ import {
 } from './gaTypes';
 
 /**
- * Module 3 (Units 11–15, rolling window: 1 Jul – 23 Dec 2026)
+ * Module 3 (Units 11–15, rolling window: 1 Jul – 25 Dec 2026)
  * Module 4 (Units 16–18, current-linked static anchors)
- * Plus explicit Jan 2027 (Pending) tracker for 24 Dec 2026 – 18 Jan 2027.
+ * Plus explicit Jan 2027 (Pending) tracker for 25 Dec 2026 – 18 Jan 2027.
  */
 export const GA_M3M4_EXPANSION_CAPSULES: GaCapsule[] = [
   // 1–18 July 2026 National, Global, Index, GST & Sports
@@ -345,7 +345,7 @@ export const GA_M3M4_EXPANSION_CAPSULES: GaCapsule[] = [
       'Note: Next MPC meeting is 3–5 Feb 2027 — AFTER the 18 Jan 2027 exam; 64th MPC (4 Dec 2026, Repo 6.00%) remains active for the exam.',
     ],
     recallPairs: [
-      { label: 'Verified Cutoff Today', value: '24 Dec 2026' },
+      { label: 'Verified Cutoff Today', value: '25 Dec 2026' },
       { label: 'Exam Date', value: '18 Jan 2027' },
       { label: 'Full Exam Window', value: '1 Jul 2026 – 18 Jan 2027' },
     ],
@@ -430,7 +430,7 @@ export const GA_M3M4_EXPANSION_QUESTIONS: GaQuestion[] = [
   },
   {
     id: 'ga-jul-4',
-    pillar: 'reports-indices',
+    pillar: 'esi-intl',
     moduleId: 'module-3',
     unitId: 11,
     recencyWindow: 'rolling_6_months',
@@ -880,7 +880,7 @@ export const GA_EXTRA_ACRONYM_FACTS: GaAcronymFact[] = [
 export const GA_EXTRA_REPORT_MATRIX: GaReportMatrixRow[] = [
   { id: 'rm-21', report: 'OBICUS (Quarterly Survey)', publisher: 'Reserve Bank of India', frequency: 'Quarterly', indiaStat: 'Mfg capacity utilisation tracker', benchmark: 'MPC demand input', year: '2026' },
   { id: 'rm-22', report: 'Consumer Confidence Survey', publisher: 'Reserve Bank of India', frequency: 'Bi-monthly', indiaStat: 'CSI & FEI sentiment indices', benchmark: 'Household outlook', year: '2026' },
-  { id: 'rm-23', report: 'Global Findex 2025', publisher: 'World Bank', frequency: 'Triennial / Periodic', indiaStat: 'India 89% adult a/c ownership (89.2% women, 89.9% rural)', benchmark: '~16% inactive · ~31% digital', year: '2025' },
+  { id: 'rm-23', report: 'Global Findex 2025', publisher: 'World Bank', frequency: 'Triennial / Periodic', indiaStat: 'India 89% adult a/c ownership (89.2% women, 89.9% rural)', benchmark: '~16% inactive · ~31.1% digitally enabled a/cs (48.5% digital payments)', year: '2025' },
   { id: 'rm-24', report: 'World Investment Report', publisher: 'UNCTAD', frequency: 'Annual', indiaStat: 'India 11th globally ($38.89B inflows, 2025 data); DPIIT FY26: Singapore #1 source', benchmark: 'Geneva', year: '2026' },
   { id: 'rm-25', report: 'Investment Friendliness Index', publisher: 'NITI Aayog', frequency: 'Inaugural', indiaStat: 'Top: GJ, MH, TN, GA, OD', benchmark: 'Released 17 Jul 2026', year: '2026' },
 ];

@@ -249,14 +249,14 @@ export const GA_RBI_OFFICIAL_H2_CAPSULES: GaCapsule[] = [
     keyFacts: [
       'DoS Consolidation & Repeal (31 Jul 2026, RBI/DoS/2026-27/221): Department of Supervision consolidated instructions into 64 function-wise, entity-specific Master Directions and repealed 628 obsolete circulars with immediate effect (saving clause keeps prior actions valid).',
       'NBFC Concentration Risk 4th Amendment (25 Aug 2026, RBI/2026-27/237; DOR.CRE.REC.210): Inserted para 39A applying NBFC-IFC large exposure limits to Upper-Layer IDF-NBFCs immediately.',
-      'Operational Risk Capital (23 Oct 2026, Commercial Banks – Forthcoming Instructions 2nd Amendment): Implements Basel III Standardised Approach (SA) for Minimum Capital Requirements for Operational Risk w.e.f. 1 April 2027 (replaces BIA & AMA); maps Business Indicator (ILDC, SC, FC) to bank financial statement schedules.',
+      'Operational Risk Capital (23 Oct 2026, Commercial Banks – Forthcoming Instructions 2nd Amendment): Implements Basel III Standardised Approach (SA) for Minimum Capital Requirements for Operational Risk w.e.f. 1 April 2027 (replaces BIA, TSA & AMA); maps Business Indicator (ILDC, SC, FC) to bank financial statement schedules.',
       'Branch Authorisation Amendments (15 Dec 2026, RBI/2026-27/332–338): Subsumed the separate Business Facilitator (BF) category into the BC model and updated outlet definitions (BC-BT banking touchpoints & BC-BO banking outlets) for Commercial Banks (332), SFBs (333), PBs (334), LABs (335), RRBs (336), UCBs (337), and RCBs (338) — effective 1 April 2027.',
       'Bonus Aug 2026 note: Local Area Banks – Responsible Business Conduct (4th Amendment, 6 Aug 2026) standardised recovery-agent conduct norms; FCNR(B)/NRE CRR-SLR temporal exemption tweaks issued in Aug 2026.',
     ],
     recallPairs: [
       { label: 'DoS Repeal (31 Jul 2026)', value: '628 circulars → 64 MDs' },
       { label: 'IDF-NBFC Limit Rule (25 Aug)', value: 'Para 39A · NBFC-IFC limits' },
-      { label: 'Basel III OpRisk SA Start', value: '1 Apr 2027 (replaces BIA/AMA)' },
+      { label: 'Basel III OpRisk SA Start', value: '1 Apr 2027 (replaces BIA/TSA/AMA)' },
       { label: 'Branch Auth BC/BO Start', value: '1 Apr 2027 (issued 15 Dec 26)' },
     ],
     examTraps: [
@@ -513,7 +513,7 @@ export const GA_RBI_OFFICIAL_H2_QUESTIONS: GaQuestion[] = [
     sourceKind: 'current',
     monthBucket: 'Nov 2026',
     difficulty: 2,
-    prompt: 'Under RBI’s KYC (Second Amendment) Directions, 2026 (27 Nov 2026) establishing a Money Mule debit-hold SOP, what are the standard customer clarification window, bank review period, and outer hold cap?',
+    prompt: 'Under RBI’s KYC (Second Amendment) Directions, 2026 (27 Nov 2026) establishing a Money Mule debit-hold SOP, what are the customer clarification window, bank review period, and outer police/LEA-reference hold cap?',
     options: [
       '7 calendar days · 7 calendar days · 30 calendar days (lift Day 31)',
       '15 days · 15 days · 90 days',
@@ -715,7 +715,7 @@ export const GA_RBI_OFFICIAL_H2_QUESTIONS: GaQuestion[] = [
       'All I, II and III',
     ],
     correctIndex: 0,
-    explanation: 'Statements I and II are TRUE. Statement III is FALSE: the Basel III SA replaces older Operational Risk calculation methods (BIA & AMA), NOT CRAR capital buffers.',
+    explanation: 'Statements I and II are TRUE. Statement III is FALSE: the Basel III SA replaces all three legacy Operational Risk methods (BIA, TSA & AMA), NOT CRAR capital buffers.',
     sourceLabel: 'rbi.org.in (23 Oct & 15 Dec 2026)',
     verifiedAsOf: '25 Dec 2026',
     capsuleId: 'rbi-circulars-supervision-basel-branch-2026',
@@ -727,7 +727,7 @@ export const GA_RBI_OFFICIAL_H2_NUMBER_FACTS: GaNumberFact[] = [
   { id: 'nf-56', category: 'Payment Limit', item: 'DMT Cash Pay-out (Txn / Month)', value: '₹10,000 / ₹25,000', note: 'Per beneficiary · RBI DMT Directions 11 Nov 2026', verifiedAsOf: '11 Nov 2026', priority: 'very-high' },
   { id: 'nf-57', category: 'Payment Limit', item: 'DMT BC Cash Pay-in (Txn / Month)', value: '₹5,000 / ₹25,000', note: 'Per remitter · Branch walk-in NEFT stays ₹50,000', verifiedAsOf: '11 Nov 2026', priority: 'very-high' },
   { id: 'nf-58', category: 'Counts', item: 'DoS Repealed Circulars / MDs', value: '628 → 64 MDs', note: 'RBI/DoS/2026-27/221 dated 31 Jul 2026', verifiedAsOf: '31 Jul 2026', priority: 'very-high' },
-  { id: 'nf-59', category: 'Counts', item: 'KYC Money Mule SOP Timeline', value: '7d / 7d / 30d', note: 'Clarify / Review / LEA cap (lift Day 31) · eff. 1 Jul 2027 (draft was 20/10/60d)', verifiedAsOf: '27 Nov 2026', priority: 'very-high' },
+  { id: 'nf-59', category: 'Counts', item: 'KYC Money Mule SOP Timeline', value: '7d / 7d / 30d', note: '7d clarify / 7d review / 30d from LEA ref (lift Day 31, ~44d max total) · eff. 1 Jul 2027 (draft was 20/10/60d)', verifiedAsOf: '27 Nov 2026', priority: 'very-high' },
   { id: 'nf-60', category: 'Banking Ratio', item: 'OBICUS CU (Q1 FY27 / Q4 FY26)', value: '74.6% (SA 76.3%)', note: '74th round (7 Oct 26) vs 73rd 77.4% (SA 75.2%)', verifiedAsOf: '7 Oct 2026', priority: 'very-high' },
   { id: 'nf-61', category: 'Banking Ratio', item: 'UCCS / RCCS CSI (Nov 2026)', value: '87.9 / 91.6', note: 'RCCS FEI 114.8 (+2.0) · rel. 4 Dec 2026', verifiedAsOf: '4 Dec 2026', priority: 'high' },
   { id: 'nf-62', category: 'Banking Ratio', item: 'IESH Median Inflation (Nov 2026)', value: '8.4% / 10.0% / 10.2%', note: 'Current / 3-mo ahead / 1-yr ahead · 19 cities', verifiedAsOf: '4 Dec 2026', priority: 'high' },

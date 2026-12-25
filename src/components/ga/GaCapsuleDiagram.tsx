@@ -112,7 +112,7 @@ function getNativeGaDiagram(id: string): NativeGaDiag | null {
     case 'banking-psl-sfb-pca-narcl':
       return {
         title: 'PSL Targets (% of ANBC / CEOBSE)',
-        caption: 'SFB target cut 75% → 60% from FY25–26. Micro Enterprises: 7.5%.',
+        caption: 'SFB target cut 75% → 60% from FY25–26. Micro Enterprises: 7.5%. New SFB min capital raised ₹200 Cr → ₹300 Cr (28 Nov 2025).',
         render: () => (
           <Svg width="100%" height={106} viewBox="0 0 320 106">
             {[
@@ -153,7 +153,7 @@ function getNativeGaDiagram(id: string): NativeGaDiag | null {
     case 'basel-iii-dsib':
       return {
         title: 'India Basel III Capital Stack',
-        caption: 'India CRAR 9% (vs 8% global) + 2.5% CCB = 11.5%. 3 D-SIBs: SBI, HDFC, ICICI.',
+        caption: 'India CRAR 9% (vs 8% global) + 2.5% CCB = 11.5%. 3 D-SIBs: SBI, HDFC, ICICI · LCR HQLA ≥100% (30d).',
         render: () => (
           <Svg width="100%" height={86} viewBox="0 0 320 86">
             <Rect x={10} y={14} width={142} height={32} rx={7} fill={Colors.navyDeep} />

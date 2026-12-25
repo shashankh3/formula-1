@@ -9,13 +9,13 @@ export const GA_ECONOMY_CAPSULES: GaCapsule[] = [
     priority: 'very-high',
     sourceKind: 'current',
     monthBucket: 'Budget & Survey',
-    verifiedAsOf: '3 Feb 2026',
+    verifiedAsOf: 'Sep 2026',
     sourceLabel: 'pib.gov.in (PRID 2221455, 2222521)',
     keyFacts: [
-      'Total Expenditure (BE 2026–27): ₹53.47 lakh crore (₹53,47,315 Cr; +7.7% over FY26 RE of ₹49.6L Cr; CGA provisional actuals FY26: ₹49.05L Cr).',
+      'Total Expenditure (BE 2026–27): ₹53.47 lakh crore (₹53,47,315 Cr; +7.7% over unrounded FY26 RE of ₹49,64,842 Cr; CGA provisional actuals FY26: ₹49.05L Cr).',
       'Non-debt receipts: ₹36.5 lakh crore; Centre’s net tax receipts: ₹28.7 lakh crore.',
       'Public Capital Expenditure: ₹12.2 lakh crore (up ~9% from ₹11.2L Cr FY26 BE).',
-      'Fiscal Deficit (BE 2026–27): 4.3% of GDP (down from 4.4% in FY26 RE & CGA provisional actuals of ₹15.19L Cr).',
+      'Fiscal Deficit (BE 2026–27): 4.3% of GDP (down from 4.4% in FY26 RE; CGA FY26 provisional actuals were also 4.4% of GDP / ₹15.19L Cr).',
       'Central Debt-to-GDP ratio: 55.6% in BE 2026–27 (vs 56.1% in FY26 RE).',
       'Market Borrowings (BE 2026–27): Gross ₹17.2 lakh crore (later revised lower in Sep 2026 to ₹15,99,506 Cr / ~₹16.00L Cr following G-Sec switches); Net (dated securities) ₹11.7 lakh crore.',
     ],
@@ -45,7 +45,7 @@ export const GA_ECONOMY_CAPSULES: GaCapsule[] = [
     keyFacts: [
       'Infrastructure Risk Guarantee Fund proposed to boost private developer confidence during construction phase.',
       'New Dedicated Freight Corridor (DFC) connecting Dankuni (East) to Surat (West).',
-      '20 new National Waterways over 5 years, starting with NW-5 in Odisha (Talcher–Angul–Kalinga Nagar to Paradeep & Dhamra).',
+      'Operationalise 20 new National Waterways over 5 years, starting with NW-5 in Odisha (Talcher–Angul–Kalinga Nagar to Paradeep & Dhamra).',
       'Ship repair ecosystems for inland waterways at Varanasi and Patna.',
       'Coastal Cargo Promotion Scheme: raise inland waterways + coastal shipping modal share from 6% to 12% by 2047.',
       '₹10,000 crore Container Manufacturing Scheme + dedicated REITs to recycle CPSE real estate.',
@@ -66,7 +66,7 @@ export const GA_ECONOMY_CAPSULES: GaCapsule[] = [
     priority: 'very-high',
     sourceKind: 'current',
     monthBucket: 'Budget & Survey',
-    verifiedAsOf: '29 Jan 2026',
+    verifiedAsOf: '4 Dec 2026',
     sourceLabel: 'pib.gov.in (PRID 2219907) / PRS',
     keyFacts: [
       'FY 2025–26 real GDP growth First Advance Estimate: 7.4% (GVA: 7.3%), up from 6.5% in FY25 (2011–12 base). Note: NSO’s 2022–23 base revision (Feb/Jun 2026) revised FY25 real GDP to 7.1% and FY26 PE to 7.7% (GVA: 7.9%).',
@@ -130,7 +130,7 @@ export const GA_ECONOMY_CAPSULES: GaCapsule[] = [
       recentUpdate: 'Outreach expanded to rural/semi-urban areas via Anganwadi/ASHA/Bank Sakhis; minimum simplified to ₹250/yr.',
     },
     keyFacts: [
-      'Eligibility: Indian citizen minors (0–18 years); operated by parent/guardian until majority.',
+      'Eligibility: Indian citizen minors (age <18 years); operated by parent/guardian until majority.',
       'Minimum annual contribution: simplified to ₹250 (earlier ₹1,000); NO maximum ceiling.',
       'Upon turning 18, subscriber completes fresh KYC and may continue in NPS Vatsalya up to age 21, exit (≤₹8L: 100% lump sum; >₹8L: up to 80% + min 20% annuity), or shift to regular NPS Tier-I (All Citizen Model; auto-shifts if no choice by age 21).',
     ],
@@ -179,7 +179,7 @@ export const GA_ECONOMY_CAPSULES: GaCapsule[] = [
       recentUpdate: 'Extended targets: 2 crore additional rural houses + 1 crore urban houses under PMAY-U 2.0.',
     },
     keyFacts: [
-      'PMAY-G funding split: 60:40 Centre:State (plains); 90:10 (NE & Himalayan states); 100% Centre (UTs without legislature).',
+      'PMAY-G funding split: 60:40 Centre:State (plains); 90:10 (NE, Himalayan states & UTs with legislature such as J&K); 100% Centre (UTs without legislature).',
       'PMAY-G minimum unit area of 25 sq.m was asked in BOTH LIC HFL & NABARD DA 2026!',
     ],
     memoryHook: 'PMAY-G = MoRD · 25 sq.m · ₹1.2L/₹1.3L. PMAY-U 2.0 = MoHUA · 1 Cr homes.',
@@ -187,7 +187,7 @@ export const GA_ECONOMY_CAPSULES: GaCapsule[] = [
   {
     id: 'scheme-pm-kusum',
     pillar: 'govt-schemes',
-    title: 'PM–KUSUM & Small Savings Trio',
+    title: 'PM–KUSUM & Small Savings Schemes',
     tagline: 'Solar agriculture pumps • PPF / SCSS / NSC basics',
     priority: 'high',
     sourceKind: 'static',
@@ -200,7 +200,7 @@ export const GA_ECONOMY_CAPSULES: GaCapsule[] = [
       ministry: 'Ministry of New and Renewable Energy (MNRE)',
       objective: 'De-dieselise farm irrigation with solar plants & solar agriculture pumps (Components A, B, C).',
       limitOrTarget: '3 components: A (500 kW–2 MW ground/stilt solar), B (standalone pumps, CFA capped at 7.5 HP), C (grid-connected pumps: both IPS & Feeder Level Solarisation).',
-      recentUpdate: 'MNRE extended eligible Component A/C financial closure to 31 Dec 2026 and completion to 31 Mar 2027.',
+      recentUpdate: 'MNRE extended eligible Component A/C projects (with valid PPA/NTP issued by 31 Dec 2025): financial closure to 31 Dec 2026 and completion to 31 Mar 2027.',
     },
     keyFacts: [
       'PPF (Public Provident Fund): 15-year maturity; ₹500 min / ₹1.5 lakh max per FY; EEE tax status.',
@@ -251,7 +251,7 @@ export const GA_ECONOMY_CAPSULES: GaCapsule[] = [
   {
     id: 'scheme-pmgsy-pmay-epm',
     pillar: 'govt-schemes',
-    title: 'PMGSY, PMJDY, AB-PMJAY & Export Mission',
+    title: 'PMGSY, PM-KISAN, AB-PMJAY & Export Mission',
     tagline: 'Repeated across RBI Gr-B 2026 & OICL/IBPS papers',
     priority: 'high',
     sourceKind: 'current',
@@ -377,7 +377,7 @@ export const GA_ECONOMY_QUESTIONS: GaQuestion[] = [
     explanation: 'Economic Survey 2025–26 estimated FY26 GDP at 7.4% (GVA 7.3%, FAE) and projected FY27 real GDP growth at 6.8%–7.2%. Note: NSO’s June 2026 PE (2022–23 base) revised FY26 GDP to 7.7%.',
     trapNote: '7.5% is RBI’s Dec 2026 MPC forecast, NOT Economic Survey’s Jan 2026 projection!',
     sourceLabel: 'pib.gov.in (PRID 2219907)',
-    verifiedAsOf: '29 Jan 2026',
+    verifiedAsOf: '4 Dec 2026',
     capsuleId: 'economic-survey-2025-26',
   },
   {

@@ -159,7 +159,7 @@ function buildIndex(): { docs: KnowledgeDoc[]; idf: Map<string, number> } {
 
   // 2. All GA Capsules + Plain-English Overviews + Facts + Numbers + Traps
   for (const cap of ALL_GA_CAPSULES) {
-    const overview = GA_CAPSULE_OVERVIEWS[cap.id] ?? '';
+    const overview = cap.overview ?? GA_CAPSULE_OVERVIEWS[cap.id] ?? '';
     const facts = cap.keyFacts.join(' • ');
     const traps = cap.examTraps?.join(' ') ?? '';
     const pairs = cap.recallPairs?.map((p) => `${p.label}: ${p.value}`).join(' | ') ?? '';
@@ -177,7 +177,7 @@ function buildIndex(): { docs: KnowledgeDoc[]; idf: Map<string, number> } {
   // 3. All Verified GA Practice Questions (exact MCQs + answers + explanations)
   for (const q of ALL_GA_QUESTIONS) {
     const ans = q.options[q.correctIndex] ?? '';
-    const cap = q.capsuleId ? GA_QUESTION_BY_ID[q.id]?.capsuleId : undefined;
+    const cap = q.capsuleId;
     addDoc(docs, {
       id: `ga-q:${q.id}`,
       groupKey: `ga:${cap ?? q.pillar}`,
