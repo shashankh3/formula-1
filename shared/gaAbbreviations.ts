@@ -487,8 +487,8 @@ function resolveContextualExpansion(
     }
   } else if (match === 'OD') {
     if (
-      /(?:GJ|MH|TN|GA|KL|KA|AP|TS|UP|MP|RJ|WB|BR|HR|PB|UK|HP|JH|CG|AS|NL|SK|MN|TR|ML|MZ|AR|DL)\s*,\s*$/i.test(beforeCtx) ||
-      /^\s*,\s*(?:GJ|MH|TN|GA|KL|KA|AP|TS|UP|MP|RJ|WB|BR|HR|PB|UK|HP|JH|CG|AS)\b/.test(afterCtx)
+      /(?:GJ|MH|TN|GA|KL|KA|AP|TS|UP|MP|RJ|WB|BR|HR|PB|UK|HP|JH|CG|AS|NL|SK|MN|TR|ML|MZ|AR|DL)\s*[,·/]\s*$/i.test(beforeCtx) ||
+      /^\s*[,·/]\s*(?:GJ|MH|TN|GA|KL|KA|AP|TS|UP|MP|RJ|WB|BR|HR|PB|UK|HP|JH|CG|AS)\b/.test(afterCtx)
     ) {
       return 'Odisha';
     }
@@ -507,6 +507,14 @@ function resolveContextualExpansion(
   } else if (match === 'ECB') {
     if (/\b(?:Basel|Lagarde|European|central bank|MoU|ESMA|Frankfurt|eurozone|President)\b/i.test(`${beforeCtx} ${afterCtx}`)) {
       return 'European Central Bank';
+    }
+  } else if (match === 'ICC') {
+    if (/\b(?:NBFC|NBFCs|MFI|Factor|NOF|Investment and Credit|Credit Company)\b/i.test(`${beforeCtx} ${afterCtx}`)) {
+      return 'Investment and Credit Company';
+    }
+  } else if (match === 'DPI') {
+    if (/(?:536\.85|516\.76|493\.22|Digital Payments|Mar(?:ch)?\s*2026|base\s*Mar)/i.test(`${beforeCtx} ${afterCtx}`)) {
+      return 'Digital Payments Index';
     }
   } else if (
     (match === 'PM-Surya Ghar' || match === 'PM–Surya Ghar' || match === 'PM Surya Ghar') &&

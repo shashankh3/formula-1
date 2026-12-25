@@ -62,7 +62,7 @@ export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
       essayAngle: 'India’s transition from access-led financial inclusion (PMJDY) to usage-led deepening (FI-Index 70.0) and consumer-protection maturity.',
       keywords: ['RBI-DPI', 'FI-Index', 'Usage sub-index', 'ORBIO', 'non-maintainable complaints'],
     },
-    memoryHook: 'DPI 536.85 · FI 70.0 (Usage!) · RB-IOS 96.36% disposed, 42.76% non-maintainable, 67 Awards.',
+    memoryHook: 'RBI-DPI 536.85 · FI 70.0 (Usage!) · RB-IOS 96.36% disposed, 42.76% non-maintainable, 67 Awards.',
   },
   {
     id: 'rbi-annual-tpbi-rcf-sebi-nabard-2026',
@@ -94,7 +94,7 @@ export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
     ],
     recallPairs: [
       { label: 'TPBI 24–25 SCB RoA / RoE', value: '1.4% / 13.5% (CRAR 17.4%)' },
-      { label: 'RCF 25–26 Theme', value: 'External Sector: Global Turbulence' },
+      { label: 'RCF (24–25 / 25–26) Theme', value: 'External Sector: Global Turbulence' },
       { label: 'SEBI AR Global IPO Rank', value: '#1 count · #3 capital raised' },
       { label: 'SEBI AMCs / Equity MF AUM', value: '54 AMCs · ~₹32L Cr' },
       { label: 'NABARD BS / Refinance', value: '>₹10.9L Cr / ~₹4.5L Cr' },
@@ -134,7 +134,7 @@ export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
       'WEF Global Risks Report 2026 (21st ed., Jan 2026): Global #1 2-yr risk = Geoeconomic Confrontation (18%), #2 State-based armed conflict; 10-yr horizon dominated by environmental risks. India top 5 near-term risks: #1 Cybersecurity, #2 Income & Wealth Inequality, #3 Insufficient public services/social protection, #4 Economic downturn, #5 State-based armed conflict. (2027 ed. due 13 Jan 2027 — watch pre-exam!)',
     ],
     recallPairs: [
-      { label: 'FHI 2nd ed. (Mar 26) #1–3', value: 'OD · GA · JH (NE: AR)' },
+      { label: 'FHI 2nd ed. (Mar 26) #1–3', value: 'Odisha · Goa · Jharkhand (NE: Arunachal)' },
       { label: 'EPI 2024 / SDG 23–24 #1', value: 'Maharashtra / Kerala & UK (79)' },
       { label: 'IMF WEO Oct 26 Global', value: '3.1% (2026) · 3.4% (2027)' },
       { label: 'WB GEP Jun 26 / Findex 25', value: 'Global 2.5% / India 89%' },
@@ -440,7 +440,7 @@ export const GA_ONELINER_FACTS: GaOneLinerFact[] = [
   { id: 'ol-81', category: 'CA & Intl', prompt: 'Constitution (107th Amendment) Act (Dec 2026)?', answer: '850-seat Lok Sabha ceiling & women’s quota', monthTag: 'Dec 2026', priority: 'very-high' },
   { id: 'ol-82', category: 'CA & Intl', prompt: 'India–EU FTA (16 Dec 2026) & India–Canada CEPA?', answer: 'Signed Brussels (+Horizon Europe) · 97.77% tariff lines', monthTag: 'Dec 2026', priority: 'very-high' },
   { id: 'ol-83', category: 'CA & Intl', prompt: 'India’s 15th Maharatna CPSE (10 Dec 2026)?', answer: 'IRFC (1st under Railways; 28 Navratnas remain)', monthTag: 'Dec 2026', priority: 'very-high' },
-  { id: 'ol-84', category: 'CA & Intl', prompt: 'India’s 1st private orbital rocket & NavIC launch?', answer: 'Skyroot Vikram-1 (18 Jul) · GSLV-F18/NVS-03 (31 Oct)', monthTag: 'Oct 2026', priority: 'high' },
+  { id: 'ol-84', category: 'CA & Intl', prompt: 'India’s 1st private orbital rocket & NavIC launch?', answer: 'Skyroot Vikram-1 (18 Jul) · GSLV-F18/NVS-03 (30 Oct)', monthTag: 'Oct 2026', priority: 'high' },
   { id: 'ol-85', category: 'CA & Intl', prompt: '18th BRICS Summit (New Delhi) & 21st G20 (Miami)?', answer: 'BRICS New Delhi Decl. · G20 Doral Decl. (Brazil abstained)', monthTag: 'Nov 2026', priority: 'high' },
   { id: 'ol-86', category: 'CA & Intl', prompt: 'Asian Games 2026 (Aichi–Nagoya) India medal tally?', answer: '4th · 85 medals (21G, 27S, 37B)', monthTag: 'Oct 2026', priority: 'very-high' },
   { id: 'ol-87', category: 'CA & Intl', prompt: '57th IFFI Golden Peacock & Best Actor (28 Nov 2026)?', answer: '“Aquí” · Rishab Shetty', monthTag: 'Nov 2026', priority: 'high' },
@@ -456,7 +456,7 @@ export const GA_ONELINER_FACTS: GaOneLinerFact[] = [
   { id: 'ol-95', category: 'Static GK', prompt: 'Noida (Jewar) & Navi Mumbai Intl Airport milestones?', answer: 'Jewar ops Jun 2026 · NMIA intl ops 15 Jul 2026', monthTag: 'Jul 2026', priority: 'high' },
   { id: 'ol-96', category: 'Static GK', prompt: 'Kamala (1,720 MW) & Kalai-II (1,200 MW) HEPs state?', answer: 'Arunachal Pradesh (NHPC / THDC Lohit)', monthTag: 'Static', priority: 'medium' },
   { id: 'ol-97', category: 'Static GK', prompt: 'KAZIND 9th, MALABAR 30th & SURYA KIRAN XX venues?', answer: 'Oskemen (KAZ) · Yokosuka (JPN) · Saljhandi (NEP)', monthTag: 'Nov 2026', priority: 'high' },
-  { id: 'ol-98', category: 'Static GK', prompt: 'World Ozone Day (16 Sep 2026) & Soil Day (5 Dec 2026) themes?', answer: '10 yrs Kigali Amendment · Tackle soil compaction', monthTag: 'Dec 2026', priority: 'high' },
+  { id: 'ol-98', category: 'Static GK', prompt: 'World Ozone Day (16 Sep 2026) & Soil Day (5 Dec 2026) themes?', answer: 'Global action for a cooler planet (10y Kigali) · Tackle soil compaction', monthTag: 'Dec 2026', priority: 'high' },
   { id: 'ol-99', category: 'Static GK', prompt: 'World Food Day (16 Oct) & Human Rights (10 Dec) 2026 themes?', answer: 'Innovate Today. Nourish Tomorrow. · Making Humanity Together', monthTag: 'Dec 2026', priority: 'high' },
   { id: 'ol-100', category: 'Static GK', prompt: 'Good Governance Day (25 Dec 2026) campaign theme?', answer: 'Prashasan Gaon ki Ore (Sushasan Saptah)', monthTag: 'Dec 2026', priority: 'high' },
 ];
