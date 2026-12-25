@@ -74,6 +74,11 @@ import type {
   GaRecencyWindow,
   GaStudyState,
 } from '../../../shared/gaTypes';
+import {
+  FontScaleControl,
+  READER_SCALE_META,
+  useReaderScale,
+} from '../components/FontScaleControl';
 import type { AiQuestionContext, GaSyncDTO, SyncOp } from '../../../shared/types';
 
 const LS_KEY = 'quantflow_web_rbi_ga_v1';
@@ -223,6 +228,7 @@ export function GaView({
     };
   }, []);
   const [mpcOpen, setMpcOpen] = useState(false);
+  const [scale, setScale] = useReaderScale();
 
   // Capsules (null = browse grid, string = dedicated full-width reader, matching mobile)
   const [pillarFilter, setPillarFilter] = useState<GaPillarId | 'all'>('all');
@@ -677,8 +683,12 @@ export function GaView({
       });
     };
 
+    const gaScaleStyle = {
+      '--ga-zoom': READER_SCALE_META[scale].zoom,
+    } as React.CSSProperties;
+
     return (
-      <div className="ga-quiz-shell">
+      <div className="ga-quiz-shell" style={gaScaleStyle}>
         <div className="ga-quiz-topbar">
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSession(null)}>
             <ArrowLeft size={15} /> Back to GA Desk
@@ -690,6 +700,7 @@ export function GaView({
             </span>
           </div>
           <div className="ga-quiz-right">
+            <FontScaleControl scale={scale} onChange={setScale} />
             {!submitted && remainingSec !== null ? (
               <span className={`ga-timer tabular ${remainingSec <= 120 ? 'urgent' : ''}`}>
                 <Clock size={13} /> {fmtClock(remainingSec)}
@@ -939,9 +950,12 @@ export function GaView({
   }
 
   const readingCapsule = mode === 'capsules' && activeCapsule !== null;
+  const gaScaleStyle = {
+    '--ga-zoom': READER_SCALE_META[scale].zoom,
+  } as React.CSSProperties;
 
   return (
-    <div className="ga-wrap" ref={topRef}>
+    <div className="ga-wrap" ref={topRef} style={gaScaleStyle}>
       {/* Hero Banner (compact, hidden inside focused Capsule Reader to avoid scrolling) */}
       {!readingCapsule ? (
         <>
@@ -969,30 +983,33 @@ export function GaView({
             </div>
           </section>
 
-          {/* 5-Mode Segmented Nav (mirrors mobile app structure) */}
-          <div className="ga-tabs">
-            {(
-              [
-                { id: 'command', label: 'Command' },
-                { id: 'capsules', label: `Capsules (${ALL_GA_CAPSULES.length})` },
-                { id: 'sheets', label: `Sheets (${GA_NUMBER_FACTS.length + GA_ACRONYM_FACTS.length + GA_REPORT_MATRIX.length})` },
-                { id: 'pib', label: `PIB (${GA_PIB_TOTAL_VERIFIED_ITEMS}+${GA_PIB_TOTAL_WATCH_ITEMS})` },
-                { id: 'revision', label: `Revise (${readiness.dueSrsCount})` },
-              ] as const
-            ).map((t) => (
-              <button
-                key={t.id}
-                type="button"
-                className={`ga-tab ${mode === t.id ? 'active' : ''}`}
-                onClick={() => {
-                  setMode(t.id);
-                  if (t.id !== 'capsules') setActiveCapsuleId(null);
-                  else setActiveCapsuleId(null);
-                }}
-              >
-                {t.label}
-              </button>
-            ))}
+          {/* 5-Mode Segmented Nav + Font Size Control */}
+          <div className="ga-tabs-row">
+            <div className="ga-tabs">
+              {(
+                [
+                  { id: 'command', label: 'Command' },
+                  { id: 'capsules', label: `Capsules (${ALL_GA_CAPSULES.length})` },
+                  { id: 'sheets', label: `Sheets (${GA_NUMBER_FACTS.length + GA_ACRONYM_FACTS.length + GA_REPORT_MATRIX.length})` },
+                  { id: 'pib', label: `PIB (${GA_PIB_TOTAL_VERIFIED_ITEMS}+${GA_PIB_TOTAL_WATCH_ITEMS})` },
+                  { id: 'revision', label: `Revise (${readiness.dueSrsCount})` },
+                ] as const
+              ).map((t) => (
+                <button
+                  key={t.id}
+                  type="button"
+                  className={`ga-tab ${mode === t.id ? 'active' : ''}`}
+                  onClick={() => {
+                    setMode(t.id);
+                    if (t.id !== 'capsules') setActiveCapsuleId(null);
+                    else setActiveCapsuleId(null);
+                  }}
+                >
+                  {t.label}
+                </button>
+              ))}
+            </div>
+            <FontScaleControl scale={scale} onChange={setScale} />
           </div>
         </>
       ) : null}
@@ -1259,6 +1276,7 @@ export function GaView({
                 {activeCapIdx >= 0 ? ` · ${activeCapIdx + 1}/${navList.length}` : ''}
               </span>
               <div className="ga-reader-btns">
+                <FontScaleControl scale={scale} onChange={setScale} />
                 <button
                   type="button"
                   className={`btn btn-sm ${recallMode ? 'btn-dark' : 'btn-ghost'}`}
