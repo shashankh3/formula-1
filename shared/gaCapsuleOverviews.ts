@@ -1,5 +1,5 @@
 /**
- * Plain-English "What it is / About this topic" background explanations for ALL 69 GA capsules.
+ * Plain-English "What it is / About this topic" background explanations for ALL 76 GA capsules.
  * Rendered at the top of each capsule (before numbers, updates, and exam traps) on both
  * web and mobile so learners always understand the core scheme, policy, or framework first.
  */
@@ -142,4 +142,18 @@ export const GA_CAPSULE_OVERVIEWS: Record<string, string> = {
     'Banks and institutions lend unsecured short-term funds across Call (1 day), Notice (2–14 days), and Term (>14 days to 1 year) markets to manage daily cash needs. The 30 November 2026 directions widen Term Money participation, while the 22 September 2026 circular standardises transferring (novating) OTC derivatives.',
   'rbi-circulars-supervision-basel-branch-2026':
     'Four major regulatory updates from July–December 2026: repealing 628 old supervisory circulars into 64 Master Directions, aligning Upper-Layer IDF-NBFC large exposure limits with NBFC-IFCs, setting the 1 April 2027 launch of Basel III Operational Risk Standardised Approach, and updating Business Correspondent (BC-BO & BC-BT) outlet norms (subsuming Business Facilitators).',
+  'rbi-dpi-fi-ombudsman-reports-2026':
+    'Three official RBI scorecards tracking how fast India’s digital payments grow (RBI-DPI), how deeply citizens actually use formal finance (FI-Index), and how effectively the 24 RBI Ombudsman offices resolve customer disputes (RB-IOS Annual Report 2025–26).',
+  'rbi-annual-tpbi-rcf-sebi-nabard-2026':
+    'A consolidated digest of flagship statutory annual reports from India’s core financial regulators and institutions—covering bank profitability & frauds (TPBI), external-sector research (RCF), IPO & mutual fund records (SEBI), and rural refinance/SHG outreach (NABARD).',
+  'niti-global-reports-stats-2026':
+    'Executive fact-sheets replacing publisher-only names with verified scores, themes, and growth forecasts across NITI Aayog (FHI, SDG, EPI, Innovation), IMF (WEO & GFSR Oct 2026), World Bank (GEP, Global Findex 2025, WDR 2025/2026), and WEF Global Risks Report 2026.',
+  'budget-survey-deep-dive-2026':
+    'The missing layer beneath headline Budget & Survey numbers: exact FY 2026–27 allocations for India’s top 10 ministries alongside Economic Survey 2025–26 sector-wise GVA growth (Agriculture, Industry, Services), remittance inflows, forex cover, and banking ratios.',
+  'rbi-penalties-mous-mpc-splits-2026':
+    'Tracks every detail behind H2 2026 MPC rate moves (exact voting splits and quarterly GDP/CPI paths across August, October, and December 2026), major RBI monetary penalties on banks/NBFCs/PPIs, and 2026 cross-border regulatory MoUs (ECB and ESMA).',
+  'static-cmbs-erupi-mosje-2026':
+    'Fills core static banking, payment, welfare, and RBI FAQ gaps: sub-91-day Cash Management Bills (CMBs), NPCI’s purpose-specific e-RUPI digital voucher, flagship schemes under the Ministry of Social Justice & Empowerment (MoSJE), and statutory capital/NOF rules.',
+  'static-gk-parks-tigers-airports-days-2026':
+    'Current-linked static GK tying recent news to geography, infrastructure, defence, and calendars: India’s 58 Tiger Reserves, newly operational international airports (Jewar & Navi Mumbai), 2026 hydro approvals, H2 2026 defence exercises, and official 2026 themes for 16 important days.',
 };

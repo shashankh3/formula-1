@@ -506,10 +506,10 @@ export const GA_ACRONYM_FACTS: GaAcronymFact[] = [
 ];
 
 export const GA_REPORT_MATRIX: GaReportMatrixRow[] = [
-  { id: 'rm-1', report: 'Financial Stability Report (FSR)', publisher: 'RBI (FSDC Sub-Comm.)', frequency: 'Half-yearly', indiaStat: 'SCB GNPA 1.8% · NBFC CRAR 24.6%', benchmark: 'Stress test 174 NBFCs', year: 'Jun 2026' },
+  { id: 'rm-1', report: 'Financial Stability Report (FSR)', publisher: 'RBI (FSDC Sub-Comm.)', frequency: 'Half-yearly', indiaStat: 'SCB GNPA 1.8% · NNPA 0.4% · Severe 3.8%–4.1%', benchmark: 'CRAR 17.5% · NBFC CRAR 24.6%', year: 'Jun 2026' },
   { id: 'rm-2', report: 'RBI Annual Report', publisher: 'Reserve Bank of India', frequency: 'Annual (May)', indiaStat: 'Surplus ₹2,86,588 Cr · BS ₹91.97L Cr', benchmark: 'CRB 6.5%', year: '2025–26' },
-  { id: 'rm-3', report: 'Trend & Progress of Banking', publisher: 'RBI (BR Act s.36(2))', frequency: 'Annual (Dec)', indiaStat: 'Bank health & profitability', benchmark: 'Statutory review', year: '2024–25' },
-  { id: 'rm-4', report: 'Report on Currency & Finance', publisher: 'Reserve Bank of India', frequency: 'Annual', indiaStat: 'Annual thematic macro study', benchmark: 'RBI flagship research', year: '2025–26' },
+  { id: 'rm-3', report: 'Trend & Progress of Banking', publisher: 'RBI (BR Act s.36(2))', frequency: 'Annual (Dec)', indiaStat: 'SCB BS +11.2% · RoA 1.4% · RoE 13.5% · CRAR 17.4%', benchmark: 'GNPA 2.2% Mar 25 / 2.1% Sep 25', year: '2024–25' },
+  { id: 'rm-4', report: 'Report on Currency & Finance', publisher: 'Reserve Bank of India', frequency: 'Annual (DEPR)', indiaStat: 'Theme: India’s External Sector: Navigating Global Turbulence', benchmark: 'RBI flagship research', year: '2025–26' },
   { id: 'rm-5', report: 'Economic Survey', publisher: 'DEA, Min. of Finance', frequency: 'Annual (Jan)', indiaStat: 'FY26 7.4% · FY27 6.8%–7.2%', benchmark: 'CAD 0.8% H1 FY26', year: '2025–26' },
   { id: 'rm-6', report: 'Global Innovation Index (GII)', publisher: 'WIPO', frequency: 'Annual', indiaStat: '38th / 139 (1st Cent./S. Asia)', benchmark: '4 Top-100 clusters', year: '2026' },
   { id: 'rm-7', report: 'Climate Change Perf. Index', publisher: 'Germanwatch / NewClimate', frequency: 'Annual (Nov)', indiaStat: '28th (medium rating)', benchmark: 'Down 5 places', year: '2027 ed.' },
@@ -521,9 +521,9 @@ export const GA_REPORT_MATRIX: GaReportMatrixRow[] = [
   { id: 'rm-13', report: 'World Happiness Report', publisher: 'Wellbeing Research Centre', frequency: 'Annual (Mar)', indiaStat: '116th / 147', benchmark: 'Annual survey', year: '2026' },
   { id: 'rm-14', report: 'Henley Passport Index', publisher: 'Henley & Partners', frequency: 'Quarterly', indiaStat: '84th (55 destinations)', benchmark: 'Aug 2026 was 81st (55 dest.)', year: 'Oct 2026' },
   { id: 'rm-15', report: 'Global Firepower Index', publisher: 'Global Firepower', frequency: 'Annual', indiaStat: '4th / 145', benchmark: 'Conventional power', year: '2026' },
-  { id: 'rm-16', report: 'Global Financial Stability Rep.', publisher: 'IMF', frequency: 'Half-yearly', indiaStat: 'Global systemic risk tracker', benchmark: 'Don’t confuse w/ RBI FSR', year: '2026' },
-  { id: 'rm-17', report: 'World Economic Outlook (WEO)', publisher: 'IMF', frequency: 'Half-yearly', indiaStat: 'Global GDP & inflation forecasts', benchmark: 'Washington DC', year: '2026' },
-  { id: 'rm-18', report: 'Global Economic Prospects', publisher: 'World Bank', frequency: 'Half-yearly', indiaStat: 'Developing-economy growth', benchmark: 'Washington DC', year: '2026' },
-  { id: 'rm-19', report: 'Global Risks Report', publisher: 'World Economic Forum', frequency: 'Annual (Jan)', indiaStat: 'Short & long-term global risks', benchmark: 'Davos release', year: '2026' },
-  { id: 'rm-20', report: 'Fiscal Health Index', publisher: 'NITI Aayog', frequency: 'Annual', indiaStat: 'State fiscal performance', benchmark: '2nd ed. (incl. 10 NE/Himalayan)', year: '2026' },
+  { id: 'rm-16', report: 'Global Financial Stability Rep.', publisher: 'IMF', frequency: 'Half-yearly', indiaStat: '3 risks: AI correction, bond yields, cyber', benchmark: 'Oct 2026: Resilience, Risk & Transformation', year: 'Oct 2026' },
+  { id: 'rm-17', report: 'World Economic Outlook (WEO)', publisher: 'IMF', frequency: 'Half-yearly', indiaStat: 'Global 3.1% (2026), 3.4% (2027) · India FY27 7.0%', benchmark: 'Global CPI 4.7% → 4.1%', year: 'Oct 2026' },
+  { id: 'rm-18', report: 'Global Economic Prospects', publisher: 'World Bank', frequency: 'Half-yearly', indiaStat: 'Global 2.5% (2026) · India FY27 7.1%', benchmark: 'Weakest non-recession in ~20 yrs', year: 'Jun 2026' },
+  { id: 'rm-19', report: 'Global Risks Report (21st ed.)', publisher: 'World Economic Forum', frequency: 'Annual (Jan)', indiaStat: 'India #1: Cybersecurity · #2: Inequality', benchmark: 'Global 2-yr #1: Geoeconomic Confrontation (18%)', year: '2026' },
+  { id: 'rm-20', report: 'Fiscal Health Index', publisher: 'NITI Aayog', frequency: 'Annual', indiaStat: 'Odisha #1 (67.8 in 1st ed.) · CG #2 · Goa #3', benchmark: '2nd ed. Mar 2026 (18 major + 10 NE/Him; Arunachal #1)', year: '2026' },
 ];

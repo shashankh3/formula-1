@@ -880,7 +880,7 @@ export const GA_EXTRA_ACRONYM_FACTS: GaAcronymFact[] = [
 export const GA_EXTRA_REPORT_MATRIX: GaReportMatrixRow[] = [
   { id: 'rm-21', report: 'OBICUS (Quarterly Survey)', publisher: 'Reserve Bank of India', frequency: 'Quarterly', indiaStat: 'Mfg capacity utilisation tracker', benchmark: 'MPC demand input', year: '2026' },
   { id: 'rm-22', report: 'Consumer Confidence Survey', publisher: 'Reserve Bank of India', frequency: 'Bi-monthly', indiaStat: 'CSI & FEI sentiment indices', benchmark: 'Household outlook', year: '2026' },
-  { id: 'rm-23', report: 'Global Findex / LPI', publisher: 'World Bank', frequency: 'Periodic', indiaStat: 'Logistics & financial inclusion', benchmark: 'Washington DC', year: 'Latest' },
+  { id: 'rm-23', report: 'Global Findex 2025', publisher: 'World Bank', frequency: 'Triennial / Periodic', indiaStat: 'India 89% adult a/c ownership (89.2% women, 89.9% rural)', benchmark: '~16% inactive · ~31% digital', year: '2025' },
   { id: 'rm-24', report: 'World Investment Report', publisher: 'UNCTAD', frequency: 'Annual', indiaStat: 'India 11th globally ($38.89B inflows, 2025 data); DPIIT FY26: Singapore #1 source', benchmark: 'Geneva', year: '2026' },
   { id: 'rm-25', report: 'Investment Friendliness Index', publisher: 'NITI Aayog', frequency: 'Inaugural', indiaStat: 'Top: GJ, MH, TN, GA, OD', benchmark: 'Released 17 Jul 2026', year: '2026' },
 ];

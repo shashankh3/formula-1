@@ -260,6 +260,7 @@ export function buildGaQuizSession(params: {
   mode: GaMockRecord['mode'];
   study: GaStudyState;
   pillarId?: GaPillarId;
+  monthBuckets?: string[];
   count?: number;
   seed?: number;
   untimed?: boolean;
@@ -383,6 +384,56 @@ export function buildGaQuizSession(params: {
       id: `ga-srs-${seed}`,
       title: due.length > 0 ? 'Due Revision Queue' : 'Daily Active Recall',
       subtitle: `${picked.length} Qs · Spaced repetition check`,
+      mode,
+      timeLimitSec: params.untimed ? null : picked.length * 36,
+      questions: picked,
+    };
+  }
+
+  if (mode === 'oct-dec-sprint') {
+    const sprintMonths = new Set<string>(
+      params.monthBuckets?.length
+        ? params.monthBuckets
+        : ['Oct 2026', 'Nov 2026', 'Dec 2026']
+    );
+    const pool = seededShuffle(
+      allQuestions.filter((q) => sprintMonths.has(q.monthBucket)),
+      seed
+    ).sort((a, b) => {
+      const aa = study.attemptsByQuestion[a.id];
+      const bb = study.attemptsByQuestion[b.id];
+      const rank = (att?: GaAttemptEntry) => (!att ? 3 : !att.isCorrect ? 4 : att.nextDueDate <= today ? 2 : 1);
+      return rank(bb) - rank(aa);
+    });
+    const picked = seededShuffle(pool.slice(0, params.count ?? 25), seed + 13);
+    const label = params.monthBuckets?.length === 1 ? params.monthBuckets[0] : 'Oct–Dec 2026';
+    return {
+      id: `ga-sprint-month-${seed}`,
+      title: `${label} Tight Sprint`,
+      subtitle: `${picked.length} Qs · Recency-first CBT drill · −⅓ Negative`,
+      mode,
+      timeLimitSec: params.untimed ? null : picked.length * 36,
+      questions: picked,
+    };
+  }
+
+  if (mode === 'rbi-circulars') {
+    const rbiUnits = new Set([2, 3, 5, 6]);
+    const pool = seededShuffle(
+      allQuestions.filter(
+        (q) =>
+          (q.unitId !== undefined && rbiUnits.has(q.unitId)) ||
+          /circular|direction|rbi-dpi|fi-index|ombudsman|penalt|mou|mpc|oprisk|novation|dmt|money mule|idpic|kfs|dlg/i.test(
+            `${q.capsuleId ?? ''} ${q.sourceLabel} ${q.prompt}`
+          )
+      ),
+      seed
+    );
+    const picked = pool.slice(0, params.count ?? 20);
+    return {
+      id: `ga-rbi-circ-${seed}`,
+      title: 'RBI Circulars & Reports Quiz',
+      subtitle: `${picked.length} Qs · Master Directions, MPC, Penalties & Indices`,
       mode,
       timeLimitSec: params.untimed ? null : picked.length * 36,
       questions: picked,

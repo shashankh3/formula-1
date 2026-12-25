@@ -234,6 +234,22 @@ export interface GaReportMatrixRow {
   year: string;
 }
 
+export interface GaOneLinerFact {
+  id: string;
+  category:
+    | 'RBI & MPC'
+    | 'Banking & Markets'
+    | 'Schemes & PIB'
+    | 'Budget & Survey'
+    | 'Reports & Indices'
+    | 'CA & Intl'
+    | 'Static GK';
+  prompt: string;
+  answer: string;
+  monthTag: string;
+  priority: GaPriority;
+}
+
 export interface GaAttemptEntry {
   questionId: string;
   chosenIndex: number | null; // null = skipped
@@ -250,7 +266,15 @@ export interface GaAttemptEntry {
 export interface GaMockRecord {
   id: string;
   title: string;
-  mode: 'full-mock' | 'sprint' | 'statements' | 'pillar' | 'rescue' | 'srs';
+  mode:
+    | 'full-mock'
+    | 'sprint'
+    | 'oct-dec-sprint'
+    | 'rbi-circulars'
+    | 'statements'
+    | 'pillar'
+    | 'rescue'
+    | 'srs';
   pillarId?: GaPillarId;
   date: string;
   total: number;

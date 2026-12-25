@@ -103,6 +103,8 @@ function cleanMockHistory(val: unknown): GaMockRecord[] {
       mode:
         m.mode === 'full-mock' ||
         m.mode === 'sprint' ||
+        m.mode === 'oct-dec-sprint' ||
+        m.mode === 'rbi-circulars' ||
         m.mode === 'statements' ||
         m.mode === 'pillar' ||
         m.mode === 'rescue' ||

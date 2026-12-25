@@ -51,6 +51,7 @@ import {
 } from '../../shared/gaEngine';
 import {
   GaCapsule,
+  GaMockRecord,
   GaMonthBucket,
   GaPillarId,
   GaStudyState,
@@ -205,9 +206,10 @@ export default function GeneralAwarenessScreen() {
 
   const launchQuiz = useCallback(
     (
-      quizMode: 'full-mock' | 'sprint' | 'statements' | 'pillar' | 'rescue' | 'srs',
+      quizMode: GaMockRecord['mode'],
       pillarId?: GaPillarId,
-      untimed?: boolean
+      untimed?: boolean,
+      opts?: { monthBuckets?: string[]; count?: number }
     ) => {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
       const seed = Date.now() + study.lastPlayedMockSeed * 13;
@@ -216,6 +218,8 @@ export default function GeneralAwarenessScreen() {
         mode: quizMode,
         study,
         pillarId,
+        monthBuckets: opts?.monthBuckets,
+        count: opts?.count,
         seed,
         untimed,
       });
@@ -589,6 +593,35 @@ export default function GeneralAwarenessScreen() {
               </Pressable>
             </View>
 
+            {/* Tight Sprint & RBI Circulars Row */}
+            <View style={styles.drillGrid}>
+              <Pressable
+                onPress={() => launchQuiz('oct-dec-sprint', undefined, false, { count: 25 })}
+                style={styles.sprintCard}
+              >
+                <View style={[styles.drillIcon, { backgroundColor: Colors.reserveGoldLight }]}>
+                  <CalendarClock size={16} color="#B45309" strokeWidth={2.4} />
+                </View>
+                <View style={{ flex: 1, gap: 1 }}>
+                  <Text style={styles.drillTitle}>Oct–Dec Sprint (25Q)</Text>
+                  <Text style={styles.drillSub}>Recency-first drill</Text>
+                </View>
+              </Pressable>
+
+              <Pressable
+                onPress={() => launchQuiz('rbi-circulars', undefined, false, { count: 20 })}
+                style={styles.sprintCard}
+              >
+                <View style={[styles.drillIcon, { backgroundColor: Colors.navyTint }]}>
+                  <Landmark size={16} color={Colors.navyDeep} strokeWidth={2.4} />
+                </View>
+                <View style={{ flex: 1, gap: 1 }}>
+                  <Text style={styles.drillTitle}>RBI Circulars (20Q)</Text>
+                  <Text style={styles.drillSub}>Directions, MPC &amp; DPI</Text>
+                </View>
+              </Pressable>
+            </View>
+
             {/* Monthly PIB Desk Promo */}
             <Pressable
               onPress={() => {
@@ -903,6 +936,21 @@ export default function GeneralAwarenessScreen() {
                 })}
               </ScrollView>
 
+              {revMonth !== 'All' && revMonth !== 'Jan 2027 (Pending)' ? (
+                <Pressable
+                  onPress={() =>
+                    launchQuiz('oct-dec-sprint', undefined, false, {
+                      monthBuckets: [revMonth],
+                      count: 25,
+                    })
+                  }
+                  style={styles.monthQuizBtn}
+                >
+                  <Play size={13} color="#FFFFFF" fill="#FFFFFF" />
+                  <Text style={styles.monthQuizBtnTxt}>Quiz {revMonth} →</Text>
+                </Pressable>
+              ) : null}
+
               <View style={{ gap: 8 }}>
                 {timelineCapsules.map((cap) => (
                   <Pressable
@@ -1189,6 +1237,32 @@ const styles = StyleSheet.create({
     borderColor: Colors.slateBorder,
     padding: 11,
     gap: 5,
+  },
+  sprintCard: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    backgroundColor: Colors.slateSurface,
+    borderRadius: Radii.sm,
+    borderWidth: 1,
+    borderColor: Colors.slateBorder,
+    padding: 10,
+    gap: 8,
+  },
+  monthQuizBtn: {
+    alignSelf: 'flex-start',
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: Colors.navyDeep,
+    paddingHorizontal: 12,
+    paddingVertical: 7,
+    borderRadius: Radii.pill,
+  },
+  monthQuizBtnTxt: {
+    fontSize: 12,
+    fontWeight: '800',
+    color: '#FFFFFF',
   },
   drillIcon: {
     width: 30,

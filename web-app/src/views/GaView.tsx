@@ -33,6 +33,7 @@ import {
   ALL_GA_QUESTIONS,
   GA_ACRONYM_FACTS,
   GA_NUMBER_FACTS,
+  GA_ONELINER_FACTS,
   GA_PIB_BY_ID,
   GA_PIB_CATEGORIES,
   GA_PIB_DEFAULT_MONTH_ID,
@@ -86,7 +87,7 @@ const LS_KEY = 'quantflow_web_rbi_ga_v1';
 const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
 
 type GaMode = 'command' | 'capsules' | 'sheets' | 'pib' | 'revision';
-type SheetTab = 'numbers' | 'acronyms' | 'reports';
+type SheetTab = 'numbers' | 'acronyms' | 'reports' | 'oneliners';
 
 const MONTH_ORDER: GaMonthBucket[] = [
   'Jan 2027 (Pending)',
@@ -407,8 +408,9 @@ export function GaView({
 
   const launchQuiz = useCallback(
     (
-      quizMode: 'full-mock' | 'sprint' | 'statements' | 'pillar' | 'rescue' | 'srs',
-      pillarId?: GaPillarId
+      quizMode: GaMockRecord['mode'],
+      pillarId?: GaPillarId,
+      opts?: { monthBuckets?: string[]; count?: number }
     ) => {
       const seed = Date.now() + study.lastPlayedMockSeed * 19;
       const cfg = buildGaQuizSession({
@@ -416,6 +418,8 @@ export function GaView({
         mode: quizMode,
         study,
         pillarId,
+        monthBuckets: opts?.monthBuckets,
+        count: opts?.count,
         seed,
       });
       const nextSeed = study.lastPlayedMockSeed + 1;
@@ -562,6 +566,24 @@ export function GaView({
         r.indiaStat.toLowerCase().includes(q)
     );
   }, [sheetQuery]);
+
+  const oneLinerCats = useMemo(
+    () => ['All', ...Array.from(new Set(GA_ONELINER_FACTS.map((x) => x.category)))],
+    []
+  );
+
+  const filteredOneLiners = useMemo(() => {
+    const q = sheetQuery.trim().toLowerCase();
+    return GA_ONELINER_FACTS.filter((row) => {
+      if (sheetCat !== 'All' && row.category !== sheetCat) return false;
+      return (
+        !q ||
+        row.prompt.toLowerCase().includes(q) ||
+        row.answer.toLowerCase().includes(q) ||
+        row.monthTag.toLowerCase().includes(q)
+      );
+    });
+  }, [sheetQuery, sheetCat]);
 
   const pibSelectedMonth = GA_PIB_BY_ID[pibMonthId] ?? GA_PIB_MONTHS[0];
   const pibQueryActive = pibQuery.trim().length > 0;
@@ -1078,6 +1100,34 @@ export function GaView({
             </button>
           </div>
 
+          {/* Targeted Tight Sprint & RBI Circulars Row */}
+          <div className="ga-sprint-row">
+            <button
+              type="button"
+              className="ga-sprint-tile"
+              onClick={() => launchQuiz('oct-dec-sprint', undefined, { count: 25 })}
+            >
+              <span className="ga-tile-icon gold"><CalendarClock size={18} /></span>
+              <div className="info">
+                <strong>Oct–Dec 2026 Tight Sprint (25Q)</strong>
+                <span>15 min recency-first drill · Oct, Nov &amp; Dec 2026</span>
+              </div>
+              <ArrowRight size={16} />
+            </button>
+            <button
+              type="button"
+              className="ga-sprint-tile"
+              onClick={() => launchQuiz('rbi-circulars', undefined, { count: 20 })}
+            >
+              <span className="ga-tile-icon navy"><Landmark size={18} /></span>
+              <div className="info">
+                <strong>RBI Circulars &amp; Reports Quiz (20Q)</strong>
+                <span>Master Directions, MPC splits, penalties, DPI &amp; FI-Index</span>
+              </div>
+              <ArrowRight size={16} />
+            </button>
+          </div>
+
           {/* Monthly PIB Desk Promo */}
           <button type="button" className="ga-pib-promo" onClick={() => setMode('pib')}>
             <span className="ga-pib-promo-icon"><FileText size={18} /></span>
@@ -1532,6 +1582,9 @@ export function GaView({
               <button type="button" className={sheet === 'reports' ? 'active' : ''} onClick={() => { setSheet('reports'); setSheetRevealed(new Set()); }}>
                 Reports ({GA_REPORT_MATRIX.length})
               </button>
+              <button type="button" className={sheet === 'oneliners' ? 'active' : ''} onClick={() => { setSheet('oneliners'); setSheetCat('All'); setSheetRevealed(new Set()); }}>
+                One-Liners ({GA_ONELINER_FACTS.length})
+              </button>
             </div>
             <div className="ga-search">
               <Search size={15} />
@@ -1544,6 +1597,8 @@ export function GaView({
                     ? 'Search Repo, CKYC, PMAY, 103…'
                     : sheet === 'acronyms'
                     ? 'Search PRAVAAH, RTGS, ULPIN…'
+                    : sheet === 'oneliners'
+                    ? 'Search MPC, Defence, Ramsar, Soil Day…'
                     : 'Search WIPO, GII, FSR, RSF…'
                 }
               />
@@ -1645,6 +1700,47 @@ export function GaView({
                 </tbody>
               </table>
             </div>
+          ) : null}
+
+          {sheet === 'oneliners' ? (
+            <>
+              <div className="ga-chip-strip">
+                {oneLinerCats.map((cat) => (
+                  <button
+                    key={cat}
+                    type="button"
+                    className={`ga-filter-chip ${sheetCat === cat ? 'active' : ''}`}
+                    onClick={() => setSheetCat(cat)}
+                  >
+                    {cat}
+                  </button>
+                ))}
+              </div>
+              <div className="ga-table-wrap">
+                <table className="ga-data-table">
+                  <thead>
+                    <tr><th>Category</th><th>Rapid Prompt</th><th>Answer</th><th>Tag</th></tr>
+                  </thead>
+                  <tbody>
+                    {filteredOneLiners.map((row) => {
+                      const hidden = sheetMask && !sheetRevealed.has(row.id);
+                      return (
+                        <tr key={row.id} onClick={() => sheetMask && toggleSheetReveal(row.id)} className={sheetMask ? 'clickable' : ''}>
+                          <td><span className="ga-badge">{row.category}</span></td>
+                          <td><strong>{expandGaAbbreviations(row.prompt)}</strong></td>
+                          <td>
+                            <span className={`ga-val-pill ${hidden ? 'masked' : ''}`}>
+                              {hidden ? 'Reveal?' : expandGaAbbreviations(row.answer)}
+                            </span>
+                          </td>
+                          <td className="dim">{row.monthTag}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </>
           ) : null}
         </div>
       ) : null}
@@ -1987,6 +2083,20 @@ export function GaView({
                   {m}
                 </button>
               ))}
+              {revMonth !== 'All' && revMonth !== 'Jan 2027 (Pending)' ? (
+                <button
+                  type="button"
+                  className="btn btn-sm btn-dark"
+                  onClick={() =>
+                    launchQuiz('oct-dec-sprint', undefined, {
+                      monthBuckets: [revMonth],
+                      count: 25,
+                    })
+                  }
+                >
+                  Quiz {revMonth} →
+                </button>
+              ) : null}
             </div>
             <div className="ga-timeline-grid">
               {timelineCapsules.map((cap) => {

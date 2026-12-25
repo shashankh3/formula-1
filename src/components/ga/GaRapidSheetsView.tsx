@@ -2,11 +2,11 @@ import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { Eye, EyeOff, Search, X } from 'lucide-react-native';
-import { GA_ACRONYM_FACTS, GA_NUMBER_FACTS, GA_REPORT_MATRIX } from '../../../shared/gaData';
+import { GA_ACRONYM_FACTS, GA_NUMBER_FACTS, GA_ONELINER_FACTS, GA_REPORT_MATRIX } from '../../../shared/gaData';
 import { expandGaAbbreviations } from '../../../shared/gaAbbreviations';
 import { Colors, Radii } from '../../theme/colors';
 
-type SheetTab = 'numbers' | 'acronyms' | 'reports';
+type SheetTab = 'numbers' | 'acronyms' | 'reports' | 'oneliners';
 
 export default function GaRapidSheetsView() {
   const [sheet, setSheet] = useState<SheetTab>('numbers');
@@ -67,6 +67,24 @@ export default function GaRapidSheetsView() {
     });
   }, [query]);
 
+  const oneLinerCats = useMemo(
+    () => ['All', ...Array.from(new Set(GA_ONELINER_FACTS.map((x) => x.category)))],
+    []
+  );
+
+  const filteredOneLiners = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return GA_ONELINER_FACTS.filter((row) => {
+      if (catFilter !== 'All' && row.category !== catFilter) return false;
+      if (!q) return true;
+      return (
+        row.prompt.toLowerCase().includes(q) ||
+        row.answer.toLowerCase().includes(q) ||
+        row.monthTag.toLowerCase().includes(q)
+      );
+    });
+  }, [query, catFilter]);
+
   return (
     <View style={styles.wrap}>
       {/* Sheet Switcher */}
@@ -76,6 +94,7 @@ export default function GaRapidSheetsView() {
             { id: 'numbers', label: `Numbers (${GA_NUMBER_FACTS.length})` },
             { id: 'acronyms', label: `Acronyms (${GA_ACRONYM_FACTS.length})` },
             { id: 'reports', label: `Reports (${GA_REPORT_MATRIX.length})` },
+            { id: 'oneliners', label: `1-Liners (${GA_ONELINER_FACTS.length})` },
           ] as const
         ).map((t) => {
           const active = sheet === t.id;
@@ -108,6 +127,8 @@ export default function GaRapidSheetsView() {
                 ? 'Search Repo, CKYC, PMAY, 103...'
                 : sheet === 'acronyms'
                 ? 'Search PRAVAAH, RTGS, ULPIN...'
+                : sheet === 'oneliners'
+                ? 'Search MPC, Defence, Ramsar...'
                 : 'Search WIPO, GII, FSR, RSF...'
             }
             placeholderTextColor={Colors.slateDim}
@@ -252,6 +273,54 @@ export default function GaRapidSheetsView() {
           })}
         </View>
       ) : null}
+
+      {sheet === 'oneliners' ? (
+        <>
+          <ScrollView
+            horizontal
+            showsHorizontalScrollIndicator={false}
+            contentContainerStyle={styles.catRow}
+          >
+            {oneLinerCats.map((cat) => {
+              const active = catFilter === cat;
+              return (
+                <Pressable
+                  key={cat}
+                  onPress={() => setCatFilter(cat)}
+                  style={[styles.catChip, active && styles.catChipActive]}
+                >
+                  <Text style={[styles.catChipTxt, active && styles.catChipTxtActive]}>{cat}</Text>
+                </Pressable>
+              );
+            })}
+          </ScrollView>
+
+          <View style={styles.list}>
+            {filteredOneLiners.map((row) => {
+              const isHidden = quizMask && !revealed.has(row.id);
+              return (
+                <Pressable
+                  key={row.id}
+                  onPress={() => quizMask && toggleReveal(row.id)}
+                  style={styles.numRow}
+                >
+                  <View style={{ flex: 1, gap: 2 }}>
+                    <Text style={styles.numCat}>
+                      {row.category.toUpperCase()} · {row.monthTag}
+                    </Text>
+                    <Text style={styles.numItem}>{expandGaAbbreviations(row.prompt)}</Text>
+                  </View>
+                  <View style={[styles.valBadge, { maxWidth: 150 }, isHidden && styles.valBadgeHidden]}>
+                    <Text style={[styles.valBadgeTxt, { fontSize: 11.5 }, isHidden && styles.valBadgeHiddenTxt]}>
+                      {isHidden ? 'Tap?' : expandGaAbbreviations(row.answer)}
+                    </Text>
+                  </View>
+                </Pressable>
+              );
+            })}
+          </View>
+        </>
+      ) : null}
     </View>
   );
 }
@@ -277,7 +346,7 @@ const styles = StyleSheet.create({
     backgroundColor: Colors.navyDeep,
   },
   switchTxt: {
-    fontSize: 11.5,
+    fontSize: 10.5,
     fontWeight: '700',
     color: Colors.navyDeep,
   },
