@@ -57,7 +57,7 @@ const PAPER_MUTED = '#5A6472';
 
 function ConceptsScreen() {
   const insets = useSafeAreaInsets();
-  const { analytics, startDrill, openSensei } = useDailyCoach();
+  const { analytics, conceptSync, emitSyncOps, startDrill, openSensei } = useDailyCoach();
   const { missions } = useHabit();
   const { recordChapterRead, recordQuizMastered } = useHabitActions();
   const readMission = missions.find((m) => m.id === 'read_concept');
@@ -65,6 +65,8 @@ function ConceptsScreen() {
   const [study, setStudy] = useState<ConceptStudyState>(DEFAULT_STUDY_STATE);
   const studyRef = React.useRef<ConceptStudyState>(DEFAULT_STUDY_STATE);
   studyRef.current = study;
+  const noteTimersRef = React.useRef<Record<string, ReturnType<typeof setTimeout>>>({});
+  const scrollTimersRef = React.useRef<Record<string, ReturnType<typeof setTimeout>>>({});
   const [hubMode, setHubMode] = useState<HubMode>('chapters');
   const [subject, setSubject] = useState<SubjectFilter>('quant');
   const [smartFilter, setSmartFilter] = useState<SmartFilter>('all');
@@ -79,6 +81,28 @@ function ConceptsScreen() {
     });
     return () => {
       alive = false;
+    };
+  }, []);
+
+  // Apply fresh cloud state whenever pulled from server (e.g., chapter marked read on website)
+  useEffect(() => {
+    if (!conceptSync) return;
+    setStudy((prev) => ({
+      ...prev,
+      readIds: conceptSync.readIds,
+      bookmarkedIds: conceptSync.bookmarkedIds,
+      starredRuleKeys: conceptSync.starredRuleKeys,
+      notes: conceptSync.notes,
+      scrollPctByLesson: conceptSync.scrollPctByLesson,
+      masteredQuizIds: conceptSync.masteredQuizIds,
+      lastLessonId: conceptSync.lastLessonId ?? prev.lastLessonId,
+    }));
+  }, [conceptSync]);
+
+  useEffect(() => {
+    return () => {
+      Object.values(noteTimersRef.current).forEach((t) => clearTimeout(t));
+      Object.values(scrollTimersRef.current).forEach((t) => clearTimeout(t));
     };
   }, []);
 
@@ -211,12 +235,14 @@ function ConceptsScreen() {
       if (!alreadyRead) {
         recordChapterRead(nextReadIds.length);
       }
+      emitSyncOps([{ scope: 'concept_read', id, value: !alreadyRead }]);
     },
-    [recordChapterRead, updateStudy]
+    [recordChapterRead, updateStudy, emitSyncOps]
   );
 
   const toggleBookmark = useCallback(
     (id: string) => {
+      const nextVal = !studyRef.current.bookmarkedIds.includes(id);
       updateStudy(
         (prev) => ({
           ...prev,
@@ -226,12 +252,14 @@ function ConceptsScreen() {
         }),
         true
       );
+      emitSyncOps([{ scope: 'concept_bookmark', id, value: nextVal }]);
     },
-    [updateStudy]
+    [updateStudy, emitSyncOps]
   );
 
   const toggleStarRule = useCallback(
     (ruleKey: string) => {
+      const nextVal = !studyRef.current.starredRuleKeys.includes(ruleKey);
       updateStudy(
         (prev) => ({
           ...prev,
@@ -241,8 +269,9 @@ function ConceptsScreen() {
         }),
         true
       );
+      emitSyncOps([{ scope: 'concept_star_rule', id: ruleKey, value: nextVal }]);
     },
-    [updateStudy]
+    [updateStudy, emitSyncOps]
   );
 
   const handleChangeNote = useCallback(
@@ -253,8 +282,13 @@ function ConceptsScreen() {
         else delete nextNotes[lessonId];
         return { ...prev, notes: nextNotes };
       });
+      if (noteTimersRef.current[lessonId]) clearTimeout(noteTimersRef.current[lessonId]);
+      noteTimersRef.current[lessonId] = setTimeout(() => {
+        delete noteTimersRef.current[lessonId];
+        emitSyncOps([{ scope: 'concept_note', id: lessonId, text }]);
+      }, 650);
     },
-    [updateStudy]
+    [updateStudy, emitSyncOps]
   );
 
   const handleCycleTheme = useCallback(
@@ -277,6 +311,8 @@ function ConceptsScreen() {
 
   const handleScrollProgress = useCallback(
     (lessonId: string, pct: number) => {
+      const curPct = studyRef.current.scrollPctByLesson[lessonId] ?? 0;
+      if (pct <= curPct) return;
       updateStudy((prev) => {
         const prevPct = prev.scrollPctByLesson[lessonId] ?? 0;
         if (pct <= prevPct) return prev;
@@ -288,8 +324,13 @@ function ConceptsScreen() {
           },
         };
       });
+      if (scrollTimersRef.current[lessonId]) clearTimeout(scrollTimersRef.current[lessonId]);
+      scrollTimersRef.current[lessonId] = setTimeout(() => {
+        delete scrollTimersRef.current[lessonId];
+        emitSyncOps([{ scope: 'concept_scroll', id: lessonId, pct }]);
+      }, 1500);
     },
-    [updateStudy]
+    [updateStudy, emitSyncOps]
   );
 
   const handleQuizMastered = useCallback(
@@ -309,8 +350,12 @@ function ConceptsScreen() {
         true
       );
       recordQuizMastered(nextMasteredCount);
+      emitSyncOps([
+        { scope: 'concept_quiz_mastered', id: lessonId, value: true },
+        { scope: 'concept_read', id: lessonId, value: true },
+      ]);
     },
-    [recordQuizMastered, updateStudy]
+    [recordQuizMastered, updateStudy, emitSyncOps]
   );
 
   const openLesson = useCallback(
@@ -318,8 +363,9 @@ function ConceptsScreen() {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
       setActiveLesson(lesson);
       updateStudy((prev) => ({ ...prev, lastLessonId: lesson.id }));
+      emitSyncOps([{ scope: 'concept_last_lesson', id: lesson.id }]);
     },
-    [updateStudy]
+    [updateStudy, emitSyncOps]
   );
 
   const closeReader = useCallback(() => {

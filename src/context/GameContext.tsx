@@ -21,6 +21,7 @@ export interface GameActions {
   setDojoBest: (v: number) => void;
   setLevelBest: (levelId: string, v: number) => void;
   togglePinCard: (cardId: string) => void;
+  hydrateSyncedMeta: (meta: { pinnedCardIds?: string[]; levelBests?: Record<string, number> }) => void;
   resetAll: () => void;
   getSnapshot: () => GameState;
 }
@@ -158,6 +159,39 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
     });
   }, []);
 
+  const hydrateSyncedMeta = useCallback(
+    (meta: { pinnedCardIds?: string[]; levelBests?: Record<string, number> }) => {
+      setState((s) => {
+        const nextPins = Array.isArray(meta.pinnedCardIds)
+          ? Array.from(new Set(meta.pinnedCardIds))
+          : s.pinnedCardIds;
+        const nextBests = { ...s.levelBests };
+        let bestsChanged = false;
+        if (meta.levelBests && typeof meta.levelBests === 'object') {
+          for (const [k, v] of Object.entries(meta.levelBests)) {
+            if (typeof v === 'number' && Number.isFinite(v) && v > (nextBests[k] ?? 0)) {
+              nextBests[k] = v;
+              bestsChanged = true;
+            }
+          }
+        }
+        const pinsChanged = JSON.stringify(nextPins) !== JSON.stringify(s.pinnedCardIds);
+        if (!pinsChanged && !bestsChanged) return s;
+        const nextGlobalBest = Math.max(
+          s.dojoBest,
+          ...Object.values(nextBests).filter((n) => Number.isFinite(n))
+        );
+        return {
+          ...s,
+          pinnedCardIds: nextPins,
+          levelBests: nextBests,
+          dojoBest: Number.isFinite(nextGlobalBest) ? nextGlobalBest : s.dojoBest,
+        };
+      });
+    },
+    []
+  );
+
   const resetAll = useCallback(() => setState(DEFAULT_STATE), []);
   const getSnapshot = useCallback(() => stateRef.current, []);
 
@@ -176,10 +210,11 @@ export function GameProvider({ children }: { children: React.ReactNode }) {
       setDojoBest,
       setLevelBest,
       togglePinCard,
+      hydrateSyncedMeta,
       resetAll,
       getSnapshot,
     }),
-    [addXP, setDojoBest, setLevelBest, togglePinCard, resetAll, getSnapshot]
+    [addXP, setDojoBest, setLevelBest, togglePinCard, hydrateSyncedMeta, resetAll, getSnapshot]
   );
 
   return (

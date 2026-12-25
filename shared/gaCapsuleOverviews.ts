@@ -130,4 +130,16 @@ export const GA_CAPSULE_OVERVIEWS: Record<string, string> = {
     'Publisher-and-number cards for reports released in the H2 2026 PIB stream: UNDP’s Human Development Report 2026 (India’s first “high human development” year), National Health Accounts 2023-24, DRI’s Smuggling in India Report and NITI Aayog’s Trade Watch—plus the new trial Overall Services Production Index.',
   'ca-gapfill-h2-2026':
     'A closing roundup of December 2026 high-yield current affairs: the Constitution (107th Amendment) Act, the BBNJ High Seas Treaty, India’s FTA and trade deals with the EU, US and Canada, the first commercial NdFeB rare-earth magnet plant, India’s Climate Finance Taxonomy and the expanded rare-diseases list.',
+  'rbi-reports-h2-2026':
+    'A single digest of official RBI publications released between July and December 2026—covering the Half-Yearly Payment Systems Report (UPI volume vs value shares), the 28th Handbook of Statistics on the Indian Economy, the 11th Handbook on Indian States, FSR June 2026, and State Finances context.',
+  'rbi-surveys-h2-2026':
+    'Before every monetary policy meeting, RBI runs household, corporate, and forecaster surveys to sense real demand, consumer confidence, factory utilisation, and inflation expectations. This capsule packs the verified Aug–Dec 2026 readings for OBICUS, UCCS, RCCS, IESH, SPF, IOS, and SIOS.',
+  'rbi-circular-dmt-2026':
+    'Domestic Money Transfer (DMT) lets migrant workers and unbanked households move small amounts of cash through bank branches, ATMs, and Business Correspondents. The 11 November 2026 directions tighten KYC, authentication, and velocity checks while keeping clear monthly caps.',
+  'rbi-circular-kyc-moneymule-2026':
+    'Money mule accounts are bank accounts used—knowingly or unknowingly—to route cyber-fraud proceeds. RBI’s 27 November 2026 KYC amendment mandates a fair, time-bound debit-hold SOP (20d/10d/60d) while its 2 September 2026 circular lets Urban Co-operative Banks join the national IDPIC fraud-intelligence platform.',
+  'rbi-circular-money-market-otc-2026':
+    'Banks and institutions lend unsecured short-term funds across Call (1 day), Notice (2–14 days), and Term (>14 days to 1 year) markets to manage daily cash needs. The 30 November 2026 directions widen Term Money participation, while the 22 September 2026 circular standardises transferring (novating) OTC derivatives.',
+  'rbi-circulars-supervision-basel-branch-2026':
+    'Four major regulatory updates from July–December 2026: repealing 628 old supervisory circulars into 64 Master Directions, aligning Upper-Layer IDF-NBFC large exposure limits with NBFC-IFCs, setting the 1 April 2027 launch of Basel III Operational Risk Standardised Approach, and updating BC/BO branch outlet norms.',
 };

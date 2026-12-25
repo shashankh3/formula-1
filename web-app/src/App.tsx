@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import {
   ArrowLeft,
   BarChart3,
@@ -15,24 +15,38 @@ import {
 } from 'lucide-react';
 import { EXAM_TRACKS } from '../../shared/examCatalog';
 import type { MultiQuestionDISet } from '../../shared/diSetsData';
+import type { GaMockRecord, GaPillarId } from '../../shared/gaTypes';
 import type {
   AiQuestionContext,
   AnalyticsResponseDTO,
   ExamFocus,
+  GaSyncDTO,
   PlayerProfileDTO,
   QuestSessionDTO,
+  SyncOp,
+  SyncStateDTO,
 } from '../../shared/types';
 import {
   createDrillSession,
   enqueueOfflineAttempt,
+  enqueueOfflineSyncOps,
   ensureSession,
   fetchAnalytics,
   fetchDailyQuest,
+  fetchSyncState,
   flushOfflineAttempts,
+  flushOfflineSyncOps,
+  hasMergedPlayer,
   linkSyncCode,
+  loadConceptSyncLocal,
+  loadGaSyncLocal,
   loadMatchBests,
   loadPinnedCards,
   loadReadChapters,
+  markMergedPlayer,
+  pushSyncState,
+  saveConceptSyncLocal,
+  saveGaSyncLocal,
   saveMatchBests,
   savePinnedCards,
   saveReadChapters,
@@ -45,7 +59,7 @@ import { CommandPalette, WebRoute } from './components/CommandPalette';
 import { DISetModal } from './components/DISetModal';
 import { AnalyticsView } from './views/AnalyticsView';
 import { DecksView } from './views/DecksView';
-import { GaView } from './views/GaView';
+import { GaLaunchRequestWeb, GaView } from './views/GaView';
 import { LibraryView } from './views/LibraryView';
 import { OverviewView } from './views/OverviewView';
 import { TestView } from './views/TestView';
@@ -100,9 +114,26 @@ export function App() {
   const [pinnedIds, setPinnedIds] = useState<string[]>(() => loadPinnedCards());
   const [readIds, setReadIds] = useState<string[]>(() => loadReadChapters());
   const [matchBests, setMatchBests] = useState<Record<string, number>>(() => loadMatchBests());
+  const [gaSync, setGaSync] = useState<GaSyncDTO | null>(() => loadGaSyncLocal());
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
+  const [gaLaunchReq, setGaLaunchReq] = useState<GaLaunchRequestWeb | null>(null);
+  const gaLaunchSeqRef = useRef(1);
+  const lastFocusPullRef = useRef(0);
 
   const [targetDeckId, setTargetDeckId] = useState<string | null>(null);
   const [targetChapterId, setTargetChapterId] = useState<string | null>(null);
+
+  const applyServerSync = useCallback((state: SyncStateDTO) => {
+    saveConceptSyncLocal(state.concept);
+    saveGaSyncLocal(state.ga);
+    savePinnedCards(state.pinnedCardIds);
+    saveMatchBests(state.levelBests);
+    setReadIds(state.concept.readIds);
+    setGaSync(state.ga);
+    setPinnedIds(state.pinnedCardIds);
+    setMatchBests(state.levelBests);
+    setLastSyncedAt(state.updatedAt || new Date().toISOString());
+  }, []);
 
   const hydrate = useCallback(async () => {
     setLoadingSession(true);
@@ -110,25 +141,94 @@ export function App() {
     try {
       await ensureSession();
       await flushOfflineAttempts().catch(() => {});
-      const [dailyRes, analyticsRes] = await Promise.all([
-        fetchDailyQuest(),
-        fetchAnalytics().catch(() => null),
-      ]);
+      await flushOfflineSyncOps().catch(() => null);
+      const dailyRes = await fetchDailyQuest();
       setPlayer(dailyRes.player);
       setExamFocus(dailyRes.player.examFocus);
       setDailySession(dailyRes.session);
       setActiveSession(dailyRes.session);
+
+      let syncState: SyncStateDTO;
+      if (!hasMergedPlayer(dailyRes.player.playerId)) {
+        const localConcept = loadConceptSyncLocal();
+        const localGa = loadGaSyncLocal();
+        syncState = await pushSyncState({
+          merge: {
+            concept: localConcept,
+            ga: localGa,
+            pinnedCardIds: loadPinnedCards(),
+            levelBests: loadMatchBests(),
+          },
+        });
+        markMergedPlayer(dailyRes.player.playerId);
+      } else {
+        syncState = await fetchSyncState();
+      }
+      applyServerSync(syncState);
+
+      const analyticsRes = await fetchAnalytics().catch(() => null);
       if (analyticsRes) setAnalytics(analyticsRes);
+      lastFocusPullRef.current = Date.now();
     } catch (e: unknown) {
       setSessionError(e instanceof Error ? e.message : 'Unable to connect to QuantFlow backend.');
     } finally {
       setLoadingSession(false);
     }
-  }, []);
+  }, [applyServerSync]);
 
   useEffect(() => {
     hydrate();
   }, [hydrate]);
+
+  const pullLatestSync = useCallback(async () => {
+    try {
+      await flushOfflineAttempts().catch(() => {});
+      await flushOfflineSyncOps().catch(() => null);
+      const [syncState, analyticsRes] = await Promise.all([
+        fetchSyncState(),
+        fetchAnalytics().catch(() => null),
+      ]);
+      applyServerSync(syncState);
+      if (analyticsRes) {
+        setAnalytics(analyticsRes);
+        setPlayer(analyticsRes.player);
+      }
+      lastFocusPullRef.current = Date.now();
+    } catch {
+      // keep existing state when offline
+    }
+  }, [applyServerSync]);
+
+  // Automatically pull updates from phone when user switches back to this tab
+  useEffect(() => {
+    const onFocusOrVis = () => {
+      if (document.visibilityState === 'hidden') return;
+      if (Date.now() - lastFocusPullRef.current < 8000) return;
+      pullLatestSync();
+    };
+    window.addEventListener('focus', onFocusOrVis);
+    document.addEventListener('visibilitychange', onFocusOrVis);
+    return () => {
+      window.removeEventListener('focus', onFocusOrVis);
+      document.removeEventListener('visibilitychange', onFocusOrVis);
+    };
+  }, [pullLatestSync]);
+
+  const emitSyncOps = useCallback(
+    (ops: SyncOp[]) => {
+      if (ops.length === 0) return;
+      pushSyncState({ ops })
+        .then(async (nextState) => {
+          applyServerSync(nextState);
+          const analyticsRes = await fetchAnalytics().catch(() => null);
+          if (analyticsRes) setAnalytics(analyticsRes);
+        })
+        .catch(() => {
+          enqueueOfflineSyncOps(ops);
+        });
+    },
+    [applyServerSync]
+  );
 
   // Global Cmd/Ctrl+K shortcut for Command Palette
   useEffect(() => {
@@ -145,14 +245,8 @@ export function App() {
   }, []);
 
   const refreshAnalytics = useCallback(async () => {
-    try {
-      const res = await fetchAnalytics();
-      setAnalytics(res);
-      setPlayer(res.player);
-    } catch {
-      // keep existing snapshot
-    }
-  }, []);
+    await pullLatestSync();
+  }, [pullLatestSync]);
 
   const handleOpenDaily = useCallback(async () => {
     setRoute('test');
@@ -269,37 +363,63 @@ export function App() {
     await hydrate();
   }, [hydrate]);
 
-  const handleTogglePin = useCallback((cardId: string) => {
-    setPinnedIds((prev) => {
-      const next = prev.includes(cardId) ? prev.filter((id) => id !== cardId) : [...prev, cardId];
-      savePinnedCards(next);
-      syncDojo({ pinnedCardIds: next }).catch(() => {});
-      return next;
-    });
-  }, []);
+  const handleTogglePin = useCallback(
+    (cardId: string) => {
+      let nextVal = true;
+      setPinnedIds((prev) => {
+        const exists = prev.includes(cardId);
+        nextVal = !exists;
+        const next = exists ? prev.filter((id) => id !== cardId) : [...prev, cardId];
+        savePinnedCards(next);
+        return next;
+      });
+      emitSyncOps([{ scope: 'pinned_card', id: cardId, value: nextVal }]);
+    },
+    [emitSyncOps]
+  );
 
-  const handleToggleRead = useCallback((chapterId: string) => {
-    setReadIds((prev) => {
-      const next = prev.includes(chapterId)
-        ? prev.filter((id) => id !== chapterId)
-        : [...prev, chapterId];
-      saveReadChapters(next);
-      return next;
-    });
-  }, []);
+  const handleToggleRead = useCallback(
+    (chapterId: string) => {
+      let nextVal = true;
+      setReadIds((prev) => {
+        const exists = prev.includes(chapterId);
+        nextVal = !exists;
+        const next = exists ? prev.filter((id) => id !== chapterId) : [...prev, chapterId];
+        saveReadChapters(next);
+        const concept = loadConceptSyncLocal();
+        saveConceptSyncLocal({ ...concept, readIds: next, updatedAt: new Date().toISOString() });
+        return next;
+      });
+      emitSyncOps([{ scope: 'concept_read', id: chapterId, value: nextVal }]);
+    },
+    [emitSyncOps]
+  );
 
-  const handleRecordMatchBest = useCallback((deckId: string, pairs: number) => {
-    setMatchBests((prev) => {
-      const current = prev[deckId] ?? 0;
-      const best = Math.max(current, pairs);
-      const next = { ...prev, [deckId]: best };
-      saveMatchBests(next);
-      syncDojo({ levelBests: next, matchRun: { topicId: deckId, pairsMatched: pairs } }).catch(
-        () => {}
-      );
-      return next;
-    });
-  }, []);
+  const handleRecordMatchBest = useCallback(
+    (deckId: string, pairs: number) => {
+      setMatchBests((prev) => {
+        const current = prev[deckId] ?? 0;
+        const best = Math.max(current, pairs);
+        const next = { ...prev, [deckId]: best };
+        saveMatchBests(next);
+        syncDojo({ levelBests: next, matchRun: { topicId: deckId, pairsMatched: pairs } }).catch(
+          () => {}
+        );
+        return next;
+      });
+      emitSyncOps([{ scope: 'match_best', topicId: deckId, best: pairs }]);
+    },
+    [emitSyncOps]
+  );
+
+  const handleStartGaDrill = useCallback(
+    (mode: GaMockRecord['mode'], pillarId?: GaPillarId) => {
+      setGaLaunchReq({ id: gaLaunchSeqRef.current++, mode, pillarId });
+      setRoute('ga');
+      setMobileNavOpen(false);
+    },
+    []
+  );
 
   const dailyRemaining = dailySession
     ? Math.max(0, dailySession.totalQuestions - dailySession.answeredCount)
@@ -469,6 +589,10 @@ export function App() {
 
           {route === 'ga' ? (
             <GaView
+              syncedStudy={gaSync}
+              onEmitSyncOps={emitSyncOps}
+              launchRequest={gaLaunchReq}
+              onClearLaunchRequest={() => setGaLaunchReq(null)}
               onAskTutor={(ctx) => {
                 setTutorCtx(ctx);
                 setTutorOpen(true);
@@ -516,9 +640,11 @@ export function App() {
               analytics={analytics}
               player={player}
               examFocus={examFocus}
+              lastSyncedAt={lastSyncedAt}
               onRefresh={refreshAnalytics}
               onPracticeTopic={(topicId) => handleStartDrill('topic_drill', topicId, 5)}
               onStartWeaknessDrill={() => handleStartDrill('weakness_drill', null, 5)}
+              onStartGaDrill={handleStartGaDrill}
               onUpdateProfile={handleUpdateProfile}
               onLinkSyncCode={handleLinkSyncCode}
             />

@@ -1,18 +1,32 @@
 import { PoolClient } from 'pg';
+import { QUANT_CONCEPTS } from '../shared/conceptsQuant';
+import { REASONING_CONCEPTS } from '../shared/conceptsReasoning';
 import { getTopicPillar, SKILL_PILLARS } from '../shared/examCatalog';
+import { ALL_GA_CAPSULES, ALL_GA_QUESTIONS } from '../shared/gaData';
+import {
+  computeGaReadiness,
+  GA_PILLARS,
+  RBI_GA_NEGATIVE_PENALTY,
+} from '../shared/gaEngine';
+import type { GaQuestionFormat } from '../shared/gaTypes';
 import { ALL_EXAM_LEVELS, getTopicTargetMs, TRAP_METADATA } from '../shared/questionEngine';
+import { normalizeConceptSync, normalizeGaSync } from '../shared/syncMerge';
 import { estimatePercentileBand, TOPPER_BENCHMARKS } from '../shared/topperBenchmarks';
 import {
   AnalyticsResponseDTO,
   BlackLedgerItemDTO,
   DailyHistoryPointDTO,
   ExamFocus,
+  GaFormatAnalyticsDTO,
+  GaPillarAnalyticsDTO,
+  GaSectionAnalyticsDTO,
   HeatmapDayDTO,
   ImprovementActionDTO,
   PacingPointDTO,
   PillarScoreDTO,
   PlayerProfileDTO,
   QuestMode,
+  SectionAnalyticsDTO,
   SkillPillarId,
   SubtopicMasteryDTO,
   TopperBenchmarkDTO,
@@ -33,6 +47,30 @@ import {
   getNegativePenalty,
   RecentResultEntry,
 } from './scoring';
+
+const REASONING_TOPIC_IDS = new Set(['bank-reasoning', 'alphabet-codes']);
+
+function classifyAttemptSection(topicId: string, subtopic: string): 'quant' | 'reasoning' {
+  if (REASONING_TOPIC_IDS.has(topicId)) return 'reasoning';
+  if (topicId === 'mains-ds-qty' && subtopic === 'Mains Reas.') return 'reasoning';
+  return 'quant';
+}
+
+const GA_FORMAT_LABELS: Record<GaQuestionFormat, string> = {
+  statement: 'Multi-Statement',
+  caselet: 'Caselet',
+  match: 'Match Pairs',
+  'odd-one-out': 'NOT / Except',
+  'number-limit': 'Number / Limit',
+  acronym: 'Acronym',
+  'publisher-rank': 'Report / Rank',
+  'policy-impact': 'Policy Logic',
+  'one-liner': 'Quick Recall',
+};
+
+const QUANT_CHAPTER_IDS = QUANT_CONCEPTS.map((c) => c.id);
+const REASONING_CHAPTER_IDS = REASONING_CONCEPTS.map((c) => c.id);
+const ALL_GA_CAPSULE_IDS = ALL_GA_CAPSULES.map((c) => c.id);
 
 export function formatPlayerRow(row: {
   id: string;
@@ -979,6 +1017,532 @@ export async function buildAnalyticsResponse(
       : null,
   };
 
+  const studyRes = await client.query<{
+    concept_state: unknown;
+    ga_state: unknown;
+  }>(
+    `SELECT concept_state, ga_state FROM player_study_state WHERE player_id = $1 LIMIT 1`,
+    [playerId]
+  );
+  const conceptState = normalizeConceptSync(studyRes.rows[0]?.concept_state);
+  const gaState = normalizeGaSync(studyRes.rows[0]?.ga_state);
+  const conceptReadSet = new Set(conceptState.readIds);
+
+  // Per-section exact totals from question_attempts (splits mains-ds-qty by subtopic cleanly)
+  const secTotalsRes = await client.query<{
+    sec: 'quant' | 'reasoning';
+    total_rows: string;
+    correct_cnt: string;
+    wrong_cnt: string;
+    skipped_cnt: string;
+    attempted_ms_sum: string;
+  }>(
+    `SELECT
+       CASE
+         WHEN topic_id IN ('bank-reasoning', 'alphabet-codes')
+           OR (topic_id = 'mains-ds-qty' AND subtopic = 'Mains Reas.')
+         THEN 'reasoning'
+         ELSE 'quant'
+       END AS sec,
+       COUNT(*)::text AS total_rows,
+       COUNT(*) FILTER (WHERE is_correct = TRUE)::text AS correct_cnt,
+       COUNT(*) FILTER (WHERE is_correct = FALSE AND chosen_option <> '__SKIPPED__')::text AS wrong_cnt,
+       COUNT(*) FILTER (WHERE chosen_option = '__SKIPPED__')::text AS skipped_cnt,
+       COALESCE(SUM(response_time_ms) FILTER (WHERE chosen_option <> '__SKIPPED__'), 0)::text AS attempted_ms_sum
+     FROM question_attempts
+     WHERE player_id = $1
+     GROUP BY sec`,
+    [playerId]
+  );
+  const secTotalsMap: Record<'quant' | 'reasoning', { totalRows: number; correct: number; wrong: number; skipped: number; msSum: number }> = {
+    quant: { totalRows: 0, correct: 0, wrong: 0, skipped: 0, msSum: 0 },
+    reasoning: { totalRows: 0, correct: 0, wrong: 0, skipped: 0, msSum: 0 },
+  };
+  for (const r of secTotalsRes.rows) {
+    secTotalsMap[r.sec] = {
+      totalRows: Number(r.total_rows),
+      correct: Number(r.correct_cnt),
+      wrong: Number(r.wrong_cnt),
+      skipped: Number(r.skipped_cnt),
+      msSum: Number(r.attempted_ms_sum),
+    };
+  }
+
+  // Per-section trap signatures
+  const secTrapRes = await client.query<{
+    sec: 'quant' | 'reasoning';
+    trap_tag: string;
+    err_count: string;
+    last_seen: Date;
+  }>(
+    `SELECT
+       CASE
+         WHEN topic_id IN ('bank-reasoning', 'alphabet-codes')
+           OR (topic_id = 'mains-ds-qty' AND subtopic = 'Mains Reas.')
+         THEN 'reasoning'
+         ELSE 'quant'
+       END AS sec,
+       trap_tag,
+       COUNT(*)::text AS err_count,
+       MAX(attempted_at) AS last_seen
+     FROM question_attempts
+     WHERE player_id = $1 AND is_correct = FALSE AND trap_tag IS NOT NULL AND chosen_option <> '__SKIPPED__'
+     GROUP BY sec, trap_tag
+     ORDER BY COUNT(*) DESC, MAX(attempted_at) DESC`,
+    [playerId]
+  );
+  const secTraps: Record<'quant' | 'reasoning', TrapPatternDTO[]> = { quant: [], reasoning: [] };
+  for (const r of secTrapRes.rows) {
+    const meta = TRAP_METADATA[r.trap_tag] ?? {
+      title: r.trap_tag,
+      description: 'Recurring error pattern detected in recent attempts.',
+    };
+    if (secTraps[r.sec].length < 6) {
+      secTraps[r.sec].push({
+        trapTag: r.trap_tag,
+        title: meta.title,
+        description: meta.description,
+        errorCount: Number(r.err_count),
+        lastSeenAt: r.last_seen instanceof Date ? r.last_seen.toISOString() : String(r.last_seen),
+      });
+    }
+  }
+
+  // Per-section daily history (last 14 active days per section)
+  const secHistRes = await client.query<{
+    sec: 'quant' | 'reasoning';
+    quest_date: string | Date;
+    total_q: string;
+    correct_q: string;
+    avg_ms: string;
+    xp_earned: string;
+  }>(
+    `SELECT
+       CASE
+         WHEN qa.topic_id IN ('bank-reasoning', 'alphabet-codes')
+           OR (qa.topic_id = 'mains-ds-qty' AND qa.subtopic = 'Mains Reas.')
+         THEN 'reasoning'
+         ELSE 'quant'
+       END AS sec,
+       ds.quest_date,
+       COUNT(*)::text AS total_q,
+       COUNT(*) FILTER (WHERE qa.is_correct = TRUE)::text AS correct_q,
+       COALESCE(ROUND(AVG(qa.response_time_ms) FILTER (WHERE qa.chosen_option <> '__SKIPPED__')), 0)::text AS avg_ms,
+       COALESCE(SUM(qa.xp_awarded), 0)::text AS xp_earned
+     FROM question_attempts qa
+     JOIN daily_sessions ds ON ds.id = qa.session_id
+     WHERE qa.player_id = $1
+     GROUP BY sec, ds.quest_date
+     ORDER BY ds.quest_date DESC`,
+    [playerId]
+  );
+  const secHistory: Record<'quant' | 'reasoning', DailyHistoryPointDTO[]> = { quant: [], reasoning: [] };
+  for (const r of secHistRes.rows) {
+    if (secHistory[r.sec].length >= 14) continue;
+    const tot = Number(r.total_q);
+    const ok = Number(r.correct_q);
+    const qDate =
+      r.quest_date instanceof Date ? r.quest_date.toISOString().slice(0, 10) : String(r.quest_date).slice(0, 10);
+    secHistory[r.sec].push({
+      questDate: qDate,
+      mode: 'daily',
+      correctCount: ok,
+      totalQuestions: tot,
+      accuracyPct: tot > 0 ? Math.round((ok / tot) * 100) : 0,
+      avgResponseMs: Number(r.avg_ms),
+      xpEarned: Number(r.xp_earned),
+      status: 'completed',
+    });
+  }
+
+  function buildQrSection(sectionId: 'quant' | 'reasoning'): SectionAnalyticsDTO {
+    const label = sectionId === 'quant' ? 'Quantitative Aptitude' : 'Reasoning Ability';
+    const shortLabel = sectionId === 'quant' ? 'Quant' : 'Reasoning';
+    const chapterIds = sectionId === 'quant' ? QUANT_CHAPTER_IDS : REASONING_CHAPTER_IDS;
+    const chaptersReadCount = chapterIds.filter((id) => conceptReadSet.has(id)).length;
+
+    // Build section-scoped topic aggregates from topic_mastery rows
+    const secTopicAgg: Record<
+      string,
+      {
+        attempts: number;
+        correct: number;
+        wrong: number;
+        trapErrors: number;
+        slowCorrect: number;
+        totalMs: number;
+        recent: RecentResultEntry[];
+        lastPracticedMs: number;
+        subtopics: SubtopicMasteryDTO[];
+      }
+    > = {};
+
+    for (const r of tmRes.rows) {
+      if (classifyAttemptSection(r.topic_id, r.subtopic) !== sectionId) continue;
+      const attempts = Number(r.attempts);
+      const correct = Number(r.correct);
+      const wrong = Number(r.wrong);
+      const totalMs = Number(r.total_response_ms);
+      const avgMs = attempts > 0 ? Math.round(totalMs / attempts) : 0;
+      const decayedMastery = applyEbbinghausDecay(Number(r.mastery_score), attempts, r.last_practiced_at);
+      const practicedMs = r.last_practiced_at ? new Date(r.last_practiced_at).getTime() : 0;
+      if (!secTopicAgg[r.topic_id]) {
+        secTopicAgg[r.topic_id] = {
+          attempts: 0,
+          correct: 0,
+          wrong: 0,
+          trapErrors: 0,
+          slowCorrect: 0,
+          totalMs: 0,
+          recent: [],
+          lastPracticedMs: 0,
+          subtopics: [],
+        };
+      }
+      const agg = secTopicAgg[r.topic_id];
+      agg.attempts += attempts;
+      agg.correct += correct;
+      agg.wrong += wrong;
+      agg.trapErrors += Number(r.trap_errors);
+      agg.slowCorrect += Number(r.slow_correct);
+      agg.totalMs += totalMs;
+      agg.lastPracticedMs = Math.max(agg.lastPracticedMs, practicedMs);
+      if (Array.isArray(r.recent_results)) agg.recent.push(...r.recent_results);
+      agg.subtopics.push({
+        subtopic: r.subtopic,
+        attempts,
+        correct,
+        wrong,
+        accuracyPct: attempts > 0 ? Math.round((correct / attempts) * 100) : 0,
+        avgResponseMs: avgMs,
+        masteryScore: Math.round(decayedMastery),
+        band: computeMasteryBand(decayedMastery, attempts),
+      });
+    }
+
+    const relevantLevels = ALL_EXAM_LEVELS.filter((lvl) => {
+      if (lvl.id === 'formula-mix') return false;
+      if (lvl.id === 'mains-ds-qty') return true; // contains both DS/Qty (Quant) & Mains Reas. (Reasoning)
+      return sectionId === 'reasoning' ? REASONING_TOPIC_IDS.has(lvl.id) : !REASONING_TOPIC_IDS.has(lvl.id);
+    });
+
+    let sMasterySum = 0;
+    let sTestedTopics = 0;
+    let sTargetMsTotal = 0;
+
+    const sectionTopics: TopicMasteryDTO[] = relevantLevels.map((lvl) => {
+      const agg = secTopicAgg[lvl.id];
+      const targetMs = getTopicTargetMs(lvl.id);
+      const pinnedCount = lvl.cards.filter((c) => pinnedSet.has(c.id)).length;
+      const displayTitle =
+        lvl.id === 'mains-ds-qty'
+          ? sectionId === 'reasoning'
+            ? 'Mains Reasoning (IO, Coded Blood, Syllogism)'
+            : 'Data Sufficiency & Quantity I vs II'
+          : lvl.title;
+      const displayShort =
+        lvl.id === 'mains-ds-qty'
+          ? sectionId === 'reasoning'
+            ? 'Mains Reas.'
+            : 'DS & Q1/Q2'
+          : lvl.shortLabel;
+
+      if (!agg || agg.attempts === 0) {
+        return {
+          topicId: lvl.id,
+          title: displayTitle,
+          shortLabel: displayShort,
+          icon: lvl.icon,
+          attempts: 0,
+          correct: 0,
+          wrong: 0,
+          trapErrors: 0,
+          slowCorrect: 0,
+          accuracyPct: 0,
+          recentAccuracyPct: 0,
+          avgResponseMs: 0,
+          targetMs,
+          speedScore: 0,
+          masteryScore: 0,
+          band: 'untested',
+          pinnedCount,
+          subtopics: [],
+        };
+      }
+
+      const avgMs = Math.round(agg.totalMs / agg.attempts);
+      const recentSlice = agg.recent.slice(-20);
+      const recentAcc = Math.round(computeRecentAccuracy(recentSlice, agg.attempts, agg.correct));
+      const speedScore = computeSpeedScore(avgMs, targetMs);
+      const rawMastery = computeMasteryScore({
+        recentResults: recentSlice,
+        attempts: agg.attempts,
+        correct: agg.correct,
+        avgResponseMs: avgMs,
+        targetMs,
+        trapErrors: agg.trapErrors,
+      });
+      const masteryScore = Math.round(
+        applyEbbinghausDecay(rawMastery, agg.attempts, agg.lastPracticedMs > 0 ? new Date(agg.lastPracticedMs) : null)
+      );
+      sMasterySum += masteryScore;
+      sTestedTopics += 1;
+      sTargetMsTotal += agg.attempts * targetMs;
+
+      return {
+        topicId: lvl.id,
+        title: displayTitle,
+        shortLabel: displayShort,
+        icon: lvl.icon,
+        attempts: agg.attempts,
+        correct: agg.correct,
+        wrong: agg.wrong,
+        trapErrors: agg.trapErrors,
+        slowCorrect: agg.slowCorrect,
+        accuracyPct: Math.round((agg.correct / agg.attempts) * 100),
+        recentAccuracyPct: recentAcc,
+        avgResponseMs: avgMs,
+        targetMs,
+        speedScore,
+        masteryScore,
+        band: computeMasteryBand(masteryScore, agg.attempts),
+        pinnedCount,
+        subtopics: [...agg.subtopics].sort((a, b) => a.masteryScore - b.masteryScore),
+      };
+    });
+
+    sectionTopics.sort((a, b) => {
+      const rDiff = bandRank[a.band] - bandRank[b.band];
+      if (rDiff !== 0) return rDiff;
+      if (a.attempts > 0 && b.attempts > 0) return a.masteryScore - b.masteryScore;
+      return b.pinnedCount - a.pinnedCount;
+    });
+
+    const flatSubtopics = sectionTopics
+      .flatMap((t) =>
+        t.subtopics.map((st) => ({ ...st, topicId: t.topicId, topicLabel: t.shortLabel }))
+      )
+      .sort((a, b) => a.masteryScore - b.masteryScore);
+
+    const totals = secTotalsMap[sectionId];
+    const secAttempted = totals.correct + totals.wrong;
+    const secLost = Number((negativePenalty * totals.wrong).toFixed(2));
+    const secNet = Number((totals.correct - secLost).toFixed(2));
+    const secEv = secAttempted > 0 ? Number((secNet / secAttempted).toFixed(2)) : 0;
+    const secAcc = secAttempted > 0 ? Math.round((totals.correct / secAttempted) * 100) : 0;
+    const secAvgMs = secAttempted > 0 ? Math.round(totals.msSum / secAttempted) : 0;
+    const secThroughput =
+      totals.msSum > 0
+        ? Math.min(1.0, (sTargetMsTotal * (secAttempted / Math.max(1, totals.totalRows))) / totals.msSum)
+        : 1.0;
+    const secNesr =
+      totals.totalRows > 0
+        ? Math.round(clamp((secNet / totals.totalRows) * secThroughput * 100, 0, 100))
+        : 0;
+
+    const secWeakItems = weakestItems.filter(
+      (w) => classifyAttemptSection(w.topicId, w.subtopic) === sectionId
+    );
+    const secLedger = blackLedger.filter(
+      (b) => classifyAttemptSection(b.topicId, b.subtopic) === sectionId
+    );
+
+    const secActions: ImprovementActionDTO[] = [];
+    const testedSec = sectionTopics.filter((t) => t.attempts > 0);
+    const worst = testedSec[0];
+    if (worst && worst.masteryScore < 80) {
+      const worstSub = worst.subtopics[0];
+      secActions.push({
+        id: `sec-${sectionId}-weak-${worst.topicId}`,
+        priority: worst.masteryScore < 50 ? 'high' : 'medium',
+        title: `Fix ${worst.shortLabel} (${worst.masteryScore}/100 mastery)`,
+        detail: worstSub
+          ? `Lowest subtopic: "${worstSub.subtopic}" at ${worstSub.accuracyPct}% (${(worstSub.avgResponseMs / 1000).toFixed(1)}s avg).`
+          : `${worst.accuracyPct}% accuracy across ${worst.attempts} attempts.`,
+        actionLabel: `DRILL ${worst.shortLabel.toUpperCase()}`,
+        topicId: worst.topicId,
+      });
+    }
+    const untested = sectionTopics.find((t) => t.attempts === 0);
+    if (untested && secActions.length < 2) {
+      secActions.push({
+        id: `sec-${sectionId}-untested-${untested.topicId}`,
+        priority: 'medium',
+        title: `Benchmark ${untested.shortLabel}`,
+        detail: `No ${shortLabel} attempts recorded yet for this topic. Run 5 quick questions.`,
+        actionLabel: 'TEST 5 Qs',
+        topicId: untested.topicId,
+      });
+    }
+
+    return {
+      id: sectionId,
+      label,
+      shortLabel,
+      readinessScore: sTestedTopics > 0 ? Math.round(sMasterySum / sTestedTopics) : 0,
+      nesrScore: secNesr,
+      netMarks: secNet,
+      marksLostToNegatives: secLost,
+      netEvPerAttempt: secEv,
+      negativePenalty: Number(negativePenalty.toFixed(2)),
+      throughputPct: Math.round(secThroughput * 100),
+      totalAttempts: totals.totalRows,
+      attemptedCount: secAttempted,
+      skippedCount: totals.skipped,
+      totalCorrect: totals.correct,
+      totalWrong: totals.wrong,
+      overallAccuracyPct: secAcc,
+      avgResponseMs: secAvgMs,
+      testedTopicsCount: sTestedTopics,
+      totalTopicsCount: relevantLevels.length,
+      chaptersReadCount,
+      chaptersTotalCount: chapterIds.length,
+      topics: sectionTopics,
+      subtopics: flatSubtopics,
+      weakestItems: secWeakItems,
+      trapPatterns: secTraps[sectionId],
+      blackLedger: secLedger,
+      dailyHistory: secHistory[sectionId],
+      actionPlan: secActions,
+    };
+  }
+
+  // Build GA section analytics directly from synced ga_state in Postgres
+  const gaReadiness = computeGaReadiness({
+    allCapsuleIds: ALL_GA_CAPSULE_IDS,
+    allQuestions: ALL_GA_QUESTIONS,
+    study: gaState,
+  });
+  const gaReadSet = new Set(gaState.readCapsuleIds);
+  let gaCorrect = 0;
+  let gaWrong = 0;
+  let gaSkipped = 0;
+  for (const q of ALL_GA_QUESTIONS) {
+    const a = gaState.attemptsByQuestion[q.id];
+    if (!a) continue;
+    if (a.chosenIndex === null) gaSkipped += 1;
+    else if (a.isCorrect) gaCorrect += 1;
+    else gaWrong += 1;
+  }
+  const gaMarksLost = Number((gaWrong * RBI_GA_NEGATIVE_PENALTY).toFixed(2));
+  const gaNetMarks = Number((gaCorrect - gaWrong * RBI_GA_NEGATIVE_PENALTY).toFixed(2));
+
+  const gaPillarsAnalytics: GaPillarAnalyticsDTO[] = GA_PILLARS.map((p) => {
+    const caps = ALL_GA_CAPSULES.filter((c) => c.pillar === p.id);
+    const capsRead = caps.filter((c) => gaReadSet.has(c.id)).length;
+    const qs = ALL_GA_QUESTIONS.filter((q) => q.pillar === p.id);
+    let qAtt = 0;
+    let qOk = 0;
+    let qBad = 0;
+    for (const q of qs) {
+      const a = gaState.attemptsByQuestion[q.id];
+      if (!a || a.chosenIndex === null) continue;
+      qAtt += 1;
+      if (a.isCorrect) qOk += 1;
+      else qBad += 1;
+    }
+    const pAcc = qAtt > 0 ? Math.round((qOk / qAtt) * 100) : 0;
+    const pNet = Number((qOk - qBad * RBI_GA_NEGATIVE_PENALTY).toFixed(2));
+    const readR = caps.length > 0 ? capsRead / caps.length : 0;
+    const covR = qs.length > 0 ? qAtt / qs.length : 0;
+    const netR = qAtt > 0 ? Math.max(0, (qOk - qBad * RBI_GA_NEGATIVE_PENALTY) / qAtt) : 0;
+    const pReady = Math.min(100, Math.round((readR * 0.3 + covR * 0.25 + netR * 0.45) * 100));
+    return {
+      pillarId: p.id,
+      label: p.label,
+      shortLabel: p.shortLabel,
+      color: p.color,
+      weightPctLabel: p.weightPctLabel,
+      capsulesRead: capsRead,
+      capsulesTotal: caps.length,
+      questionsAttempted: qAtt,
+      questionsTotal: qs.length,
+      correct: qOk,
+      wrong: qBad,
+      accuracyPct: pAcc,
+      netMarks: pNet,
+      readinessPct: pReady,
+    };
+  });
+
+  const gaFormatAgg: Partial<Record<GaQuestionFormat, { att: number; ok: number; bad: number }>> = {};
+  for (const q of ALL_GA_QUESTIONS) {
+    const a = gaState.attemptsByQuestion[q.id];
+    if (!a || a.chosenIndex === null) continue;
+    const prev = gaFormatAgg[q.format] ?? { att: 0, ok: 0, bad: 0 };
+    prev.att += 1;
+    if (a.isCorrect) prev.ok += 1;
+    else prev.bad += 1;
+    gaFormatAgg[q.format] = prev;
+  }
+  const gaFormats: GaFormatAnalyticsDTO[] = Object.entries(gaFormatAgg)
+    .map(([fmt, st]) => ({
+      format: fmt as GaQuestionFormat,
+      label: GA_FORMAT_LABELS[fmt as GaQuestionFormat] ?? fmt,
+      attempted: st!.att,
+      correct: st!.ok,
+      wrong: st!.bad,
+      accuracyPct: st!.att > 0 ? Math.round((st!.ok / st!.att) * 100) : 0,
+    }))
+    .sort((a, b) => a.accuracyPct - b.accuracyPct);
+
+  const gaWeakestPillars = [...gaPillarsAnalytics]
+    .sort((a, b) => a.readinessPct - b.readinessPct)
+    .slice(0, 3);
+
+  const gaActions: ImprovementActionDTO[] = [];
+  if (gaWeakestPillars[0]) {
+    const wp = gaWeakestPillars[0];
+    gaActions.push({
+      id: `ga-weak-${wp.pillarId}`,
+      priority: wp.readinessPct < 40 ? 'high' : 'medium',
+      title: `Lift ${wp.label} (${wp.readinessPct}% ready)`,
+      detail: `${wp.capsulesRead}/${wp.capsulesTotal} notes read • ${wp.questionsAttempted}/${wp.questionsTotal} Qs tried (${wp.accuracyPct}% acc).`,
+      actionLabel: `DRILL ${wp.shortLabel.toUpperCase()}`,
+      topicId: `ga:${wp.pillarId}`,
+    });
+  }
+  if (gaReadiness.dueSrsCount > 0) {
+    gaActions.push({
+      id: 'ga-srs-due',
+      priority: 'high',
+      title: `Clear ${gaReadiness.dueSrsCount} Due SRS Revision Qs`,
+      detail: 'Spaced-repetition items scheduled today lock dates, circular numbers & ranks.',
+      actionLabel: 'RUN SRS QUEUE',
+      topicId: 'ga:srs',
+    });
+  }
+
+  const gaSection: GaSectionAnalyticsDTO = {
+    id: 'ga',
+    label: 'General Awareness',
+    shortLabel: 'GA',
+    readinessPct: gaReadiness.readinessPct,
+    capsulesRead: gaReadiness.capsulesRead,
+    capsulesTotal: gaReadiness.capsulesTotal,
+    questionsAttempted: gaReadiness.questionsAttempted,
+    questionsTotal: gaReadiness.questionsTotal,
+    correctCount: gaCorrect,
+    wrongCount: gaWrong,
+    skippedCount: gaSkipped,
+    netMarks: gaNetMarks,
+    marksLostToNegatives: gaMarksLost,
+    accuracyPct: gaReadiness.accuracyPct,
+    dueSrsCount: gaReadiness.dueSrsCount,
+    bookmarkedCapsulesCount: gaState.bookmarkedCapsuleIds.length,
+    bookmarkedQuestionsCount: gaState.bookmarkedQuestionIds.length,
+    notesCount: Object.keys(gaState.notesByCapsule).length,
+    gaStreak: gaState.gaStreak,
+    lastStudiedDate: gaState.lastStudiedDate,
+    avgMockNetPct: gaReadiness.avgMockNetPct,
+    mocksCompleted: gaState.mockHistory.length,
+    pillars: gaPillarsAnalytics,
+    formats: gaFormats,
+    recentMocks: gaState.mockHistory.slice(0, 12),
+    weakestPillars: gaWeakestPillars,
+    actionPlan: gaActions,
+  };
+
   return {
     player,
     cadre,
@@ -1006,6 +1570,11 @@ export async function buildAnalyticsResponse(
       daysPracticed,
       testedTopicsCount,
       totalTopicsCount: ALL_EXAM_LEVELS.filter((l) => l.id !== 'formula-mix').length,
+    },
+    sections: {
+      quant: buildQrSection('quant'),
+      reasoning: buildQrSection('reasoning'),
+      ga: gaSection,
     },
     topperBenchmark,
     topics,

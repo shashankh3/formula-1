@@ -1,4 +1,5 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import type { ConceptSyncDTO } from '../../shared/types';
 
 export type ReaderThemeId = 'paper' | 'light' | 'night';
 
@@ -124,6 +125,22 @@ export function saveConceptStudyState(next: ConceptStudyState, immediate = false
   } else {
     persistTimer = setTimeout(write, 260);
   }
+}
+
+export async function applyServerConceptState(dto: ConceptSyncDTO): Promise<ConceptStudyState> {
+  const base = await loadConceptStudyState();
+  const next: ConceptStudyState = {
+    ...base,
+    readIds: sanitizeStringArray(dto.readIds),
+    bookmarkedIds: sanitizeStringArray(dto.bookmarkedIds),
+    starredRuleKeys: sanitizeStringArray(dto.starredRuleKeys),
+    notes: sanitizeStringRecord(dto.notes),
+    scrollPctByLesson: sanitizeNumRecord(dto.scrollPctByLesson),
+    masteredQuizIds: sanitizeStringArray(dto.masteredQuizIds),
+    lastLessonId: dto.lastLessonId ?? base.lastLessonId,
+  };
+  saveConceptStudyState(next, true);
+  return next;
 }
 
 export function makeRuleKey(lessonId: string, ruleIndex: number): string {

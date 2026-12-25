@@ -21,7 +21,16 @@ import {
   QuestSessionDTO,
   QuestionSpec,
   SessionAttemptRecord,
+  SyncOp,
+  SyncStateDTO,
 } from '../shared/types';
+import {
+  applySyncOps,
+  mergeConceptStates,
+  mergeGaStates,
+  normalizeConceptSync,
+  normalizeGaSync,
+} from '../shared/syncMerge';
 import {
   AiNotConfiguredError,
   callFireworksChat,
@@ -1289,6 +1298,160 @@ app.get('/api/analytics', async (c) => {
   } finally {
     client.release();
   }
+});
+
+async function loadSyncStateTx(client: PoolClient, playerId: string): Promise<SyncStateDTO> {
+  const [pRes, sRes] = await Promise.all([
+    client.query<{ pinned_card_ids: unknown; level_bests: unknown; updated_at: Date | string }>(
+      `SELECT pinned_card_ids, level_bests, updated_at FROM players WHERE id = $1`,
+      [playerId]
+    ),
+    client.query<{ concept_state: unknown; ga_state: unknown; updated_at: Date | string }>(
+      `SELECT concept_state, ga_state, updated_at FROM player_study_state WHERE player_id = $1`,
+      [playerId]
+    ),
+  ]);
+
+  const rawPins = pRes.rows[0]?.pinned_card_ids;
+  const pinnedCardIds = Array.isArray(rawPins)
+    ? Array.from(new Set(rawPins.filter((x): x is string => typeof x === 'string')))
+    : [];
+  const rawBests = pRes.rows[0]?.level_bests;
+  const levelBests: Record<string, number> = {};
+  if (rawBests && typeof rawBests === 'object' && !Array.isArray(rawBests)) {
+    for (const [k, v] of Object.entries(rawBests as Record<string, unknown>)) {
+      if (typeof v === 'number' && Number.isFinite(v)) levelBests[k] = Math.max(0, Math.round(v));
+    }
+  }
+
+  const nowIso = new Date().toISOString();
+  const sRow = sRes.rows[0];
+  const updatedAt = sRow?.updated_at
+    ? sRow.updated_at instanceof Date
+      ? sRow.updated_at.toISOString()
+      : String(sRow.updated_at)
+    : nowIso;
+
+  return {
+    concept: normalizeConceptSync(sRow?.concept_state, updatedAt),
+    ga: normalizeGaSync(sRow?.ga_state, updatedAt),
+    pinnedCardIds,
+    levelBests,
+    updatedAt,
+  };
+}
+
+// Unified 2-way read/study sync state (Concept Library + GA Desk + Dojo pins + Match bests)
+app.get('/api/sync/state', async (c) => {
+  const playerId = c.get('playerId');
+  const client = await pool.connect();
+  try {
+    const state = await loadSyncStateTx(client, playerId);
+    return c.json(state);
+  } finally {
+    client.release();
+  }
+});
+
+// Merge initial local progress OR apply explicit add/remove ops so unmarking read never resurrects
+app.post('/api/sync/state', async (c) => {
+  const playerId = c.get('playerId');
+  const body = await c.req.json<{
+    merge?: {
+      concept?: unknown;
+      ga?: unknown;
+      pinnedCardIds?: unknown;
+      levelBests?: unknown;
+    };
+    ops?: unknown;
+  }>().catch(() => null);
+
+  if (!body) {
+    return c.json({ error: 'Invalid sync payload' }, 400);
+  }
+
+  const nextState = await withTransaction(async (client) => {
+    const nowIso = new Date().toISOString();
+    let current = await loadSyncStateTx(client, playerId);
+    let pinsDirty = false;
+    let bestsDirty = false;
+
+    if (body.merge && typeof body.merge === 'object') {
+      if (body.merge.concept) {
+        current = {
+          ...current,
+          concept: mergeConceptStates(current.concept, body.merge.concept as Partial<SyncStateDTO['concept']>, nowIso),
+        };
+      }
+      if (body.merge.ga) {
+        current = {
+          ...current,
+          ga: mergeGaStates(current.ga, body.merge.ga as Partial<SyncStateDTO['ga']>, nowIso),
+        };
+      }
+      if (Array.isArray(body.merge.pinnedCardIds)) {
+        const mergedPins = Array.from(
+          new Set([
+            ...current.pinnedCardIds,
+            ...body.merge.pinnedCardIds.filter((x): x is string => typeof x === 'string' && x.length > 0 && x.length <= 64),
+          ])
+        ).slice(0, 300);
+        if (mergedPins.length !== current.pinnedCardIds.length) {
+          current = { ...current, pinnedCardIds: mergedPins };
+          pinsDirty = true;
+        }
+      }
+      if (body.merge.levelBests && typeof body.merge.levelBests === 'object' && !Array.isArray(body.merge.levelBests)) {
+        const nextBests = { ...current.levelBests };
+        for (const [k, v] of Object.entries(body.merge.levelBests as Record<string, unknown>)) {
+          if (typeof v === 'number' && Number.isFinite(v)) {
+            const rounded = Math.max(0, Math.round(v));
+            if (rounded > (nextBests[k] ?? 0)) {
+              nextBests[k] = rounded;
+              bestsDirty = true;
+            }
+          }
+        }
+        if (bestsDirty) {
+          current = { ...current, levelBests: nextBests };
+        }
+      }
+    }
+
+    if (Array.isArray(body.ops) && body.ops.length > 0) {
+      const validOps = body.ops.slice(0, 300) as SyncOp[];
+      const prevPins = JSON.stringify(current.pinnedCardIds);
+      const prevBests = JSON.stringify(current.levelBests);
+      current = applySyncOps(current, validOps, nowIso);
+      if (JSON.stringify(current.pinnedCardIds) !== prevPins) pinsDirty = true;
+      if (JSON.stringify(current.levelBests) !== prevBests) bestsDirty = true;
+    }
+
+    await client.query(
+      `INSERT INTO player_study_state (player_id, concept_state, ga_state, updated_at)
+       VALUES ($1, $2::jsonb, $3::jsonb, NOW())
+       ON CONFLICT (player_id)
+       DO UPDATE SET
+         concept_state = EXCLUDED.concept_state,
+         ga_state = EXCLUDED.ga_state,
+         updated_at = NOW()`,
+      [playerId, JSON.stringify(current.concept), JSON.stringify(current.ga)]
+    );
+
+    if (pinsDirty) {
+      await syncPinnedCardsInTx(client, playerId, current.pinnedCardIds);
+    }
+    if (bestsDirty) {
+      await client.query(
+        `UPDATE players SET level_bests = $2::jsonb, updated_at = NOW() WHERE id = $1`,
+        [playerId, JSON.stringify(current.levelBests)]
+      );
+    }
+
+    return { ...current, updatedAt: nowIso };
+  });
+
+  return c.json(nextState);
 });
 
 // Sync pinned cards and Match Madness personal bests from existing Dojo screen

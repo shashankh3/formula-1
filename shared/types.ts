@@ -292,6 +292,152 @@ export interface TopperBenchmarkDTO {
   } | null;
 }
 
+import type { GaAttemptEntry, GaMockRecord, GaPillarId, GaQuestionFormat } from './gaTypes';
+
+export type SectionId = 'quant' | 'reasoning' | 'ga';
+
+export interface SectionAnalyticsDTO {
+  id: 'quant' | 'reasoning';
+  label: string;
+  shortLabel: string;
+  readinessScore: number;
+  nesrScore: number;
+  netMarks: number;
+  marksLostToNegatives: number;
+  netEvPerAttempt: number;
+  negativePenalty: number;
+  throughputPct: number;
+  totalAttempts: number;
+  attemptedCount: number;
+  skippedCount: number;
+  totalCorrect: number;
+  totalWrong: number;
+  overallAccuracyPct: number;
+  avgResponseMs: number;
+  testedTopicsCount: number;
+  totalTopicsCount: number;
+  chaptersReadCount: number;
+  chaptersTotalCount: number;
+  topics: TopicMasteryDTO[];
+  subtopics: (SubtopicMasteryDTO & { topicId: string; topicLabel: string })[];
+  weakestItems: WeakItemDTO[];
+  trapPatterns: TrapPatternDTO[];
+  blackLedger: BlackLedgerItemDTO[];
+  dailyHistory: DailyHistoryPointDTO[];
+  actionPlan: ImprovementActionDTO[];
+}
+
+export interface GaPillarAnalyticsDTO {
+  pillarId: GaPillarId;
+  label: string;
+  shortLabel: string;
+  color: string;
+  weightPctLabel: string;
+  capsulesRead: number;
+  capsulesTotal: number;
+  questionsAttempted: number;
+  questionsTotal: number;
+  correct: number;
+  wrong: number;
+  accuracyPct: number;
+  netMarks: number;
+  readinessPct: number;
+}
+
+export interface GaFormatAnalyticsDTO {
+  format: GaQuestionFormat;
+  label: string;
+  attempted: number;
+  correct: number;
+  wrong: number;
+  accuracyPct: number;
+}
+
+export interface GaSectionAnalyticsDTO {
+  id: 'ga';
+  label: string;
+  shortLabel: string;
+  readinessPct: number;
+  capsulesRead: number;
+  capsulesTotal: number;
+  questionsAttempted: number;
+  questionsTotal: number;
+  correctCount: number;
+  wrongCount: number;
+  skippedCount: number;
+  netMarks: number;
+  marksLostToNegatives: number;
+  accuracyPct: number;
+  dueSrsCount: number;
+  bookmarkedCapsulesCount: number;
+  bookmarkedQuestionsCount: number;
+  notesCount: number;
+  gaStreak: number;
+  lastStudiedDate: string | null;
+  avgMockNetPct: number | null;
+  mocksCompleted: number;
+  pillars: GaPillarAnalyticsDTO[];
+  formats: GaFormatAnalyticsDTO[];
+  recentMocks: GaMockRecord[];
+  weakestPillars: GaPillarAnalyticsDTO[];
+  actionPlan: ImprovementActionDTO[];
+}
+
+export interface ConceptSyncDTO {
+  readIds: string[];
+  bookmarkedIds: string[];
+  starredRuleKeys: string[];
+  notes: Record<string, string>;
+  scrollPctByLesson: Record<string, number>;
+  masteredQuizIds: string[];
+  lastLessonId: string | null;
+  updatedAt: string;
+}
+
+export interface GaSyncDTO {
+  readCapsuleIds: string[];
+  bookmarkedCapsuleIds: string[];
+  bookmarkedQuestionIds: string[];
+  notesByCapsule: Record<string, string>;
+  attemptsByQuestion: Record<string, GaAttemptEntry>;
+  mockHistory: GaMockRecord[];
+  lastStudiedDate: string | null;
+  gaStreak: number;
+  lastPlayedMockSeed: number;
+  updatedAt: string;
+}
+
+export interface SyncStateDTO {
+  concept: ConceptSyncDTO;
+  ga: GaSyncDTO;
+  pinnedCardIds: string[];
+  levelBests: Record<string, number>;
+  updatedAt: string;
+}
+
+export type SyncOp =
+  | {
+      scope:
+        | 'concept_read'
+        | 'concept_bookmark'
+        | 'concept_star_rule'
+        | 'concept_quiz_mastered'
+        | 'ga_read'
+        | 'ga_bookmark_capsule'
+        | 'ga_bookmark_question'
+        | 'pinned_card';
+      id: string;
+      value: boolean;
+    }
+  | { scope: 'concept_note' | 'ga_note'; id: string; text: string }
+  | { scope: 'concept_scroll'; id: string; pct: number }
+  | { scope: 'concept_last_lesson'; id: string | null }
+  | { scope: 'ga_attempt'; attempt: GaAttemptEntry }
+  | { scope: 'ga_mock'; record: GaMockRecord }
+  | { scope: 'ga_streak'; lastStudiedDate: string; gaStreak: number }
+  | { scope: 'ga_seed'; seed: number }
+  | { scope: 'match_best'; topicId: string; best: number };
+
 export interface AnalyticsResponseDTO {
   player: PlayerProfileDTO;
   cadre: CadreRankDTO;
@@ -326,6 +472,11 @@ export interface AnalyticsResponseDTO {
     daysPracticed: number;
     testedTopicsCount: number;
     totalTopicsCount: number;
+  };
+  sections: {
+    quant: SectionAnalyticsDTO;
+    reasoning: SectionAnalyticsDTO;
+    ga: GaSectionAnalyticsDTO;
   };
   topperBenchmark: TopperBenchmarkDTO;
   topics: TopicMasteryDTO[];

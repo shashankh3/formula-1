@@ -7,10 +7,14 @@ import {
   AiTutorExplanationDTO,
   AnalyticsResponseDTO,
   AttemptSubmitResponse,
+  ConceptSyncDTO,
   ExamFocus,
+  GaSyncDTO,
   PlayerProfileDTO,
   QuestMode,
   QuestSessionDTO,
+  SyncOp,
+  SyncStateDTO,
 } from '../../shared/types';
 
 const DEFAULT_PROD_API_URL =
@@ -23,6 +27,8 @@ export const NEON_API_BASE_URL = (
 const KEY_DEVICE_SECRET = 'quantflow_neon_device_secret_v1';
 const KEY_ACCESS_TOKEN = 'quantflow_neon_token_v1';
 const KEY_OFFLINE_QUEUE = 'quantflow_offline_attempts_v1';
+const KEY_OFFLINE_SYNC_OPS = 'quantflow_offline_sync_ops_v1';
+const KEY_MERGED_PLAYERS = 'quantflow_sync_merged_players_v1';
 
 export interface QueuedAttemptPayload {
   sessionId: string;
@@ -209,6 +215,76 @@ export async function fetchNeonAnalytics(
   return authorizedRequest(`/api/analytics?date=${encodeURIComponent(date)}`, {
     method: 'GET',
   });
+}
+
+export async function fetchSyncState(): Promise<SyncStateDTO> {
+  return authorizedRequest('/api/sync/state', { method: 'GET' });
+}
+
+export async function pushSyncState(payload: {
+  merge?: {
+    concept?: Partial<ConceptSyncDTO>;
+    ga?: Partial<GaSyncDTO>;
+    pinnedCardIds?: string[];
+    levelBests?: Record<string, number>;
+  };
+  ops?: SyncOp[];
+}): Promise<SyncStateDTO> {
+  return authorizedRequest('/api/sync/state', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function hasMergedPlayer(playerId: string): Promise<boolean> {
+  try {
+    const raw = await AsyncStorage.getItem(KEY_MERGED_PLAYERS);
+    const list = raw ? (JSON.parse(raw) as unknown) : [];
+    return Array.isArray(list) && list.includes(playerId);
+  } catch {
+    return false;
+  }
+}
+
+export async function markMergedPlayer(playerId: string): Promise<void> {
+  try {
+    const raw = await AsyncStorage.getItem(KEY_MERGED_PLAYERS);
+    const parsed = raw ? (JSON.parse(raw) as unknown) : [];
+    const list = Array.isArray(parsed)
+      ? parsed.filter((x): x is string => typeof x === 'string')
+      : [];
+    if (!list.includes(playerId)) {
+      await AsyncStorage.setItem(KEY_MERGED_PLAYERS, JSON.stringify([...list, playerId]));
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
+export async function getOfflineSyncOps(): Promise<SyncOp[]> {
+  try {
+    const raw = await AsyncStorage.getItem(KEY_OFFLINE_SYNC_OPS);
+    const parsed = raw ? (JSON.parse(raw) as unknown) : [];
+    return Array.isArray(parsed) ? (parsed as SyncOp[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export async function enqueueOfflineSyncOps(ops: SyncOp[]): Promise<number> {
+  if (ops.length === 0) return 0;
+  const current = await getOfflineSyncOps();
+  const next = [...current, ...ops].slice(-400);
+  await AsyncStorage.setItem(KEY_OFFLINE_SYNC_OPS, JSON.stringify(next));
+  return next.length;
+}
+
+export async function flushOfflineSyncOps(): Promise<SyncStateDTO | null> {
+  const ops = await getOfflineSyncOps();
+  if (ops.length === 0) return null;
+  const state = await pushSyncState({ ops });
+  await AsyncStorage.setItem(KEY_OFFLINE_SYNC_OPS, JSON.stringify([]));
+  return state;
 }
 
 export async function syncDojoToNeon(payload: {

@@ -60,6 +60,7 @@ import GaPibView from '../components/ga/GaPibView';
 import GaQuizModal from '../components/ga/GaQuizModal';
 import GaRapidSheetsView from '../components/ga/GaRapidSheetsView';
 import { useDailyCoach } from '../context/DailyCoachContext';
+import type { SyncOp } from '../../shared/types';
 import { Colors, Radii } from '../theme/colors';
 import {
   DEFAULT_GA_STUDY_STATE,
@@ -84,11 +85,12 @@ const MONTH_ORDER: GaMonthBucket[] = [
 
 export default function GeneralAwarenessScreen() {
   const insets = useSafeAreaInsets();
-  const { openSensei } = useDailyCoach();
+  const { openSensei, gaSync, emitSyncOps, gaLaunchRequest, clearGaLaunchRequest } = useDailyCoach();
 
   const [mode, setMode] = useState<GaMode>('command');
   const [study, setStudy] = useState<GaStudyState>(DEFAULT_GA_STUDY_STATE);
   const [mpcExpanded, setMpcExpanded] = useState(false);
+  const noteTimersRef = React.useRef<Record<string, ReturnType<typeof setTimeout>>>({});
 
   // Capsule filters
   const [pillarFilter, setPillarFilter] = useState<GaPillarId | 'all'>('all');
@@ -108,6 +110,28 @@ export default function GeneralAwarenessScreen() {
     });
     return () => {
       alive = false;
+    };
+  }, []);
+
+  // Keep UI instantly updated whenever cloud sync pulls fresh GA state from another device
+  useEffect(() => {
+    if (!gaSync) return;
+    setStudy({
+      readCapsuleIds: gaSync.readCapsuleIds,
+      bookmarkedCapsuleIds: gaSync.bookmarkedCapsuleIds,
+      bookmarkedQuestionIds: gaSync.bookmarkedQuestionIds,
+      notesByCapsule: gaSync.notesByCapsule,
+      attemptsByQuestion: gaSync.attemptsByQuestion,
+      mockHistory: gaSync.mockHistory,
+      lastStudiedDate: gaSync.lastStudiedDate,
+      gaStreak: gaSync.gaStreak,
+      lastPlayedMockSeed: gaSync.lastPlayedMockSeed,
+    });
+  }, [gaSync]);
+
+  useEffect(() => {
+    return () => {
+      Object.values(noteTimersRef.current).forEach((t) => clearTimeout(t));
     };
   }, []);
 
@@ -183,60 +207,91 @@ export default function GeneralAwarenessScreen() {
         seed,
         untimed,
       });
+      const nextSeed = study.lastPlayedMockSeed + 1;
       updateStudy((prev) => ({
         ...prev,
-        lastPlayedMockSeed: prev.lastPlayedMockSeed + 1,
+        lastPlayedMockSeed: nextSeed,
       }));
+      emitSyncOps([{ scope: 'ga_seed', seed: nextSeed }]);
       setActiveQuiz(cfg);
     },
-    [study, updateStudy]
+    [study, updateStudy, emitSyncOps]
   );
+
+  // Launch drill requested from Progress -> GA Analytics tab
+  useEffect(() => {
+    if (!gaLaunchRequest) return;
+    launchQuiz(gaLaunchRequest.mode, gaLaunchRequest.pillarId);
+    clearGaLaunchRequest();
+  }, [gaLaunchRequest, launchQuiz, clearGaLaunchRequest]);
 
   const handleToggleRead = useCallback(
     (id: string) => {
+      let ops: SyncOp[] = [];
       updateStudy(
         (prev) => {
           const exists = prev.readCapsuleIds.includes(id);
           const nextRead = exists
             ? prev.readCapsuleIds.filter((x) => x !== id)
             : [...prev.readCapsuleIds, id];
-          const streakUpdate = exists ? {} : touchGaStreak(prev);
-          return { ...prev, ...streakUpdate, readCapsuleIds: nextRead };
+          const streakUpdate = exists ? null : touchGaStreak(prev);
+          ops = [{ scope: 'ga_read', id, value: !exists }];
+          if (streakUpdate && streakUpdate.lastStudiedDate && streakUpdate.gaStreak) {
+            ops.push({
+              scope: 'ga_streak',
+              lastStudiedDate: streakUpdate.lastStudiedDate,
+              gaStreak: streakUpdate.gaStreak,
+            });
+          }
+          return { ...prev, ...(streakUpdate ?? {}), readCapsuleIds: nextRead };
         },
         true
       );
+      if (ops.length > 0) emitSyncOps(ops);
     },
-    [updateStudy]
+    [updateStudy, emitSyncOps]
   );
 
   const handleToggleBookmarkCapsule = useCallback(
     (id: string) => {
+      let nextVal = true;
       updateStudy(
-        (prev) => ({
-          ...prev,
-          bookmarkedCapsuleIds: prev.bookmarkedCapsuleIds.includes(id)
-            ? prev.bookmarkedCapsuleIds.filter((x) => x !== id)
-            : [...prev.bookmarkedCapsuleIds, id],
-        }),
+        (prev) => {
+          const exists = prev.bookmarkedCapsuleIds.includes(id);
+          nextVal = !exists;
+          return {
+            ...prev,
+            bookmarkedCapsuleIds: exists
+              ? prev.bookmarkedCapsuleIds.filter((x) => x !== id)
+              : [...prev.bookmarkedCapsuleIds, id],
+          };
+        },
         true
       );
+      emitSyncOps([{ scope: 'ga_bookmark_capsule', id, value: nextVal }]);
     },
-    [updateStudy]
+    [updateStudy, emitSyncOps]
   );
 
   const handleToggleBookmarkQuestion = useCallback(
     (id: string) => {
+      let nextVal = true;
       updateStudy(
-        (prev) => ({
-          ...prev,
-          bookmarkedQuestionIds: prev.bookmarkedQuestionIds.includes(id)
-            ? prev.bookmarkedQuestionIds.filter((x) => x !== id)
-            : [...prev.bookmarkedQuestionIds, id],
-        }),
+        (prev) => {
+          const exists = prev.bookmarkedQuestionIds.includes(id);
+          nextVal = !exists;
+          return {
+            ...prev,
+            bookmarkedQuestionIds: exists
+              ? prev.bookmarkedQuestionIds.filter((x) => x !== id)
+              : [...prev.bookmarkedQuestionIds, id],
+          };
+        },
         true
       );
+      emitSyncOps([{ scope: 'ga_bookmark_question', id, value: nextVal }]);
     },
-    [updateStudy]
+    [updateStudy, emitSyncOps]
   );
 
   const handleChangeNote = useCallback(
@@ -245,8 +300,13 @@ export default function GeneralAwarenessScreen() {
         ...prev,
         notesByCapsule: { ...prev.notesByCapsule, [id]: text },
       }));
+      if (noteTimersRef.current[id]) clearTimeout(noteTimersRef.current[id]);
+      noteTimersRef.current[id] = setTimeout(() => {
+        delete noteTimersRef.current[id];
+        emitSyncOps([{ scope: 'ga_note', id, text }]);
+      }, 650);
     },
-    [updateStudy]
+    [updateStudy, emitSyncOps]
   );
 
   const handleCompleteQuiz = useCallback(
@@ -259,15 +319,17 @@ export default function GeneralAwarenessScreen() {
       const { session, answersById, elapsedById, totalTimeSec } = params;
       const summary = scoreGaSession(session.questions, answersById);
       const today = getLocalIsoDate();
+      let ops: SyncOp[] = [];
 
       updateStudy(
         (prev) => {
           const nextAttempts = { ...prev.attemptsByQuestion };
+          const attemptOps: SyncOp[] = [];
           for (const q of session.questions) {
             const chosen = answersById[q.id];
             if (chosen === undefined || chosen === null) continue;
             const isCorrect = chosen === q.correctIndex;
-            nextAttempts[q.id] = computeNextSrsEntry({
+            const entry = computeNextSrsEntry({
               prev: nextAttempts[q.id],
               questionId: q.id,
               chosenIndex: chosen,
@@ -275,6 +337,8 @@ export default function GeneralAwarenessScreen() {
               responseTimeMs: elapsedById[q.id] ?? 0,
               todayIso: today,
             });
+            nextAttempts[q.id] = entry;
+            attemptOps.push({ scope: 'ga_attempt', attempt: entry });
           }
 
           const newRecord = {
@@ -292,17 +356,29 @@ export default function GeneralAwarenessScreen() {
             timeTakenSec: totalTimeSec,
           };
 
+          const streakUpdate = touchGaStreak(prev, today);
+          ops = [
+            ...attemptOps,
+            { scope: 'ga_mock', record: newRecord },
+            {
+              scope: 'ga_streak',
+              lastStudiedDate: streakUpdate.lastStudiedDate ?? today,
+              gaStreak: streakUpdate.gaStreak,
+            },
+          ];
+
           return {
             ...prev,
-            ...touchGaStreak(prev, today),
+            ...streakUpdate,
             attemptsByQuestion: nextAttempts,
             mockHistory: [newRecord, ...prev.mockHistory].slice(0, 30),
           };
         },
         true
       );
+      if (ops.length > 0) emitSyncOps(ops);
     },
-    [updateStudy]
+    [updateStudy, emitSyncOps]
   );
 
   const wrongQuestions = useMemo(

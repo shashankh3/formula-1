@@ -1,6 +1,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { addDaysToIsoDate, getLocalIsoDate } from '../../shared/gaEngine';
 import { GaAttemptEntry, GaMockRecord, GaStudyState } from '../../shared/gaTypes';
+import type { GaSyncDTO } from '../../shared/types';
 
 const KEY_GA_STUDY = 'quantflow_rbi_ga_study_v1';
 
@@ -103,6 +104,22 @@ export function saveGaStudyState(next: GaStudyState, immediate = false): void {
   if (persistTimer) clearTimeout(persistTimer);
   if (immediate) write();
   else persistTimer = setTimeout(write, 220);
+}
+
+export function applyServerGaState(dto: GaSyncDTO): GaStudyState {
+  const next: GaStudyState = {
+    readCapsuleIds: sanitizeStringArray(dto.readCapsuleIds),
+    bookmarkedCapsuleIds: sanitizeStringArray(dto.bookmarkedCapsuleIds),
+    bookmarkedQuestionIds: sanitizeStringArray(dto.bookmarkedQuestionIds),
+    notesByCapsule: sanitizeStringRecord(dto.notesByCapsule),
+    attemptsByQuestion: sanitizeAttempts(dto.attemptsByQuestion),
+    mockHistory: sanitizeMockHistory(dto.mockHistory),
+    lastStudiedDate: dto.lastStudiedDate ?? null,
+    gaStreak: typeof dto.gaStreak === 'number' ? dto.gaStreak : 0,
+    lastPlayedMockSeed: typeof dto.lastPlayedMockSeed === 'number' ? Math.max(1, dto.lastPlayedMockSeed) : 1,
+  };
+  saveGaStudyState(next, true);
+  return next;
 }
 
 /** Updates GA-specific study streak safely for today's ISO date */

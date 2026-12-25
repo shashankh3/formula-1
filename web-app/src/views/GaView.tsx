@@ -63,6 +63,7 @@ import {
 } from '../../../shared/gaEngine';
 import type {
   GaCapsule,
+  GaMockRecord,
   GaMonthBucket,
   GaPibCategory,
   GaPibItem,
@@ -73,7 +74,7 @@ import type {
   GaRecencyWindow,
   GaStudyState,
 } from '../../../shared/gaTypes';
-import type { AiQuestionContext } from '../../../shared/types';
+import type { AiQuestionContext, GaSyncDTO, SyncOp } from '../../../shared/types';
 
 const LS_KEY = 'quantflow_web_rbi_ga_v1';
 const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
@@ -173,13 +174,54 @@ function formatLabel(format: GaQuestion['format']): string {
   }
 }
 
+export interface GaLaunchRequestWeb {
+  id: number;
+  mode: GaMockRecord['mode'];
+  pillarId?: GaPillarId;
+}
+
 interface Props {
+  syncedStudy: GaSyncDTO | null;
+  onEmitSyncOps: (ops: SyncOp[]) => void;
+  launchRequest?: GaLaunchRequestWeb | null;
+  onClearLaunchRequest?: () => void;
   onAskTutor: (ctx: AiQuestionContext | null) => void;
 }
 
-export function GaView({ onAskTutor }: Props) {
+export function GaView({
+  syncedStudy,
+  onEmitSyncOps,
+  launchRequest,
+  onClearLaunchRequest,
+  onAskTutor,
+}: Props) {
   const [study, setStudy] = useState<GaStudyState>(() => loadWebGaStudy());
+  const noteTimersRef = useRef<Record<string, number>>({});
   const [mode, setMode] = useState<GaMode>('command');
+
+  // Keep UI instantly updated whenever cloud sync pulls fresh GA state from phone
+  useEffect(() => {
+    if (!syncedStudy) return;
+    const next: GaStudyState = {
+      readCapsuleIds: syncedStudy.readCapsuleIds,
+      bookmarkedCapsuleIds: syncedStudy.bookmarkedCapsuleIds,
+      bookmarkedQuestionIds: syncedStudy.bookmarkedQuestionIds,
+      notesByCapsule: syncedStudy.notesByCapsule,
+      attemptsByQuestion: syncedStudy.attemptsByQuestion,
+      mockHistory: syncedStudy.mockHistory,
+      lastStudiedDate: syncedStudy.lastStudiedDate,
+      gaStreak: syncedStudy.gaStreak,
+      lastPlayedMockSeed: syncedStudy.lastPlayedMockSeed,
+    };
+    setStudy(next);
+    saveWebGaStudy(next);
+  }, [syncedStudy]);
+
+  useEffect(() => {
+    return () => {
+      Object.values(noteTimersRef.current).forEach((t) => window.clearTimeout(t));
+    };
+  }, []);
   const [mpcOpen, setMpcOpen] = useState(true);
 
   // Capsules
@@ -317,7 +359,9 @@ export function GaView({ onAskTutor }: Props) {
         pillarId,
         seed,
       });
-      updateStudy((p) => ({ ...p, lastPlayedMockSeed: p.lastPlayedMockSeed + 1 }));
+      const nextSeed = study.lastPlayedMockSeed + 1;
+      updateStudy((p) => ({ ...p, lastPlayedMockSeed: nextSeed }));
+      onEmitSyncOps([{ scope: 'ga_seed', seed: nextSeed }]);
       setSession(cfg);
       setQIdx(0);
       setAnswers({});
@@ -329,8 +373,15 @@ export function GaView({ onAskTutor }: Props) {
       elapsedByIdRef.current = {};
       completedRef.current = false;
     },
-    [study, updateStudy]
+    [study, updateStudy, onEmitSyncOps]
   );
+
+  // Trigger quiz launched from Analytics -> GA tab
+  useEffect(() => {
+    if (!launchRequest) return;
+    launchQuiz(launchRequest.mode, launchRequest.pillarId);
+    onClearLaunchRequest?.();
+  }, [launchRequest, launchQuiz, onClearLaunchRequest]);
 
   const finalizeQuiz = useCallback(() => {
     if (!session || completedRef.current) return;
@@ -343,12 +394,14 @@ export function GaView({ onAskTutor }: Props) {
     setSubmitted(true);
     const summary = scoreGaSession(session.questions, answers);
     const today = getLocalIsoDate();
+    let ops: SyncOp[] = [];
     updateStudy((prev) => {
       const nextAttempts = { ...prev.attemptsByQuestion };
+      const attemptOps: SyncOp[] = [];
       for (const q of session.questions) {
         const picked = answers[q.id];
         if (picked === undefined || picked === null) continue;
-        nextAttempts[q.id] = computeNextSrsEntry({
+        const entry = computeNextSrsEntry({
           prev: nextAttempts[q.id],
           questionId: q.id,
           chosenIndex: picked,
@@ -356,31 +409,42 @@ export function GaView({ onAskTutor }: Props) {
           responseTimeMs: elapsedByIdRef.current[q.id] ?? 0,
           todayIso: today,
         });
+        nextAttempts[q.id] = entry;
+        attemptOps.push({ scope: 'ga_attempt', attempt: entry });
       }
+      const newRecord = {
+        id: session.id,
+        title: session.title,
+        mode: session.mode,
+        pillarId: session.pillarId,
+        date: today,
+        total: summary.total,
+        correct: summary.correct,
+        wrong: summary.wrong,
+        skipped: summary.skipped,
+        netMarks: summary.netMarks,
+        accuracyPct: summary.accuracyPct,
+        timeTakenSec: elapsedSec,
+      };
+      const streakUpd = touchStreak(prev, today);
+      ops = [
+        ...attemptOps,
+        { scope: 'ga_mock', record: newRecord },
+        {
+          scope: 'ga_streak',
+          lastStudiedDate: streakUpd.lastStudiedDate,
+          gaStreak: streakUpd.gaStreak,
+        },
+      ];
       return {
         ...prev,
-        ...touchStreak(prev, today),
+        ...streakUpd,
         attemptsByQuestion: nextAttempts,
-        mockHistory: [
-          {
-            id: session.id,
-            title: session.title,
-            mode: session.mode,
-            pillarId: session.pillarId,
-            date: today,
-            total: summary.total,
-            correct: summary.correct,
-            wrong: summary.wrong,
-            skipped: summary.skipped,
-            netMarks: summary.netMarks,
-            accuracyPct: summary.accuracyPct,
-            timeTakenSec: elapsedSec,
-          },
-          ...prev.mockHistory,
-        ].slice(0, 30),
+        mockHistory: [newRecord, ...prev.mockHistory].slice(0, 30),
       };
     });
-  }, [session, qIdx, answers, elapsedSec, updateStudy]);
+    if (ops.length > 0) onEmitSyncOps(ops);
+  }, [session, qIdx, answers, elapsedSec, updateStudy, onEmitSyncOps]);
 
   useEffect(() => {
     if (!session || submitted) return;
@@ -656,14 +720,16 @@ export function GaView({ onAskTutor }: Props) {
                     type="button"
                     className={`ga-icon-toggle ${bmQSet.has(q.id) ? 'active' : ''}`}
                     title="Bookmark question"
-                    onClick={() =>
+                    onClick={() => {
+                      const nextVal = !study.bookmarkedQuestionIds.includes(q.id);
                       updateStudy((prev) => ({
                         ...prev,
-                        bookmarkedQuestionIds: prev.bookmarkedQuestionIds.includes(q.id)
-                          ? prev.bookmarkedQuestionIds.filter((id) => id !== q.id)
-                          : [...prev.bookmarkedQuestionIds, q.id],
-                      }))
-                    }
+                        bookmarkedQuestionIds: nextVal
+                          ? [...prev.bookmarkedQuestionIds, q.id]
+                          : prev.bookmarkedQuestionIds.filter((id) => id !== q.id),
+                      }));
+                      onEmitSyncOps([{ scope: 'ga_bookmark_question', id: q.id, value: nextVal }]);
+                    }}
                   >
                     <Bookmark size={14} /> {bmQSet.has(q.id) ? 'Saved' : 'Save'}
                   </button>
@@ -1112,32 +1178,45 @@ export function GaView({ onAskTutor }: Props) {
                     <button
                       type="button"
                       className={`btn btn-sm ${isSaved ? 'btn-dark' : 'btn-ghost'}`}
-                      onClick={() =>
+                      onClick={() => {
+                        const nextVal = !study.bookmarkedCapsuleIds.includes(activeCapsule.id);
                         updateStudy((p) => ({
                           ...p,
-                          bookmarkedCapsuleIds: p.bookmarkedCapsuleIds.includes(activeCapsule.id)
-                            ? p.bookmarkedCapsuleIds.filter((x) => x !== activeCapsule.id)
-                            : [...p.bookmarkedCapsuleIds, activeCapsule.id],
-                        }))
-                      }
+                          bookmarkedCapsuleIds: nextVal
+                            ? [...p.bookmarkedCapsuleIds, activeCapsule.id]
+                            : p.bookmarkedCapsuleIds.filter((x) => x !== activeCapsule.id),
+                        }));
+                        onEmitSyncOps([{ scope: 'ga_bookmark_capsule', id: activeCapsule.id, value: nextVal }]);
+                      }}
                     >
                       <Bookmark size={14} /> {isSaved ? 'Saved' : 'Save'}
                     </button>
                     <button
                       type="button"
                       className={`btn btn-sm ${isRead ? 'btn-primary' : 'btn-ghost'}`}
-                      onClick={() =>
+                      onClick={() => {
+                        const ops: SyncOp[] = [];
                         updateStudy((p) => {
                           const has = p.readCapsuleIds.includes(activeCapsule.id);
+                          const stUpd = has ? null : touchStreak(p);
+                          ops.push({ scope: 'ga_read', id: activeCapsule.id, value: !has });
+                          if (stUpd) {
+                            ops.push({
+                              scope: 'ga_streak',
+                              lastStudiedDate: stUpd.lastStudiedDate,
+                              gaStreak: stUpd.gaStreak,
+                            });
+                          }
                           return {
                             ...p,
-                            ...(has ? {} : touchStreak(p)),
+                            ...(stUpd ?? {}),
                             readCapsuleIds: has
                               ? p.readCapsuleIds.filter((x) => x !== activeCapsule.id)
                               : [...p.readCapsuleIds, activeCapsule.id],
                           };
-                        })
-                      }
+                        });
+                        if (ops.length > 0) onEmitSyncOps(ops);
+                      }}
                     >
                       <CheckCircle2 size={14} /> {isRead ? 'Completed' : 'Mark Read'}
                     </button>
@@ -1260,13 +1339,20 @@ export function GaView({ onAskTutor }: Props) {
                   <textarea
                     className="ga-note-area"
                     value={study.notesByCapsule[activeCapsule.id] ?? ''}
-                    onChange={(e) =>
+                    onChange={(e) => {
+                      const val = e.target.value;
+                      const capId = activeCapsule.id;
                       updateStudy((p) => ({
                         ...p,
-                        notesByCapsule: { ...p.notesByCapsule, [activeCapsule.id]: e.target.value },
-                      }))
-                    }
-                    placeholder="Write your mnemonic, update, or doubt here (saved in this browser)…"
+                        notesByCapsule: { ...p.notesByCapsule, [capId]: val },
+                      }));
+                      if (noteTimersRef.current[capId]) window.clearTimeout(noteTimersRef.current[capId]);
+                      noteTimersRef.current[capId] = window.setTimeout(() => {
+                        delete noteTimersRef.current[capId];
+                        onEmitSyncOps([{ scope: 'ga_note', id: capId, text: val }]);
+                      }, 650);
+                    }}
+                    placeholder="Write your mnemonic, update, or doubt here (synced across devices)…"
                   />
                 </div>
               </article>

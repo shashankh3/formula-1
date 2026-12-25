@@ -14,24 +14,38 @@ import {
   AiQuestionContext,
   AnalyticsResponseDTO,
   AttemptSubmitResponse,
+  ConceptSyncDTO,
   DailyWeaknessSnapshot,
   ExamFocus,
+  GaSyncDTO,
   PlayerProfileDTO,
   QuestMode,
   QuestSessionDTO,
   SessionAttemptRecord,
+  SyncOp,
+  SyncStateDTO,
 } from '../../shared/types';
+import type { GaMockRecord, GaPillarId } from '../../shared/gaTypes';
+import { applyServerConceptState, loadConceptStudyState } from '../utils/conceptStorage';
+import { applyServerGaState, loadGaStudyState } from '../utils/gaStorage';
 import { useGameActions, useGameMeta } from './GameContext';
 import {
   createDrillSession,
   enqueueOfflineAttempt,
+  enqueueOfflineSyncOps,
   ensureNeonSession,
   fetchDailyQuest,
   fetchNeonAnalytics,
+  fetchSyncState,
   flushOfflineAttempts,
+  flushOfflineSyncOps,
   getLocalCalendarDate,
   getOfflineQueue,
+  getOfflineSyncOps,
+  hasMergedPlayer,
   linkWithSyncCode,
+  markMergedPlayer,
+  pushSyncState,
   submitQuestAttempt,
   syncDojoToNeon,
   updateNeonProfile,
@@ -40,9 +54,16 @@ import {
 export type SyncState = 'connecting' | 'synced' | 'offline' | 'error';
 export type AppTab = 'hq' | 'ga' | 'dojo' | 'concepts' | 'daily' | 'weakness';
 
+export interface GaLaunchRequest {
+  id: number;
+  mode: GaMockRecord['mode'];
+  pillarId?: GaPillarId;
+}
+
 interface DailyCoachContextValue {
   syncState: SyncState;
   syncError: string | null;
+  lastSyncedAt: string | null;
   pendingQueueCount: number;
   loading: boolean;
   player: PlayerProfileDTO | null;
@@ -50,6 +71,12 @@ interface DailyCoachContextValue {
   dailySession: QuestSessionDTO | null;
   activeSession: QuestSessionDTO | null;
   analytics: AnalyticsResponseDTO | null;
+  conceptSync: ConceptSyncDTO | null;
+  gaSync: GaSyncDTO | null;
+  gaLaunchRequest: GaLaunchRequest | null;
+  clearGaLaunchRequest: () => void;
+  openGaDrill: (mode: GaMockRecord['mode'], pillarId?: GaPillarId) => void;
+  emitSyncOps: (ops: SyncOp[]) => void;
   activeTab: AppTab;
   setActiveTab: (tab: AppTab) => void;
   refreshAll: () => Promise<void>;
@@ -251,11 +278,12 @@ function mergeSessionWithPending(
 
 export function DailyCoachProvider({ children }: { children: React.ReactNode }) {
   const { pinnedCardIds, levelBests } = useGameMeta();
-  const { addXP, getSnapshot } = useGameActions();
+  const { addXP, getSnapshot, hydrateSyncedMeta } = useGameActions();
 
   const [activeTab, setActiveTab] = useState<AppTab>('hq');
   const [syncState, setSyncState] = useState<SyncState>('connecting');
   const [syncError, setSyncError] = useState<string | null>(null);
+  const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
   const [pendingQueueCount, setPendingQueueCount] = useState(0);
   const [loading, setLoading] = useState(true);
   const [player, setPlayer] = useState<PlayerProfileDTO | null>(null);
@@ -263,8 +291,66 @@ export function DailyCoachProvider({ children }: { children: React.ReactNode }) 
   const [dailySession, setDailySession] = useState<QuestSessionDTO | null>(null);
   const [activeSession, setActiveSession] = useState<QuestSessionDTO | null>(null);
   const [analytics, setAnalytics] = useState<AnalyticsResponseDTO | null>(null);
+  const [conceptSync, setConceptSync] = useState<ConceptSyncDTO | null>(null);
+  const [gaSync, setGaSync] = useState<GaSyncDTO | null>(null);
+  const [gaLaunchRequest, setGaLaunchRequest] = useState<GaLaunchRequest | null>(null);
   const [senseiOpen, setSenseiOpen] = useState(false);
   const [senseiQuestion, setSenseiQuestion] = useState<AiQuestionContext | null>(null);
+
+  const gaLaunchSeqRef = useRef(1);
+  const lastForegroundSyncRef = useRef(0);
+  const applyingServerMetaRef = useRef(false);
+
+  const openGaDrill = useCallback((mode: GaMockRecord['mode'], pillarId?: GaPillarId) => {
+    setGaLaunchRequest({ id: gaLaunchSeqRef.current++, mode, pillarId });
+    setActiveTab('ga');
+  }, []);
+
+  const clearGaLaunchRequest = useCallback(() => {
+    setGaLaunchRequest(null);
+  }, []);
+
+  const applyServerSyncSnapshot = useCallback(
+    async (dto: SyncStateDTO) => {
+      await applyServerConceptState(dto.concept);
+      applyServerGaState(dto.ga);
+      setConceptSync(dto.concept);
+      setGaSync(dto.ga);
+      applyingServerMetaRef.current = true;
+      hydrateSyncedMeta({
+        pinnedCardIds: dto.pinnedCardIds,
+        levelBests: dto.levelBests,
+      });
+      prevPinsRef.current = JSON.stringify(dto.pinnedCardIds);
+      prevBestsRef.current = dto.levelBests;
+      applyingServerMetaRef.current = false;
+      setLastSyncedAt(dto.updatedAt || new Date().toISOString());
+    },
+    [hydrateSyncedMeta]
+  );
+
+  const emitSyncOps = useCallback(
+    (ops: SyncOp[]) => {
+      if (ops.length === 0) return;
+      pushSyncState({ ops })
+        .then(async (nextState) => {
+          setConceptSync(nextState.concept);
+          setGaSync(nextState.ga);
+          setLastSyncedAt(nextState.updatedAt || new Date().toISOString());
+          setSyncState('synced');
+          const nextA = await fetchNeonAnalytics(getLocalCalendarDate()).catch(() => null);
+          if (nextA) setAnalytics(nextA);
+        })
+        .catch(async () => {
+          await enqueueOfflineSyncOps(ops);
+          const q = await getOfflineQueue();
+          const s = await getOfflineSyncOps();
+          setPendingQueueCount(q.length + s.length);
+          setSyncState('offline');
+        });
+    },
+    []
+  );
 
   const openSensei = useCallback((question?: AiQuestionContext | null) => {
     setSenseiQuestion(question ?? null);
@@ -341,9 +427,11 @@ export function DailyCoachProvider({ children }: { children: React.ReactNode }) 
         await Promise.allSettled(activeChains);
       }
 
-      const remaining = await flushOfflineAttempts();
-      setPendingQueueCount(remaining);
-      if (remaining === 0) {
+      const remainingAttempts = await flushOfflineAttempts();
+      await flushOfflineSyncOps().catch(() => null);
+      const remainingOps = await getOfflineSyncOps();
+      setPendingQueueCount(remainingAttempts + remainingOps.length);
+      if (remainingAttempts === 0) {
         for (const [sId, map] of pendingAttemptsRef.current.entries()) {
           for (const [qKey, entry] of map.entries()) {
             if (entry.queuedOffline) map.delete(qKey);
@@ -352,10 +440,49 @@ export function DailyCoachProvider({ children }: { children: React.ReactNode }) 
         }
       }
 
-      const [dailyRes, analyticsRes] = await Promise.all([
-        fetchDailyQuest(today),
-        fetchNeonAnalytics(today),
-      ]);
+      const dailyRes = await fetchDailyQuest(today);
+
+      // One-time non-destructive merge of pre-existing local reads/notes/attempts per playerId
+      let syncedState: SyncStateDTO;
+      const alreadyMerged = await hasMergedPlayer(dailyRes.player.playerId);
+      if (!alreadyMerged) {
+        const [localConcept, localGa] = await Promise.all([
+          loadConceptStudyState(),
+          loadGaStudyState(),
+        ]);
+        syncedState = await pushSyncState({
+          merge: {
+            concept: {
+              readIds: localConcept.readIds,
+              bookmarkedIds: localConcept.bookmarkedIds,
+              starredRuleKeys: localConcept.starredRuleKeys,
+              notes: localConcept.notes,
+              scrollPctByLesson: localConcept.scrollPctByLesson,
+              masteredQuizIds: localConcept.masteredQuizIds,
+              lastLessonId: localConcept.lastLessonId,
+            },
+            ga: {
+              readCapsuleIds: localGa.readCapsuleIds,
+              bookmarkedCapsuleIds: localGa.bookmarkedCapsuleIds,
+              bookmarkedQuestionIds: localGa.bookmarkedQuestionIds,
+              notesByCapsule: localGa.notesByCapsule,
+              attemptsByQuestion: localGa.attemptsByQuestion,
+              mockHistory: localGa.mockHistory,
+              lastStudiedDate: localGa.lastStudiedDate,
+              gaStreak: localGa.gaStreak,
+              lastPlayedMockSeed: localGa.lastPlayedMockSeed,
+            },
+            pinnedCardIds: pinnedCardIdsRef.current,
+            levelBests: levelBestsRef.current,
+          },
+        });
+        await markMergedPlayer(dailyRes.player.playerId);
+      } else {
+        syncedState = await fetchSyncState();
+      }
+
+      await applyServerSyncSnapshot(syncedState);
+      const analyticsRes = await fetchNeonAnalytics(today);
 
       const { pendingXp, pendingGems } = sumPendingTotals();
       const mergedDaily = mergeSessionWithPending(
@@ -387,6 +514,7 @@ export function DailyCoachProvider({ children }: { children: React.ReactNode }) 
       setAnalytics(analyticsRes);
       setSyncState('synced');
       setSyncError(null);
+      lastForegroundSyncRef.current = Date.now();
     } catch (err: any) {
       const msg = err?.message || 'Unable to connect right now';
       setSyncState('offline');
@@ -418,7 +546,7 @@ export function DailyCoachProvider({ children }: { children: React.ReactNode }) 
     } finally {
       setLoading(false);
     }
-  }, [getSnapshot, sumPendingTotals]);
+  }, [applyServerSyncSnapshot, getSnapshot, sumPendingTotals]);
 
   useEffect(() => {
     if (initializedRef.current) return;
@@ -426,12 +554,13 @@ export function DailyCoachProvider({ children }: { children: React.ReactNode }) 
     refreshAll();
   }, [refreshAll]);
 
-  // Refresh automatically if calendar day rolls over when app returns to foreground
+  // Refresh automatically whenever app returns to foreground (throttled to 10s) or day rolls over
   useEffect(() => {
     const sub = AppState.addEventListener('change', (nextState: AppStateStatus) => {
       if (nextState === 'active') {
         const currentDate = getLocalCalendarDate();
-        if (currentDate !== lastDateRef.current) {
+        const stale = Date.now() - lastForegroundSyncRef.current > 10000;
+        if (currentDate !== lastDateRef.current || stale) {
           refreshAll();
         }
       }
@@ -441,7 +570,7 @@ export function DailyCoachProvider({ children }: { children: React.ReactNode }) 
 
   // Sync Reference Deck card pins & Match Madness personal bests into Neon Postgres
   useEffect(() => {
-    if (syncState !== 'synced') {
+    if (syncState !== 'synced' || applyingServerMetaRef.current) {
       prevPinsRef.current = JSON.stringify(pinnedCardIds);
       prevBestsRef.current = levelBests;
       return;
@@ -869,6 +998,7 @@ export function DailyCoachProvider({ children }: { children: React.ReactNode }) 
     () => ({
       syncState,
       syncError,
+      lastSyncedAt,
       pendingQueueCount,
       loading,
       player,
@@ -876,6 +1006,12 @@ export function DailyCoachProvider({ children }: { children: React.ReactNode }) 
       dailySession,
       activeSession,
       analytics,
+      conceptSync,
+      gaSync,
+      gaLaunchRequest,
+      clearGaLaunchRequest,
+      openGaDrill,
+      emitSyncOps,
       activeTab,
       setActiveTab,
       refreshAll,
@@ -892,6 +1028,7 @@ export function DailyCoachProvider({ children }: { children: React.ReactNode }) 
     [
       syncState,
       syncError,
+      lastSyncedAt,
       pendingQueueCount,
       loading,
       player,
@@ -899,6 +1036,12 @@ export function DailyCoachProvider({ children }: { children: React.ReactNode }) 
       dailySession,
       activeSession,
       analytics,
+      conceptSync,
+      gaSync,
+      gaLaunchRequest,
+      clearGaLaunchRequest,
+      openGaDrill,
+      emitSyncOps,
       activeTab,
       refreshAll,
       openDailyQuest,

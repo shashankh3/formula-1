@@ -5,6 +5,7 @@ import {
   Image,
   Pressable,
   ScrollView,
+  Share,
   StyleSheet,
   Text,
   TextInput,
@@ -19,8 +20,10 @@ import {
   Database,
   Flame,
   Info,
+  Link2,
   RefreshCw,
   Settings,
+  Share2,
   ShieldAlert,
   ShieldCheck,
   Star,
@@ -31,10 +34,14 @@ import {
 import { EXAM_TRACK_MAP, EXAM_TRACKS } from '../../shared/examCatalog';
 import { getCardExplanationByKey } from '../../shared/questionEngine';
 import { buildRuthlessMentorReport } from '../../shared/ruthlessMentor';
-import { BlackLedgerItemDTO, ExamFocus, MasteryBand } from '../../shared/types';
+import { BlackLedgerItemDTO, ExamFocus, MasteryBand, SectionId } from '../../shared/types';
 import AiDailyCoachCard from '../components/AiDailyCoachCard';
 import ConceptVisualDiagram from '../components/ConceptVisualDiagram';
 import RuthlessMentorCard from '../components/RuthlessMentorCard';
+import {
+  GaSectionAnalyticsPanel,
+  QrSectionAnalyticsPanel,
+} from '../components/SectionAnalyticsPanel';
 import SimpleExplanationCard from '../components/SimpleExplanationCard';
 import Tactile3DButton from '../components/Tactile3DButton';
 import TopperBenchmarkCard from '../components/TopperBenchmarkCard';
@@ -122,14 +129,22 @@ function WeaknessLabScreen() {
     analytics,
     player,
     examFocus,
+    syncState,
+    lastSyncedAt,
+    pendingQueueCount,
     refreshAll,
     startDrill,
     openDailyQuest,
+    openGaDrill,
     updateProfile,
+    linkDeviceCode,
     openSensei,
   } = useDailyCoach();
 
+  const [sectionTab, setSectionTab] = useState<'all' | SectionId>('all');
   const [nameInput, setNameInput] = useState(player?.displayName ?? 'Aspirant');
+  const [syncCodeInput, setSyncCodeInput] = useState('');
+  const [linking, setLinking] = useState(false);
   const [savingProfile, setSavingProfile] = useState(false);
   const [savedNotice, setSavedNotice] = useState<string | null>(null);
   const [ledgerFilter, setLedgerFilter] = useState<'all' | BlackLedgerItemDTO['category']>('all');
@@ -203,6 +218,34 @@ function WeaknessLabScreen() {
     }
   };
 
+  const handleShareSyncCode = async () => {
+    if (!player?.syncCode) return;
+    try {
+      await Share.share({ message: player.syncCode });
+    } catch {
+      // ignore cancelled share
+    }
+  };
+
+  const handleLinkSyncCode = async () => {
+    const code = syncCodeInput.trim();
+    if (code.length < 8) {
+      Alert.alert('Invalid Sync Code', 'Enter the full code shown on your website (e.g. QF-XXXX-XXXX-XXXX).');
+      return;
+    }
+    setLinking(true);
+    try {
+      await linkDeviceCode(code);
+      setSyncCodeInput('');
+      setSavedNotice('Synced! Website & app are now linked.');
+      setTimeout(() => setSavedNotice(null), 3500);
+    } catch (err: any) {
+      Alert.alert('Link failed', err?.message || 'Sync Code not found.');
+    } finally {
+      setLinking(false);
+    }
+  };
+
   if (loading && !analytics) {
     return (
       <View style={[styles.centerWrap, { paddingTop: insets.top + 24 }]}>
@@ -261,7 +304,94 @@ function WeaknessLabScreen() {
         contentContainerStyle={[styles.scrollContent, { paddingBottom: 88 + insets.bottom }]}
         showsVerticalScrollIndicator={false}
       >
-        {/* Overview Hero Card with Readiness Gauge */}
+        {/* Top Section Switcher: All | Quant | Reasoning | GA */}
+        <View style={styles.segmentBar}>
+          {(
+            [
+              { id: 'all', label: 'All' },
+              { id: 'quant', label: 'Quant' },
+              { id: 'reasoning', label: 'Reasoning' },
+              { id: 'ga', label: 'GA' },
+            ] as const
+          ).map((sec) => {
+            const active = sectionTab === sec.id;
+            return (
+              <Pressable
+                key={sec.id}
+                onPress={() => {
+                  Haptics.selectionAsync().catch(() => {});
+                  setSectionTab(sec.id);
+                }}
+                style={[styles.segmentBtn, active && styles.segmentBtnActive]}
+              >
+                <Text style={[styles.segmentTxt, active && styles.segmentTxtActive]}>
+                  {sec.label}
+                </Text>
+              </Pressable>
+            );
+          })}
+        </View>
+
+        {sectionTab === 'quant' && analytics?.sections?.quant ? (
+          <QrSectionAnalyticsPanel
+            section={analytics.sections.quant}
+            onDrillTopic={(topicId) => startDrill('topic_drill', topicId, 5)}
+          />
+        ) : null}
+
+        {sectionTab === 'reasoning' && analytics?.sections?.reasoning ? (
+          <QrSectionAnalyticsPanel
+            section={analytics.sections.reasoning}
+            onDrillTopic={(topicId) => startDrill('topic_drill', topicId, 5)}
+          />
+        ) : null}
+
+        {sectionTab === 'ga' && analytics?.sections?.ga ? (
+          <GaSectionAnalyticsPanel
+            ga={analytics.sections.ga}
+            onStartGaDrill={(mode, pillarId) => openGaDrill(mode, pillarId)}
+          />
+        ) : null}
+
+        {sectionTab === 'all' ? (
+          <>
+            {/* 3 Tappable Section Health Cards (Quant, Reasoning, GA) */}
+            {analytics?.sections ? (
+              <View style={styles.secCardRow}>
+                <Pressable
+                  onPress={() => setSectionTab('quant')}
+                  style={styles.secMiniCard}
+                >
+                  <Text style={styles.secMiniTag}>QUANT</Text>
+                  <Text style={styles.secMiniScore}>{analytics.sections.quant.readinessScore}%</Text>
+                  <Text style={styles.secMiniMeta}>
+                    {analytics.sections.quant.overallAccuracyPct}% acc · {analytics.sections.quant.chaptersReadCount}/{analytics.sections.quant.chaptersTotalCount} ch
+                  </Text>
+                </Pressable>
+                <Pressable
+                  onPress={() => setSectionTab('reasoning')}
+                  style={styles.secMiniCard}
+                >
+                  <Text style={[styles.secMiniTag, { color: '#6D28D9' }]}>REASONING</Text>
+                  <Text style={styles.secMiniScore}>{analytics.sections.reasoning.readinessScore}%</Text>
+                  <Text style={styles.secMiniMeta}>
+                    {analytics.sections.reasoning.overallAccuracyPct}% acc · {analytics.sections.reasoning.chaptersReadCount}/{analytics.sections.reasoning.chaptersTotalCount} ch
+                  </Text>
+                </Pressable>
+                <Pressable
+                  onPress={() => setSectionTab('ga')}
+                  style={styles.secMiniCard}
+                >
+                  <Text style={[styles.secMiniTag, { color: Colors.emerald }]}>GA</Text>
+                  <Text style={styles.secMiniScore}>{analytics.sections.ga.readinessPct}%</Text>
+                  <Text style={styles.secMiniMeta}>
+                    {analytics.sections.ga.capsulesRead}/{analytics.sections.ga.capsulesTotal} notes · {analytics.sections.ga.dueSrsCount} due
+                  </Text>
+                </Pressable>
+              </View>
+            ) : null}
+
+            {/* Overview Hero Card with Readiness Gauge */}
         <View style={styles.heroCard}>
           <View style={styles.heroTop}>
             <ReadinessGauge
@@ -926,8 +1056,48 @@ function WeaknessLabScreen() {
                 <Text style={styles.inlineBtnText}>SAVE</Text>
               </Pressable>
             </View>
+
+            <Text style={styles.fieldLabel}>
+              CROSS-DEVICE SYNC CODE ({syncState === 'synced' ? 'SYNCED' : syncState.toUpperCase()}
+              {pendingQueueCount > 0 ? ` · ${pendingQueueCount} pending` : ''})
+            </Text>
+            <View style={styles.syncRow}>
+              <View style={[styles.syncCodeBox, { flex: 1 }]}>
+                <Text selectable style={styles.syncCodeText}>
+                  {player?.syncCode ?? 'Loading…'}
+                </Text>
+              </View>
+              <Pressable onPress={handleShareSyncCode} style={styles.inlineBtn}>
+                <Share2 size={14} color={Colors.reserveGoldBright} />
+              </Pressable>
+            </View>
+            <Text style={styles.syncHint}>
+              {lastSyncedAt
+                ? `Last synced ${new Date(lastSyncedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}. Enter this code on the website (Analytics → Account & Sync Code) or paste the website’s code below.`
+                : 'Enter this same Sync Code on both phone and website to sync reads, notes, GA, Quant & Reasoning.'}
+            </Text>
+
+            <View style={styles.inputRow}>
+              <TextInput
+                value={syncCodeInput}
+                onChangeText={setSyncCodeInput}
+                placeholder="Paste website Sync Code (QF-…)"
+                autoCapitalize="characters"
+                style={styles.input}
+              />
+              <Pressable
+                disabled={linking}
+                onPress={handleLinkSyncCode}
+                style={[styles.inlineBtn, { flexDirection: 'row', gap: 5 }]}
+              >
+                <Link2 size={13} color={Colors.reserveGoldBright} />
+                <Text style={styles.inlineBtnText}>{linking ? '…' : 'LINK'}</Text>
+              </Pressable>
+            </View>
           </View>
         </View>
+        ) : null}
+          </>
         ) : null}
       </ScrollView>
     </View>
@@ -1706,5 +1876,46 @@ const styles = StyleSheet.create({
   segmentTxtActive: {
     color: Colors.reserveGoldBright,
     fontWeight: '900',
+  },
+  secCardRow: {
+    flexDirection: 'row',
+    gap: 8,
+  },
+  secMiniCard: {
+    flex: 1,
+    backgroundColor: Colors.slateSurface,
+    borderWidth: 1,
+    borderColor: Colors.slateBorder,
+    borderRadius: 14,
+    padding: 10,
+    gap: 3,
+  },
+  secMiniTag: {
+    fontSize: 9.5,
+    fontWeight: '900',
+    letterSpacing: 0.6,
+    color: Colors.navyMid,
+  },
+  secMiniScore: {
+    fontSize: 19,
+    fontWeight: '900',
+    color: Colors.slateText,
+    fontVariant: ['tabular-nums'],
+  },
+  secMiniMeta: {
+    fontSize: 10,
+    fontWeight: '700',
+    color: Colors.slateMuted,
+  },
+  syncRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+  },
+  syncHint: {
+    fontSize: 11,
+    fontWeight: '600',
+    color: Colors.slateMuted,
+    lineHeight: 16,
   },
 });

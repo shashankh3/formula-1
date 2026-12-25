@@ -6,11 +6,16 @@ import type {
   AiTutorExplanationDTO,
   AnalyticsResponseDTO,
   AttemptSubmitResponse,
+  ConceptSyncDTO,
   ExamFocus,
+  GaSyncDTO,
   PlayerProfileDTO,
   QuestMode,
   QuestSessionDTO,
+  SyncOp,
+  SyncStateDTO,
 } from '../../shared/types';
+import { emptyConceptSync, emptyGaSync, normalizeConceptSync, normalizeGaSync } from '../../shared/syncMerge';
 
 declare global {
   interface Window {
@@ -36,6 +41,10 @@ const KEY_READ_CHAPTERS = 'quantflow_web_read_chapters_v1';
 const KEY_MATCH_BESTS = 'quantflow_web_match_bests_v1';
 const KEY_READER_THEME = 'quantflow_web_reader_theme_v1';
 const KEY_LARGE_TEXT = 'quantflow_web_large_text_v1';
+const KEY_CONCEPT_STATE = 'quantflow_web_concept_state_v1';
+const KEY_GA_STUDY = 'quantflow_web_rbi_ga_v1';
+const KEY_OFFLINE_SYNC_OPS = 'quantflow_offline_sync_ops_v1';
+const KEY_MERGED_PLAYERS = 'quantflow_sync_merged_players_v1';
 
 export interface QueuedAttemptPayload {
   sessionId: string;
@@ -99,6 +108,71 @@ export function loadReadChapters(): string[] {
 
 export function saveReadChapters(ids: string[]): void {
   saveStringArray(KEY_READ_CHAPTERS, ids);
+}
+
+export function loadConceptSyncLocal(): ConceptSyncDTO {
+  const legacyRead = loadReadChapters();
+  const raw = readLS(KEY_CONCEPT_STATE);
+  if (!raw) {
+    return { ...emptyConceptSync(), readIds: legacyRead };
+  }
+  try {
+    const parsed = normalizeConceptSync(JSON.parse(raw));
+    if (legacyRead.length > 0 && parsed.readIds.length === 0) {
+      return { ...parsed, readIds: legacyRead };
+    }
+    return parsed;
+  } catch {
+    return { ...emptyConceptSync(), readIds: legacyRead };
+  }
+}
+
+export function saveConceptSyncLocal(state: ConceptSyncDTO): void {
+  writeLS(KEY_CONCEPT_STATE, JSON.stringify(state));
+  saveReadChapters(state.readIds);
+}
+
+export function loadGaSyncLocal(): GaSyncDTO {
+  const raw = readLS(KEY_GA_STUDY);
+  if (!raw) return emptyGaSync();
+  try {
+    return normalizeGaSync(JSON.parse(raw));
+  } catch {
+    return emptyGaSync();
+  }
+}
+
+export function saveGaSyncLocal(state: GaSyncDTO): void {
+  writeLS(KEY_GA_STUDY, JSON.stringify(state));
+}
+
+export function hasMergedPlayer(playerId: string): boolean {
+  return loadStringArray(KEY_MERGED_PLAYERS).includes(playerId);
+}
+
+export function markMergedPlayer(playerId: string): void {
+  const cur = loadStringArray(KEY_MERGED_PLAYERS);
+  if (!cur.includes(playerId)) saveStringArray(KEY_MERGED_PLAYERS, [...cur, playerId]);
+}
+
+export function loadOfflineSyncOps(): SyncOp[] {
+  const raw = readLS(KEY_OFFLINE_SYNC_OPS);
+  if (!raw) return [];
+  try {
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? (parsed as SyncOp[]) : [];
+  } catch {
+    return [];
+  }
+}
+
+export function saveOfflineSyncOps(ops: SyncOp[]): void {
+  writeLS(KEY_OFFLINE_SYNC_OPS, JSON.stringify(ops.slice(-400)));
+}
+
+export function enqueueOfflineSyncOps(ops: SyncOp[]): void {
+  if (ops.length === 0) return;
+  saveOfflineSyncOps([...loadOfflineSyncOps(), ...ops]);
 }
 
 export function loadMatchBests(): Record<string, number> {
@@ -288,6 +362,33 @@ export async function flushOfflineAttempts(): Promise<number> {
 
 export function fetchAnalytics(date = getLocalCalendarDate()): Promise<AnalyticsResponseDTO> {
   return authorized(`/api/analytics?date=${encodeURIComponent(date)}`, { method: 'GET' });
+}
+
+export function fetchSyncState(): Promise<SyncStateDTO> {
+  return authorized('/api/sync/state', { method: 'GET' });
+}
+
+export function pushSyncState(payload: {
+  merge?: {
+    concept?: Partial<ConceptSyncDTO>;
+    ga?: Partial<GaSyncDTO>;
+    pinnedCardIds?: string[];
+    levelBests?: Record<string, number>;
+  };
+  ops?: SyncOp[];
+}): Promise<SyncStateDTO> {
+  return authorized('/api/sync/state', {
+    method: 'POST',
+    body: JSON.stringify(payload),
+  });
+}
+
+export async function flushOfflineSyncOps(): Promise<SyncStateDTO | null> {
+  const ops = loadOfflineSyncOps();
+  if (ops.length === 0) return null;
+  const state = await pushSyncState({ ops });
+  saveOfflineSyncOps([]);
+  return state;
 }
 
 export async function syncDojo(payload: {

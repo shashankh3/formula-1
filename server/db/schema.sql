@@ -171,3 +171,10 @@ CREATE TABLE IF NOT EXISTS ai_chat_messages (
 
 CREATE INDEX IF NOT EXISTS ai_chat_messages_player_thread_idx
   ON ai_chat_messages (player_id, thread_id, created_at ASC);
+
+CREATE TABLE IF NOT EXISTS player_study_state (
+  player_id UUID PRIMARY KEY REFERENCES players(id) ON DELETE CASCADE,
+  concept_state JSONB NOT NULL DEFAULT '{}'::jsonb,
+  ga_state JSONB NOT NULL DEFAULT '{}'::jsonb,
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+);
