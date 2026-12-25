@@ -222,15 +222,27 @@ export function GaView({
       Object.values(noteTimersRef.current).forEach((t) => window.clearTimeout(t));
     };
   }, []);
-  const [mpcOpen, setMpcOpen] = useState(true);
+  const [mpcOpen, setMpcOpen] = useState(false);
 
-  // Capsules
+  // Capsules (null = browse grid, string = dedicated full-width reader, matching mobile)
   const [pillarFilter, setPillarFilter] = useState<GaPillarId | 'all'>('all');
   const [windowFilter, setWindowFilter] = useState<GaRecencyWindow | 'all'>('all');
+  const [capStatusFilter, setCapStatusFilter] = useState<'all' | 'unread' | 'saved'>('all');
   const [capSearch, setCapSearch] = useState('');
-  const [activeCapsuleId, setActiveCapsuleId] = useState<string>(ALL_GA_CAPSULES[0].id);
+  const [activeCapsuleId, setActiveCapsuleId] = useState<string | null>(null);
+  const [capsuleReturnMode, setCapsuleReturnMode] = useState<'capsules' | 'revision'>('capsules');
   const [recallMode, setRecallMode] = useState(false);
   const [revealed, setRevealed] = useState<Set<string>>(() => new Set());
+  const topRef = useRef<HTMLDivElement>(null);
+
+  const scrollToTop = useCallback(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' });
+    let el: HTMLElement | null = topRef.current?.parentElement ?? null;
+    while (el) {
+      if (el.scrollTop > 0) el.scrollTop = 0;
+      el = el.parentElement;
+    }
+  }, []);
 
   // Sheets
   const [sheet, setSheet] = useState<SheetTab>('numbers');
@@ -290,6 +302,8 @@ export function GaView({
     return ALL_GA_CAPSULES.filter((c) => {
       if (pillarFilter !== 'all' && c.pillar !== pillarFilter) return false;
       if (windowFilter !== 'all' && resolveRecencyWindow(c) !== windowFilter) return false;
+      if (capStatusFilter === 'unread' && readSet.has(c.id)) return false;
+      if (capStatusFilter === 'saved' && !bmCapSet.has(c.id)) return false;
       if (!q) return true;
       return (
         c.title.toLowerCase().includes(q) ||
@@ -298,13 +312,45 @@ export function GaView({
         c.keyFacts.some((f) => f.toLowerCase().includes(q))
       );
     });
-  }, [pillarFilter, windowFilter, capSearch]);
+  }, [pillarFilter, windowFilter, capStatusFilter, capSearch, readSet, bmCapSet]);
 
-  const activeCapsule: GaCapsule | null =
-    filteredCapsules.find((c) => c.id === activeCapsuleId) ??
-    ALL_GA_CAPSULES.find((c) => c.id === activeCapsuleId) ??
-    filteredCapsules[0] ??
-    null;
+  const activeCapsule: GaCapsule | null = activeCapsuleId
+    ? ALL_GA_CAPSULES.find((c) => c.id === activeCapsuleId) ?? null
+    : null;
+
+  const navList = useMemo(() => {
+    if (!activeCapsule) return filteredCapsules;
+    if (capsuleReturnMode === 'revision') return ALL_GA_CAPSULES;
+    return filteredCapsules.some((c) => c.id === activeCapsule.id)
+      ? filteredCapsules
+      : ALL_GA_CAPSULES;
+  }, [activeCapsule, capsuleReturnMode, filteredCapsules]);
+
+  const activeCapIdx = activeCapsule ? navList.findIndex((c) => c.id === activeCapsule.id) : -1;
+  const prevCapsule = activeCapIdx > 0 ? navList[activeCapIdx - 1] : null;
+  const nextCapsule =
+    activeCapIdx >= 0 && activeCapIdx < navList.length - 1 ? navList[activeCapIdx + 1] : null;
+
+  const openCapsule = useCallback(
+    (id: string, returnTo: 'capsules' | 'revision' = 'capsules') => {
+      setCapsuleReturnMode(returnTo);
+      setActiveCapsuleId(id);
+      setMode('capsules');
+      scrollToTop();
+    },
+    [scrollToTop]
+  );
+
+  const closeCapsule = useCallback(() => {
+    setActiveCapsuleId(null);
+    setMode(capsuleReturnMode);
+    scrollToTop();
+  }, [capsuleReturnMode, scrollToTop]);
+
+  const savedQuestionsCount = useMemo(
+    () => ALL_GA_QUESTIONS.filter((q) => bmQSet.has(q.id)).length,
+    [bmQSet]
+  );
 
   useEffect(() => {
     setRevealed(new Set());
@@ -892,81 +938,90 @@ export function GaView({
     );
   }
 
-  return (
-    <div className="ga-wrap">
-      {/* Hero Banner */}
-      <section className="ga-hero">
-        <div className="ga-hero-left">
-          <div className="ga-eyebrow">
-            <Landmark size={14} /> RBI GRADE A · PAPER I GENERAL AWARENESS
-          </div>
-          <h2>General Awareness Desk</h2>
-          <p>
-            Built strictly on the 2026–27 RBI Grade A pattern: 50 Qs · 30 min · −⅓ negative ·
-            window {GA_WINDOW_LABEL} (verified through {GA_PIB_VERIFIED_ASOF} + evergreen policy; monthly PIB desk included).
-          </p>
-        </div>
-        <div className="ga-hero-right">
-          <div className="ga-countdown">
-            <strong className="tabular">{daysToExam}d</strong>
-            <span>to 18 Jan 2027</span>
-          </div>
-          <div className="ga-hero-kpis">
-            <div><strong className="tabular">{readiness.readinessPct}%</strong><span>Readiness</span></div>
-            <div><strong className="tabular">{readiness.capsulesRead}/{readiness.capsulesTotal}</strong><span>Capsules</span></div>
-            <div><strong className="tabular">{readiness.accuracyPct}%</strong><span>Accuracy</span></div>
-            <div><strong className="tabular"><Flame size={13} /> {study.gaStreak}d</strong><span>GA Streak</span></div>
-          </div>
-        </div>
-      </section>
+  const readingCapsule = mode === 'capsules' && activeCapsule !== null;
 
-      {/* Sub-navigation */}
-      <div className="ga-tabs">
-        {(
-          [
-            { id: 'command', label: 'Command Center' },
-            { id: 'capsules', label: `Capsules (${ALL_GA_CAPSULES.length})` },
-            { id: 'sheets', label: `Rapid Sheets (${GA_NUMBER_FACTS.length + GA_ACRONYM_FACTS.length + GA_REPORT_MATRIX.length})` },
-            { id: 'pib', label: `PIB Monthly (${GA_PIB_TOTAL_VERIFIED_ITEMS}+${GA_PIB_TOTAL_WATCH_ITEMS})` },
-            { id: 'revision', label: `Revise & CA (${readiness.dueSrsCount})` },
-          ] as const
-        ).map((t) => (
-          <button
-            key={t.id}
-            type="button"
-            className={`ga-tab ${mode === t.id ? 'active' : ''}`}
-            onClick={() => setMode(t.id)}
-          >
-            {t.label}
-          </button>
-        ))}
-      </div>
+  return (
+    <div className="ga-wrap" ref={topRef}>
+      {/* Hero Banner (compact, hidden inside focused Capsule Reader to avoid scrolling) */}
+      {!readingCapsule ? (
+        <>
+          <section className="ga-hero">
+            <div className="ga-hero-left">
+              <div className="ga-eyebrow">
+                <Landmark size={13} /> RBI GRADE A · PAPER I GA
+              </div>
+              <h2>General Awareness Desk</h2>
+              <p>
+                50 Qs · 30m · −⅓ neg · {GA_WINDOW_LABEL} (verified through {GA_PIB_VERIFIED_ASOF})
+              </p>
+            </div>
+            <div className="ga-hero-right">
+              <div className="ga-hero-kpis">
+                <div><strong className="tabular">{readiness.readinessPct}%</strong><span>Readiness</span></div>
+                <div><strong className="tabular">{readiness.capsulesRead}/{readiness.capsulesTotal}</strong><span>Capsules</span></div>
+                <div><strong className="tabular">{readiness.accuracyPct}%</strong><span>Accuracy</span></div>
+                <div><strong className="tabular"><Flame size={13} /> {study.gaStreak}d</strong><span>Streak</span></div>
+              </div>
+              <div className="ga-countdown">
+                <strong className="tabular">{daysToExam}d</strong>
+                <span>to 18 Jan</span>
+              </div>
+            </div>
+          </section>
+
+          {/* 5-Mode Segmented Nav (mirrors mobile app structure) */}
+          <div className="ga-tabs">
+            {(
+              [
+                { id: 'command', label: 'Command' },
+                { id: 'capsules', label: `Capsules (${ALL_GA_CAPSULES.length})` },
+                { id: 'sheets', label: `Sheets (${GA_NUMBER_FACTS.length + GA_ACRONYM_FACTS.length + GA_REPORT_MATRIX.length})` },
+                { id: 'pib', label: `PIB (${GA_PIB_TOTAL_VERIFIED_ITEMS}+${GA_PIB_TOTAL_WATCH_ITEMS})` },
+                { id: 'revision', label: `Revise (${readiness.dueSrsCount})` },
+              ] as const
+            ).map((t) => (
+              <button
+                key={t.id}
+                type="button"
+                className={`ga-tab ${mode === t.id ? 'active' : ''}`}
+                onClick={() => {
+                  setMode(t.id);
+                  if (t.id !== 'capsules') setActiveCapsuleId(null);
+                  else setActiveCapsuleId(null);
+                }}
+              >
+                {t.label}
+              </button>
+            ))}
+          </div>
+        </>
+      ) : null}
 
       {mode === 'command' ? (
         <div className="ga-stack">
-          {/* Live MPC Ticker */}
+          {/* Live MPC Ticker — compact 3-metric strip collapsed by default, expand for all 6 */}
           <div className="ga-mpc-card">
             <button type="button" className="ga-mpc-head" onClick={() => setMpcOpen((v) => !v)}>
               <span className="ga-live-dot" />
               <strong>LIVE {LIVE_MPC_SNAPSHOT.meeting} · {LIVE_MPC_SNAPSHOT.date}</strong>
-              <span className="ga-mpc-src">{LIVE_MPC_SNAPSHOT.sourceUrl}</span>
+              <span className="ga-mpc-src">
+                {mpcOpen ? LIVE_MPC_SNAPSHOT.sourceUrl : 'Click for all 6 rates & stance'}
+              </span>
               {mpcOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
             </button>
+            <div className="ga-mpc-grid">
+              {LIVE_MPC_SNAPSHOT.metrics.slice(0, mpcOpen ? 6 : 3).map((m) => (
+                <div key={m.label} className="ga-mpc-cell">
+                  <span className="lbl">{expandGaAbbreviations(m.label)}</span>
+                  <strong className="tabular">{m.value}</strong>
+                  <span className="delta">{m.delta}</span>
+                </div>
+              ))}
+            </div>
             {mpcOpen ? (
-              <>
-                <div className="ga-mpc-grid">
-                  {LIVE_MPC_SNAPSHOT.metrics.map((m) => (
-                    <div key={m.label} className="ga-mpc-cell">
-                      <span className="lbl">{expandGaAbbreviations(m.label)}</span>
-                      <strong className="tabular">{m.value}</strong>
-                      <span className="delta">{m.delta}</span>
-                    </div>
-                  ))}
-                </div>
-                <div className="ga-mpc-foot">
-                  Stance: <strong>{LIVE_MPC_SNAPSHOT.stance}</strong> · Governor: {LIVE_MPC_SNAPSHOT.governor} · Next MPC: {LIVE_MPC_SNAPSHOT.nextMeeting}
-                </div>
-              </>
+              <div className="ga-mpc-foot">
+                Stance: <strong>{LIVE_MPC_SNAPSHOT.stance}</strong> · Governor: {LIVE_MPC_SNAPSHOT.governor} · Next MPC: {LIVE_MPC_SNAPSHOT.nextMeeting}
+              </div>
             ) : null}
           </div>
 
@@ -989,8 +1044,8 @@ export function GaView({
 
             <button type="button" className="ga-action-tile" onClick={() => launchQuiz('statements')}>
               <span className="ga-tile-icon navy"><Layers size={18} /></span>
-              <strong>Stmt, Match &amp; Caselet</strong>
-              <span>Hard analytical Qs</span>
+              <strong>Stmt &amp; Caselet</strong>
+              <span>Analytical &amp; match Qs</span>
             </button>
 
             <button type="button" className="ga-action-tile" onClick={() => launchQuiz('rescue')}>
@@ -1006,9 +1061,9 @@ export function GaView({
             <div className="info">
               <span className="ga-mock-tag">MONTHLY PIB DESK · JUL 2026 → JAN 2027</span>
               <strong>
-                {GA_PIB_TOTAL_VERIFIED_ITEMS} verified PIB releases across 6 months + {GA_PIB_TOTAL_WATCH_ITEMS}-stream Jan 2027 watchlist
+                {GA_PIB_TOTAL_VERIFIED_ITEMS} verified PIB releases + {GA_PIB_TOTAL_WATCH_ITEMS}-stream Jan 2027 watchlist
               </strong>
-              <span>Month-by-month releases with exam angles, traps and a self-test mask — no future facts assumed.</span>
+              <span>Month-by-month releases with exam angles, traps and self-test mask.</span>
             </div>
             <ArrowRight size={18} />
           </button>
@@ -1032,8 +1087,8 @@ export function GaView({
                       <span className="ga-pillar-dot" style={{ background: p.color }} />
                       <span className="ga-pillar-weight">{p.weightPctLabel}</span>
                     </div>
-                    <strong>{p.label}</strong>
-                    <span className="sub">{caps.length} notes · {qs.length} Qs · {pct}% covered</span>
+                    <strong>{p.shortLabel}</strong>
+                    <span className="sub">{caps.length} notes · {qs.length} Qs · {pct}%</span>
                     <div className="ga-bar"><div style={{ width: `${pct}%`, background: p.color }} /></div>
                   </button>
                 );
@@ -1047,8 +1102,8 @@ export function GaView({
                 <h3>Recent GA Runs</h3>
                 <span>Net marks after −⅓ negative</span>
               </div>
-              <div className="ga-history-list">
-                {study.mockHistory.slice(0, 6).map((m) => (
+              <div className="ga-history-grid">
+                {study.mockHistory.slice(0, 4).map((m) => (
                   <div key={m.id} className="ga-history-row">
                     <Trophy size={16} />
                     <div className="info">
@@ -1061,174 +1116,232 @@ export function GaView({
               </div>
             </div>
           ) : null}
+
+          {/* AI Tutor GA Prompt Strip (matches mobile) */}
+          <button type="button" className="ga-tutor-strip" onClick={() => onAskTutor(null)}>
+            <span className="ga-tutor-ico"><Sparkles size={16} /></span>
+            <div className="info">
+              <strong>Need a quick GA mnemonic or explanation?</strong>
+              <span>Open Ask AI Tutor for any circular, scheme or concept</span>
+            </div>
+            <ArrowRight size={16} />
+          </button>
         </div>
       ) : null}
 
-      {mode === 'capsules' ? (
-        <div className="ga-capsules-layout">
-          <aside className="ga-cap-list-pane">
+      {mode === 'capsules' && !activeCapsule ? (
+        <div className="ga-stack">
+          {/* Mobile-style compact browse toolbar: search + filters in 2 crisp rows, NO sidebar scroll! */}
+          <div className="ga-cap-toolbar">
             <div className="ga-search">
               <Search size={15} />
               <input
                 type="text"
                 value={capSearch}
                 onChange={(e) => setCapSearch(e.target.value)}
-                placeholder="Search MPC, PMAY, Basel, GII…"
+                placeholder="Search MPC, PMAY, Basel III, GII 38, Ramsar…"
               />
               {capSearch ? (
                 <button type="button" onClick={() => setCapSearch('')}><X size={14} /></button>
               ) : null}
             </div>
-            <div className="ga-chip-strip">
+
+            <select
+              className="ga-select"
+              value={windowFilter}
+              onChange={(e) => setWindowFilter(e.target.value as GaRecencyWindow | 'all')}
+              aria-label="Filter by recency window"
+            >
+              <option value="all">All Windows</option>
+              <option value="rolling_6_months">6-Mo CA</option>
+              <option value="rolling_4_months">4-Mo CA</option>
+              <option value="evergreen_policy">Evergreen</option>
+            </select>
+
+            <div className="ga-status-switch" role="group" aria-label="Filter by read status">
               {(
                 [
-                  { id: 'all', label: 'All Windows' },
-                  { id: 'rolling_6_months', label: '6-Mo CA' },
-                  { id: 'rolling_4_months', label: '4-Mo CA' },
-                  { id: 'evergreen_policy', label: 'Evergreen' },
+                  { id: 'all', label: 'All' },
+                  { id: 'unread', label: 'Unread' },
+                  { id: 'saved', label: `Saved (${bmCapSet.size})` },
                 ] as const
-              ).map((wf) => (
+              ).map((st) => (
                 <button
-                  key={wf.id}
+                  key={st.id}
                   type="button"
-                  className={`ga-filter-chip ${windowFilter === wf.id ? 'active' : ''}`}
-                  onClick={() => setWindowFilter(wf.id)}
+                  className={capStatusFilter === st.id ? 'active' : ''}
+                  onClick={() => setCapStatusFilter(st.id)}
                 >
-                  {wf.label}
+                  {st.label}
                 </button>
               ))}
             </div>
-            <div className="ga-chip-strip">
+          </div>
+
+          <div className="ga-chip-strip">
+            <button
+              type="button"
+              className={`ga-filter-chip ${pillarFilter === 'all' ? 'active' : ''}`}
+              onClick={() => setPillarFilter('all')}
+            >
+              All ({ALL_GA_CAPSULES.length})
+            </button>
+            {GA_PILLARS.map((p) => (
               <button
+                key={p.id}
                 type="button"
-                className={`ga-filter-chip ${pillarFilter === 'all' ? 'active' : ''}`}
-                onClick={() => setPillarFilter('all')}
+                className={`ga-filter-chip ${pillarFilter === p.id ? 'active' : ''}`}
+                onClick={() => setPillarFilter(p.id)}
               >
-                All ({ALL_GA_CAPSULES.length})
+                {p.shortLabel}
               </button>
-              {GA_PILLARS.map((p) => (
-                <button
-                  key={p.id}
-                  type="button"
-                  className={`ga-filter-chip ${pillarFilter === p.id ? 'active' : ''}`}
-                  onClick={() => setPillarFilter(p.id)}
-                >
-                  {p.shortLabel}
-                </button>
-              ))}
-            </div>
-            <div className="ga-cap-list">
+            ))}
+            <span className="ga-count-hint tabular">
+              {filteredCapsules.length} shown
+            </span>
+          </div>
+
+          {/* 3-Column Desktop Card Grid (matches mobile capsule cards — zero cramped scrolling list) */}
+          {filteredCapsules.length > 0 ? (
+            <div className="ga-cap-grid">
               {filteredCapsules.map((c) => {
                 const meta = GA_PILLAR_MAP[c.pillar];
-                const active = activeCapsule?.id === c.id;
+                const isRead = readSet.has(c.id);
+                const isSaved = bmCapSet.has(c.id);
                 return (
                   <button
                     key={c.id}
                     type="button"
-                    className={`ga-cap-item ${active ? 'active' : ''}`}
-                    onClick={() => setActiveCapsuleId(c.id)}
+                    className={`ga-cap-card ${isRead ? 'is-read' : ''}`}
+                    onClick={() => openCapsule(c.id, 'capsules')}
                   >
-                    <span className="dot" style={{ background: meta.color }} />
-                    <div className="meta">
-                      <span className="ey">{meta.shortLabel} · {c.monthBucket}</span>
+                    <span className="ga-cap-stripe" style={{ background: meta.color }} />
+                    <div className="ga-cap-card-body">
+                      <div className="ga-cap-card-top">
+                        <span className="ga-cap-pillar" style={{ color: meta.color }}>
+                          {meta.shortLabel} · {c.monthBucket}
+                        </span>
+                        <span className="ga-cap-icons">
+                          {isSaved ? <Bookmark size={13} className="saved-ico" /> : null}
+                          {isRead ? <CheckCircle2 size={14} className="read-ok" /> : null}
+                        </span>
+                      </div>
                       <strong>{c.title}</strong>
+                      <p>{c.tagline}</p>
+                      <span className="ga-cap-hook">Hook: {c.memoryHook}</span>
                     </div>
-                    {readSet.has(c.id) ? <CheckCircle2 size={15} className="read-ok" /> : null}
                   </button>
                 );
               })}
             </div>
-          </aside>
+          ) : (
+            <div className="ga-box">
+              <p style={{ margin: 0 }}>No GA capsules match that filter.</p>
+            </div>
+          )}
+        </div>
+      ) : null}
 
-          {activeCapsule ? (() => {
-            const meta = GA_PILLAR_MAP[activeCapsule.pillar];
-            const isRead = readSet.has(activeCapsule.id);
-            const isSaved = bmCapSet.has(activeCapsule.id);
-            const capSeen = new Set<string>();
-            const ex = (t: string) => expandGaAbbreviations(t, { seen: capSeen });
-            return (
-              <article className="ga-reader-pane">
-                <div className="ga-reader-head">
-                  <div>
-                    <span className="ga-badge" style={{ background: meta.softBg, color: meta.color, borderColor: meta.border }}>
-                      {meta.shortLabel} · {activeCapsule.monthBucket}
-                    </span>{' '}
-                    <span className="ga-badge gold">
-                      {recencyWindowLabel(resolveRecencyWindow(activeCapsule))}
-                    </span>
-                    {activeCapsule.unitId ? (
-                      <>
-                        {' '}
-                        <span className="ga-badge">Unit {activeCapsule.unitId}</span>
-                      </>
-                    ) : null}
-                    <span className="ga-reader-src">Verified {activeCapsule.verifiedAsOf} · {activeCapsule.sourceLabel}</span>
-                    <h3>{ex(activeCapsule.title)}</h3>
-                    <p>{ex(activeCapsule.tagline)}</p>
-                  </div>
-                  <div className="ga-reader-btns">
-                    <button
-                      type="button"
-                      className={`btn btn-sm ${recallMode ? 'btn-dark' : 'btn-ghost'}`}
-                      onClick={() => setRecallMode((v) => !v)}
-                    >
-                      {recallMode ? <EyeOff size={14} /> : <Eye size={14} />}
-                      {recallMode ? 'Recall ON' : 'Mask Facts'}
-                    </button>
-                    <button
-                      type="button"
-                      className={`btn btn-sm ${isSaved ? 'btn-dark' : 'btn-ghost'}`}
-                      onClick={() => {
-                        const nextVal = !study.bookmarkedCapsuleIds.includes(activeCapsule.id);
-                        updateStudy((p) => ({
-                          ...p,
-                          bookmarkedCapsuleIds: nextVal
-                            ? [...p.bookmarkedCapsuleIds, activeCapsule.id]
-                            : p.bookmarkedCapsuleIds.filter((x) => x !== activeCapsule.id),
-                        }));
-                        onEmitSyncOps([{ scope: 'ga_bookmark_capsule', id: activeCapsule.id, value: nextVal }]);
-                      }}
-                    >
-                      <Bookmark size={14} /> {isSaved ? 'Saved' : 'Save'}
-                    </button>
-                    <button
-                      type="button"
-                      className={`btn btn-sm ${isRead ? 'btn-primary' : 'btn-ghost'}`}
-                      onClick={() => {
-                        const ops: SyncOp[] = [];
-                        updateStudy((p) => {
-                          const has = p.readCapsuleIds.includes(activeCapsule.id);
-                          const stUpd = has ? null : touchStreak(p);
-                          ops.push({ scope: 'ga_read', id: activeCapsule.id, value: !has });
-                          if (stUpd) {
-                            ops.push({
-                              scope: 'ga_streak',
-                              lastStudiedDate: stUpd.lastStudiedDate,
-                              gaStreak: stUpd.gaStreak,
-                            });
-                          }
-                          return {
-                            ...p,
-                            ...(stUpd ?? {}),
-                            readCapsuleIds: has
-                              ? p.readCapsuleIds.filter((x) => x !== activeCapsule.id)
-                              : [...p.readCapsuleIds, activeCapsule.id],
-                          };
+      {mode === 'capsules' && activeCapsule ? (() => {
+        const meta = GA_PILLAR_MAP[activeCapsule.pillar];
+        const isRead = readSet.has(activeCapsule.id);
+        const isSaved = bmCapSet.has(activeCapsule.id);
+        const capSeen = new Set<string>();
+        const ex = (t: string) => expandGaAbbreviations(t, { seen: capSeen });
+        return (
+          <div className="ga-reader-full">
+            <div className="ga-reader-dock">
+              <button type="button" className="btn btn-ghost btn-sm" onClick={closeCapsule}>
+                <ArrowLeft size={15} /> Back to {capsuleReturnMode === 'revision' ? 'Revise' : 'Capsules'}
+              </button>
+              <span className="ga-reader-dock-meta tabular">
+                {meta.shortLabel} · {activeCapsule.monthBucket}
+                {activeCapIdx >= 0 ? ` · ${activeCapIdx + 1}/${navList.length}` : ''}
+              </span>
+              <div className="ga-reader-btns">
+                <button
+                  type="button"
+                  className={`btn btn-sm ${recallMode ? 'btn-dark' : 'btn-ghost'}`}
+                  onClick={() => setRecallMode((v) => !v)}
+                >
+                  {recallMode ? <EyeOff size={14} /> : <Eye size={14} />}
+                  {recallMode ? 'Recall ON' : 'Mask Facts'}
+                </button>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${isSaved ? 'btn-dark' : 'btn-ghost'}`}
+                  onClick={() => {
+                    const nextVal = !study.bookmarkedCapsuleIds.includes(activeCapsule.id);
+                    updateStudy((p) => ({
+                      ...p,
+                      bookmarkedCapsuleIds: nextVal
+                        ? [...p.bookmarkedCapsuleIds, activeCapsule.id]
+                        : p.bookmarkedCapsuleIds.filter((x) => x !== activeCapsule.id),
+                    }));
+                    onEmitSyncOps([{ scope: 'ga_bookmark_capsule', id: activeCapsule.id, value: nextVal }]);
+                  }}
+                >
+                  <Bookmark size={14} /> {isSaved ? 'Saved' : 'Save'}
+                </button>
+                <button
+                  type="button"
+                  className={`btn btn-sm ${isRead ? 'btn-primary' : 'btn-ghost'}`}
+                  onClick={() => {
+                    const ops: SyncOp[] = [];
+                    updateStudy((p) => {
+                      const has = p.readCapsuleIds.includes(activeCapsule.id);
+                      const stUpd = has ? null : touchStreak(p);
+                      ops.push({ scope: 'ga_read', id: activeCapsule.id, value: !has });
+                      if (stUpd) {
+                        ops.push({
+                          scope: 'ga_streak',
+                          lastStudiedDate: stUpd.lastStudiedDate,
+                          gaStreak: stUpd.gaStreak,
                         });
-                        if (ops.length > 0) onEmitSyncOps(ops);
-                      }}
-                    >
-                      <CheckCircle2 size={14} /> {isRead ? 'Completed' : 'Mark Read'}
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-primary btn-sm"
-                      onClick={() => launchQuiz('pillar', activeCapsule.pillar)}
-                    >
-                      <Play size={13} fill="currentColor" /> Test {meta.shortLabel}
-                    </button>
-                  </div>
+                      }
+                      return {
+                        ...p,
+                        ...(stUpd ?? {}),
+                        readCapsuleIds: has
+                          ? p.readCapsuleIds.filter((x) => x !== activeCapsule.id)
+                          : [...p.readCapsuleIds, activeCapsule.id],
+                      };
+                    });
+                    if (ops.length > 0) onEmitSyncOps(ops);
+                  }}
+                >
+                  <CheckCircle2 size={14} /> {isRead ? 'Completed' : 'Mark Read'}
+                </button>
+                <button
+                  type="button"
+                  className="btn btn-primary btn-sm"
+                  onClick={() => launchQuiz('pillar', activeCapsule.pillar)}
+                >
+                  <Play size={13} fill="currentColor" /> Test {meta.shortLabel}
+                </button>
+              </div>
+            </div>
+
+            <article className="ga-reader-pane">
+              <div className="ga-reader-head">
+                <div>
+                  <span className="ga-badge" style={{ background: meta.softBg, color: meta.color, borderColor: meta.border }}>
+                    {meta.shortLabel} · {activeCapsule.monthBucket}
+                  </span>{' '}
+                  <span className="ga-badge gold">
+                    {recencyWindowLabel(resolveRecencyWindow(activeCapsule))}
+                  </span>
+                  {activeCapsule.unitId ? (
+                    <>
+                      {' '}
+                      <span className="ga-badge">Unit {activeCapsule.unitId}</span>
+                    </>
+                  ) : null}
+                  <span className="ga-reader-src">Verified {activeCapsule.verifiedAsOf} · {activeCapsule.sourceLabel}</span>
+                  <h3>{ex(activeCapsule.title)}</h3>
+                  <p>{ex(activeCapsule.tagline)}</p>
                 </div>
+              </div>
 
                 {(activeCapsule.overview ?? GA_CAPSULE_OVERVIEWS[activeCapsule.id]) ? (
                   <div className="ga-overview-box">
@@ -1355,24 +1468,43 @@ export function GaView({
                     placeholder="Write your mnemonic, update, or doubt here (synced across devices)…"
                   />
                 </div>
+
+                {/* Prev / Next Capsule Pager (matches mobile capsule reader) */}
+                <div className="ga-reader-pager">
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    disabled={!prevCapsule}
+                    onClick={() => prevCapsule && openCapsule(prevCapsule.id, capsuleReturnMode)}
+                  >
+                    <ArrowLeft size={14} /> {prevCapsule ? prevCapsule.title : 'Start'}
+                  </button>
+                  <button
+                    type="button"
+                    className="btn btn-ghost btn-sm"
+                    disabled={!nextCapsule}
+                    onClick={() => nextCapsule && openCapsule(nextCapsule.id, capsuleReturnMode)}
+                  >
+                    {nextCapsule ? nextCapsule.title : 'End'} <ArrowRight size={14} />
+                  </button>
+                </div>
               </article>
-            );
-          })() : null}
-        </div>
-      ) : null}
+            </div>
+          );
+        })() : null}
 
       {mode === 'sheets' ? (
         <div className="ga-stack">
           <div className="ga-sheet-toolbar">
             <div className="ga-sheet-switch">
               <button type="button" className={sheet === 'numbers' ? 'active' : ''} onClick={() => { setSheet('numbers'); setSheetCat('All'); setSheetRevealed(new Set()); }}>
-                Numbers &amp; Limits ({GA_NUMBER_FACTS.length})
+                Numbers ({GA_NUMBER_FACTS.length})
               </button>
               <button type="button" className={sheet === 'acronyms' ? 'active' : ''} onClick={() => { setSheet('acronyms'); setSheetRevealed(new Set()); }}>
                 Acronyms ({GA_ACRONYM_FACTS.length})
               </button>
               <button type="button" className={sheet === 'reports' ? 'active' : ''} onClick={() => { setSheet('reports'); setSheetRevealed(new Set()); }}>
-                Reports Matrix ({GA_REPORT_MATRIX.length})
+                Reports ({GA_REPORT_MATRIX.length})
               </button>
             </div>
             <div className="ga-search">
@@ -1381,7 +1513,13 @@ export function GaView({
                 type="text"
                 value={sheetQuery}
                 onChange={(e) => setSheetQuery(e.target.value)}
-                placeholder="Search rates, codes, indices, ministries…"
+                placeholder={
+                  sheet === 'numbers'
+                    ? 'Search Repo, CKYC, PMAY, 103…'
+                    : sheet === 'acronyms'
+                    ? 'Search PRAVAAH, RTGS, ULPIN…'
+                    : 'Search WIPO, GII, FSR, RSF…'
+                }
               />
             </div>
             <button
@@ -1766,29 +1904,53 @@ export function GaView({
             <button type="button" className="ga-mock-banner" onClick={() => launchQuiz('srs')}>
               <div>
                 <span className="ga-mock-tag">LEITNER SPACED REPETITION</span>
-                <h3>Due Queue ({readiness.dueSrsCount} Questions)</h3>
-                <p>Box intervals: 1d → 3d → 7d. Clear due recalls daily before starting fresh mocks.</p>
+                <h3>Due Queue ({readiness.dueSrsCount} Qs)</h3>
+                <p>1d → 3d → 7d intervals. Clear due recalls before adding new items.</p>
               </div>
               <span className="ga-play-circle"><CalendarClock size={20} /></span>
             </button>
             <div className="ga-action-tile static">
               <span className="ga-tile-icon bad"><AlertTriangle size={18} /></span>
               <strong>{wrongQuestions.length} Mistakes</strong>
-              <span>Ready in Rescue mode</span>
+              <span>Mistake Log</span>
             </div>
             <div className="ga-action-tile static">
-              <span className="ga-tile-icon navy"><BookOpen size={18} /></span>
+              <span className="ga-tile-icon gold"><Bookmark size={18} /></span>
+              <strong>{savedQuestionsCount + bmCapSet.size} Saved</strong>
+              <span>Qs + Capsules</span>
+            </div>
+            <div className="ga-action-tile static">
+              <span className="ga-tile-icon ok"><BookOpen size={18} /></span>
               <strong>{readiness.capsulesRead} Read</strong>
-              <span>of {readiness.capsulesTotal} capsules</span>
+              <span>of {readiness.capsulesTotal} notes</span>
             </div>
           </div>
+
+          {wrongQuestions.length > 0 ? (
+            <div>
+              <div className="ga-sec-head">
+                <h3>Recent Mistake Log</h3>
+                <button type="button" className="ga-text-link" onClick={() => launchQuiz('rescue')}>
+                  Rescue All →
+                </button>
+              </div>
+              <div className="ga-mistake-grid">
+                {wrongQuestions.slice(0, 6).map((q) => (
+                  <div key={q.id} className="ga-mistake-card">
+                    <p>{q.prompt}</p>
+                    <strong>✓ {q.options[q.correctIndex]}</strong>
+                  </div>
+                ))}
+              </div>
+            </div>
+          ) : null}
 
           <div>
             <div className="ga-sec-head">
               <h3>Exam Window ({GA_WINDOW_LABEL})</h3>
-              <span>Verified through {GA_PIB_VERIFIED_ASOF} · Final watchlist flagged</span>
+              <span>Verified through {GA_PIB_VERIFIED_ASOF} · Click card to read</span>
             </div>
-            <div className="ga-chip-strip">
+            <div className="ga-chip-strip" style={{ marginBottom: 10 }}>
               {(['All', ...MONTH_ORDER] as const).map((m) => (
                 <button
                   key={m}
@@ -1800,25 +1962,25 @@ export function GaView({
                 </button>
               ))}
             </div>
-            <div className="ga-timeline-list">
-              {timelineCapsules.map((cap) => (
-                <button
-                  key={cap.id}
-                  type="button"
-                  className="ga-timeline-row"
-                  onClick={() => {
-                    setActiveCapsuleId(cap.id);
-                    setMode('capsules');
-                  }}
-                >
-                  <span className="ga-badge gold">{cap.monthBucket}</span>
-                  <div className="info">
+            <div className="ga-timeline-grid">
+              {timelineCapsules.map((cap) => {
+                const isRead = readSet.has(cap.id);
+                return (
+                  <button
+                    key={cap.id}
+                    type="button"
+                    className={`ga-timeline-row ${isRead ? 'is-read' : ''}`}
+                    onClick={() => openCapsule(cap.id, 'revision')}
+                  >
+                    <div className="ga-timeline-meta">
+                      <span className="ga-badge gold">{cap.monthBucket}</span>
+                      {isRead ? <CheckCircle2 size={14} className="read-ok" /> : null}
+                    </div>
                     <strong>{cap.title}</strong>
-                    <span>{cap.tagline}</span>
-                  </div>
-                  <ArrowRight size={15} />
-                </button>
-              ))}
+                    <span className="sub">{cap.tagline}</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
         </div>
