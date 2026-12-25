@@ -20,8 +20,9 @@ import {
   normalizeReadableText,
   RuleDetailBody,
 } from '../components/RuleContent';
-import { QUANT_RULE_EXAMPLES, type RuleQuickExample } from '../data/ruleExamplesQuant';
-import { REASONING_RULE_EXAMPLES } from '../data/ruleExamplesReasoning';
+import { QUANT_RULE_EXAMPLES } from '../../../shared/ruleExamplesQuant';
+import { REASONING_RULE_EXAMPLES } from '../../../shared/ruleExamplesReasoning';
+import type { RuleQuickExample } from '../../../shared/ruleExamplesTypes';
 
 interface Props {
   initialChapterId?: string | null;
@@ -112,15 +113,22 @@ export function LibraryView({
   );
 
   const estReadMin = useMemo(() => {
-    const words = [
+    const ruleExWords = active.rules.reduce((sum, _r, i) => {
+      const ex = ALL_RULE_EXAMPLES[`${active.id}:${i}`];
+      if (!ex) return sum;
+      return sum + [ex.title ?? '', ex.prompt, ...ex.steps, ex.answer, ex.takeaway ?? ''].join(' ').split(/\s+/).length;
+    }, 0);
+    const baseWords = [
       active.simpleIdea,
+      active.whyItMatters ?? '',
       ...active.rules.map((r) => `${r.heading} ${r.detail}`),
       active.workedExample.problem,
       ...active.workedExample.steps,
+      ...(active.extraExamples ?? []).flatMap((e) => [e.problem, ...e.steps]),
     ]
       .join(' ')
       .split(/\s+/).length;
-    return Math.max(2, Math.round(words / 170));
+    return Math.max(3, Math.round((baseWords + ruleExWords) / 185));
   }, [active]);
 
   const changeTheme = (next: ReaderTheme) => {
@@ -300,11 +308,11 @@ export function LibraryView({
               </div>
             ) : null}
 
-            {/* Core Rules — Single-Column Breathable Cards with Instant Example Below Each */}
+            {/* Core Rules — Single-Column Breathable Cards with Detailed Example Below Each */}
             <section className="reader-sec">
               <div className="reader-sec-head">
-                <h2>Core Concepts &amp; Quick Examples</h2>
-                <span>{active.rules.length} rules</span>
+                <h2>Core Concepts &amp; Worked Examples</h2>
+                <span>{active.rules.length} concepts</span>
               </div>
 
               <div className="rules-stack">
@@ -324,22 +332,39 @@ export function LibraryView({
 
                       {quickEx ? (
                         <div className="concept-example">
-                          <span className="concept-ex-tag">Example</span>
+                          <div className="concept-ex-head">
+                            <span className="concept-ex-tag">Example</span>
+                            {quickEx.title ? (
+                              <span className="concept-ex-title">{quickEx.title}</span>
+                            ) : null}
+                          </div>
                           <div className="concept-ex-body">
                             <div className="concept-ex-prompt">
-                              <MathText text={quickEx.prompt} />
+                              <MathText text={normalizeReadableText(quickEx.prompt)} />
                             </div>
-                            {quickEx.steps ? (
-                              <div className="concept-ex-steps">
-                                <MathText text={quickEx.steps} />
-                              </div>
+                            {quickEx.steps.length > 0 ? (
+                              <ol className="concept-ex-step-list">
+                                {quickEx.steps.map((step, sIdx) => (
+                                  <li key={sIdx}>
+                                    <MathText text={normalizeReadableText(step)} />
+                                  </li>
+                                ))}
+                              </ol>
                             ) : null}
                             <div className="concept-ex-ans">
-                              <span>→</span>
+                              <span className="concept-ex-ans-lbl">Answer</span>
                               <strong>
-                                <MathText text={quickEx.answer} />
+                                <MathText text={normalizeReadableText(quickEx.answer)} />
                               </strong>
                             </div>
+                            {quickEx.takeaway ? (
+                              <div className="concept-ex-takeaway">
+                                <strong>Key check:</strong>{' '}
+                                <span>
+                                  <MathText text={normalizeReadableText(quickEx.takeaway)} />
+                                </span>
+                              </div>
+                            ) : null}
                           </div>
                         </div>
                       ) : null}

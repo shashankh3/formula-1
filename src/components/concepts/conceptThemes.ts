@@ -312,10 +312,12 @@ export function estimateReadMin(lesson: ConceptLesson): number {
   return mins;
 }
 
-export function splitRuleDetail(raw: string): { mode: 'chips' | 'lines' | 'text'; parts: string[] } {
+export type RuleDetailSegment = { mode: 'chips' | 'lines' | 'text'; parts: string[] };
+
+export function splitRuleDetail(raw: string): RuleDetailSegment {
   if (raw.includes(' | ')) {
     const parts = raw
-      .split(/\s*\|\s*/)
+      .split(/\s+\|\s+/)
       .map((s) => s.trim())
       .filter(Boolean);
     if (parts.length >= 2) {
@@ -331,4 +333,35 @@ export function splitRuleDetail(raw: string): { mode: 'chips' | 'lines' | 'text'
     return { mode: 'lines', parts: sentences };
   }
   return { mode: 'text', parts: [raw] };
+}
+
+export function splitRuleBlocks(raw: string): RuleDetailSegment[] {
+  const paragraphs = raw
+    .split(/\n{2,}/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  if (paragraphs.length <= 1) {
+    return [splitRuleDetail(raw.trim())];
+  }
+
+  return paragraphs.map((p) => {
+    if (p.includes(' | ')) {
+      const colonIdx = p.indexOf(':');
+      const firstPipe = p.indexOf(' | ');
+      if (colonIdx > 0 && colonIdx < firstPipe && colonIdx < 90) {
+        const lead = p.slice(0, colonIdx + 1).trim();
+        const rest = p.slice(colonIdx + 1).trim();
+        const parts = rest
+          .split(/\s+\|\s+/)
+          .map((s) => s.trim())
+          .filter(Boolean);
+        return parts.length >= 2
+          ? { mode: 'lines', parts: [lead, ...parts] }
+          : { mode: 'text', parts: [p] };
+      }
+      return splitRuleDetail(p);
+    }
+    return splitRuleDetail(p);
+  });
 }

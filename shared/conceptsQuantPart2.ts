@@ -19,13 +19,41 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
     simpleIdea:
       'A ratio does NOT tell you actual amounts — it only tells you the recipe! Saying Milk : Water = 3 : 2 simply means "3 cups of milk for every 2 cups of water". Whether you make 5 cups or 500 cups, the recipe stays 3 : 2.\n\nWhen two ratios share a common ingredient (like A:B and B:C), make that shared ingredient match in both recipes before combining. And when BOTH sides shift by different rupee amounts (like Income A:B minus Savings S₁, S₂ giving Expenditure C:D), Cross-Multiplication eliminates algebra completely and hands you "1 unit" directly!',
     rules: [
-      { heading: '1. Chaining Ratios (A:B and B:C)', detail: 'Match the shared middle term B using LCM! Example: A:B = 2:3 and B:C = 4:5 → LCM(3,4) = 12 → A:B = 8:12 and B:C = 12:15 → A:B:C = 8:12:15.' },
-      { heading: '2. Direct Total Match Check', detail: 'Before introducing k, check if ratio parts already sum directly to the given total! (Example: A:B:C = 30:25:19 sums to 74, and Total Sold = 74 → actual counts ARE 30, 25, 19!)' },
-      { heading: '3. Bridge Variable Collapse (Mains Caselets)', detail: 'If Plastic(B) = Wooden(A) and Wooden A:B = 2:3, set W_A=2k, W_B=3k, P_B=2k → Total B = 5k = 100 → k = 20 instantly!' },
-      { heading: '4. Cross-Multiplication Method (Zero x & y!)', detail: 'Write Initial Ratio (A : B) on top, Final Ratio (C : D) below, and actual changes (S₁, S₂) at the bottom. Then: |A×D − B×C| units = |C×S₂ − D×S₁| (ADD instead of subtract if one increases and one decreases!). ALWAYS plug 1 unit back into the TOP row!' },
-      { heading: '5. Same-Difference Equalizer', detail: 'When both items change by the exact same amount (same savings ₹S or aging +5 yrs), simply equalize the gap (A − B) and (C − D) — zero cross-multiplying needed!' },
-      { heading: '6. Proportion Identities', detail: 'Mean proportional of (a, b) = √(ab).  Third proportional of (a, b) = b² ÷ a.  Fourth proportional of (a, b, c) = (b × c) ÷ a.' },
-      { heading: '7. Converting % to Ratio Fast', detail: 'Boys 45% ⇒ Girls 55% ⇒ Boys : Girls = 45 : 55 = 9 : 11! Multiply girls by (9/11) to get boys in one blink.' },
+      {
+        heading: '1. Chaining Ratios (A:B and B:C)',
+        detail:
+          'Ratios can only merge when they share the exact same scale for their linking term. If A:B = 2:3 and B:C = 4:5, B holds 3 parts in the first recipe and 4 in the second, so you cannot write 2:3:5 directly.\n\nFind LCM(3, 4) = 12, then multiply each ratio so B equals 12: A:B = 8:12 and B:C = 12:15 → A:B:C = 8:12:15. For 4-term chains (A:B, B:C, C:D), merge left-to-right or fill adjacent gaps and cancel any common factor at the end. Exam trap: never multiply just B without scaling its partner term by the same factor.',
+      },
+      {
+        heading: '2. Direct Total Match Check',
+        detail:
+          'Before writing k or u equations, add the ratio parts and glance at the actual total given in the problem. If A:B:C = 30:25:19 sums to 74 and total items sold = 74, then 1 part = 1 item — the actual counts literally are 30, 25, and 19.\n\nEven when the total is a clean multiple like 148 or 740, you immediately spot the multiplier (×2 or ×10) in one second without division scratchwork. Use this check first in SBI Pre/Mains Caselet DI tables, where examiners frequently plant exact-sum or clean-multiple totals to reward observant solvers.',
+      },
+      {
+        heading: '3. Bridge Variable Collapse (Mains Caselets)',
+        detail:
+          'Mains caselets love linking two different categories with an equality sentence such as "Plastic toys in B equal Wooden toys in A" while giving Wooden A:B = 2:3 and Total B = 100. Instead of defining x, y, and z, assign the base ratio first: W_A = 2k and W_B = 3k.\n\nImmediately carry the bridge equality across in the same letter: P_B = W_A = 2k. Now Total B = W_B + P_B = 5k = 100 ⇒ k = 20, unlocking every cell at once. Trap: do not reuse k for a second independent ratio unless a bridge equation genuinely ties them together.',
+      },
+      {
+        heading: '4. Cross-Multiplication Method (Zero x & y!)',
+        detail:
+          'Use Cross-Multiplication when an initial ratio (A:B) shifts to a final ratio (C:D) after unequal changes S₁ and S₂ (e.g., different savings or unequal additions).\n\nStack Top row A : B, Middle row C : D, and Bottom row changes S₁, S₂ (+ for rise, − for drop). Compute |A×D − B×C| units = |C×S₂ − D×S₁|. Using positive magnitudes: subtract bottom cross-products if both move the same way; ADD them if one rises and one drops. Trap: always plug 1 unit into the TOP row, never the bottom.',
+      },
+      {
+        heading: '5. Same-Difference Equalizer',
+        detail:
+          'When both quantities change by the exact same amount — two people aging +5 years, equal savings ₹S, or adding equal balls to two bags — their actual difference never shifts, so skip cross-multiplication.\n\nCompare ratio gaps (A − B) and (C − D). If they differ, multiply the first ratio by |C − D| and the second by |A − B| so both gaps match. Then the jump from A to C equals B to D, handing you 1 unit directly. Trap: verify both items truly changed equally before skipping cross-mult.',
+      },
+      {
+        heading: '6. Proportion Identities',
+        detail:
+          'Four positive numbers a, b, c, d are in proportion when a ÷ b = c ÷ d, so outer product = inner product (a×d = b×c). From this one equality come three exam favorites for SSC CGL and Banking Prelims:\n\nMean proportional of (a, b) = √(ab) | Third proportional of (a, b) = b² ÷ a | Fourth proportional of (a, b, c) = (b × c) ÷ a.\n\nOrder matters strictly: third proportional of (4, 6) is 6² ÷ 4 = 9, NOT 4² ÷ 6. When a question says "same x is added to each of four numbers to make them proportional," verify options quickly instead of expanding quadratics.',
+      },
+      {
+        heading: '7. Converting % to Ratio Fast',
+        detail:
+          'In two-group splits (boys/girls, pass/fail, sold/unsold), knowing one percentage locks the whole ratio because both parts sum to 100%. If boys are 45%, girls are automatically 55%, so Boys : Girls = 45 : 55 = 9 : 11.\n\nIn SBI Mains DI, whenever you know the girls’ count (or girls’ ratio across schools), multiply by 9/11 to jump straight to boys without computing the school total first. Trap: verify the % comes out of the combined total — "45% more than girls" gives 145 : 100 = 29 : 20, not 9 : 11!',
+      },
     ],
     workedExample: {
       label: 'Example 1 · Cross-Multiplication With Different Savings',
@@ -71,12 +99,36 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
     simpleIdea:
       'Imagine 5 friends holding unequal piles of coins: ₹498, ₹506, ₹492, ₹504, ₹510. "Average" simply means putting everyone’s extra coins into a middle pot and sharing equally so all 5 piles match.\n\nInstead of counting all 2,510 coins, pretend everyone already has ₹500 (your Assumed Base)! Now track ONLY the tiny leftovers: −2, +6, −8, +4, +10. That adds up to +10 coins in the pot. Split +10 across 5 friends = +2 each → True Average = 500 + 2 = ₹502!',
     rules: [
-      { heading: '1. Weighted Deviation Formula', detail: 'True Average = Assumed Base + [(Sum of group count × (group avg − base)) ÷ Total N]. Always multiply each deviation by HOW MANY items sit in that group!' },
-      { heading: '2. New Member Joins (N → N + 1)', detail: 'If average rises by +d when 1 person joins N people: New value = Old Avg + (N + 1) × d. If average drops by −d: New = Old Avg − (N + 1) × d.' },
-      { heading: '3. Member Replaced (N stays constant!)', detail: 'If 1 new person replaces 1 old person and avg rises by +d: New = Old Person + (N × d). Notice N does NOT become N + 1 because total count stayed the same!' },
-      { heading: '4. Member Leaves (N → N − 1)', detail: 'If 1 leaves and remaining average rises by +d, the departed person was BELOW average: Left = Old Avg − (N − 1) × d.' },
-      { heading: '5. Consecutive Numbers (AP) Shortcut', detail: 'Average of ANY evenly spaced sequence = (First + Last) ÷ 2 = exact middle number (if odd count). Example: avg of 7 consecutive even numbers = 4th number!' },
-      { heading: '6. Rounding & Target Averages', detail: 'Read carefully whether the prompt wants "nearest whole number" (e.g. 80 ÷ 3 = 26.67 → 27) or exact decimal!' },
+      {
+        heading: '1. Weighted Deviation Formula',
+        detail:
+          'When combining groups of different sizes, pick a clean Assumed Base B near the middle. Each group’s deviation is (group avg − B), and because every member inside that group holds that gap, you must multiply by the group count (weight).\n\nFormula: True Avg = B + [Σ Countᵢ × (Avgᵢ − B)] ÷ Total N. Notice you can even reduce group counts to their simplest ratio (e.g., 20 : 10 → 2 : 1) before weighting to keep numbers tiny. Trap: taking the plain average of group averages is only valid when every group has the exact same size.',
+      },
+      {
+        heading: '2. New Member Joins (N → N + 1)',
+        detail:
+          'Think of a newcomer bringing enough value to cover the old average, plus extra to lift (or minus a shortage to pull down) every person now in the room — including themselves! That is why the count becomes N + 1.\n\nFormula: If avg rises by +d, New = Old Avg + (N + 1) × d. If avg drops by −d, New = Old Avg − (N + 1) × d. Use this whenever a teacher, manager, or new innings joins an existing group. Trap: verify whether N in the wording is before joining or after joining — if it says "after joining, 11 people average 50," use 11, not 12.',
+      },
+      {
+        heading: '3. Member Replaced (N stays constant!)',
+        detail:
+          'In a replacement, one member exits and one enters, so total headcount stays N. The average can only shift by d per person if the newcomer differs from the departed person by N × d in total.\n\nFormula: New = Old Person + (N × d) when average rises by d, or Old Person − (N × d) when average falls by d. Notice it compares against the OLD person’s value, NOT the group average! Exam trap: swapping N with N + 1 (mixing up joining and replacing) or adding N × d to the old average instead of the replaced member.',
+      },
+      {
+        heading: '4. Member Leaves (N → N − 1)',
+        detail:
+          'Think in reverse: when one member leaves and the remaining (N − 1) people rise in average by +d, the departing member was pulling the group down and left behind (N − 1) × d worth of surplus for the others to share.\n\nFormula: If remaining avg rises by +d, Departed = Old Avg − (N − 1) × d. If remaining avg drops by −d, Departed = Old Avg + (N − 1) × d. Note the opposite signs! High value leaving lowers the average; low value leaving raises it. Always double-check sign logic with a quick sanity check.',
+      },
+      {
+        heading: '5. Consecutive Numbers (AP) Shortcut',
+        detail:
+          'In any Arithmetic Progression (consecutive integers, consecutive even/odd numbers, or multiples of k), terms sit symmetrically around the center, so positive and negative gaps cancel perfectly.\n\nFormula: Avg = (First + Last) ÷ 2 = exact middle term (when count is odd) or halfway between the two middle terms (when count is even). Also handy: adding k more consecutive terms raises the average by +(k/2) × common difference. SSC CGL favorite — trap: "consecutive even numbers" step by 2, so 7 of them span 12 (not 6) from first to last.',
+      },
+      {
+        heading: '6. Rounding & Target Averages',
+        detail:
+          'Many DI and Arithmetic questions end with "approximate," "nearest integer," or "minimum score needed in the next test." Compute the exact fraction (Sum ÷ N) first, and round only at the very final step so rounding errors never compound.\n\nStandard rule: decimal ≥ .50 rounds up; < .50 rounds down. For "minimum integer score to average at least A," compute Target Sum − Current Sum and check carefully whether the prompt allows decimals or forces an integer ceiling. Trap: rounding intermediate group averages before combining them.',
+      },
     ],
     workedExample: {
       label: 'Example 1 · Deviation Method on Big Numbers',
@@ -120,14 +172,46 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
     simpleIdea:
       'Think of three price tags attached to every product:\n1. CP (Cost Price): what the shopkeeper PAID to buy/make it. Profit % and Loss % live on CP (unless explicitly told "calculated on SP").\n2. MP (Marked Price / MRP): the inflated price tag stuck on the box. Markup % goes UP from CP to MP. Discount % ALWAYS cuts DOWN from MP.\n3. SP (Selling Price): the final cash paid by the customer — where Profit and Discount shake hands!\n\nWhenever you chain multiple markups, discounts, or a cheater’s faulty weight, convert every single step into a fraction multiplier (SP/CP) and multiply them together in ONE clean line!',
     rules: [
-      { heading: '1. Golden CP ↔ MP Direct Bridge', detail: 'CP ÷ MP = (100 − Discount %) ÷ (100 + Profit %). Example: 20% discount still earns 25% profit → CP : MP = 80 : 125 = 16 : 25!' },
-      { heading: '2. Markup + Discount Net Profit %', detail: 'Net Profit % = M − D − (M × D) ÷ 100. Example: +50% markup, −25% discount → 50 − 25 − 12.5 = +12.5% (= +1/8!).' },
-      { heading: '3. Successive Discounts', detail: 'Two discounts D₁% and D₂% equal ONE single discount of: D₁ + D₂ − (D₁ × D₂) ÷ 100. Example: 20% + 10% = 30 − 2 = 28% (NEVER 30%!).' },
-      { heading: '4. Buy X Get Y Free (Denominator Trap!)', detail: 'Discount % = Free ÷ Total × 100 = Y ÷ (X + Y) × 100. (Buy 3 Get 1 Free → customer leaves with 4 items, 1 free → 1/4 = 25%, NOT 33⅓%!)' },
-      { heading: '5. Faulty Weight (Cheater Shopkeeper)', detail: 'Gain % = (Claimed − Actual) ÷ Actual × 100. (Gives 800g for 1000g → profits 200g while spending 800g → 200 ÷ 800 = 25%, NOT 20%!)' },
-      { heading: '6. CP of X = SP of Y & Profit on SP Base', detail: 'If CP of 12 = SP of 10 → swap! CP/SP = 10/12 → gain 2/10 = 20%.  If selling N items yields profit = SP of K → Cost base = (N − K)! If loss = SP of K → Cost base = (N + K)!' },
-      { heading: '7. Equal CP vs Equal SP Twin Trap', detail: 'Two items bought at SAME CP (+x% and −x%) → 0% net!  Two items sold at SAME SP (+x% and −x%) → ALWAYS a LOSS of (x² ÷ 100)%! (e.g. ±20% at equal SP → 4% net loss!)' },
-      { heading: '8. Profit Per Unit Shortcut (DI Profit)', detail: 'When two shops share identical CP and SP, profit per unit is identical (e.g. 20% of ₹300 = ₹60) — multiply directly by units sold without computing SP!' },
+      {
+        heading: '1. Golden CP ↔ MP Direct Bridge',
+        detail:
+          'Selling Price is the meeting point of two paths: SP = CP × (100 + P%) ÷ 100 and SP = MP × (100 − D%) ÷ 100. Setting those equal cancels 100 immediately and links Cost Price straight to Marked Price without ever computing SP.\n\nFormula: CP ÷ MP = (100 − D%) ÷ (100 + P%). If the sale makes a loss L% instead of a profit, replace (100 + P%) with (100 − L%). Use this whenever a question gives both discount % and profit % and asks for CP, MP, or markup %. Trap: never put D% on top of MP or P% on top of CP.',
+      },
+      {
+        heading: '2. Markup + Discount Net Profit %',
+        detail:
+          'Marking an item up by M% raises the tag from CP to MP, and then giving D% discount cuts the tag from MP down to SP. Because D% acts on the larger Marked Price (not the original CP), you cannot just subtract M − D.\n\nFormula: Net Profit % = M − D − (M × D) ÷ 100 (positive = profit, negative = loss, 0 = no profit/no loss). Equivalently, multiply factors: SP/CP = (1 + M/100) × (1 − D/100), which works faster for ugly fractions like +16⅔% markup or two discounts in a row.',
+      },
+      {
+        heading: '3. Successive Discounts',
+        detail:
+          'Discounts apply one after another on the reduced price, never both on the original MRP. That is why 20% off followed by 10% off leaves 0.80 × 0.90 = 0.72 of the price — a 28% discount, not 30%.\n\nFormula: Single equivalent discount = D₁ + D₂ − (D₁ × D₂) ÷ 100. Order does not matter (10% then 20% also equals 28%). For 3+ discounts or fraction discounts like 12½%, multiply remaining-price fractions (e.g., 7/8 × 4/5) and subtract from 1. Trap: shoppers and students often add D₁ + D₂ blindly and lose easy Prelims marks.',
+      },
+      {
+        heading: '4. Buy X Get Y Free (Denominator Trap!)',
+        detail:
+          'Discount always measures what you got free divided by the total marked price of everything you carried out the door — both paid and free items. In "Buy 3 Get 1 Free," you pay for 3 items while taking home 4 identical items.\n\nFormula: Discount % = Free ÷ Total × 100 = Y ÷ (X + Y) × 100. If a store adds an extra cash discount d% on top of "Buy X Get Y Free," convert the freebie to a multiplier X ÷ (X + Y) and multiply by (1 − d/100). Trap: dividing Y by X (getting 33⅓% for Buy 3 Get 1) is the #1 exam trap in this topic.',
+      },
+      {
+        heading: '5. Faulty Weight (Cheater Shopkeeper)',
+        detail:
+          'Suppose a dealer claims to sell 1,000 g at cost price but secretly gives only 800 g. He recovers money for 1,000 g while spending only the cost of 800 g, so his actual investment (denominator) is 800 g — never 1,000 g.\n\nFormula (at CP): Gain % = (Claimed − Actual) ÷ Actual × 100. If he also adds a markup, discount, or extra profit % at the same time, include (Claimed ÷ Actual) inside your SP/CP multiplier chain. Trap: SSC and Banking options almost always include (Claimed − Actual) ÷ Claimed (20% instead of 25%) to catch rushed candidates.',
+      },
+      {
+        heading: '6. CP of X = SP of Y & Profit on SP Base',
+        detail:
+          'Two classic wording twists hide the true Cost Price inside item counts. First, if CP of X = SP of Y, rearrange to CP ÷ SP = Y ÷ X (simply swap the numbers!). Then gain/loss % uses Y as the denominator.\n\nSecond, if selling N items produces a profit equal to SP of K items, write Profit = N·SP − N·CP = K·SP ⇒ N·CP = (N − K)·SP, so Profit % = K ÷ (N − K) × 100. For a LOSS equal to SP of K items, Loss % = K ÷ (N + K) × 100. Trap: if profit is stated as CP of K items, the denominator stays N itself!',
+      },
+      {
+        heading: '7. Equal CP vs Equal SP Twin Trap',
+        detail:
+          'Compare two identical-looking statements carefully! If two articles have the SAME Cost Price and sell at +x% and −x%, their rupee gain and rupee loss cancel identically → 0% net (no profit, no loss).\n\nIf two articles sell at the SAME Selling Price with +x% profit and −x% loss, the losing item must have had a much larger CP, so its rupee loss always outweighs the rupee gain → ALWAYS a net LOSS of (x² ÷ 100)%. When percentages differ (+a% and −b%), compute each CP separately from a convenient common SP (like LCM) instead of guessing.',
+      },
+      {
+        heading: '8. Profit Per Unit Shortcut (DI Profit)',
+        detail:
+          'In Banking DI tables, multiple shops or days often sell the same item at identical CP and profit %. Computing total revenue and cost per row wastes time and invites multiplication slips.\n\nLock one constant: Profit per unit = CP × P%. Then Total Profit = Units Sold × Profit per unit, and combining shops simply adds unit counts first: (U₁ + U₂) × Profit per unit. Trap: use this only when CP and margin stay identical across rows — check if any shop offers a discount first.',
+      },
     ],
     workedExample: {
       label: 'Example 1 · Multiplier Chain (Markup + Discount + Faulty Weight)',
@@ -183,13 +267,41 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
     simpleIdea:
       'Think of SI (Simple Interest) as straight stairs: every year you earn the exact same rupee interest on the ORIGINAL principal only. So if ₹1,000 earns ₹100 in Year 1, it earns ₹100 in Year 2, ₹100 in Year 3, forever!\n\nThink of CI (Compound Interest) as a snowball rolling downhill: in Year 2, you earn interest on Principal PLUS interest on Year 1’s interest! That tiny "interest on interest" IS literally (CI − SI). Because CI multiplies your money every cycle, doubling in 5 years turns into 4× in 10 years and 8× in 15 years (powers, NEVER addition!).',
     rules: [
-      { heading: '1. SI Linear "n-Times" Rule', detail: 'To become n times, you earn (n − 1) parts of interest! So (n₁ − 1) ÷ T₁ = (n₂ − 1) ÷ T₂. (Doubles in 5 yrs → +1P in 5y → Triples (+2P) in 10 yrs!)' },
-      { heading: '2. CI Snowball Power Rule', detail: 'If money multiplies ×k in T years, it multiplies ×kᵐ in m·T years! (2× in 5y → 4× in 10y → 8× in 15y. NEVER 3× in 10y!)' },
-      { heading: '3. Memorized 2-Year Effective CI Rates', detail: 'Formula: R + R + R²/100. Lock: 5% → 10.25% | 8% → 16.64% | 10% → 21% | 12% → 25.44% | 15% → 32.25% | 20% → 44% | 25% → 56.25%.' },
-      { heading: '4. 2Y & 3Y (CI − SI) Fraction Ratios', detail: 'When Rate = 1/n:  2-Year (CI − SI) : P = 1 : n².   3-Year (CI − SI) : P = (3n + 1) : n³! (For 10% = 1/10 → 2Y = 1 : 100, 3Y = 31 : 1,000 = 3.1%!)' },
-      { heading: '5. Direct Rate Formula From 2Y SI & CI', detail: 'R% = [(CI₂ − SI₂) ÷ (SI₂ ÷ 2)] × 100. Notice you MUST divide by ONE year of SI (half of SI₂), NEVER the full 2-year SI!' },
-      { heading: '6. Half-Yearly / Quarterly / m-Monthly Compounding', detail: 'Compounded every m months → k = 12 ÷ m. Divide Rate by k, multiply Years by k! (Half-yearly: k=2; Quarterly: k=4; 8-monthly: k=1.5.)' },
-      { heading: '7. Equal CI Installments Formula', detail: 'Present Value P = I/(1+r) + I/(1+r)² + … OR use ratio method: for 2 yrs at 10% (10→11), match both installments to 121 (110+100=210 principal pays two ₹121 installments!).' },
+      {
+        heading: '1. SI Linear "n-Times" Rule',
+        detail:
+          'Under Simple Interest, your original Principal P never grows — only the earned interest piles up at a constant rate per year. So to become n times your starting sum, you actually earn (n − 1) parts of interest, NOT n parts!\n\nFormula (at constant rate R): (n₁ − 1) ÷ T₁ = (n₂ − 1) ÷ T₂. Similarly, at constant time T: (n₁ − 1) ÷ R₁ = (n₂ − 1) ÷ R₂. Example: doubling (+1P) in 5 years means tripling (+2P) takes 10 years. Trap: multiplying time by n instead of (n − 1) — claiming 2× in 5y gives 3× in 7.5y is the classic mistake.',
+      },
+      {
+        heading: '2. CI Snowball Power Rule',
+        detail:
+          'Under Compound Interest, each fixed time block T multiplies your ENTIRE balance by the same growth factor k, because interest itself starts earning interest. So in 1 block you reach k¹×, in 2 blocks k²×, and in m blocks kᵐ×.\n\nFormula: ×k in T years ⇒ ×kᵐ in m × T years. Match both multiples to the same base (e.g., 4 = 2², 8 = 2³, 27 = 3³) and multiply time by the exponent m. Trap: applying the linear SI rule to CI (saying doubling in 5y gives 4× in 15y instead of 10y) instantly costs the mark.',
+      },
+      {
+        heading: '3. Memorized 2-Year Effective CI Rates',
+        detail:
+          'Two years of CI at R% p.a. adds Year 1 interest (R%), Year 2 principal interest (R%), plus Year 2 interest on Year 1’s interest (R²/100%). Converting CI into one single % of Principal lets you compare SI and CI terms side by side.\n\nFormula: R + R + R² ÷ 100.\n5% → 10.25% | 8% → 16.64% | 10% → 21% | 12% → 25.44% | 15% → 32.25% | 20% → 44% | 25% → 56.25%.\n\nNote that the tail (R² ÷ 100)% is literally the 2-year (CI − SI) difference! Huge time-saver in SBI PO Mains equation sets.',
+      },
+      {
+        heading: '4. 2Y & 3Y (CI − SI) Fraction Ratios',
+        detail:
+          'When rate R% converts cleanly to a unit fraction 1/n (like 10% = 1/10, 20% = 1/5, 12.5% = 1/8, 25% = 1/4), the compound interest tree produces exact integer ratios with zero decimal work.\n\n2-Year (CI − SI) : P = 1 : n² | 3-Year (CI − SI) : P = (3n + 1) : n³.\n\nQuick check: for R = 1/10, 2Y diff = 1% and 3Y diff = 3.1%. Equivalently in general % form, 2Y diff = P × (R/100)² and 3Y diff = P × (R/100)² × (3 + R/100). Trap: this fraction form needs numerator 1 (for 15% = 3/20, use the general % formula!).',
+      },
+      {
+        heading: '5. Direct Rate Formula From 2Y SI & CI',
+        detail:
+          'For the first year, SI and CI are identical. For two years, SI gives two equal slabs (each = SI₂ ÷ 2), while CI adds just one extra slice — namely, interest earned during Year 2 on Year 1’s single-year interest.\n\nFormula: R% = [(CI₂ − SI₂) ÷ (SI₂ ÷ 2)] × 100. Once you find R%, recover Principal immediately via SI₁ = P × R ÷ 100. Trap: dividing (CI₂ − SI₂) by the full 2-year SI₂ instead of 1-year SI₁ (which cuts your answer in half!). Always check your result by rebuilding Year 1 and Year 2 interest.',
+      },
+      {
+        heading: '6. Half-Yearly / Quarterly / m-Monthly Compounding',
+        detail:
+          'When interest compounds more often than once a year, simply shrink the rate per cycle and raise the count of cycles proportionally so total annual time stays equivalent.\n\nIf compounded every m months, cycles per year k = 12 ÷ m. Then Effective Rate per cycle = R ÷ k and Total Periods n = T × k.\nHalf-yearly (6m): k = 2 | Quarterly (3m): k = 4 | 8-monthly: k = 1.5 | 5-monthly: k = 2.4.\n\nExam trap: applying the full annual rate R for T × k periods, or forgetting fractional years (e.g., 1½ yrs half-yearly = 3 periods).',
+      },
+      {
+        heading: '7. Equal CI Installments Formula',
+        detail:
+          'Each installment I paid at the end of year t retires a smaller present value I ÷ (1 + r)ᵗ today, because the bank charges interest for t years on that slice. Sum of all present values equals the loan P.\n\nFast ratio method: turn R% into growth fraction a → b (10% ⇒ 10 → 11). For 2 installments, list (a → b) and (a² → b²); scale row 1 by b so both installments equal b²! Then Total P = (a·b + a²) units pays two installments of b² units. Trap: never divide total CI Amount equally across years — earlier payments cut future interest.',
+      },
     ],
     workedExample: {
       label: 'Example 1 · Rate & Principal From 2Y SI and CI',
@@ -245,12 +357,36 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
     simpleIdea:
       'Suppose your monthly petrol budget is fixed at ₹1,000. If petrol price shoots UP, you must buy LESS petrol to stay at ₹1,000. Notice the exact symmetry: +25% (+1/4) does NOT cancel with −25% — it cancels with −20% (−1/5)!\n\nWhy? Going from 4 up to 5 is "+1 out of 4" (+25%). Coming back down from 5 to 4 is "−1 out of 5" (−20%)! The numerator stays frozen; only the denominator changes (+top when going up, −top when going down).',
     rules: [
-      { heading: '1. AB Constant Product Rule', detail: 'When A × B = Constant:  If A rises +x/y ⇒ B drops −x/(y + x).   If A drops −x/y ⇒ B rises +x/(y − x).' },
-      { heading: '2. Quick Benchmark Pairs', detail: 'Price +50% (+1/2) → Qty −33⅓% (−1/3) | +33⅓% (+1/3) → −25% (−1/4) | +25% (+1/4) → −20% (−1/5) | +20% (+1/5) → −16⅔% (−1/6) | +16⅔% (+1/6) → −14²/₇% (−1/7)!' },
-      { heading: '3. Successive % Change Formula', detail: 'Combine a% and b%:  Net = a + b + (a × b) ÷ 100. Use (−) signs for decreases!' },
-      { heading: '4. Equal Rise & Fall (+x% then −x%)', detail: 'ALWAYS yields a net DROP of (x² ÷ 100)%! Example: Salary +20% then −20% → −4% net!' },
-      { heading: '5. 3+ Step Chain (Use Ratios!)', detail: 'For 3 changes (e.g. +10%, +20%, −25%), multiply fractions cleanly: (11/10) × (6/5) × (3/4) = 198/200 = −1%!' },
-      { heading: '6. Election / Valid Votes & Population', detail: 'Multiply year/stage survival fractions sequentially: Total × (1 − invalid%) × (1 − not cast%) × winner%.' },
+      {
+        heading: '1. AB Constant Product Rule',
+        detail:
+          'Whenever A × B stays fixed (Price × Qty = Budget, Speed × Time = Distance, Length × Breadth = Area), any increase in A must be offset by a smaller-percentage drop in B because B’s denominator becomes the new larger value.\n\nIf A rises by +x/y, B must drop by −x/(y + x). If A drops by −x/y, B must rise by +x/(y − x). Notice the numerator x never changes — only add x to y when rising, or subtract x from y when falling. Also works verbatim for "If A is +x/y more than B, how much % is B less than A?"',
+      },
+      {
+        heading: '2. Quick Benchmark Pairs',
+        detail:
+          'Memorizing these adjacent unit-fraction swaps solves Prelims expenditure, area, and salary comparison questions in under two seconds without any division.\n\n+50% (+1/2) ↔ −33⅓% (−1/3) | +33⅓% (+1/3) ↔ −25% (−1/4) | +25% (+1/4) ↔ −20% (−1/5) | +20% (+1/5) ↔ −16⅔% (−1/6) | +16⅔% (+1/6) ↔ −14²/₇% (−1/7).\n\nNotice the exact reciprocal pattern: rising from n to n + 1 always pairs with dropping from n + 1 back to n. Trap: 1/7 rounds to 14.29% (never write 14.28% when options sit tight!).',
+      },
+      {
+        heading: '3. Successive % Change Formula',
+        detail:
+          'When two percentage changes happen one after the other on the SAME quantity (or multiply together as in Area = L × B, Revenue = Price × Sales), the second change acts on the updated value, not the original 100.\n\nFormula: Net % = a + b + (a × b) ÷ 100. Plug increases as (+) and decreases as (−), and watch the sign of a × b carefully (two negatives make a positive term!). Use when values are clean integers; switch to fraction multipliers when rates are messy like 14²/₇% or 37.5%.',
+      },
+      {
+        heading: '4. Equal Rise & Fall (+x% then −x%)',
+        detail:
+          'In a +x% followed by −x% sequence, the linear terms (+x and −x) cancel out, leaving only the cross term −x² ÷ 100. Intuitively, the cut hits a larger inflated base, so it always drags you below where you started.\n\nFormula: Net change = −(x² ÷ 100)% ALWAYS (order does not matter: −x% then +x% gives the exact same loss!). Benchmarks: ±10% → −1% | ±20% → −4% | ±25% → −6.25% | ±30% → −9%. Trap: never answer "0% no change" in Prelims salary or population questions.',
+      },
+      {
+        heading: '5. 3+ Step Chain (Use Ratios!)',
+        detail:
+          'Applying a + b + ab/100 twice in a row creates messy decimals and rounding slips. Converting every step into a single fraction multiplier (Final ÷ Initial) lets you cross-cancel tops and bottoms in one line.\n\nExample: +10% (×11/10), +20% (×6/5), −25% (×3/4) multiply to 198/200 = 99/100 → −1%. Even better for reverse questions ("after 3 changes it equals ₹X, find start"): just multiply X by the flipped fractions! Always check the prompt asks for % change vs final % of original.',
+      },
+      {
+        heading: '6. Election / Valid Votes & Population',
+        detail:
+          'Election and population problems are disguised successive chains — each stage trims or grows the surviving pool. Write: Final = Total × (1 − not cast%) × (1 − invalid%) × winner%.\n\nRead every word like a hawk! "10% of votes cast were invalid" multiplies the cast pool by 9/10 (successive). By contrast, "10% of the total voter list were invalid" subtracts 10% from the ORIGINAL 100% base (additive, NOT successive!). Confusing those two phrases is the #1 SSC CGL and SBI Pre election trap.',
+      },
     ],
     workedExample: {
       label: 'Example 1 · AB Rule Price vs Consumption',
@@ -292,13 +428,41 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
     simpleIdea:
       'Never say "A does 1/12 of the job per day"! Pick a brick count equal to the LCM of all day-counts (for 12 and 18 days, say the job is building a 36-brick wall!). Immediately A lays 3 bricks/day and B lays 2 bricks/day — zero fractions, pure counting!\n\nIf a pipe is a leak/outlet, it simply steals bricks (negative speed!). And if someone leaves X days BEFORE the wall finishes, use the genius shortcut: pretend they DID stay, ADD their missed bricks to the pile, and divide by ALL workers!',
     rules: [
-      { heading: '1. Core LCM Setup', detail: 'Total Work = LCM(days). Daily Efficiency = Total Work ÷ days. Time together = Total Work ÷ (sum of efficiencies).' },
-      { heading: '2. Outlet / Leak Pipe', detail: 'Inlet fills (+e bricks/hr), Leak drains (−e bricks/hr). Net speed = Inlet − Outlet. If net < 0, tank empties instead of filling!' },
-      { heading: '3. Leaving X Days After Start vs Before Finish', detail: 'Left X days AFTER start → SUBTRACT their work done in X days from Total; remaining workers finish rest.  Left X days BEFORE finish → ADD their X days of missed work to Total; divide by ALL workers!' },
-      { heading: '4. Efficiency ↔ Time Inverse Rule', detail: 'Efficiency is inversely proportional to time! Half-work in 1:4 time = FULL work in 1:2 time → Efficiency ratio (A+B) : C = 2 : 1!' },
-      { heading: '5. Alternate Days Rule', detail: 'Compute 1 full cycle (usually 2 days = A+B bricks). Divide Total Work by cycle work, keeping remainder SMALLER than 1 full cycle — assign the final bricks day by day!' },
-      { heading: '6. MDH Chain Rule', detail: '(M₁ × D₁ × H₁) ÷ W₁ = (M₂ × D₂ × H₂) ÷ W₂. For Men + Women teams (like "2 men = 3 women"), convert the entire team into ONE gender BEFORE applying MDH!' },
-      { heading: '7. Wages Split Rule', detail: 'Money divides in exact proportion to ACTUAL work completed (efficiency × days worked) — NOT just number of days!' },
+      {
+        heading: '1. Core LCM Setup',
+        detail:
+          'School-method fractions (1/12 + 1/18) waste time on common denominators every line. Instead, define Total Work as a concrete whole-unit wall equal to LCM of all given day-counts (or hours).\n\nStep 1: Total Work = LCM(days). Step 2: Efficiency = Total Work ÷ each worker’s days. Step 3: Time together = Total Work ÷ (sum of efficiencies). If a worker gives a fractional day count like 7½ (= 15/2), take LCM of the numerators only! Check: efficiencies stay exact integers, making every follow-up shift effortless.',
+      },
+      {
+        heading: '2. Outlet / Leak Pipe',
+        detail:
+          'Treat pipes and cisterns identically to Time & Work, except a drain or leak works in reverse by removing bricks from the tank every hour.\n\nAssign positive speed (+e units/hr) to every filling inlet and negative speed (−e units/hr) to every outlet or leak. Net Rate = Sum of Inlets − Sum of Outlets. If net rate > 0, the tank fills; if net rate < 0, an already full tank empties in (Current Water ÷ |Net Rate|). Trap: watch if the tank starts half-full or a leak only activates at half-height!',
+      },
+      {
+        heading: '3. Leaving X Days After Start vs Before Finish',
+        detail:
+          'Two similar sentences demand opposite operations! If someone works X days AFTER the start and then quits, that X days of work is already finished — SUBTRACT it from Total Work and divide the rest by the remaining workers only.\n\nIf someone quits X days BEFORE completion, pretend they stayed until the end: ADD their X days of missed work to Total Work and divide by ALL workers (including the quitter!). Trap: never mix up "left after 3 days" (subtract, divide by remaining) with "left 3 days before end" (add, divide by all).',
+      },
+      {
+        heading: '4. Efficiency ↔ Time Inverse Rule',
+        detail:
+          'For the same fixed job, faster workers finish in proportionally less time, so Efficiency × Time = Constant. If A is 50% more efficient than B (ratio 3 : 2), A’s time to B’s time is the flipped ratio 2 : 3.\n\nWatch fractional-work Mains twists: if (A + B) finish half the work in 1/4 of the time C takes for full work, scale (A + B) up to full work (×2 time = 1/2 of C’s time), giving efficiency ratio (A + B) : C = 2 : 1. Trap: never treat "half work" and "full work" times as the same job before scaling.',
+      },
+      {
+        heading: '5. Alternate Days Rule',
+        detail:
+          'When A and B work on alternate days (A on Day 1, B on Day 2), bundle them into 1 cycle of 2 days (or k days for k workers). Find bricks done per cycle, then multiply cycles to land just at or below Total Work.\n\nDo NOT divide Total Work ÷ cycle work blindly into a decimal! Assign any remaining bricks strictly day by day in starting order, because A and B have different daily speeds. Crucial pipe trap: for alternate fill/drain pipes, stop the moment the tank hits FULL during a fill turn (never let a final drain cycle undo it!).',
+      },
+      {
+        heading: '6. MDH Chain Rule',
+        detail:
+          'When Men, Days, Hours/day, and Work output all shift together, remember every unit of output takes proportional worker-hours: (M₁ × D₁ × H₁) ÷ W₁ = (M₂ × D₂ × H₂) ÷ W₂. If efficiency E differs, place E in the numerator beside M.\n\nFor mixed-gender teams ("2 men = 3 women"), convert BOTH the initial and final teams into ONE single unit (all men or all women) before plugging in. Notice Work W sits in the denominator — double the wall means twice the man-days, so keep W₁ and W₂ on opposite diagonals!',
+      },
+      {
+        heading: '7. Wages Split Rule',
+        detail:
+          'Workers are never paid just for showing up on more calendar days — they get paid strictly for the actual bricks they contributed to the completed wall.\n\nFormula: Wage share ratio = (Efficiency₁ × Days₁) : (Efficiency₂ × Days₂) : … Only when everyone works the exact same number of days from start to finish do days cancel, reducing wages to the efficiency ratio (or inverse of solo time ratio). Trap: splitting ₹1,800 in the direct ratio of solo days (paying the slower worker MORE!) is an instant error.',
+      },
     ],
     workedExample: {
       label: 'Example 1 · Worker Leaves Before Completion Shortcut',
@@ -343,12 +507,36 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
     simpleIdea:
       'One core equation powers everything: Distance = Speed × Time. For the SAME distance, Speed and Time flip like a seesaw — if you drive in ratio 7 : 6 faster, your trip takes time in ratio 6 : 7 shorter!\n\nWhen two moving objects interact, freeze one of them mentally: moving TOWARDS each other makes them close the gap faster (ADD speeds: S₁ + S₂). Chasing in the SAME direction makes the gap shrink slower (SUBTRACT speeds: |S₁ − S₂|).',
     rules: [
-      { heading: '1. Unit Conversion (5/18 vs 18/5)', detail: 'km/h → m/s: multiply by 5/18 (converting to SMALLER unit m/s puts SMALLER 5 on top!).   m/s → km/h: multiply by 18/5.' },
-      { heading: '2. Relative Speed', detail: 'Opposite directions (toward/away): S₁ + S₂.   Same direction (overtaking/chasing): |S₁ − S₂|.' },
-      { heading: '3. Crossing Lengths (Trains)', detail: 'Pole / standing person / tree: Distance = Train Length only.   Platform / tunnel / bridge / another train: Distance = L₁ + L₂ (ALWAYS add lengths even when moving same direction!).' },
-      { heading: '4. Early / Late Arrival Gap Formula', detail: 'Distance = (S₁ × S₂ ÷ |S₁ − S₂|) × Δt (hours). Remember: "10 min late" vs "5 min early" = Δt of 15 minutes (= 15/60 = 0.25 hr!).' },
-      { heading: '5. Average Speed', detail: 'Equal distances: 2S₁S₂ ÷ (S₁ + S₂) (Harmonic Mean — ALWAYS smaller than simple average!). Unequal distances: Total Distance ÷ Total Time.' },
-      { heading: '6. Speed-to-Minutes Mental Table', detail: '40 km/h = 1.5 min/km!   60 km/h = 1 min/km!   30 km/h = 2 min/km!   45 km/h = 4/3 min/km. Huge saver on multi-leg Mains journeys!' },
+      {
+        heading: '1. Unit Conversion (5/18 vs 18/5)',
+        detail:
+          'Since 1 km = 1,000 m and 1 hr = 3,600 s, 1 km/h equals 1,000 ÷ 3,600 = 5/18 m/s. Lock this foolproof anchor so you never flip it under exam stress: moving to the SMALLER unit (m/s) puts the SMALLER number (5) on top; moving to the LARGER unit (km/h) puts the LARGER number (18) on top.\n\nMemorize the clean ladder: 18, 36, 54, 72, 90, 108 km/h = 5, 10, 15, 20, 25, 30 m/s. Trap: never plug km/h directly into a formula alongside meters or seconds.',
+      },
+      {
+        heading: '2. Relative Speed',
+        detail:
+          'Instead of tracking two moving objects independently, pretend one stands still and assign their combined closing (or separation) speed to the other.\n\nOpposite directions (moving toward or away from each other): Relative Speed = S₁ + S₂. Same direction (chasing or overtaking): Relative Speed = |S₁ − S₂|. Meeting Time = Initial Gap ÷ Relative Speed. Trap: when object A leaves earlier than B (head start), first subtract the distance A already covered before turning on the relative speed clock!',
+      },
+      {
+        heading: '3. Crossing Lengths (Trains)',
+        detail:
+          'A crossing starts the instant the train’s front nose enters and finishes only when its last carriage clears — so the engine travels its own length PLUS whatever it crosses.\n\nPoint object (pole, tree, standing person, or moving person): Distance = Train Length L only. Extended object (platform, bridge, tunnel, or another train): Distance = L₁ + L₂ ALWAYS — whether the two trains move opposite or in the same direction! Trap: if a person sits inside train B, train A crosses only train A’s length relative to that person.',
+      },
+      {
+        heading: '4. Early / Late Arrival Gap Formula',
+        detail:
+          'When traveling the exact same distance D at two different speeds S₁ and S₂ produces arrival times separated by Δt hours, writing D/S₁ − D/S₂ = Δt factors directly into one line.\n\nFormula: D = (S₁ × S₂ ÷ |S₁ − S₂|) × Δt (in hours!). Find Δt with care: opposite labels (late & early) ADD minutes (10 min late + 5 min early = 15 min); same labels (both late or both early) SUBTRACT minutes (10 min late vs 4 min late = 6 min). Always divide minutes by 60 to get hours!',
+      },
+      {
+        heading: '5. Average Speed',
+        detail:
+          'Average speed is ALWAYS Total Distance ÷ Total Time — never a plain average of speeds, because you spend far MORE time creeping at the slower speed than zooming at the faster speed!\n\nSpecial case (two equal distance segments, e.g., round trip): Avg Speed = 2S₁S₂ ÷ (S₁ + S₂), which is ALWAYS strictly less than (S₁ + S₂) ÷ 2. Three equal segments: 3S₁S₂S₃ ÷ (S₁S₂ + S₂S₃ + S₃S₁). If distances are unequal (or equal TIMES are given), go straight back to Total Distance ÷ Total Time.',
+      },
+      {
+        heading: '6. Speed-to-Minutes Mental Table',
+        detail:
+          'Multi-leg Banking Mains journeys mix awkward distances with clean speeds and ask for exact clock arrival time. Converting speed into "minutes per km" (60 ÷ S) turns division into instant mental multiplication.\n\n60 km/h = 1 min/km | 45 km/h = 4/3 min/km | 40 km/h = 1.5 min/km | 30 km/h = 2 min/km | 20 km/h = 3 min/km | 120 km/h = 0.5 min/km.\n\nNote also: 96 km/h = 5/8 min/km, so 256 km takes 160 min (= 2 hr 40 min). Use this trick whenever answers show exact hours and minutes like 4:00 PM!',
+      },
     ],
     workedExample: {
       label: 'Example 1 · Swapping Speeds Time Ratio (SBI PO Mains)',
@@ -393,12 +581,36 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
     simpleIdea:
       'Imagine walking on a flat airport moving walkway:\n• Walk WITH the belt (Downstream): D = B + S (belt helps you).\n• Walk AGAINST the belt (Upstream): U = B − S (belt slows you).\n\nNotice your own walking speed B sits EXACTLY halfway between U and D! That means adding D + U and dividing by 2 cancels S and hands you B; subtracting D − U and dividing by 2 cancels B and hands you S!',
     rules: [
-      { heading: '1. Core 5 Identities', detail: 'D = B + S   |   U = B − S   |   B = (D + U) ÷ 2   |   S = (D − U) ÷ 2   |   U = D − 2S (huge 2-river Mains shortcut!).' },
-      { heading: '2. Total Round-Trip Time T Formula', detail: 'd = T × (B² − S²) ÷ (2B).  Notice 2B sits underneath for TOTAL time T!' },
-      { heading: '3. Time Difference ΔT (Up − Down) Formula', detail: 'd = ΔT × (B² − S²) ÷ (2S).  Notice 2S sits underneath for time GAP ΔT!' },
-      { heading: '4. Round-Trip Average Speed', detail: 'Avg = (B² − S²) ÷ B = 2DU ÷ (D + U). Because upstream takes longer than downstream, Avg Speed is ALWAYS strictly slower than still-water speed B!' },
-      { heading: '5. Time Ratio Shortcut (Same Distance)', detail: 'B : S = (T_up + T_down) : (T_up − T_down). Gives the ratio instantly without calculating distance!' },
-      { heading: '6. The 1-Second d = a × b Trick', detail: 'If a boat makes a round trip in time T = (D + U) (i.e. d/D + d/U = D + U), then distance d = D × U immediately! (e.g. d/15 + d/12 = 27 → d = 15×12 = 180 km!)' },
+      {
+        heading: '1. Core 5 Identities',
+        detail:
+          'Boat speed in still water (B) and stream speed (S) combine linearly (always with B > S to move upstream). Because B sits exactly halfway between U and D, adding cancels S and subtracting cancels B.\n\nD = B + S | U = B − S | B = (D + U) ÷ 2 | S = (D − U) ÷ 2 | U = D − 2S.\n\nThat fifth link (U = D − 2S, or D = U + 2S) is gold in 2-river SBI Mains sets because it flips between downstream and upstream without solving for B! Trap: read "speed in still water" as B, never D.',
+      },
+      {
+        heading: '2. Total Round-Trip Time T Formula',
+        detail:
+          'For a one-way distance d covered downstream and back upstream, total time is T = d/(B + S) + d/(B − S). Combining over the common denominator (B² − S²) puts (B − S) + (B + S) = 2B on top, which flips underneath when solving for d.\n\nFormula: d = T × (B² − S²) ÷ (2B) = T × (D × U) ÷ (D + U). Memory hook: Big TOTAL time T uses the Big denominator 2B. Trap: d is the ONE-WAY distance — if the prompt asks for total distance covered (going + returning), double d at the end!',
+      },
+      {
+        heading: '3. Time Difference ΔT (Up − Down) Formula',
+        detail:
+          'Going upstream always takes longer than going downstream by ΔT = d/(B − S) − d/(B + S). Here the B terms cancel on top, leaving (B + S) − (B − S) = 2S, which moves underneath when isolating d.\n\nFormula: d = ΔT × (B² − S²) ÷ (2S) = ΔT × (D × U) ÷ (D − U). Memory hook: Small time GAP ΔT uses the Small denominator 2S. Trap: convert minute gaps (e.g., "48 min more") into hours (48/60 = 4/5 hr) before plugging in, and never swap 2S with 2B.',
+      },
+      {
+        heading: '4. Round-Trip Average Speed',
+        detail:
+          'A round trip covers equal distance d downstream (at D) and upstream (at U), so apply the harmonic mean formula: Avg = 2DU ÷ (D + U). Substituting D = B + S and U = B − S simplifies this neatly to (B² − S²) ÷ B.\n\nBecause the boat spends more time fighting the current upstream than riding it downstream, round-trip average speed is ALWAYS strictly smaller than still-water speed B! Notice d cancels completely — you never need distance. Trap: answering B (the plain average of D and U) is always wrong whenever S > 0.',
+      },
+      {
+        heading: '5. Time Ratio Shortcut (Same Distance)',
+        detail:
+          'Over the same distance d, speeds and times are inversely proportional: D : U = T_up : T_down. Plugging that directly into B = (D + U) ÷ 2 and S = (D − U) ÷ 2 cancels both d and the ÷2 immediately.\n\nFormula: B : S = (T_up + T_down) : (T_up − T_down). Notice the bigger sum always matches B and the smaller gap matches S (since B > S always!). Huge Prelims shortcut when told "upstream takes thrice as long as downstream" — read off B : S = 4 : 2 = 2 : 1 without touching a single equation.',
+      },
+      {
+        heading: '6. The 1-Second d = a × b Trick',
+        detail:
+          'Look closely at the total-time equation d/D + d/U = T. Rewriting the left side gives d × (D + U) ÷ (D × U) = T. Whenever the examiner sets total time T literally equal to (D + U), the factor (D + U) cancels on both sides — handing you d = D × U in one glance!\n\nThe twin gap version works too: if d/U − d/D = (D − U), then again d = D × U! Test this in 1 second on SBI PO Mains round-trip prompts before touching LCMs. Trap: only fire this shortcut when T = D + U (or ΔT = D − U) exactly.',
+      },
     ],
     workedExample: {
       label: 'Example 1 · 1-Second Round-Trip Hack (SBI PO Mains)',

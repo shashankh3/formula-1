@@ -4,9 +4,17 @@ import * as Haptics from 'expo-haptics';
 import { AlertTriangle, ArrowRight, Search, Star, X, Zap } from 'lucide-react-native';
 import { ASHISH_ARORA_TIPS } from '../../../shared/ashishAroraTips';
 import { ConceptLesson, ConceptSubject } from '../../../shared/conceptsTypes';
+import { QUANT_RULE_EXAMPLES } from '../../../shared/ruleExamplesQuant';
+import { REASONING_RULE_EXAMPLES } from '../../../shared/ruleExamplesReasoning';
+import { RuleQuickExample } from '../../../shared/ruleExamplesTypes';
 import { Colors, Radii } from '../../theme/colors';
 import { makeRuleKey } from '../../utils/conceptStorage';
-import { splitRuleDetail } from './conceptThemes';
+import { splitRuleBlocks } from './conceptThemes';
+
+const ALL_RULE_EXAMPLES: Record<string, RuleQuickExample> = {
+  ...QUANT_RULE_EXAMPLES,
+  ...REASONING_RULE_EXAMPLES,
+};
 
 type SheetMode = 'formulas' | 'starred' | 'traps';
 
@@ -202,7 +210,8 @@ function ConceptQuickSheet({
           }
 
           const isStarred = starredRuleSet.has(item.key);
-          const formatted = splitRuleDetail(item.detail);
+          const blocks = splitRuleBlocks(item.detail);
+          const quickEx = ALL_RULE_EXAMPLES[item.key];
           return (
             <View style={styles.card}>
               <View style={styles.ruleTopRow}>
@@ -230,17 +239,48 @@ function ConceptQuickSheet({
                 </Pressable>
               </View>
               <Text style={styles.ruleHeading}>{item.heading}</Text>
-              {formatted.mode === 'chips' ? (
-                <View style={styles.chipWrap}>
-                  {formatted.parts.map((p, i) => (
-                    <View key={i} style={styles.chip}>
-                      <Text style={styles.chipTxt}>{p}</Text>
+              <View style={{ gap: 6 }}>
+                {blocks.map((blk, bIdx) =>
+                  blk.mode === 'chips' ? (
+                    <View key={bIdx} style={styles.chipWrap}>
+                      {blk.parts.map((p, i) => (
+                        <View key={i} style={styles.chip}>
+                          <Text style={styles.chipTxt}>{p}</Text>
+                        </View>
+                      ))}
                     </View>
+                  ) : blk.mode === 'lines' ? (
+                    <View key={bIdx} style={{ gap: 4 }}>
+                      {blk.parts.map((p, i) => (
+                        <Text key={i} style={styles.ruleDetail}>
+                          • {p}
+                        </Text>
+                      ))}
+                    </View>
+                  ) : (
+                    <Text key={bIdx} style={styles.ruleDetail}>
+                      {blk.parts[0]}
+                    </Text>
+                  )
+                )}
+              </View>
+              {quickEx ? (
+                <View style={styles.quickExBox}>
+                  <Text style={styles.quickExKicker}>
+                    EXAMPLE{quickEx.title ? ` · ${quickEx.title.toUpperCase()}` : ''}
+                  </Text>
+                  <Text style={styles.quickExPrompt}>{quickEx.prompt}</Text>
+                  {quickEx.steps.map((s, sIdx) => (
+                    <Text key={sIdx} style={styles.quickExStep}>
+                      {sIdx + 1}. {s}
+                    </Text>
                   ))}
+                  <Text style={styles.quickExAns}>Answer: {quickEx.answer}</Text>
+                  {quickEx.takeaway ? (
+                    <Text style={styles.quickExTakeaway}>Key check: {quickEx.takeaway}</Text>
+                  ) : null}
                 </View>
-              ) : (
-                <Text style={styles.ruleDetail}>{item.detail}</Text>
-              )}
+              ) : null}
             </View>
           );
         }}
@@ -444,5 +484,44 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     textAlign: 'center',
     lineHeight: 19,
+  },
+  quickExBox: {
+    marginTop: 4,
+    backgroundColor: '#F1F9F5',
+    borderWidth: 1,
+    borderColor: '#CBE8DA',
+    borderRadius: 10,
+    padding: 11,
+    gap: 5,
+  },
+  quickExKicker: {
+    color: '#14532D',
+    fontSize: 9.5,
+    fontWeight: '800',
+    letterSpacing: 0.6,
+  },
+  quickExPrompt: {
+    color: '#1F242B',
+    fontSize: 13,
+    fontWeight: '700',
+    lineHeight: 18.5,
+  },
+  quickExStep: {
+    color: '#334155',
+    fontSize: 12.5,
+    fontWeight: '500',
+    lineHeight: 18,
+  },
+  quickExAns: {
+    color: '#14532D',
+    fontSize: 12.5,
+    fontWeight: '800',
+    marginTop: 2,
+  },
+  quickExTakeaway: {
+    color: '#475569',
+    fontSize: 11.8,
+    fontWeight: '500',
+    lineHeight: 17,
   },
 });

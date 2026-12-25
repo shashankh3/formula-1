@@ -39,6 +39,9 @@ import {
 } from 'lucide-react-native';
 import { ASHISH_ARORA_TIPS } from '../../../shared/ashishAroraTips';
 import { ConceptLesson } from '../../../shared/conceptsTypes';
+import { QUANT_RULE_EXAMPLES } from '../../../shared/ruleExamplesQuant';
+import { REASONING_RULE_EXAMPLES } from '../../../shared/ruleExamplesReasoning';
+import { RuleQuickExample } from '../../../shared/ruleExamplesTypes';
 import { AiQuestionContext } from '../../../shared/types';
 import { Colors, Radii } from '../../theme/colors';
 import { useHabitActions } from '../../context/HabitContext';
@@ -53,8 +56,13 @@ import {
   estimateReadMin,
   getDiagramPropsForLesson,
   READER_THEMES,
-  splitRuleDetail,
+  splitRuleBlocks,
 } from './conceptThemes';
+
+const ALL_RULE_EXAMPLES: Record<string, RuleQuickExample> = {
+  ...QUANT_RULE_EXAMPLES,
+  ...REASONING_RULE_EXAMPLES,
+};
 
 const FONT_STEPS = [
   { label: 'S', body: 14.5, line: 24 },
@@ -710,7 +718,7 @@ function ConceptReaderModal({
             >
               <View style={styles.rulesHeadRow}>
                 <Text style={[styles.secHeadingLarge, { color: theme.ink }]}>
-                  Key rules & formulas
+                  Core concepts & examples
                 </Text>
                 <Text style={[styles.starHint, { color: theme.subtle }]}>
                   Tap ☆ to save
@@ -718,102 +726,226 @@ function ConceptReaderModal({
               </View>
               <View style={styles.rulesList}>
                 {lesson.rules.map((rule, idx) => {
-                  const formatted = splitRuleDetail(rule.detail);
+                  const blocks = splitRuleBlocks(rule.detail);
                   const ruleKey = makeRuleKey(lesson.id, idx);
                   const isStarred = starredRuleSet.has(ruleKey);
+                  const quickEx = ALL_RULE_EXAMPLES[ruleKey];
                   return (
                     <View
                       key={`${rule.heading}-${idx}`}
                       style={[
                         styles.ruleEntry,
-                        idx > 0 && { borderTopWidth: 1, borderTopColor: theme.divider },
+                        {
+                          backgroundColor: theme.surface,
+                          borderColor: theme.border,
+                        },
                       ]}
                     >
-                      <View style={styles.ruleTitleRow}>
-                        <Text
-                          style={[
-                            styles.ruleHeading,
-                            { color: theme.accentText, fontSize: fs.body, flex: 1 },
-                          ]}
-                        >
-                          {rule.heading}
-                        </Text>
-                        <Pressable
-                          onPress={() => {
-                            Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
-                            onToggleStarRule(ruleKey);
-                          }}
-                          hitSlop={10}
-                          accessibilityLabel={
-                            isStarred ? 'Remove rule from Cheat Sheet' : 'Star rule to Cheat Sheet'
-                          }
-                        >
-                          <Star
-                            size={17}
-                            color={isStarred ? '#D97706' : theme.subtle}
-                            fill={isStarred ? '#F5B700' : 'transparent'}
-                          />
-                        </Pressable>
-                      </View>
-
-                      {formatted.mode === 'chips' ? (
-                        <View style={styles.formulaChipWrap}>
-                          {formatted.parts.map((part, pIdx) => (
-                            <View
-                              key={pIdx}
-                              style={[
-                                styles.formulaChip,
-                                { backgroundColor: theme.surface, borderColor: theme.border },
-                              ]}
-                            >
-                              <Text
-                                style={[
-                                  styles.formulaChipTxt,
-                                  { color: theme.ink, fontSize: Math.max(13, fs.body - 1.5) },
-                                ]}
-                              >
-                                {part}
-                              </Text>
-                            </View>
-                          ))}
+                      <View style={styles.ruleMainPad}>
+                        <View style={styles.ruleTitleRow}>
+                          <Text
+                            style={[
+                              styles.ruleHeading,
+                              { color: theme.accentText, fontSize: fs.body, flex: 1 },
+                            ]}
+                          >
+                            {rule.heading}
+                          </Text>
+                          <Pressable
+                            onPress={() => {
+                              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+                              onToggleStarRule(ruleKey);
+                            }}
+                            hitSlop={10}
+                            accessibilityLabel={
+                              isStarred ? 'Remove rule from Cheat Sheet' : 'Star rule to Cheat Sheet'
+                            }
+                          >
+                            <Star
+                              size={17}
+                              color={isStarred ? '#D97706' : theme.subtle}
+                              fill={isStarred ? '#F5B700' : 'transparent'}
+                            />
+                          </Pressable>
                         </View>
-                      ) : formatted.mode === 'lines' ? (
-                        <View style={{ gap: 6, marginTop: 2 }}>
-                          {formatted.parts.map((part, pIdx) => (
-                            <View key={pIdx} style={styles.ruleSubLine}>
-                              <View
-                                style={[styles.ruleSubDot, { backgroundColor: theme.blueAccent }]}
-                              />
+
+                        <View style={{ gap: 8 }}>
+                          {blocks.map((formatted, bIdx) =>
+                            formatted.mode === 'chips' ? (
+                              <View key={bIdx} style={styles.formulaChipWrap}>
+                                {formatted.parts.map((part, pIdx) => (
+                                  <View
+                                    key={pIdx}
+                                    style={[
+                                      styles.formulaChip,
+                                      { backgroundColor: theme.surfaceAlt, borderColor: theme.border },
+                                    ]}
+                                  >
+                                    <Text
+                                      style={[
+                                        styles.formulaChipTxt,
+                                        { color: theme.ink, fontSize: Math.max(13, fs.body - 1.5) },
+                                      ]}
+                                    >
+                                      {part}
+                                    </Text>
+                                  </View>
+                                ))}
+                              </View>
+                            ) : formatted.mode === 'lines' ? (
+                              <View key={bIdx} style={{ gap: 6, marginTop: 1 }}>
+                                {formatted.parts.map((part, pIdx) => (
+                                  <View key={pIdx} style={styles.ruleSubLine}>
+                                    <View
+                                      style={[styles.ruleSubDot, { backgroundColor: theme.blueAccent }]}
+                                    />
+                                    <Text
+                                      style={[
+                                        styles.prose,
+                                        {
+                                          color: theme.ink,
+                                          fontSize: fs.body - 0.5,
+                                          lineHeight: fs.line - 1.5,
+                                          flex: 1,
+                                        },
+                                      ]}
+                                    >
+                                      {part}
+                                    </Text>
+                                  </View>
+                                ))}
+                              </View>
+                            ) : (
                               <Text
+                                key={bIdx}
                                 style={[
                                   styles.prose,
                                   {
                                     color: theme.ink,
-                                    fontSize: fs.body - 0.5,
-                                    lineHeight: fs.line - 1.5,
-                                    flex: 1,
+                                    fontSize: fs.body - 0.3,
+                                    lineHeight: fs.line - 1,
                                   },
                                 ]}
                               >
-                                {part}
+                                {formatted.parts[0]}
                               </Text>
-                            </View>
-                          ))}
+                            )
+                          )}
                         </View>
-                      ) : (
-                        <Text
+                      </View>
+
+                      {quickEx ? (
+                        <View
                           style={[
-                            styles.prose,
+                            styles.ruleExWrap,
                             {
-                              color: theme.ink,
-                              fontSize: fs.body - 0.3,
-                              lineHeight: fs.line - 1,
+                              backgroundColor: theme.sageBg,
+                              borderTopColor: theme.sageBorder,
                             },
                           ]}
                         >
-                          {formatted.parts[0]}
-                        </Text>
-                      )}
+                          <View style={styles.ruleExHeadRow}>
+                            <View
+                              style={[
+                                styles.ruleExPill,
+                                { borderColor: theme.sageBorder, backgroundColor: theme.surface },
+                              ]}
+                            >
+                              <Text style={[styles.ruleExPillTxt, { color: theme.sageInk }]}>
+                                EXAMPLE
+                              </Text>
+                            </View>
+                            {quickEx.title ? (
+                              <Text
+                                style={[styles.ruleExTitle, { color: theme.sageInk }]}
+                                numberOfLines={2}
+                              >
+                                {quickEx.title}
+                              </Text>
+                            ) : null}
+                          </View>
+
+                          <Text
+                            style={[
+                              styles.ruleExPrompt,
+                              {
+                                color: theme.ink,
+                                fontSize: fs.body - 0.6,
+                                lineHeight: fs.line - 2,
+                              },
+                            ]}
+                          >
+                            {quickEx.prompt}
+                          </Text>
+
+                          {quickEx.steps.length > 0 ? (
+                            <View style={styles.ruleExStepList}>
+                              {quickEx.steps.map((step, sIdx) => (
+                                <View key={sIdx} style={styles.ruleExStepRow}>
+                                  <View
+                                    style={[
+                                      styles.ruleExStepNum,
+                                      { backgroundColor: theme.surface, borderColor: theme.sageBorder },
+                                    ]}
+                                  >
+                                    <Text style={[styles.ruleExStepNumTxt, { color: theme.sageInk }]}>
+                                      {sIdx + 1}
+                                    </Text>
+                                  </View>
+                                  <Text
+                                    style={[
+                                      styles.prose,
+                                      {
+                                        color: theme.ink,
+                                        flex: 1,
+                                        fontSize: fs.body - 1,
+                                        lineHeight: fs.line - 2.5,
+                                      },
+                                    ]}
+                                  >
+                                    {step}
+                                  </Text>
+                                </View>
+                              ))}
+                            </View>
+                          ) : null}
+
+                          <View
+                            style={[
+                              styles.ruleExAnsRow,
+                              { backgroundColor: theme.surface, borderColor: theme.sageBorder },
+                            ]}
+                          >
+                            <CheckCircle2 size={14} color={theme.sageInk} strokeWidth={2.5} />
+                            <Text
+                              style={[
+                                styles.ruleExAnsTxt,
+                                { color: theme.sageInk, fontSize: fs.body - 0.9 },
+                              ]}
+                            >
+                              Answer: {quickEx.answer}
+                            </Text>
+                          </View>
+
+                          {quickEx.takeaway ? (
+                            <Text
+                              style={[
+                                styles.ruleExTakeaway,
+                                {
+                                  color: theme.muted,
+                                  fontSize: Math.max(12.5, fs.body - 1.8),
+                                  lineHeight: Math.max(18, fs.line - 4.5),
+                                },
+                              ]}
+                            >
+                              <Text style={{ fontWeight: '700', color: theme.ink }}>
+                                Key check:{' '}
+                              </Text>
+                              {quickEx.takeaway}
+                            </Text>
+                          ) : null}
+                        </View>
+                      ) : null}
                     </View>
                   );
                 })}
@@ -1500,11 +1632,87 @@ const styles = StyleSheet.create({
     fontWeight: '600',
   },
   rulesList: {
-    gap: 0,
+    gap: 14,
   },
   ruleEntry: {
+    borderWidth: 1,
+    borderRadius: 14,
+    overflow: 'hidden',
+  },
+  ruleMainPad: {
+    paddingHorizontal: 15,
     paddingVertical: 14,
+    gap: 8,
+  },
+  ruleExWrap: {
+    borderTopWidth: 1,
+    paddingHorizontal: 15,
+    paddingVertical: 13,
+    gap: 9,
+  },
+  ruleExHeadRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  ruleExPill: {
+    borderWidth: 1,
+    borderRadius: 5,
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+  },
+  ruleExPillTxt: {
+    fontSize: 9.5,
+    fontWeight: '800',
+    letterSpacing: 0.7,
+  },
+  ruleExTitle: {
+    fontSize: 12,
+    fontWeight: '700',
+    flexShrink: 1,
+  },
+  ruleExPrompt: {
+    fontWeight: '600',
+    fontVariant: ['tabular-nums'],
+  },
+  ruleExStepList: {
     gap: 7,
+  },
+  ruleExStepRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 9,
+  },
+  ruleExStepNum: {
+    width: 20,
+    height: 20,
+    borderRadius: 99,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 1,
+  },
+  ruleExStepNumTxt: {
+    fontSize: 10.5,
+    fontWeight: '800',
+  },
+  ruleExAnsRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 7,
+    borderWidth: 1,
+    borderRadius: 9,
+    paddingHorizontal: 10,
+    paddingVertical: 8,
+  },
+  ruleExAnsTxt: {
+    fontWeight: '800',
+    flex: 1,
+    fontVariant: ['tabular-nums'],
+  },
+  ruleExTakeaway: {
+    fontWeight: '500',
   },
   ruleTitleRow: {
     flexDirection: 'row',

@@ -53,7 +53,7 @@ function splitSentencesRespectingParens(text: string): string[] {
     const nextChar = text[i + 1];
     const prevChar = text[i - 1];
     const isDecimal = ch === '.' && /\d/.test(prevChar ?? '') && /\d/.test(nextChar ?? '');
-    const isAbbrev = ch === '.' && /\b(?:e\.g|i\.e|vs|Dr|Mr|Rs)$/i.test(buf.trim());
+    const isAbbrev = ch === '.' && /\b(?:e\.g|i\.e|vs|etc|Dr|Mr|Ms|Rs|No|Ch|Sec|Fig|approx)$/i.test(buf.trim());
 
     if (depth === 0 && isEndPunct && !isDecimal && !isAbbrev && (nextChar === ' ' || nextChar === undefined)) {
       const piece = buf.trim();
@@ -68,109 +68,138 @@ function splitSentencesRespectingParens(text: string): string[] {
   return out;
 }
 
-/**
- * Breaks dense pipe-separated lookup lines (`5% → 10.25% | 8% → 16.64% | ...`)
- * and crowded multi-sentence paragraphs into comfortable visual blocks.
- */
-export function parseRuleDetail(raw: string): ParsedRuleDetail {
-  const text = normalizeReadableText(raw).trim();
+export interface RuleDetailBlock {
+  kind: 'text' | 'chips';
+  text?: string;
+  chips?: string[];
+}
 
-  // Case 1: Contains 2+ pipe separators -> turn the pipe list into clean chip pills
-  const pipeCount = (text.match(/\|/g) ?? []).length;
-  if (pipeCount >= 2) {
-    // Check if there is a short intro sentence ending with ": " before the pipes
-    const firstPipe = text.indexOf('|');
-    const introEnd = text.lastIndexOf(':', firstPipe);
-    const sentenceEnd = Math.max(
-      text.lastIndexOf('. ', firstPipe),
-      text.lastIndexOf('! ', firstPipe)
-    );
+function parseSinglePipeBlock(segment: string): RuleDetailBlock[] {
+  const spacedPipeRe = /\s+\|\s+/;
+  const firstMatch = spacedPipeRe.exec(segment);
+  const firstPipe = firstMatch ? firstMatch.index : -1;
+  if (firstPipe < 0) return [{ kind: 'text', text: segment }];
 
-    let lead: string | undefined;
-    let body = text;
+  const introEnd = segment.lastIndexOf(':', firstPipe);
+  const sentenceEnd = Math.max(
+    segment.lastIndexOf('. ', firstPipe),
+    segment.lastIndexOf('! ', firstPipe)
+  );
 
-    if (sentenceEnd > 8 && sentenceEnd < firstPipe) {
-      const candidateLead = text.slice(0, sentenceEnd + 1).trim();
-      const afterSentence = text.slice(sentenceEnd + 2).trim();
-      const nextColon = afterSentence.indexOf(':');
-      if (nextColon > 0 && nextColon < afterSentence.indexOf('|')) {
-        lead = `${candidateLead} ${afterSentence.slice(0, nextColon + 1).trim()}`;
-        body = afterSentence.slice(nextColon + 1).trim();
-      } else {
-        lead = candidateLead;
-        body = afterSentence;
-      }
-    } else if (introEnd > 0 && introEnd < firstPipe && introEnd < 72) {
-      lead = text.slice(0, introEnd + 1).trim();
-      body = text.slice(introEnd + 1).trim();
+  let lead: string | undefined;
+  let body = segment;
+
+  if (sentenceEnd > 8 && sentenceEnd < firstPipe) {
+    const candidateLead = segment.slice(0, sentenceEnd + 1).trim();
+    const afterSentence = segment.slice(sentenceEnd + 2).trim();
+    const afterPipeMatch = spacedPipeRe.exec(afterSentence);
+    const nextColon = afterSentence.indexOf(':');
+    if (nextColon > 0 && afterPipeMatch && nextColon < afterPipeMatch.index) {
+      lead = `${candidateLead} ${afterSentence.slice(0, nextColon + 1).trim()}`;
+      body = afterSentence.slice(nextColon + 1).trim();
+    } else {
+      lead = candidateLead;
+      body = afterSentence;
     }
-
-    // Separate trailing sentence after the last pipe item if present
-    const rawParts = body.split('|').map((s) => s.trim()).filter(Boolean);
-    const notes: string[] = [];
-    if (rawParts.length > 0) {
-      const last = rawParts[rawParts.length - 1];
-      const trailingMatch = last.match(/^([^.!?]+(?:\.\d+[^.!?]*)?[.!?])\s+(.+)$/);
-      if (trailingMatch && trailingMatch[2].length > 18) {
-        rawParts[rawParts.length - 1] = trailingMatch[1].replace(/\.$/, '').trim();
-        notes.push(trailingMatch[2].trim());
-      } else {
-        rawParts[rawParts.length - 1] = last.replace(/\.$/, '').trim();
-      }
-    }
-
-    return { lead, chips: rawParts, notes };
+  } else if (introEnd > 0 && introEnd < firstPipe && introEnd < 90) {
+    lead = segment.slice(0, introEnd + 1).trim();
+    body = segment.slice(introEnd + 1).trim();
   }
 
-  // Case 2: Split multi-sentence text on double spaces first
-  const parts = text
-    .split(/\s{2,}/)
+  const rawParts = body.split(/\s+\|\s+/).map((s) => s.trim()).filter(Boolean);
+  const notes: string[] = [];
+  if (rawParts.length > 0) {
+    const last = rawParts[rawParts.length - 1];
+    const trailingMatch = last.match(/^([^.!?]+(?:\.\d+[^.!?]*)?[.!?])\s+(.+)$/);
+    if (trailingMatch && trailingMatch[2].length > 18) {
+      rawParts[rawParts.length - 1] = trailingMatch[1].replace(/\.$/, '').trim();
+      notes.push(trailingMatch[2].trim());
+    } else {
+      rawParts[rawParts.length - 1] = last.replace(/\.$/, '').trim();
+    }
+  }
+
+  const out: RuleDetailBlock[] = [];
+  if (lead) out.push({ kind: 'text', text: lead });
+  if (rawParts.length > 0) out.push({ kind: 'chips', chips: rawParts });
+  for (const n of notes) out.push({ kind: 'text', text: n });
+  return out;
+}
+
+/**
+ * Breaks multi-paragraph explanations and spaced pipe-separated lookup lines
+ * (`5% → 10.25% | 8% → 16.64% | ...`) into comfortable, scannable visual blocks.
+ * Never splits absolute-value bars like `|A − B|` or tight digit splits like `22|09`.
+ */
+export function parseRuleDetailBlocks(raw: string): RuleDetailBlock[] {
+  const normalized = normalizeReadableText(raw).trim();
+  const paragraphs = normalized
+    .split(/\n{2,}/)
     .map((p) => p.trim())
     .filter(Boolean);
 
-  if (parts.length >= 2) {
-    return { lead: parts[0], chips: [], notes: parts.slice(1) };
+  const blocks: RuleDetailBlock[] = [];
+  for (const para of paragraphs) {
+    if (para.includes(' | ')) {
+      blocks.push(...parseSinglePipeBlock(para));
+      continue;
+    }
+
+    const doubleSpaceParts = para
+      .split(/\s{2,}/)
+      .map((p) => p.trim())
+      .filter(Boolean);
+    if (doubleSpaceParts.length >= 2) {
+      for (const p of doubleSpaceParts) blocks.push({ kind: 'text', text: p });
+      continue;
+    }
+
+    // Group sentences gently when a single paragraph has 3+ sentences
+    const sentences = splitSentencesRespectingParens(para);
+    if (sentences.length >= 3 && para.length > 260) {
+      blocks.push({ kind: 'text', text: sentences.slice(0, 2).join(' ') });
+      blocks.push({ kind: 'text', text: sentences.slice(2).join(' ') });
+    } else if (sentences.length >= 2 && paragraphs.length === 1) {
+      for (const s of sentences) blocks.push({ kind: 'text', text: s });
+    } else {
+      blocks.push({ kind: 'text', text: para });
+    }
   }
 
-  // Case 3: Split top-level sentences without breaking inside parentheses
-  const merged = splitSentencesRespectingParens(text);
-  if (merged.length >= 2) {
-    return { lead: merged[0], chips: [], notes: merged.slice(1) };
-  }
+  return blocks;
+}
 
-  return { lead: text, chips: [], notes: [] };
+export function parseRuleDetail(raw: string): ParsedRuleDetail {
+  const blocks = parseRuleDetailBlocks(raw);
+  const chipBlock = blocks.find((b) => b.kind === 'chips');
+  const textBlocks = blocks.filter((b) => b.kind === 'text').map((b) => b.text ?? '');
+  return {
+    lead: textBlocks[0],
+    chips: chipBlock?.chips ?? [],
+    notes: textBlocks.slice(1),
+  };
 }
 
 export function RuleDetailBody({ detail }: { detail: string }) {
-  const parsed = useMemo(() => parseRuleDetail(detail), [detail]);
+  const blocks = useMemo(() => parseRuleDetailBlocks(detail), [detail]);
 
   return (
     <div className="rule-detail-body">
-      {parsed.lead ? (
-        <p className="rule-lead">
-          <MathText text={parsed.lead} />
-        </p>
-      ) : null}
-
-      {parsed.chips.length > 0 ? (
-        <div className="rule-chip-grid">
-          {parsed.chips.map((chip, i) => (
-            <span key={i} className="rule-ref-chip tabular">
-              <MathText text={chip} />
-            </span>
-          ))}
-        </div>
-      ) : null}
-
-      {parsed.notes.length > 0 ? (
-        <div className="rule-notes">
-          {parsed.notes.map((n, i) => (
-            <p key={i}>
-              <MathText text={n} />
-            </p>
-          ))}
-        </div>
-      ) : null}
+      {blocks.map((blk, i) =>
+        blk.kind === 'chips' && blk.chips ? (
+          <div key={i} className="rule-chip-grid">
+            {blk.chips.map((chip, cIdx) => (
+              <span key={cIdx} className="rule-ref-chip tabular">
+                <MathText text={chip} />
+              </span>
+            ))}
+          </div>
+        ) : (
+          <p key={i} className={i === 0 ? 'rule-lead' : 'rule-para'}>
+            <MathText text={blk.text ?? ''} />
+          </p>
+        )
+      )}
     </div>
   );
 }

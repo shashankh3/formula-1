@@ -19,14 +19,46 @@ export const REASONING_CONCEPTS_PART_1: ConceptLesson[] = [
     simpleIdea:
       'Rule #1 of Syllogism: throw away real-world facts! Even if the question says "All cats are tables", obey the circles blindly.\n\nTwo modern phrases decide 80% of Banking syllogisms:\n• "Only a few A are B" carries a DOUBLE meaning — it forces (1) Some A are B AND (2) Some A are permanently NOT B! That stops ALL of A from ever entering B, while B is still completely free to sit inside A!\n• "Only A are B" flips the order AND adds exclusivity — it means "All B are A", and B is locked inside A so NO other circle can ever touch B!',
     rules: [
-      { heading: '1. Four Standard Statements', detail: 'All A are B (A completely inside B).   Some A are B (overlapping zone).   No A is B (strict wall separating A and B).   Some A are not B (at least a dot of A outside B).' },
-      { heading: '2. "Only a Few A are B" (Double Rule!)', detail: 'Simultaneously means "Some A are B" AND "Some A are NOT B". So "All A being B is a possibility" = FALSE! Meanwhile "All B being A is a possibility" = TRUE!' },
-      { heading: '3. "Only A are B" (Exclusive Ownership)', detail: 'Translates to "All B are A", AND B has a locked wall against every THIRD circle C (No B is C, unless C sits inside B — never!).' },
-      { heading: '4. Definite vs Possibility Rules', detail: 'Definite conclusion: must remain TRUE in EVERY valid diagram you could draw.  Possibility conclusion: only needs ONE valid diagram that breaks zero rules! (If two circles have no "No" wall between them, positive possibility usually holds.)' },
-      { heading: '5. Either–Or Complementary Pairs', detail: 'Check 3 conditions: (1) BOTH conclusions are false alone, (2) BOTH mention the exact same 2 elements, (3) one positive + one negative pair: (Some + No), (Some + Some Not), OR (All + Some Not). Note: "All + No" is NEVER Either–Or!' },
-      { heading: '6. Same-Element Restatements', detail: 'If "Some A are B" is given directly, repeating "Some A are B" is treated carefully in exams — never invent negative links from purely positive statements!' },
-      { heading: '7. Reversed Coded Syllogisms (SBI PO Mains!)', detail: 'Check symbol order FIRST! In "P@Q = Only a few Q are P", the SECOND letter (Q) comes FIRST when decoded! Decode every single statement onto rough paper before drawing circles.' },
-      { heading: '8. Reverse Syllogism Elimination Hack', detail: 'Asked "which statements prove X?" — delete every option missing a required negative wall (if conclusion says "cannot be" / "no") OR putting a "No" wall right around a circle needed for a possibility!' },
+      {
+        heading: '1. Four Standard Statements',
+        detail:
+          'Every syllogism builds on four Venn relationships. "All A are B" nests A wholly inside B (making "Some B are A" automatically true, though NOT "All B are A"). "Some A are B" creates a shared overlap. "No A is B" places a strict wall between the two circles, meaning zero overlap in either direction. "Some A are not B" marks at least one dot inside A outside B.\n\nOn rough paper, draw the simplest non-overlapping diagram first and mark every "No" wall with a crossed line (A ──×── B) so you never accidentally drag a circle past it during possibility checks.',
+      },
+      {
+        heading: '2. "Only a Few A are B" (Double Rule!)',
+        detail:
+          '"Only a few A are B" is a Banking favourite because it carries TWO mandatory facts at once: (1) Some A are B, AND (2) Some A are permanently NOT B. Intuitively, A has both a linked piece inside B and a locked dot outside B.\n\nMark both an overlap AND a crossed dot inside A pointing away from B. Because of that outside dot, "All A being B is a possibility" and "No A is B" are BOTH strictly false! Yet B has no locked dot outside A, so "All B being A is a possibility" and "Some B are not A (possibility)" remain true.',
+      },
+      {
+        heading: '3. "Only A are B" (Exclusive Ownership)',
+        detail:
+          '"Only A are B" does two things: it flips the order to "All B are A", AND it seals B exclusively inside A. Think of B as a private room accessible only through A; no third circle C can ever share even a dot with B.\n\nWhen drawing, place B inside A and draw a heavy ring around B. Then every definite claim like "Some B are C" and every possibility like "Some B being C is a possibility" becomes FALSE, while "No B is C" becomes definitely TRUE. SBI Pre trap: this lock guards B alone, so A itself stays free to overlap C!',
+      },
+      {
+        heading: '4. Definite vs Possibility Rules',
+        detail:
+          'A definite conclusion must stay TRUE in EVERY valid Venn diagram you could possibly draw — if even one legal redraw breaks it, mark it false. A possibility conclusion is the exact opposite: it needs just ONE legal diagram that breaks zero rules.\n\nTwo quick checks on rough paper: first, if two circles have no "No" wall separating them (directly or through a container), positive possibility usually holds. Second, RBI and SBI trap: if a conclusion is ALREADY definitely true, attaching "is a possibility" makes it FALSE because possibility requires uncertainty.',
+      },
+      {
+        heading: '5. Either–Or Complementary Pairs',
+        detail:
+          'Two conclusions form an Either–Or pair when three checks all pass: (1) BOTH are individually false, (2) BOTH share the exact same two elements, and (3) they form a complementary positive + negative pair: (Some + No), (Some + Some Not), or (All + Some Not).\n\nEdge cases to watch in SBI/IBPS: "All + No" is NEVER Either–Or because partial overlap makes both false at once! For "Some + No" and "Some + Some Not", element order may flip, while for "All + Some Not", keep the SAME order ("All A are B" with "Some A are not B") so they cannot both turn false.',
+      },
+      {
+        heading: '6. Same-Element Restatements',
+        detail:
+          'First, watch pure positive chains ("All" and "Some" only): because they contain ZERO "No" walls, you can legally overlap every circle on top of one another. Therefore, purely positive statements can NEVER yield a definite negative conclusion ("No A is C" or "Some A are not C") — though a negative possibility can still hold if not blocked.\n\nSecond, watch word-for-word restatements ("Some A are B" repeated verbatim). While "All A are B" → "Some A are B" is a valid derived conversion, check exact exam wording carefully before treating a verbatim repeat as a new conclusion.',
+      },
+      {
+        heading: '7. Reversed Coded Syllogisms (SBI PO Mains!)',
+        detail:
+          'Mains disguises syllogisms using symbols like @, #, $, % — and often flips the reading order! For example, "P @ Q = Only a few Q are P" forces you to read the SECOND letter (Q) before the FIRST letter (P). Mix-and-match legends where two symbols read forward and two read backward are a classic SBI PO Mains trap.\n\nProcedure: before drawing a single circle, write each decoded English statement cleanly on rough paper line by line, double-checking every arrow direction. Spending 15 seconds decoding prevents losing all 2 marks from one flipped link.',
+      },
+      {
+        heading: '8. Reverse Syllogism Elimination Hack',
+        detail:
+          'In Reverse Syllogism, conclusions are given on top and you must pick which set of 4–5 statements proves them. Drawing every option wastes 3 minutes — eliminate first instead!\n\nThree fast filters: (1) if a target demands a definite negative ("No X is Y" / "All X can never be Y"), delete every option lacking "No", "Some not", or "Only a few"; (2) if a target needs a possibility between X and Y, delete options placing a "No" wall between X and Y (or sealing X inside a circle blocked from Y); (3) draw only the 1–2 surviving options to verify every conclusion.',
+      },
     ],
     workedExample: {
       label: 'Example 1 · Reversed Coded Syllogism (SBI PO Mains)',
@@ -69,13 +101,41 @@ export const REASONING_CONCEPTS_PART_1: ConceptLesson[] = [
     simpleIdea:
       'Picture every inequality symbol as a one-way traffic gate:\n• > lets you walk left → right (and < blocks you going left → right).\n• = is an open hallway allowing travel both ways.\n\nTo test whether P relates to S, just walk from P to S! If even ONE gate flips against your direction, the road collapses (no relation!). If all gates point your way, the strongest sign you stepped through wins.',
     rules: [
-      { heading: '1. Sign Priority Ladder', detail: 'Strict (> or <)  >  Inclusive (≥ or ≤)  >  Equal (=). Even one strict sign anywhere along a valid path makes the final answer strict!' },
-      { heading: '2. Opposite Signs = Broken Bridge', detail: 'Seeing (> then <) or (≥ then <) between endpoints means NO definite relationship (unless Type-2 Either–Or applies).' },
-      { heading: '3. Either–Or Type 1 (Proven Inclusive ≥ or ≤)', detail: 'If the chain proves P ≥ S, then conclusion I (P > S) alone is FALSE, conclusion II (P = S) alone is FALSE — yet BOTH together form a valid "Either I or II"!' },
-      { heading: '4. Either–Or Type 2 (Broken Path)', detail: 'If NO relation is proven between P and S, then Either–Or requires ALL THREE cases covered across the two conclusions: > , < , AND =! (e.g. "P > S" and "P ≤ S".)' },
-      { heading: '5. Shortcut Bridges After Semicolon ";"', detail: 'Mains attaches a shortcut like "; H ≥ L" after a long broken chain! Always take the direct bridge instead of walking through broken middle letters.' },
-      { heading: '6. Sacred Strict-Kills-Inclusive Rule (SBI/IBPS/RBI)', detail: 'If proven truth is strict V < T (equality impossible!), then "V ≤ T" is FALSE! Likewise, if proven truth is T ≥ L (could be equal!), then strict "T > L" is FALSE!' },
-      { heading: '7. Coded Symbol Table Corner Hack', detail: 'For symbols like ?=<, ×==, β=≤, Ω=>, @=≥, jot the 5 tiny pairs in one corner of your scratchpad FIRST, then decode directly on screen.' },
+      {
+        heading: '1. Sign Priority Ladder',
+        detail:
+          'Picture the inequality chain as a staircase going down or up: Strict (> or <) outranks Inclusive (≥ or ≤), which outranks Equal (=). As long as every gate faces the same direction while walking from start to end, even a single strict step drops you strictly below (or above) — you can never regain equality afterward!\n\nOn paper, read straight from the first endpoint to the second: if walking right-to-left, mentally flip each sign (> reads as <, ≥ reads as ≤). Collect the strongest sign you hit: that single symbol is your definite truth.',
+      },
+      {
+        heading: '2. Opposite Signs = Broken Bridge',
+        detail:
+          'If you walk from P to R and encounter gates pointing in opposite directions — such as > followed by <, or ≥ followed by < — the path breaks immediately. Why? Because Q could be hugely above both P and R, making P > R, P = R, or P < R all completely possible!\n\nAlso watch the Mains symbol ≠ ("not equal"): it means either > OR <, splitting the road into two branches with no single definite direction. Stop scanning that path once signs flip and jump straight to checking Either–Or or another semicolon bridge.',
+      },
+      {
+        heading: '3. Either–Or Type 1 (Proven Inclusive ≥ or ≤)',
+        detail:
+          'Suppose the statement proves P ≥ S (or P ≤ S). Because equality (=) is still alive, you cannot guarantee P > S alone, and you cannot guarantee P = S alone — both individual conclusions are FALSE. Yet mathematically, one of those two exact states MUST hold, so together they form "Either I or II follows".\n\nWatch the sneaky element-swap trap: if I says "P > S" and II says "S = P", flip II to "P = S" before checking! They still form a valid Either–Or pair. Only fail Type 1 if the elements differ or a strict sign (P > S) was already proven.',
+      },
+      {
+        heading: '4. Either–Or Type 2 (Broken Path)',
+        detail:
+          'When opposite signs break the path between P and S, NO relation is proven, so any one of the three symbols (>, <, =) could be true. For Either–Or to hold, three checks must pass: (1) same two endpoints, (2) both conclusions false alone, and (3) together they cover ALL THREE cases (>, <, =) without overlapping on =.\n\nClean pairs include (P > S and P ≤ S), (P < S and P ≥ S), or (P ≥ S and P < S). Classic trap: "P > S" with "P < S" drops equality (=) so Neither follows! Also reject "P ≥ S" with "P ≤ S" in strict Banking keys because both turn true when P = S.',
+      },
+      {
+        heading: '5. Shortcut Bridges After Semicolon ";"',
+        detail:
+          'In SBI PO Prelims and Mains, statements are broken into fragments separated by commas or semicolons — often with a sneaky direct bridge tacked onto the end (like "; H ≥ L") after an intentionally broken middle chain.\n\nProcedure: start from the first endpoint, spot every copy of that letter across ALL fragments (especially after semicolons), and hop through the cleanest common bridge letter to reach the target endpoint. Never conclude "no relation" until you have checked whether a semicolon fragment bypasses the broken middle!',
+      },
+      {
+        heading: '6. Sacred Strict-Kills-Inclusive Rule (SBI/IBPS/RBI)',
+        detail:
+          'This is the #1 Banking Reasoning rule that trips up math-minded beginners! Suppose your chain proves strict V < T (equality is impossible). In school algebra, V < T might look compatible with V ≤ T — but in SBI, IBPS, and RBI Reasoning, "V ≤ T" asserts that equality remains possible, so strict V < T KILLS V ≤ T and makes it DEFINITELY FALSE!\n\nThe mirror rule holds too: if the chain proves inclusive T ≥ L (equality IS possible), then strict "T > L" is FALSE. Remember: the proven sign must match the conclusion’s strictness unless ≥ splits cleanly into an Either–Or pair.',
+      },
+      {
+        heading: '7. Coded Symbol Table Corner Hack',
+        detail:
+          'Mains replaces >, <, ≥, ≤, = with symbols like Ω, β, @, ?, × — often defined in negative English ("A @ B means A is neither smaller nor equal to B" ⇒ A > B!). Never decode inside your head for all 5 questions; one misremembered symbol wipes out the whole set.\n\nProcedure: jot a tiny 5-row legend in one scratchpad corner FIRST: not smaller = ≥, not greater = ≤, neither smaller nor equal = >, neither greater nor equal = <, neither smaller nor greater = =. Then read each question’s endpoints straight through your corner key without rewriting whole sentences.',
+      },
     ],
     workedExample: {
       label: 'Example 1 · Shortcut Bridge & Strict-Kills-Inclusive (SBI Mains)',
@@ -119,12 +179,36 @@ export const REASONING_CONCEPTS_PART_1: ConceptLesson[] = [
     simpleIdea:
       'Never trace "father’s wife’s brother’s daughter" inside your head! Draw a tiny vertical family map using just two tags on every letter:\n• Gender: (+) for male, (−) for female, (?) if unknown.\n• Generation: +2 (grandparents), +1 (parents/aunts/uncles), 0 (self/siblings/cousins/spouse), −1 (children/nieces/nephews), −2 (grandchildren).\n\nUse double line (══) for married couples and single line (──) for siblings so you never mix a spouse with a brother or sister!',
     rules: [
-      { heading: '1. 2-Second Gender Elimination Filter', detail: 'Asked "X is Grandmother of Y"? X MUST be female (−). Immediately cross out any option where X is followed by a male symbol (brother/father/son/husband)!' },
-      { heading: '2. Generation Gap Filter', detail: 'Grandparent → +2; Parent/Uncle/Aunt → +1; Sibling/Spouse/Cousin → 0; Child/Nephew/Niece → −1; Grandchild → −2. Eliminate wrong-level options BEFORE drawing!' },
-      { heading: '3. Hidden Spouse Deduction (Mains Favourite!)', detail: 'If "S is father (+) of T" AND "T is daughter of V", then V MUST be T’s MOTHER (−) and married to S! That locks V’s gender even when no symbol appears AFTER V!' },
-      { heading: '4. Never Assume Gender From Names', detail: 'Words like "Kiran", "Sonu", or trailing letters at the end of a chain have UNKNOWN gender unless a parent/spouse/sibling symbol proves it.' },
-      { heading: '5. Paternal vs Maternal & In-Laws', detail: 'Father’s side = Paternal (Uncle/Aunt/Grandparents). Mother’s side = Maternal. Spouse’s sibling OR sibling’s spouse = Brother-in-law / Sister-in-law.' },
-      { heading: '6. Pointing-to-a-Photo Shortcut', detail: 'Start from "MY" and replace "My father’s only son" with "I / myself" (check speaker’s gender carefully — if the speaker is female, "my father’s only son" is her BROTHER!).' },
+      {
+        heading: '1. 2-Second Gender Elimination Filter',
+        detail:
+          'When a Mains MCQ asks "Which expression proves X is the Grandmother of Y?", draw zero trees at first — check X’s required gender! Grandmother, mother, sister, aunt, daughter, and wife all force X to be female (−).\n\nScan the symbol attached to X in each option and cross out every option that locks X as male (+) (father, brother, son, husband) or leaves X dangling at the end with no gender clue! Watch reverse-coded legends carefully ("A + B means B is father of A" puts the male tag on B, NOT A). Eliminating 3 options in 5 seconds saves huge Mains time.',
+      },
+      {
+        heading: '2. Generation Gap Filter',
+        detail:
+          'Treat family relationships like floors in a building relative to Y (floor 0): grandparent = +2, parent/uncle/aunt = +1, sibling/spouse/cousin/in-law = 0, child/niece/nephew = −1, grandchild = −2.\n\nWalk through the surviving options summing only the vertical moves from X to Y (ignore sideways siblings/spouses = 0). If you need X to be Grandfather (+2) and an option totals +1 or −2, reject it immediately without sketching a diagram! Also verify the final option isn’t maternal when the question specifically demands paternal.',
+      },
+      {
+        heading: '3. Hidden Spouse Deduction (Mains Favourite!)',
+        detail:
+          'SBI PO Mains loves placing a trailing letter with NO symbol after it and asking "How many definite males?" Beginners mark the final letter’s gender unknown — and fall straight into the trap!\n\nWhenever the chain says "S is father (+) of T" AND "T is daughter of V", T cannot have two fathers! So V MUST be T’s mother (−) and married to S (draw S(+) ══ V(−)). Similarly, "P is mother (−) of Q" plus "Q is son of R" locks R as father (+). Always check both parents of every child before finalizing your male/female count.',
+      },
+      {
+        heading: '4. Never Assume Gender From Names',
+        detail:
+          'In Reasoning exams, names like "Kiran", "Sonu", "Asha", or "Rohan" never legally prove gender — only a direct relationship word or symbol does! Even gender-neutral labels like "sibling", "child", "cousin", "parent", and "only child" keep gender marked as (?) until another clue locks it.\n\nTrap alert: "Ram has only one daughter, Sita" locks Sita as female (−), NOT that Ram has no sons! Only "only child" closes the door on other siblings. Leave (?) on every unproven letter and answer "Cannot be determined" if the question depends on that missing tag.',
+      },
+      {
+        heading: '5. Paternal vs Maternal & In-Laws',
+        detail:
+          'Split every extended link by parent side: Father’s side = Paternal (grandfather, grandmother, uncle = father’s brother, aunt = father’s sister); Mother’s side = Maternal (uncle = mother’s brother, aunt = mother’s sister).\n\nFor marriage links, draw double lines (══): "Brother-in-law" covers your spouse’s brother, sister’s husband, and spouse’s sister’s husband. "Nephew/Niece" covers a sibling’s or spouse’s sibling’s child. Always check the question direction twice: "How is A related to B?" asks what B calls A!',
+      },
+      {
+        heading: '6. Pointing-to-a-Photo Shortcut',
+        detail:
+          'Pointing questions sound tangled only because they are spoken backwards from the end. Start right at the word "MY" (the speaker), put a dot for the speaker with their exact gender tag (+ or −), and build outward one "’s" possessive at a time on paper.\n\nClassic SSC & Prelims trap: "My father’s only son" equals "myself" ONLY if the speaker is male (+); if a woman says it, "her father’s only son" is her BROTHER! Same mirror rule for "my mother’s only daughter" (self if female, sister if male). Always check the speaker’s gender before collapsing "only son/daughter".',
+      },
     ],
     workedExample: {
       label: 'Example 1 · Count Definite Males (SBI PO Mains)',
@@ -171,12 +255,36 @@ export const REASONING_CONCEPTS_PART_1: ConceptLesson[] = [
     simpleIdea:
       'Put your starting anchor at (0, 0) on an imaginary graph sheet:\n• East = +x, West = −x\n• North = +y, South = −y\n\nEvery step just adds or subtracts from x or y! Opposite steps wipe each other out automatically (+5 East and −5 West = 0), and shortest distance is literally √(Δx² + Δy²) — almost always a clean 3-4-5, 6-8-10, or 5-12-13 triangle!',
     rules: [
-      { heading: '1. Coded Offset Decoding (SBI PO Mains!)', detail: 'Read brackets carefully! If "A*B(18) = 8m N" (subtract 10m) or "A*nB = (n+3)m N", decode EVERY distance offset FIRST before adding to (x, y)!' },
-      { heading: '2. Right / Left Turn Compass (Watch South!)', detail: 'Facing North: Left=West, Right=East.   Facing East: Left=North, Right=South.   Facing SOUTH: Left=EAST, Right=WEST (opposite of North!).   Facing West: Left=South, Right=North.' },
-      { heading: '3. Opposite Cancellations', detail: 'Same line N+N adds. Opposite N & S cancels. E & W cancels! Saves sketching entirely.' },
-      { heading: '4. "A with respect to B" Direction Formula', detail: 'Always stand AT the point right after "with respect to" (B) and look toward A! Compute (x_A − x_B, y_A − y_B): (+,+) NE | (−,+) NW | (+,−) SE | (−,−) SW.' },
-      { heading: '5. Pythagoras Shortest-Distance Triplets', detail: '(3,4,5), (6,8,10), (5,12,13), (8,15,17), (7,24,25). Also watch √(Δx² + Δy²) when numbers don’t form integers.' },
-      { heading: '6. Sunrise & Sunset Shadows', detail: 'Morning (Sunrise = Sun in East) → ALL shadows fall straight WEST!  Evening (Sunset = Sun in West) → ALL shadows fall straight EAST!  12 Noon → no shadow.' },
+      {
+        heading: '1. Coded Offset Decoding (SBI PO Mains!)',
+        detail:
+          'Mains turns simple direction grids into coded puzzles like "A * B (18) means A is (n − 10)m North of B" or "A *n B means A is (n + 3)m North of B". Why? To trap rushed candidates who plot the raw number 18 instead of 8, or swap A and B when a symbol flips order ("B is North of A").\n\nProcedure: rewrite the 4 symbol meanings + exact offset formula in one corner, decode EVERY bracketed distance FIRST, anchor the point mentioned most often at (0, 0), and update exact (x, y) coordinates one link at a time.',
+      },
+      {
+        heading: '2. Right / Left Turn Compass (Watch South!)',
+        detail:
+          'Think of a clock face: a RIGHT turn always rotates 90° CLOCKWISE, and a LEFT turn always rotates 90° ANTICLOCKWISE — even for diagonal starts like North-East (90° Right = South-East, 90° Left = North-West)!\n\nCompass check for the four cardinal facings: North (Left=West, Right=East) | East (Left=North, Right=South) | South (Left=EAST, Right=WEST) | West (Left=South, Right=North). SBI Pre & SSC love South-facing turns because rushing students treat South’s left as West instead of East!',
+      },
+      {
+        heading: '3. Opposite Cancellations',
+        detail:
+          'Instead of sketching crooked zigzag arrows where 6m looks shorter than 5m, tally movements into two buckets: North/South (Δy) and East/West (Δx). Same-direction steps add (5N + 3N = 8N); opposite directions cancel (10N and 6S = 4N; 4E and 4W = 0).\n\nImportant distinction: cancellation gives your net DISPLACEMENT (shortest position relative to the start), NOT the total distance walked. If a question asks "total distance covered", add every single step unconditionally without cancelling opposite moves!',
+      },
+      {
+        heading: '4. "A with respect to B" Direction Formula',
+        detail:
+          'Read the phrase right after "with respect to" (wrt) — that second point (B) is where you physically STAND, and you look toward the first point (A)! Compute (Δx, Δy) = (x_A − x_B, y_A − y_B) to lock the exact direction instantly.\n\nQuadrant check: (+, +) = North-East | (−, +) = North-West | (+, −) = South-East | (−, −) = South-West. If one delta hits 0, stay straight on the axis: (0, +) = North, (0, −) = South, (+, 0) = East, (−, 0) = West. Classic trap: flipping A wrt B into B wrt A yields the exact opposite quadrant!',
+      },
+      {
+        heading: '5. Pythagoras Shortest-Distance Triplets',
+        detail:
+          'After finding net (Δx, Δy), the straight-line ("shortest" or "crow’s flight") distance is √(Δx² + Δy²). Memorizing five core Pythagorean triplets lets you read the answer in 1 second: (3, 4, 5) | (6, 8, 10) | (5, 12, 13) | (8, 15, 17) | (7, 24, 25).\n\nAlways check scaled multiples too: (9, 12) is 3 × (3, 4) so hypotenuse = 15; (10, 24) is 2 × (5, 12) so hypotenuse = 26! If Δx and Δy do not match a triplet, leave it cleanly in simplified square-root form (like √50 = 5√2) and match the exact option.',
+      },
+      {
+        heading: '6. Sunrise & Sunset Shadows',
+        detail:
+          'The sun dictates EVERY shadow’s compass direction regardless of where anyone stands! At Sunrise (sun in East), ALL shadows fall straight WEST. At Sunset (sun in West), ALL shadows fall straight EAST. At 12 Noon (overhead), there is NO shadow.\n\nMatch that fixed shadow direction to the named person’s hand: at Sunrise (shadow West), West sits to your LEFT facing North, and to your RIGHT facing South! Trap: verify WHOSE hand the prompt names — in "A’s shadow falls to B’s right", check B’s facing!',
+      },
     ],
     workedExample: {
       label: 'Example 1 · Coded Offset Grid (SBI PO Mains)',
@@ -222,12 +330,36 @@ export const REASONING_CONCEPTS_PART_1: ConceptLesson[] = [
     simpleIdea:
       'Stop thinking of A–Z as letters — think of them as numbers 1 to 26! Memorizing just 5 anchor spots (E=5, J=10, O=15, T=20, Y=25) means you are never more than 2 steps away from ANY letter in the alphabet.\n\nAnd every letter has a secret twin from the reverse end (Z=1, Y=2, …, A=26): Forward Rank + Reverse Rank ALWAYS equals 27! So L (12) is opposite O (15) because 12 + 15 = 27.',
     rules: [
-      { heading: '1. Fast Anchor Series', detail: 'EJOTY = 5, 10, 15, 20, 25.   CFILORUX (×3 table!) = 3, 6, 9, 12, 15, 18, 21, 24.' },
-      { heading: '2. Complete Opposite Pairs (Sum = 27)', detail: 'A↔Z (AZad) | B↔Y (BoY) | C↔X (CruX) | D↔W (DeW) | E↔V (EVen) | F↔U (FUll) | G↔T (GT road) | H↔S (High School) | I↔R (Indian Railway) | J↔Q (Jungle Queen) | K↔P (Kanpur) | L↔O (LOve) | M↔N (MaN).' },
-      { heading: '3. Letter-Pair Counting (e.g. TRANSMISSION)', detail: 'Convert EVERY letter into its rank number first! Count pairs moving BOTH forward (left→right) AND backward (right→left) — unless told "forward only" — where |rank₂ − rank₁| equals |pos₂ − pos₁|.' },
-      { heading: '4. Substitution / Chinese Coding', detail: 'Never decode word-by-word! Pick two sentences sharing only ONE common word (or code) — instantly locks that pair. Eliminate locked words to finish the rest fast.' },
-      { heading: '5. Conditional Symbol–Letter–Digit Coding (Mains)', detail: 'Read ALL 3–4 rules carefully (e.g. "If 1st element is vowel & last is odd digit, swap their codes") before picking any option — Mains hides the twist on the final condition!' },
-      { heading: '6. Digit Operations', detail: 'Distinguish "ascending order" vs "descending", "odd digits +1 / even digits −1", and "2nd highest vs 2nd lowest" cleanly.' },
+      {
+        heading: '1. Fast Anchor Series',
+        detail:
+          'Stop reciting A–Z on your fingers — treat every letter as its fixed number 1–26 using two tiny anchor chains: EJOTY (5, 10, 15, 20, 25) and CFILORUX (the ×3 table: 3, 6, 9, 12, 15, 18, 21, 24). Because no letter sits more than 1–2 steps from an anchor, you can read any rank in under 1 second.\n\nFor alphabet shifts that cross the ends, use wrap-around arithmetic: going past Z(26) loops back to A(1) (subtract 26, so 28 = B); dropping below A(1) loops back to Z(26) (add 26, so −1 = Y). Check every letter in the word, not just the first!',
+      },
+      {
+        heading: '2. Complete Opposite Pairs (Sum = 27)',
+        detail:
+          'Every letter has a mirror twin counted from Z backward (Z=1, Y=2, …, A=26). Why does Forward + Reverse always equal 27? Because counting 1st from front (A=1) and 26th from back adds to 27 — there are 26 letters plus 1 overlap count.\n\nComplete pair table: A↔Z (AZad) | B↔Y (BoY) | C↔X (CruX) | D↔W (DeW) | E↔V (EVen) | F↔U (FUll) | G↔T (GT road) | H↔S (High School) | I↔R (Indian Railway) | J↔Q (Jungle Queen) | K↔P (Kanpur) | L↔O (LOve) | M↔N (MaN). Classic SSC & Banking trap: subtracting from 26 instead of 27!',
+      },
+      {
+        heading: '3. Letter-Pair Counting (e.g. TRANSMISSION)',
+        detail:
+          'A pair of letters is valid when the number of letters between them in the word equals the gap in the A–Z alphabet — meaning |rank₂ − rank₁| equals |pos₂ − pos₁|.\n\nZero-mistake procedure: write every letter’s numeric rank directly beneath it FIRST. Moving left-to-right (forward), start at each rank r and count upward r+1, r+2, r+3 along the slots — every match is 1 pair! Then repeat right-to-left (backward) unless told "forward only". Trap: stop at 26 (never wrap Z→A unless told!), and keep track of duplicate letters like two S’s carefully.',
+      },
+      {
+        heading: '4. Substitution / Chinese Coding',
+        detail:
+          'In 3-to-4-sentence coded phrases ("red sky blue = la mo ti"), NEVER waste time translating word-by-word! Scan two sentences that share ONLY ONE common word — the unique common code word locks that pair instantly. Cross both out across all sentences so remaining words become singletons.\n\nEdge case: if two words always travel together in the exact same sentences (e.g. both appear only in Line 2), their codes cannot be separated! Answer with the "either/or" pair (like "mo or la") when asked for one of them, or check "Cannot be determined".',
+      },
+      {
+        heading: '5. Conditional Symbol–Letter–Digit Coding (Mains)',
+        detail:
+          'Mains gives a lookup table of letters/digits/symbols plus 3–4 conditional rules (e.g. "If 1st element is a vowel and last is an odd digit, swap their codes" or "If a symbol is flanked by consonants, code both as ★").\n\nProcedure: check EVERY condition against the ORIGINAL question string first — never assume only Rule 1 fires, and never treat a symbol as a vowel, consonant, odd, or even! Watch the subtle phrasing difference between "interchange their codes" (swap) vs "both are coded as the code of the first" (duplicate), and re-verify the last condition!',
+      },
+      {
+        heading: '6. Digit Operations',
+        detail:
+          'Easy 1-liner Banking Prelims questions test reading discipline more than math: transform digits first (e.g. "add 1 to odd digits, subtract 1 from even digits"), then arrange in ascending or descending order, then pick a specific rank or compute a sum/difference.\n\nTop 3 speed traps: (1) confusing "ascending" (low→high) with "descending" (high→low); (2) counting "2nd from left" instead of "2nd from right"; (3) checking the prompt’s edge instruction for digit 9 (+1) or 0 (−1) — some exams treat 0 as even or specify "replace 10 with 0" rather than keeping two digits.',
+      },
     ],
     workedExample: {
       label: 'Example 1 · Shift Rule + Reverse Rank',
@@ -245,11 +377,11 @@ export const REASONING_CONCEPTS_PART_1: ConceptLesson[] = [
         problem: 'Count valid letter pairs (forward & backward) in "POCKET".',
         steps: [
           'Convert to numbers: P(16) O(15) C(3) K(11) E(5) T(20).',
-          'Forward: start at 16 (17,18,19,20,21 → hits 20 at T! ✓). Check 15,3,11,5 → no other hit.',
-          'Backward: 20, 5(6,7,8,9), 11(12,13,14), 3, 15(16 at P! ✓).',
-          'Total pairs = 2: (P–T forward) and (O–P backward)!',
+          'Forward (count up left→right): 16→17,18,19,20,21 (none); 15→16..19 (none); 3→4,5 hits E(5) ✓; 11→12,13 (none); 5→6 (none).',
+          'Backward (count up right→left): 20→21..25 (none); 5→6..9 (none); 11→12..14 (none); 3→4,5 (none); 15→16 hits P(16) ✓.',
+          'Total pairs = 2: (C–E forward) and (O–P backward)!',
         ],
-        answer: '2 pairs (P–T and O–P)',
+        answer: '2 pairs (C–E and O–P)',
       },
     ],
     shortcut: 'Wrap-around rule for alphabet shifts: past Z(26) wraps back to A(1) (subtract 26); below A(1) wraps back to Z(26) (add 26)!',
@@ -271,12 +403,36 @@ export const REASONING_CONCEPTS_PART_1: ConceptLesson[] = [
     simpleIdea:
       'In Word Formation, always read whether jumbling is allowed! Sometimes 5 tricky lists simply test reading the exact letters in order (no rearranging!). When rearranging IS allowed, lock fixed extreme ends first (like L = slot 9) and notice vowel spacing.\n\nIn Ranking, imagine standing in a queue: counting from the front includes YOU, and counting from the back includes YOU again — so subtract 1 to avoid counting yourself twice!',
     rules: [
-      { heading: '1. Without Jumbling vs Anagram', detail: 'Check "WITHOUT rearranging" first (e.g. UNIVERSITY [4,5,6,10] = VERY directly!). For anagrams, count vowels & double letters first (_ _ O _ _ O _ for PROCTOR!).' },
-      { heading: '2. Extreme-End Anchor Method (Mains Word Puzzles)', detail: 'In a 9-letter puzzle, lock fixed slot clues first (L = 9 → T = 5 → D = 2 or 8), place adjacent blocks (E–N, C–A), and test BOTH cases to find the unique real English word!' },
-      { heading: '3. Watch Options X (None) and Y (Multiple!)', detail: 'Never rush after finding ONE 4-letter word — quickly test common anagram twins (RATE/TEAR/TARE, MEAL/MALE/LAME, PALE/LEAP/PEAL, LIVE/EVIL/VILE) so you don’t miss "Y"!' },
-      { heading: '4. Single-Line Ranking Formula', detail: 'Total = Left + Right − 1.   So Right = Total − Left + 1.' },
-      { heading: '5. Between Two People (Max vs Min Overlap)', detail: 'Max (no overlap): Total − (L + R).   Min (overlap, possible only if L + R > Total): (L + R) − Total − 2! (Also check Total = L + R − 2 if adjacent overlap.)' },
-      { heading: '6. Height / Weight Slot Chains', detail: 'Draw N empty slots in descending order (>). "Shorter than only 2" locks directly into slot 3 from left! "Not the tallest" puts a cross above slot 1.' },
+      {
+        heading: '1. Without Jumbling vs Anagram',
+        detail:
+          'First read the exact instruction: does it forbid rearranging ("in the same order / without jumbling") or allow rearranging into any meaningful English word? Write the source word with numbers straight above each letter (1=U, 2=N, 3=I…) so you never slip off by 1 index on letters like PRIORITY (4=O, 5=R).\n\nWhen rearranging IS allowed, spot vowels (A, E, I, O, U) and duplicate letters first to build a skeleton — common endings like -TION, -ER, -ED, -LY, -AL collapse 6–8 loose letters fast without random guessing.',
+      },
+      {
+        heading: '2. Extreme-End Anchor Method (Mains Word Puzzles)',
+        detail:
+          'SBI PO Mains builds 9-letter word puzzles combining fixed positions, gaps, and adjacent pairs (like "E–N together, C–A together"). Do NOT try shuffling all 9 letters at once — lock the most extreme fixed clue first (for example, L = slot 9, which immediately forces T = slot 5).\n\nOnce fixed anchors sit in numbered slots 1–9, only 1–2 slots remain possible for the gap clue (Case 1 vs Case 2). Test each mini-case with the adjacent pairs, reject any layout that forms gibberish, and confirm the unique real English word before answering!',
+      },
+      {
+        heading: '3. Watch Options X (None) and Y (Multiple!)',
+        detail:
+          'Banking Word Formation questions almost always assign "X" if NO meaningful word can be formed and "Y" if MORE than one word can be formed. Stopping the moment you spot ONE word (like MEAL) is the #1 way students donate an easy mark!\n\nBefore marking a letter of the word, spend 8 extra seconds testing standard anagram families: rotate the first letter and flip the vowel/consonant pair (RATE / TEAR / TARE, MEAL / MALE / LAME, PALE / LEAP / PEAL, LIVE / EVIL / VILE). Also remember: proper nouns, slang, and rare archaic spellings do not count!',
+      },
+      {
+        heading: '4. Single-Line Ranking Formula',
+        detail:
+          'Stand mentally in a single queue: counting from the Left end counts everyone ahead plus YOU, and counting from the Right end counts everyone behind plus YOU again. Because YOU got counted twice, subtract 1 to find the true length: Total = Left + Right − 1.\n\nRearrange cleanly to solve any missing value: Right = Total − Left + 1, and Left = Total − Right + 1. Watch "ahead of" vs "position": if 11 people sit ahead of Ravi, Ravi’s rank from the front is 12th (NOT 11th)! Always convert "between/before/after" counts into ranks first.',
+      },
+      {
+        heading: '5. Between Two People (Max vs Min Overlap)',
+        detail:
+          'Given Total, A’s Left rank (L), and B’s Right rank (R), people between them obey two cases. Non-overlap (maximum gap): A stays left of B, so Between = Total − (L + R), valid when L + R ≤ Total. Overlap (minimum gap): A crosses past B, counting both A and B plus the gap twice, so Between = (L + R) − Total − 2!\n\nCrucial validity check for two distinct people: overlap is possible ONLY when L + R ≥ Total + 2 (if L + R = Total + 1, both land on the exact same seat; if L + R = Total + 2, they stand adjacent with 0 between them!).',
+      },
+      {
+        heading: '6. Height / Weight Slot Chains',
+        detail:
+          'For ranking 5–7 people by height, weight, age, or marks, immediately draw N empty descending slots separated by > signs (_ > _ > _ > _ > _). Fixed phrasing drops directly into exact slots — read carefully!\n\n"R is shorter than ONLY 2 people" means exactly 2 sit taller, locking R into slot 3 from the left! Mirror trap: "S is taller than ONLY 2 people" locks S into the 3rd slot from the RIGHT (slot N − 2). Cross out banned candidates above a slot ("P is not the tallest" puts ×P above slot 1) until every remaining person snaps in cleanly.',
+      },
     ],
     workedExample: {
       label: 'Example 1 · 9-Letter Extreme-End Anchor (SBI PO Mains)',
