@@ -196,7 +196,7 @@ export const GA_GAPFILL_CAPSULES: GaCapsule[] = [
       'Constitution (107th Amendment) Act, 2026 — assent on 12 December 2026: raises the Lok Sabha constitutional ceiling to 850 seats (uniform 50% expansion per State/UT ≈ 815 from 543; inter-state freeze to 2051); women’s reservation to take effect after delimitation through Article 334A; Lok Sabha passed the linked 132nd Amendment Bill on 1 December and Rajya Sabha on 3 December 2026; companion laws: Delimitation (Second) Act, 2026 and Union Territories Laws (Amendment) Second Act, 2026.',
       'BBNJ Agreement (“High Seas Treaty”): third implementing agreement under UNCLOS; entered into force internationally on 17 January 2026 (120 days after the 60th ratification); India deposited its instrument of ratification on 4 December 2026 (Union Cabinet approved ratification 10 December 2026; enters into force for India 3 January 2027). Covers marine genetic resources, area-based management tools/MPAs, EIAs, capacity building and transfer of marine technology.',
       'India–EU Free Trade Agreement signed in Brussels on 16 December 2026 (talks ended 27 January 2026): India cuts/eliminates tariffs on 96.6% of EU goods exports to India (saving EU exporters ~€4 billion/year in duties), while the EU grants preferential access on 99.5% of India’s export value (~97% of EU tariff lines); Horizon Europe association agreed; ratification pending.',
-      'India–US Interim Bilateral Trade Agreement: substantial conclusion announced 15 December 2026; target USD 500 billion bilateral trade by 2030 (distinct from India’s intent to purchase USD 500 billion of US products over 5 years); takes effect after final text signature and legal procedures; India protected dairy, meat/poultry, GM foods, maize, cereals, millets, ethanol and tobacco.',
+      'India–US Interim Bilateral Trade Agreement: 14 Dec 2026 joint statement / substantial conclusion announced 15 December 2026; target USD 500 billion bilateral trade by 2030 (distinct from India’s intent to purchase USD 500 billion of US products over 5 years); takes effect after final text signature and legal procedures; India protected dairy, meat/poultry, GM foods, maize, cereals, millets, ethanol and tobacco.',
       'India–Canada CEPA: negotiations concluded 12 December 2026 (joint statement 13 December; formally began 2 March 2026); Canada eliminates tariffs on 97.77% of tariff lines covering 99.64% of trade value; signing planned in 2027; PM Modi’s Canada visit (11–12 December 2026) yielded 21 outcomes and annual summits.',
       'First commercial-scale sintered rare-earth magnet plant (NdFeB): inaugurated 14 December 2026 at IDA Bollaram near Hyderabad — ₹250 crore Midwest Energy Limited facility; Heavy Industries Minister H.D. Kumaraswamy.',
       'Climate Finance Taxonomy (17 December 2026, Ministry of Finance): “Adaptation First”; four objectives — mitigation, adaptation, transition support for hard-to-abate sectors, enabling activities; priority sectors include power, mobility, buildings, agriculture/food/water security, iron & steel and cement.',
@@ -813,7 +813,7 @@ export const GA_GAPFILL_QUESTIONS: GaQuestion[] = [
     prompt: 'Consider the following statements about the Constitution (107th Amendment) Act, 2026:',
     statements: [
       'I. The Lok Sabha passed the linked 132nd Amendment Bill on 1 December 2026 and the Rajya Sabha on 3 December 2026.',
-      'II. The Act received presidential assent on 12 December 2026 and raises the Lok Sabha constitutional ceiling from 550 to 850 seats (815 States + 35 UTs; ~50% expansion of existing 543 elected seats post-delimitation).',
+      'II. The Act received presidential assent on 12 December 2026 and raises the Lok Sabha constitutional ceiling under Art. 81 from 550 to 850 seats (815 States + 35 UTs), enabling ~50% expansion of the 543 elected seats post-delimitation (≈815–824 with per-state rounding).',
       'III. Women’s reservation is to take effect after delimitation through Article 334A.',
     ],
     options: ['Only I and II', 'Only II and III', 'Only I and III', 'Only I', 'All I, II and III'],
@@ -839,7 +839,7 @@ export const GA_GAPFILL_QUESTIONS: GaQuestion[] = [
     matchListTitle: ['Agreement', 'Status'],
     matchPairs: [
       { left: 'A. India–EU Free Trade Agreement', right: '1. Signed in Brussels on 16 Dec 2026; ratification pending' },
-      { left: 'B. India–US Interim Bilateral Trade Agreement', right: '2. Substantial conclusion on 15 Dec 2026; effective after final text/legal steps' },
+      { left: 'B. India–US Interim Bilateral Trade Agreement', right: '2. Joint statement 14 Dec / conclusion announced 15 Dec 2026; pending final text/legal steps' },
       { left: 'C. India–Canada CEPA', right: '3. Negotiations concluded 12 Dec 2026 (joint statement 13 Dec); signing planned in 2027' },
       { left: 'D. BBNJ High Seas Treaty', right: '4. In force globally from 17 Jan 2026; India’s Cabinet approved ratification on 10 Dec 2026' },
     ],

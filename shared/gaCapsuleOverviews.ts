@@ -1,5 +1,5 @@
 /**
- * Plain-English "What it is / About this topic" background explanations for ALL 63 GA capsules.
+ * Plain-English "What it is / About this topic" background explanations for ALL 69 GA capsules.
  * Rendered at the top of each capsule (before numbers, updates, and exam traps) on both
  * web and mobile so learners always understand the core scheme, policy, or framework first.
  */
@@ -137,9 +137,9 @@ export const GA_CAPSULE_OVERVIEWS: Record<string, string> = {
   'rbi-circular-dmt-2026':
     'Domestic Money Transfer (DMT) lets migrant workers and unbanked households move small amounts of cash through bank branches, ATMs, and Business Correspondents. The 11 November 2026 directions tighten KYC, authentication, and velocity checks while keeping clear monthly caps.',
   'rbi-circular-kyc-moneymule-2026':
-    'Money mule accounts are bank accounts used—knowingly or unknowingly—to route cyber-fraud proceeds. RBI’s 27 November 2026 KYC amendment mandates a fair, time-bound debit-hold SOP (20d/10d/60d) while its 2 September 2026 circular lets Urban Co-operative Banks join the national IDPIC fraud-intelligence platform.',
+    'Money mule accounts are bank accounts used—knowingly or unknowingly—to route cyber-fraud proceeds. RBI’s 27 November 2026 KYC amendment (RBI/2026-27/311, eff. 1 July 2027) mandates a fair, time-bound debit-hold SOP (7d customer / 7d bank / 30d police reference, lift Day 31) while its 2 September 2026 circular lets Urban Co-operative Banks join the national IDPIC fraud-intelligence platform.',
   'rbi-circular-money-market-otc-2026':
     'Banks and institutions lend unsecured short-term funds across Call (1 day), Notice (2–14 days), and Term (>14 days to 1 year) markets to manage daily cash needs. The 30 November 2026 directions widen Term Money participation, while the 22 September 2026 circular standardises transferring (novating) OTC derivatives.',
   'rbi-circulars-supervision-basel-branch-2026':
-    'Four major regulatory updates from July–December 2026: repealing 628 old supervisory circulars into 64 Master Directions, aligning Upper-Layer IDF-NBFC large exposure limits with NBFC-IFCs, setting the 1 April 2027 launch of Basel III Operational Risk Standardised Approach, and updating BC/BO branch outlet norms.',
+    'Four major regulatory updates from July–December 2026: repealing 628 old supervisory circulars into 64 Master Directions, aligning Upper-Layer IDF-NBFC large exposure limits with NBFC-IFCs, setting the 1 April 2027 launch of Basel III Operational Risk Standardised Approach, and updating Business Correspondent (BC-BO & BC-BT) outlet norms (subsuming Business Facilitators).',
 };

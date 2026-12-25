@@ -17,7 +17,7 @@ export const GA_REPORTS_CA_CAPSULES: GaCapsule[] = [
       frequency: 'Half-yearly (June & December)',
       themeOrScope: 'Macro-financial risks, bank/NBFC resilience & stress tests amid geopolitical fragmentation and AI disruption.',
       indiaRankOrKeyStat: 'SCB GNPA 1.8% (Mar 2026, down from 2.3% yr ago) · NBFC GNPA 2.4%, NNPA 0.8%, CRAR 24.6%, ROA 2.3%.',
-      topCountryOrBenchmark: 'Credit risk stress test covered 174 NBFCs (11 UL + 163 ML); system CRAR 22.3%.',
+      topCountryOrBenchmark: 'Credit risk stress test covered 174 NBFCs (11 UL + 163 ML); 174-NBFC sample CRAR 22.3% (distinct from total NBFC sector CRAR 24.6%).',
     },
     keyFacts: [
       'SCB Gross NPA ratio fell to a multi-decadal low of 1.8% as of March 2026 (down from 2.3% a year earlier).',

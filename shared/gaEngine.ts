@@ -13,7 +13,7 @@ import {
 
 export const RBI_GRADE_A_EXAM_DATE = '2027-01-18';
 export const GA_WINDOW_START = '2026-07-01';
-export const GA_WINDOW_VERIFIED_THROUGH = '2026-12-24';
+export const GA_WINDOW_VERIFIED_THROUGH = '2026-12-25';
 export const GA_WINDOW_LABEL = '1 Jul 2026 – 18 Jan 2027';
 export const RBI_GA_NEGATIVE_PENALTY = 1 / 3; // Official Paper I −⅓ negative marking
 export const RBI_GA_MOCK_COUNT = 50;
@@ -171,7 +171,7 @@ export const GA_PILLAR_MAP: Record<GaPillarId, GaPillarMeta> = GA_PILLARS.reduce
 export const LIVE_MPC_SNAPSHOT = {
   meeting: '64th MPC Resolution',
   date: '4 Dec 2026',
-  sourceUrl: 'rbi.org.in (PRID 64116)',
+  sourceUrl: 'rbi.org.in (Press Release: 2026-2027/1638)',
   governor: 'Shri Sanjay Malhotra',
   stance: 'Calibrated Tightening (5–1)',
   nextMeeting: '3–5 Feb 2027 (after exam)',

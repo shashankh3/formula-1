@@ -57,7 +57,7 @@ export const GA_ABBREVIATIONS: Record<string, string> = {
   CAB: 'College of Agricultural Banking',
   IDRBT: 'Institute for Development and Research in Banking Technology',
 
-  // RBI Subsidiaries & Currency
+  // RBI Subsidiaries, Currency Printing (GoI) & Messaging
   DICGC: 'Deposit Insurance and Credit Guarantee Corporation',
   BRBNMPL: 'Bharatiya Reserve Bank Note Mudran Private Limited',
   SPMCIL: 'Security Printing and Minting Corporation of India Limited',
@@ -95,7 +95,7 @@ export const GA_ABBREVIATIONS: Record<string, string> = {
   PSLC: 'Priority Sector Lending Certificate',
   PSLCs: 'Priority Sector Lending Certificates',
   ANBC: 'Adjusted Net Bank Credit',
-  CEOBSE: 'Credit Equivalent of Off-Balance Sheet Exposure',
+  CEOBSE: 'Credit Equivalent of Off-Balance Sheet Exposures',
   CEOBE: 'Credit Equivalent of Off-Balance Sheet Exposures',
   RIDF: 'Rural Infrastructure Development Fund',
   SMF: 'Small and Marginal Farmers',
@@ -206,7 +206,7 @@ export const GA_ABBREVIATIONS: Record<string, string> = {
   DFI: 'Development Finance Institution',
   CCIL: 'Clearing Corporation of India Limited',
   TREPS: 'Tri-Party Repo Dealing System',
-  CBLO: 'Collateralised Borrowing and Lending Obligation',
+  CBLO: 'Collateralised Borrowing and Lending Obligation — replaced by TREPS, Nov 2018',
   'G-Sec': 'Government Security',
   'G-Secs': 'Government Securities',
   SDL: 'State Development Loan — renamed SGS, 2022',
@@ -231,7 +231,7 @@ export const GA_ABBREVIATIONS: Record<string, string> = {
   GIFT: 'Gujarat International Finance Tec-City',
   STT: 'Securities Transaction Tax',
   ULIP: 'Unit Linked Insurance Plan',
-  RESIDEX: 'Residential Index',
+  RESIDEX: 'National Housing Bank Residential Index',
   HPI: 'Housing Price Index',
   RDG: 'Retail Direct Gilt',
 
@@ -314,7 +314,9 @@ export const GA_ABBREVIATIONS: Record<string, string> = {
   'AB-PMJAY': 'Ayushman Bharat – Pradhan Mantri Jan Arogya Yojana',
   PMJAY: 'Pradhan Mantri Jan Arogya Yojana',
   'PM-KUSUM': 'Pradhan Mantri Kisan Urja Suraksha evam Utthaan Mahabhiyan',
-  'PM-Surya Ghar': 'Pradhan Mantri Surya Ghar',
+  'PM-Surya Ghar': 'Pradhan Mantri Surya Ghar: Muft Bijli Yojana',
+  'PM–Surya Ghar': 'Pradhan Mantri Surya Ghar: Muft Bijli Yojana',
+  'PM Surya Ghar': 'Pradhan Mantri Surya Ghar: Muft Bijli Yojana',
   'PM E-DRIVE': 'Pradhan Mantri Electric Drive Revolution in Innovative Vehicle Enhancement',
   'E-DRIVE': 'Electric Drive Revolution in Innovative Vehicle Enhancement',
   SIGHT: 'Strategic Interventions for Green Hydrogen Transition',
@@ -325,7 +327,7 @@ export const GA_ABBREVIATIONS: Record<string, string> = {
   SCSS: 'Senior Citizens’ Savings Scheme',
   NSC: 'National Savings Certificate',
   SSY: 'Sukanya Samriddhi Yojana',
-  MSSC: 'Mahila Samman Savings Certificate',
+  MSSC: 'Mahila Samman Savings Certificate — closed 31 Mar 2025',
   SHG: 'Self-Help Group',
   UCF: 'Urban Challenge Fund',
   MPMS: 'Mobile Phone Manufacturing Scheme',
@@ -390,7 +392,7 @@ export const GA_ABBREVIATIONS: Record<string, string> = {
   BIS: 'Bank for International Settlements',
   FATF: 'Financial Action Task Force',
   WEF: 'World Economic Forum',
-  BRICS: 'Brazil, Russia, India, China, South Africa',
+  BRICS: 'Brazil, Russia, India, China, South Africa — expanded membership since 2024',
   SCO: 'Shanghai Cooperation Organisation',
   ASEAN: 'Association of Southeast Asian Nations',
   BIMSTEC: 'Bay of Bengal Initiative for Multi-Sectoral Technical and Economic Cooperation',
@@ -447,6 +449,70 @@ const ABBR_REGEX = new RegExp(
   'g'
 );
 
+// Plural keys whose meaning differs from their singular key (never collapse on dedup).
+const NO_SINGULAR_DEDUP = new Set(['IFSCs']);
+
+function normForMatch(s: string): string {
+  return s.toLowerCase().replace(/[^a-z0-9]/g, '');
+}
+
+/**
+ * Context-aware override/skip for short homonyms so e.g. "GM foods", "309 GW RE",
+ * "Uniform FD", "GA, OD", "SG #1", "Doctors/CA", or the nuclear SHANTI Act never
+ * receive the wrong inline expansion.
+ */
+function resolveContextualExpansion(
+  match: string,
+  baseFull: string,
+  beforeCtx: string,
+  afterCtx: string
+): string | null {
+  if (match === 'GM') {
+    if (/^\s+(?:food|foods|crop|crops|seed|seeds|maize|soy|soya|cotton|mustard|oil|corn|organism|variet)/i.test(afterCtx)) {
+      return 'Genetically Modified';
+    }
+  } else if (match === 'RE') {
+    if (
+      /(?:\d+(?:\.\d+)?\s*(?:GW|MW|kW|TW)|Bharat|solar|wind|clean)\s*$/i.test(beforeCtx) ||
+      /^\s+(?:Summit|capacity|evacuation|target|grid|power|energy|generation|park|corridor|auction|tariff|install|share|expansion|transition|sector|project|addition)/i.test(afterCtx)
+    ) {
+      return 'Renewable Energy';
+    }
+  } else if (match === 'FD') {
+    if (
+      /(?:uniform|retail|bulk|bank|term|fixed|secret|branch|short|long|tax-saving|corporate)\s+$/i.test(beforeCtx) ||
+      /^\s+(?:rate|rates|interest|account|receipt|rule|rules|deposit|deposits|tenure|scheme|ladder)/i.test(afterCtx)
+    ) {
+      return 'Fixed Deposit';
+    }
+  } else if (match === 'OD') {
+    if (
+      /(?:GJ|MH|TN|GA|KL|KA|AP|TS|UP|MP|RJ|WB|BR|HR|PB|UK|HP|JH|CG|AS|NL|SK|MN|TR|ML|MZ|AR|DL)\s*,\s*$/i.test(beforeCtx) ||
+      /^\s*,\s*(?:GJ|MH|TN|GA|KL|KA|AP|TS|UP|MP|RJ|WB|BR|HR|PB|UK|HP|JH|CG|AS)\b/.test(afterCtx)
+    ) {
+      return 'Odisha';
+    }
+  } else if (match === 'SG') {
+    if (/^\s*(?:#\d|source\b|FDI\b|equity\b|inflow\b)/i.test(afterCtx)) {
+      return 'Singapore';
+    }
+  } else if (match === 'CA') {
+    if (/(?:Doctors\s*\/\s*|ICAI\s+|chartered\s+)$/i.test(beforeCtx) || /^\s+Day\b/i.test(afterCtx)) {
+      return 'Chartered Accountants';
+    }
+  } else if (match === 'SHANTI') {
+    if (/^\s+(?:Act|Bill)\b/i.test(afterCtx) || /\b(?:nuclear|atomic|reactor|AERB)\b/i.test(`${beforeCtx} ${afterCtx}`)) {
+      return 'Sustainable Harnessing and Advancement of Nuclear Energy for Transforming India';
+    }
+  } else if (
+    (match === 'PM-Surya Ghar' || match === 'PM–Surya Ghar' || match === 'PM Surya Ghar') &&
+    /^\s*[:\-–]?\s*Muft\s+Bijli/i.test(afterCtx)
+  ) {
+    return 'Pradhan Mantri Surya Ghar';
+  }
+  return baseFull;
+}
+
 /**
  * Expands short abbreviations inline as `ABBR (Full Form)` on first occurrence.
  * Pass a shared `seen` Set across related bullets in the same capsule/card so
@@ -464,39 +530,60 @@ export function expandGaAbbreviations(
   const skip = opts?.skipTerms ? new Set(opts.skipTerms) : null;
 
   return text.replace(ABBR_REGEX, (fullMatch, prefix: string, match: string, offset: number, source: string) => {
-    const full = GA_ABBREVIATIONS[match];
-    if (!full) return fullMatch;
+    const baseFull = GA_ABBREVIATIONS[match];
+    if (!baseFull) return fullMatch;
     if (skip?.has(match)) return fullMatch;
 
-    // Normalize plural/singular key for deduplication (e.g. SCB & SCBs share one expansion per block).
-    const dedupKey = match.endsWith('s') && GA_ABBREVIATIONS[match.slice(0, -1)]
-      ? match.slice(0, -1)
-      : match;
-    if (seen.has(dedupKey) || seen.has(match)) return fullMatch;
+    // Normalize plural/singular key for deduplication (e.g. SCB & SCBs share one expansion per block),
+    // except distinct-meaning plurals like IFSC vs IFSCs.
+    const dedupKey =
+      !NO_SINGULAR_DEDUP.has(match) && match.endsWith('s') && GA_ABBREVIATIONS[match.slice(0, -1)]
+        ? match.slice(0, -1)
+        : match;
 
     const matchStart = offset + prefix.length;
+    const beforeCtx = source.slice(Math.max(0, matchStart - 80), matchStart);
     const after = source.slice(matchStart + match.length);
-    const firstWord = full.split(' ')[0].toLowerCase().replace(/[^a-z]/g, '');
+    const afterCtx = after.slice(0, 80);
 
-    // Already expanded right after? e.g. `CRR (Cash Reserve Ratio)` — only skip if paren holds its full form
+    const full = resolveContextualExpansion(match, baseFull, beforeCtx, afterCtx);
+    if (!full) return fullMatch;
+
+    // Use distinct seen key when contextual override picks a homonym meaning.
+    const seenKey = full === baseFull ? dedupKey : `${match}:${normForMatch(full).slice(0, 10)}`;
+    if (seen.has(seenKey) || (full === baseFull && seen.has(match))) return fullMatch;
+
+    const firstWordNorm = normForMatch(full.split(' ')[0]);
+    const fullNormPrefix = normForMatch(full).slice(0, 12);
+
+    // Already expanded right after? e.g. `CRR (Cash Reserve Ratio)` — normalize both sides for hyphens/accents.
     const afterParen = /^\s*\(([^)]+)\)/.exec(after);
-    if (afterParen && firstWord.length >= 3 && afterParen[1].toLowerCase().includes(firstWord)) {
-      seen.add(dedupKey);
-      return fullMatch;
-    }
-
-    // Already inside parentheses right after its own expansion? e.g. `Cash Reserve Ratio (CRR)`
-    const before = source.slice(Math.max(0, matchStart - 6), matchStart);
-    if (/\(\s*$/.test(before)) {
-      const earlier = source.slice(Math.max(0, matchStart - full.length - 20), matchStart).toLowerCase();
-      if (firstWord.length >= 3 && earlier.includes(firstWord)) {
-        seen.add(dedupKey);
+    if (afterParen) {
+      const parenNorm = normForMatch(afterParen[1]);
+      if (
+        (firstWordNorm.length >= 3 && parenNorm.includes(firstWordNorm)) ||
+        (fullNormPrefix.length >= 6 && parenNorm.includes(fullNormPrefix))
+      ) {
+        seen.add(seenKey);
         return fullMatch;
       }
     }
 
-    seen.add(dedupKey);
-    seen.add(match);
+    // Already inside parentheses right after its own expansion? e.g. `Non-Performing Asset (NPA)`
+    const before = source.slice(Math.max(0, matchStart - 6), matchStart);
+    if (/\(\s*$/.test(before)) {
+      const earlierNorm = normForMatch(source.slice(Math.max(0, matchStart - full.length - 24), matchStart));
+      if (
+        (firstWordNorm.length >= 3 && earlierNorm.includes(firstWordNorm)) ||
+        (fullNormPrefix.length >= 6 && earlierNorm.includes(fullNormPrefix))
+      ) {
+        seen.add(seenKey);
+        return fullMatch;
+      }
+    }
+
+    seen.add(seenKey);
+    if (full === baseFull) seen.add(match);
     // Avoid duplicated trailing noun when text already reads e.g. `NI Act`, `PSS Act`, `IFSC Code`.
     const nextWord = /^\s+([A-Za-z]+)/.exec(after)?.[1];
     const fullWords = full.split(/\s+/);

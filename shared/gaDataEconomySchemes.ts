@@ -69,7 +69,7 @@ export const GA_ECONOMY_CAPSULES: GaCapsule[] = [
     verifiedAsOf: '29 Jan 2026',
     sourceLabel: 'pib.gov.in (PRID 2219907) / PRS',
     keyFacts: [
-      'FY 2025–26 real GDP growth First Advance Estimate: 7.4% (GVA: 7.3%), up from 6.5% in FY25. Note: NSO’s June 2026 Provisional Estimate under the new 2022–23 base revised FY26 GDP to 7.7% (GVA: 7.9%).',
+      'FY 2025–26 real GDP growth First Advance Estimate: 7.4% (GVA: 7.3%), up from 6.5% in FY25 (2011–12 base). Note: NSO’s 2022–23 base revision (Feb/Jun 2026) revised FY25 real GDP to 7.1% and FY26 PE to 7.7% (GVA: 7.9%).',
       'FY 2026–27 real GDP growth projected at 6.8%–7.2% (note: later RBI Dec 2026 MPC projects 7.5%).',
       'Average retail CPI inflation declined from 4.6% (FY25) to 1.7% in Apr–Dec FY26 on softer food prices.',
       'Current Account Deficit (CAD) in H1 FY26 narrowed to 0.8% of GDP (vs 1.3% in H1 FY25).',
@@ -350,7 +350,7 @@ export const GA_ECONOMY_QUESTIONS: GaQuestion[] = [
     sourceKind: 'current',
     monthBucket: 'Budget & Survey',
     difficulty: 2,
-    prompt: 'In Union Budget 2026–27, Gross and Net market borrowings (from dated securities) are estimated at:',
+    prompt: 'In Union Budget 2026–27 (BE), Gross and Net market borrowings (from dated securities) are estimated at:',
     options: [
       '₹15.2 lakh crore and ₹10.4 lakh crore',
       '₹17.2 lakh crore and ₹11.7 lakh crore',
@@ -531,7 +531,7 @@ export const GA_ECONOMY_QUESTIONS: GaQuestion[] = [
     prompt: 'What is the maximum deposit limit under the Senior Citizens’ Savings Scheme (SCSS) and the standard maturity tenure?',
     options: [
       '₹15 lakh · 5 years',
-      '₹30 lakh · 5 years (extendable by 3 years)',
+      '₹30 lakh · 5 years (extendable in 3-year blocks)',
       '₹25 lakh · 10 years',
       '₹30 lakh · 15 years',
       'No upper limit · 5 years',

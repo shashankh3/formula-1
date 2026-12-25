@@ -6,10 +6,10 @@ import type { GaPibMonth } from './gaTypes';
  *
  * Jul–Dec 2026 are verified from official PIB releases and cross-checked with
  * the issuing Ministry / regulator. January 2027 is a forward-looking watchlist:
- * as of 24 December 2026 those releases have not happened yet, so they are
+ * as of 25 December 2026 those releases have not happened yet, so they are
  * tracked as streams to watch — never presented as facts.
  */
-export const GA_PIB_VERIFIED_ASOF = '24 Dec 2026';
+export const GA_PIB_VERIFIED_ASOF = '25 Dec 2026';
 export const GA_PIB_DEFAULT_MONTH_ID = 'dec-2026';
 
 export const GA_PIB_MONTHS: GaPibMonth[] = [
@@ -377,7 +377,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         examAngle:
           'Numbers for scheme cards: PM Surya Ghar = 1 crore target, 50.06 lakh installed by Aug 2026, 14.8 GW, subsidy up to ₹78,000.',
         trap:
-          '50.06 lakh is the August 2026 milestone, not the 1 crore target; by 22 Dec 2026 (PIB 23 Dec) it reached 75.13 lakh households (~22 GW). On 18 Dec 2026 only fresh direct (non-ULA) portal applications (72L cap) were temporarily paused, while Utility-Led Aggregation (ULA, ~28L allocation) continued.',
+          '50.06 lakh is the August 2026 milestone, not the 1 crore target; by 22 Dec 2026 (PIB 23 Dec) combined non-ULA + ULA installations reached 75.13 lakh households (~22 GW). On 18 Dec 2026 only fresh direct (non-ULA) portal applications (72L cap) were temporarily paused (reopening 4 Jan 2027), while Utility-Led Aggregation (ULA, ~28L allocation) continued.',
         sourceLabel: 'PIB · 4 Aug 2026',
       },
       {
@@ -521,7 +521,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         sourceLabel: 'PIB · 29 Aug 2026',
       },
       {
-        id: 'pib-sep-q1-gdp',
+        id: 'pib-aug-q1-gdp',
         date: '2026-08-31',
         dateLabel: '31 Aug 2026',
         title: 'Q1 FY27 GDP grows 7.8% under the 2022-23 base series',
@@ -821,12 +821,12 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
           'Recommended removing arrest provisions (omitting Section 69) and raising the prosecution threshold (Section 132) from ₹1 crore to ₹5 crore.',
           'Recommended reducing the general penalty (Section 125) from ₹25,000 to ₹10,000.',
           'Wider input tax credit (ITC), smoother refunds and simplified registration norms were also recommended.',
-          'Statutory changes (Secs 69, 132, 125) require parliamentary/state legislative amendments — the CGST (Amendment) Bill, 2026 was introduced in Lok Sabha on 21 Dec 2026 (proposed eff. 1 Apr 2027); interim CBIC instructions (02/2026-GST) restricted field arrests.',
+          'Statutory changes (Secs 69, 132, 125) require parliamentary/state legislative amendments — the CGST, IGST and UTGST (Amendment) Bills, 2026 were introduced on 21 Dec 2026 and PASSED by the Lok Sabha on 24 Dec 2026 (proposed eff. 1 Apr 2027 for CGST/UTGST, 1 Jan 2027 for IGST); interim CBIC instructions (02/2026-GST) restricted field arrests.',
         ],
         examAngle:
           'Council + numbers: 57th GST Council (Oct 2026) — recommended Sec 69 omitted, Sec 132 prosecution ₹1 cr → ₹5 cr, Sec 125 general penalty ₹25,000 → ₹10,000.',
         trap:
-          'These are Council recommendations — NOT yet law as of 24 Dec 2026 (CGST Amendment Bill, 2026 introduced 21 Dec 2026; proposed commencement 1 Apr 2027).',
+          'Passed by Lok Sabha on 24 Dec 2026, but pending Rajya Sabha and Presidential assent — NOT yet law as of 25 Dec 2026 (CGST/UTGST eff. 1 Apr 2027; IGST eff. 1 Jan 2027).',
         sourceLabel: 'PIB · PRID 2320934',
       },
       {
@@ -1290,9 +1290,9 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     month: 'Dec 2026',
     label: 'December 2026',
     shortLabel: 'Dec',
-    windowLabel: '1–23 Dec 2026',
+    windowLabel: '1–24 Dec 2026',
     status: 'verified',
-    verifiedAsOf: '24 Dec 2026',
+    verifiedAsOf: '25 Dec 2026',
     summary:
       'December packed constitutional history (107th Amendment Act), the India–EU FTA signing, India–US interim trade agreement and India–Canada CEPA conclusion, the HDR 2026 high-human-development milestone, the UN Tourism award for Dholavira and the MSMED Amendment Act status update.',
     sourceLabel: 'pib.gov.in · President’s assent · Ministry releases',
@@ -1307,7 +1307,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         headline:
           'The President gave assent on 12 December 2026 to the Constitution (107th Amendment) Act, 2026, the Delimitation (Second) Act, 2026 and the Union Territories Laws (Amendment) Second Act, 2026 — raising the Lok Sabha constitutional ceiling to 850 seats and operationalising women’s reservation through delimitation.',
         keyPoints: [
-          'Constitutional maximum ceiling under Art. 81 raised from 550 to 850 (States max 815, UTs max 35; actual uniform 50% expansion ≈ 815 from 543; inter-state freeze extended to 2051); assent received 12 December 2026.',
+          'Constitutional maximum ceiling under Art. 81 raised from 550 to 850 (States max 815, UTs max 35; actual uniform 50% expansion ≈ 815–824 with per-state odd-seat rounding from 543; inter-state freeze extended to 2051); assent received 12 December 2026.',
           'Women’s reservation (33%) takes effect after the delimitation exercise through the linked Article 334A mechanism.',
           'Lok Sabha passed the linked 132nd Amendment Bill on 1 December 2026 and Rajya Sabha on 3 December 2026; the Bill became the 107th Amendment Act.',
         ],
@@ -1327,7 +1327,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         headline:
           'UNDP’s Human Development Report 2026, released on 1 December 2026, placed India in the “high human development” category for the first time with an HDI of 0.700 and rank 127 out of 193 countries.',
         keyPoints: [
-          'India’s HDI for 2025: 0.700; rank 127 out of 193 (up from 130th / HDI 0.685 in HDR 2025).',
+          'India’s HDI for 2025: 0.700; rank 127 out of 193 (up from 130th / HDI 0.685 as originally published in HDR 2025; HDR 2026’s revised historical series recalibrates 2024 rank to 127).',
           'First time India is classified in the “high human development” group (previously medium human development).',
           'HDI combines life expectancy, education (mean/expected years of schooling) and GNI per capita (PPP).',
         ],
@@ -1544,9 +1544,9 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     month: 'Jan 2027',
     label: 'January 2027 (Pending)',
     shortLabel: 'Jan 2027',
-    windowLabel: '24 Dec 2026 – 18 Jan 2027 (exam window)',
+    windowLabel: '25 Dec 2026 – 18 Jan 2027 (exam window)',
     status: 'watchlist',
-    verifiedAsOf: 'Watchlist as of 24 Dec 2026 — not yet published',
+    verifiedAsOf: 'Watchlist as of 25 Dec 2026 — not yet published',
     summary:
       'No January 2027 PIB release exists yet as of 24 December 2026. This is a watchlist of the release streams most likely to matter between Christmas and exam day (18 January 2027), plus a clear flag on post-exam events that must not be mixed into pre-exam facts.',
     sourceLabel: 'Forward-looking watchlist · no facts asserted',
