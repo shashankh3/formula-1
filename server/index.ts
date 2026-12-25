@@ -1699,7 +1699,7 @@ app.post('/api/ai/explain', async (c) => {
 
     const knowledgeSnippets = retrieveKnowledgeContext(
       `${question.topicId} ${question.subtopic ?? ''} ${question.prompt} ${question.correctOption}`,
-      3
+      5
     );
     const { system, user } = buildDeepExplainPrompts({ question, examFocus, knowledgeSnippets });
     const aiRes = await callFireworksChat({
@@ -1963,7 +1963,7 @@ app.post('/api/ai/chat', async (c) => {
 
     const knowledgeSnippets = retrieveKnowledgeContext(
       `${userMessage} ${questionContext?.prompt ?? ''} ${questionContext?.topicId ?? ''} ${questionContext?.subtopic ?? ''}`,
-      5
+      8
     );
 
     const systemPrompt = buildCoachChatSystemPrompt({

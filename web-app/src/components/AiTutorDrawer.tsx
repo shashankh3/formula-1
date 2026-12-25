@@ -15,11 +15,32 @@ interface Props {
   onClearContext: () => void;
 }
 
-const STARTERS = [
+const GENERAL_STARTERS = [
+  'Teach me JSM, Pascal 3:3:1 CI & AB Rule with easy examples',
   'Explain Repo Rate, SDF, MSF, CRR & SLR in simple words',
-  'Tell me about RBI Money Mule SOP & DMT 2026 cash limits',
-  'Give me an easy shortcut for reverse percentages',
-  'Explain "Only a few A are B" with a simple example',
+  'Explain "Only a few A are B" & Thread Method simply',
+  'Analyze my weak areas and give me today’s best study plan',
+];
+
+const GA_STARTERS = [
+  'Explain this GA topic in super simple everyday words',
+  'Give me a short memory trick for these exact numbers',
+  'What swaps or traps do examiners set on this topic?',
+  'Quiz me with 3 easy exam-level MCQs on this',
+];
+
+const CONCEPT_STARTERS = [
+  'Give me a 10-second analogy & slow vs topper comparison',
+  'Compare Ashish Arora & Kaushik Mohanty tricks for this chapter',
+  'Make 3 practice questions (easy → Mains level)',
+  'Compress this entire chapter into 4 must-remember lines',
+];
+
+const QUESTION_STARTERS = [
+  'Explain this step-by-step like I am a complete beginner',
+  'Show the fastest Ashish Arora / Kaushik Mohanty shortcut',
+  'Why is the tempting wrong option wrong?',
+  'Give me a 1-line memory hook so I never miss this again',
 ];
 
 function renderSimpleBold(text: string): React.ReactNode {
@@ -34,6 +55,7 @@ function renderSimpleBold(text: string): React.ReactNode {
 }
 
 export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }: Props) {
+  const threadId = questionContext ? `q:${questionContext.questionKey}` : 'general';
   const [messages, setMessages] = useState<AiChatMessageDTO[]>([]);
   const [draft, setDraft] = useState('');
   const [loading, setLoading] = useState(false);
@@ -47,13 +69,11 @@ export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }
     let alive = true;
     setLoading(true);
     setErr(null);
-    Promise.all([fetchAiStatus().catch(() => null), fetchAiChatHistory('general').catch(() => null)])
+    Promise.all([fetchAiStatus().catch(() => null), fetchAiChatHistory(threadId).catch(() => null)])
       .then(([status, hist]) => {
         if (!alive) return;
-        if (status) {
-          setConfigured(status.configured);
-        }
-        if (hist?.messages) setMessages(hist.messages);
+        if (status) setConfigured(status.configured);
+        setMessages(hist?.messages ?? []);
       })
       .finally(() => {
         if (alive) setLoading(false);
@@ -61,13 +81,26 @@ export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }
     return () => {
       alive = false;
     };
-  }, [open]);
+  }, [open, threadId]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [messages, open]);
 
   if (!open) return null;
+
+  const isConceptThread = Boolean(questionContext?.questionKey.startsWith('concept:'));
+  const isGaThread = Boolean(
+    questionContext?.questionKey.startsWith('ga:') ||
+      questionContext?.topicId.startsWith('ga-')
+  );
+  const starters = isGaThread
+    ? GA_STARTERS
+    : isConceptThread
+    ? CONCEPT_STARTERS
+    : questionContext
+    ? QUESTION_STARTERS
+    : GENERAL_STARTERS;
 
   const submit = async (text: string) => {
     const clean = text.trim();
@@ -78,7 +111,7 @@ export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }
     try {
       const res = await sendAiChatMessage({
         message: clean,
-        threadId: 'general',
+        threadId,
         questionContext,
       });
       setMessages((prev) => [...prev, res.userMessage, res.reply]);
@@ -91,7 +124,7 @@ export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }
 
   const handleClear = async () => {
     try {
-      await clearAiChatThread('general');
+      await clearAiChatThread(threadId);
       setMessages([]);
     } catch {
       // ignore
@@ -104,7 +137,7 @@ export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }
         className="ai-drawer"
         onClick={(e) => e.stopPropagation()}
         role="dialog"
-        aria-label="QuantFlow AI Tutor"
+        aria-label="QuantFlow AI Sensei"
       >
         <div className="ai-head">
           <div className="ai-head-left">
@@ -112,8 +145,12 @@ export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }
               <Sparkles size={17} />
             </span>
             <div>
-              <h2>AI Mentor · GA, Quant &amp; Reasoning</h2>
-              <p>{configured === false ? 'Offline mode' : 'Simple explanations for every topic'}</p>
+              <h2>QuantFlow Sensei · Full Syllabus</h2>
+              <p>
+                {configured === false
+                  ? 'Offline mode'
+                  : 'Trained on 36 chapters, 235 rules, Ashish & Kaushik tricks, GA & PIB'}
+              </p>
             </div>
           </div>
           <div className="ai-head-actions">
@@ -131,7 +168,9 @@ export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }
         {questionContext ? (
           <div className="ai-ctx-strip">
             <div>
-              <span className="mono-xs">ATTACHED QUESTION</span>
+              <span className="mono-xs">
+                {isConceptThread ? 'ATTACHED CHAPTER' : isGaThread ? 'ATTACHED GA ITEM' : 'ATTACHED QUESTION'}
+              </span>
               <p>{questionContext.prompt}</p>
             </div>
             <button type="button" className="icon-btn-xs" onClick={onClearContext} aria-label="Detach">
@@ -144,13 +183,15 @@ export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }
           {loading ? (
             <div className="ai-empty">
               <Loader2 size={20} className="spin" />
-              <span>Loading tutor history…</span>
+              <span>Loading Sensei history…</span>
             </div>
           ) : messages.length === 0 ? (
             <div className="ai-empty-start">
-              <p>Ask anything about <strong>General Awareness</strong> (RBI circulars, reports, surveys, schemes, static GK), <strong>Quant</strong>, or <strong>Reasoning</strong> — answered in simple, easy English.</p>
+              <p>
+                Trained across the <strong>entire app &amp; website</strong>: all <strong>36 Quant &amp; Reasoning chapters</strong>, <strong>235 worked rules</strong>, <strong>Ashish Arora &amp; Kaushik Mohanty shortcuts</strong>, <strong>all GA capsules, PIB, MCQs &amp; abbreviations</strong>, plus your live stats &amp; weak areas.
+              </p>
               <div className="ai-starters">
-                {STARTERS.map((s) => (
+                {starters.map((s) => (
                   <button key={s} type="button" className="ai-starter-btn" onClick={() => submit(s)}>
                     {s}
                   </button>
@@ -167,7 +208,7 @@ export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }
           )}
           {sending ? (
             <div className="ai-bubble is-bot">
-              <Loader2 size={15} className="spin" /> Thinking…
+              <Loader2 size={15} className="spin" /> Thinking with your notes…
             </div>
           ) : null}
           {err ? <div className="ai-err">{err}</div> : null}
@@ -181,11 +222,21 @@ export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }
             submit(draft);
           }}
         >
-          <input
-            type="text"
-            placeholder={questionContext ? 'Ask about this question…' : 'Ask anything about GA, Quant, or Reasoning…'}
+          <textarea
+            rows={1}
+            placeholder={
+              questionContext
+                ? 'Ask a doubt on this chapter or question…'
+                : 'Ask about any GA fact, Quant/Reasoning trick, or your study plan…'
+            }
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' && !e.shiftKey) {
+                e.preventDefault();
+                submit(draft);
+              }
+            }}
             disabled={sending}
           />
           <button type="submit" className="btn-send" disabled={!draft.trim() || sending} aria-label="Send">

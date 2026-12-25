@@ -4017,12 +4017,17 @@ a {
   gap: 8px;
 }
 
-.ai-composer input {
+.ai-composer input,
+.ai-composer textarea {
   flex: 1;
   padding: 10px 14px;
-  border-radius: var(--r-pill);
+  border-radius: 18px;
   border: 1px solid var(--line-strong);
   font-size: 0.94rem;
+  font-family: inherit;
+  line-height: 1.4;
+  resize: none;
+  max-height: 110px;
 }
 
 .btn-send {

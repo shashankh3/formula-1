@@ -31,10 +31,10 @@ interface Props {
 }
 
 const GENERAL_STARTERS = [
-  'Explain Repo, SDF, MSF, CRR & SLR in very simple words',
-  'Summarize RBI circulars & reports from past 6 months',
-  'Teach Percentage to Fraction shortcut with easy examples',
-  'Explain "Only a few A are B" syllogism simply',
+  'Teach me JSM, Pascal 3:3:1 CI & AB Rule simply',
+  'Explain Repo, SDF, MSF, CRR & SLR in simple words',
+  'Explain "Only a few A are B" & Thread Method simply',
+  'Check my weak areas and build today’s best plan',
 ];
 
 const GA_STARTERS = [
@@ -45,15 +45,15 @@ const GA_STARTERS = [
 ];
 
 const CONCEPT_STARTERS = [
-  'Explain this chapter from zero with a real-life analogy',
-  'Give me 3 practice questions (easy → exam level)',
-  'What are the top 2 traps examiners set in this topic?',
-  'Compress this entire chapter into a 4-line cheat sheet',
+  'Give me a 10s analogy & slow vs topper comparison',
+  'Compare Ashish Arora & Kaushik Mohanty tricks here',
+  'Give me 3 practice questions (easy → Mains level)',
+  'Compress this chapter into a 4-line cheat sheet',
 ];
 
 const QUESTION_STARTERS = [
   'Explain this like I am a complete beginner',
-  'Show the easiest step-by-step method',
+  'Show the fastest Ashish Arora / Kaushik shortcut',
   'Why is the tempting wrong option wrong?',
   'Give me a 1-line memory hook for this',
 ];
@@ -245,7 +245,7 @@ function AiCoachModal({ visible, onClose, questionContext }: Props) {
                   : 'Your Simple GA, Quant & Reasoning Tutor'}
               </Text>
               <Text style={styles.emptySub}>
-                Ask about any RBI circular, report, survey, scheme, static GK, Quant problem, or Reasoning puzzle — explained in very simple everyday English.
+                Trained on all 36 Quant &amp; Reasoning chapters, 235 rules, Ashish Arora &amp; Kaushik Mohanty shortcuts, GA capsules, PIB, MCQs, abbreviations &amp; your live progress.
               </Text>
               <View style={styles.chipsWrap}>
                 {starters.map((prompt) => (
