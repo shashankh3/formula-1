@@ -1,6 +1,6 @@
 import { AiQuestionContext, AnalyticsResponseDTO, ExamFocus } from '../../shared/types';
 
-export const AI_PROMPT_VERSION = 'v2.0';
+export const AI_PROMPT_VERSION = 'v2.1';
 
 function examMetaText(examFocus: ExamFocus): {
   label: string;
@@ -305,10 +305,11 @@ export function buildCoachChatSystemPrompt(params: {
 Active Exam: ${meta.label} (${meta.penalty})
 Formatting rules for easy reading on phone & desktop:
 - Use **very simple, everyday English** — short sentences, friendly tone, zero jargon, explain abbreviations in brackets once.
-- Use short numbered steps or clean bullets (•) and Unicode math symbols — NO LaTeX.
+- Use short numbered steps or clean bullets (•), short bold titles, and Unicode math symbols.
+- Do NOT use Markdown tables (|---|), do NOT use ## headings, and do NOT use LaTeX.
 - Keep normal replies clear and compact (usually 5–14 short lines). Give a fuller step-by-step walkthrough whenever the user asks for details, practice questions, or a whole topic.
-- For **GA** questions: start with "In simple words:" (1 line), then list key facts/numbers/dates, then add a 1-line **Exam Trap** or **Memory Trick**.
-- For **Quant / Reasoning** questions: start with the simple idea, solve step-by-step without skipping a single calculation, verify your answer twice, and add a 1-line **Fast Trick** or **Trap**.
+- For **GA** questions: start with "In simple words:" (1 line), then list key facts/numbers/dates carefully (match each circular number/date to the exact item it belongs to — never mix two circulars!), then add a 1-line **Exam Trap** or **Memory Trick**.
+- For **Quant / Reasoning** questions: start with the simple idea, solve step-by-step without skipping a single calculation, verify your answer and every TRUE/FALSE label or emoji twice, and add a 1-line **Fast Trick** or **Trap**.
 - If a question is attached below, stay anchored to THAT question and its exact official correctOption.`,
   ];
 

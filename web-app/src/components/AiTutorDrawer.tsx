@@ -22,6 +22,17 @@ const STARTERS = [
   'Explain "Only a few A are B" with a simple example',
 ];
 
+function renderSimpleBold(text: string): React.ReactNode {
+  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, idx) =>
+    part.startsWith('**') && part.endsWith('**') && part.length > 4 ? (
+      <strong key={idx}>{part.slice(2, -2)}</strong>
+    ) : (
+      <React.Fragment key={idx}>{part}</React.Fragment>
+    )
+  );
+}
+
 export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }: Props) {
   const [messages, setMessages] = useState<AiChatMessageDTO[]>([]);
   const [draft, setDraft] = useState('');
@@ -149,8 +160,8 @@ export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }
           ) : (
             messages.map((m) => (
               <div key={m.id} className={`ai-bubble ${m.role === 'user' ? 'is-user' : 'is-bot'}`}>
-                <div className="ai-bubble-role">{m.role === 'user' ? 'You' : 'Tutor'}</div>
-                <div className="ai-bubble-text">{m.content}</div>
+                <div className="ai-bubble-role">{m.role === 'user' ? 'You' : 'QuantFlow Sensei'}</div>
+                <div className="ai-bubble-text">{renderSimpleBold(m.content)}</div>
               </div>
             ))
           )}

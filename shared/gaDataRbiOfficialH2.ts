@@ -157,7 +157,7 @@ export const GA_RBI_OFFICIAL_H2_CAPSULES: GaCapsule[] = [
     sourceKind: 'current',
     monthBucket: 'Nov 2026',
     verifiedAsOf: '25 Dec 2026',
-    sourceLabel: 'rbi.org.in (27 Nov 2026 & RBI/2026-27/249)',
+    sourceLabel: 'rbi.org.in (KYC 2nd Amd 27 Nov 2026; IDPIC: RBI/2026-27/249, 2 Sep 2026)',
     rbiLens: {
       whatChanged: 'On 27 Nov 2026, RBI issued KYC (Second Amendment) Directions, 2026 creating a uniform SOP for suspected money mule accounts & temporary debit holds (prompted by Supreme Court’s 4 Aug 2026 directive). Earlier on 2 Sep 2026 (RBI/2026-27/249), RBI allowed UCBs to acquire equity in IDPIC.',
       whyItMatters: 'Stops cyber-fraud proceeds from laundering through mule accounts while protecting innocent citizens from indefinite, arbitrary account freezes.',
