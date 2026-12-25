@@ -9,7 +9,7 @@ import {
 /**
  * Gap-fill module addressing every missing/thin item from the RBI Grade A GA Source Matrix:
  *  - RBI-DPI, FI-Index, RB-IOS Annual Report 2025–26
- *  - TPBI 2024–25, RCF 2025–26, SEBI AR 2025–26, NABARD AR 2025–26
+ *  - TPBI 2024–25, RCF (2024–25 / 2025–26 cycle), SEBI AR 2025–26, NABARD AR 2025–26
  *  - NITI Aayog (FHI, SDG, EPI, Innovation) + IMF (WEO, GFSR) + World Bank (GEP, Findex, WDR) + WEF Risks
  *  - Union Budget 2026–27 ministry-wise allocations & Economic Survey 2025–26 sector GVA/remittances/NPA
  *  - Aug/Oct/Dec 2026 MPC voting splits & quarterly paths, RBI penalties 2026 & foreign central bank MoUs
@@ -43,7 +43,7 @@ export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
     keyFacts: [
       'RBI Digital Payments Index (RBI-DPI, base March 2018 = 100): Reached 536.85 for March 2026, up from 516.76 in September 2025. Sep 2026 reading is not yet released.',
       'RBI Financial Inclusion Index (FI-Index, released 16 Jul 2026, scale 0–100): Composite score rose to 70.0 for March 2026 (from 67.0 in March 2025). Growth across all three sub-indices, led primarily by Usage.',
-      'RB-IOS Annual Report 2025–26: 24 Offices of the RBI Ombudsman (ORBIOs) received 3,67,855 complaints (+24.14% from 2,96,321 in FY25). Total workload (with carry-forward) = 3,91,242.',
+      'RB-IOS Annual Report 2025–26: 24 Offices of the RBI Ombudsman (ORBIOs) received 3,67,855 complaints (+24.14% from 2,96,321 in FY25). Total workload = 3,91,242 (incl. 21,637 carried over from FY25 and reopened/other inflows).',
       'Disposals & Rate: 3,77,001 complaints disposed → disposal rate jumped to 96.36% (from 93.07%). A Jan–Feb 2026 special drive cleared 1.07 lakh aging complaints.',
       'Nature of Disposals: 42.76% (~1.61L) were non-maintainable (e.g., skipping the 30-day bank escalation rule). Of 2,15,789 maintainable complaints: 48.23% (1,04,073) resolved in complainant’s favour, 45.25% (97,650) rejected, 6.49% (13,999) withdrawn, and only 67 cases (0.03%) ended in formal binding Awards.',
     ],
@@ -88,7 +88,7 @@ export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
     keyFacts: [
       'RBI Report on Trend and Progress of Banking in India (TPBI) 2024–25 (BR Act s.36(2), rel. late Dec 2025): SCB consolidated balance sheet grew 11.2%; RoA 1.4% & RoE 13.5% (H1 FY26: RoA 1.3%, RoE 12.5%); GNPA 2.2% Mar 2025 → 2.1% Sep 2025; CRAR 17.4%. Payments Banks deposits jumped 57% to ₹25,605 Cr.',
       'TPBI Bank Frauds Split: Card & internet frauds led by VOLUME (number of cases), while loan/advances frauds led by VALUE (amount involved).',
-      'RBI Report on Currency and Finance (RCF) 2025–26 (prepared by DEPR): Theme “India’s External Sector: Navigating Global Turbulence” — examines supply-chain shifts, geopolitical volatility, and external resilience.',
+      'RBI Report on Currency and Finance (RCF) 2024–25 / 2025–26 cycle (prepared by DEPR): Theme “India’s External Sector: Navigating Global Turbulence” — examines supply-chain shifts, geopolitical volatility, and external resilience.',
       'SEBI Annual Report 2025–26 (rel. Aug 2026): India ranked #1 globally in IPO count and #3 in capital raised. Equity MF gross mobilisation >₹7.8L Cr, net inflows >₹3.46L Cr, equity AUM ~₹32L Cr. Active MF AMCs rose 46 → 54; domestic FoFs 14 → 49. Demat accounts crossed 21.6 Cr; DigiLocker integration launched for demat/MF holdings.',
       'NABARD Annual Report 2025–26: Balance sheet crossed ₹10.9 lakh crore (+11.3% YoY as of 31 Mar 2026). Total refinance extended ~₹4.5 lakh crore. SHG-BLP covered ~17 crore rural households: 145.6 lakh SHGs with savings accounts, 83.2 lakh SHGs with active loan outstandings, and ~43.2 lakh JLGs supported.',
     ],
@@ -123,18 +123,18 @@ export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
       publisher: 'NITI Aayog · IMF · World Bank · WEF',
       frequency: 'Annual / Half-yearly / Triennial',
       themeOrScope: 'Replaces publisher-only placeholders with exact 2025–26 scores, themes, growth forecasts, and top-risk rankings.',
-      indiaRankOrKeyStat: 'Findex 89% · IMF WEO India FY27 7.0% · WB GEP India 7.1% · WEF India #1 Cyber.',
+      indiaRankOrKeyStat: 'Findex 89% · IMF WEO India FY27 7.0% · WB GEP India 6.6% (Oct IDU: 7.1%) · WEF India #1 Cyber.',
     },
     keyFacts: [
-      'NITI Fiscal Health Index (FHI): 5 pillars (Quality of Expenditure, Revenue Mobilisation, Fiscal Prudence, Debt Index, Debt Sustainability). 1st ed. 2025 (18 major states): Odisha #1 (67.8), Chhattisgarh #2 (55.2), Goa #3 (53.6). 2nd ed. 2026 (Mar 2026, expanded +10 NE/Himalayan states): Odisha retained #1 major; Arunachal Pradesh topped NE/Himalayan category.',
+      'NITI Fiscal Health Index (FHI): 5 pillars (Quality of Expenditure, Revenue Mobilisation, Fiscal Prudence, Debt Index, Debt Sustainability). 1st ed. 2025 (18 major states): Odisha #1 (67.8), Chhattisgarh #2 (55.2), Goa #3 (53.6). 2nd ed. Mar 2026 (FY 2023–24; 18 major + 10 NE/Himalayan states): Major Achievers = #1 Odisha, #2 Goa, #3 Jharkhand (Chhattisgarh moved to #6, Front-Runner); NE/Himalayan #1 = Arunachal Pradesh.',
       'Other NITI Aayog Indices: SDG India Index 2023–24 (4th ed., national avg 71 vs 66): Kerala & Uttarakhand tied #1 (79), TN #3 (78). Export Preparedness Index 2024 (4th ed., rel. Jan 2026): Maharashtra #1 large (TN, GJ next); Uttarakhand #1 small states. India Innovation Index (3rd ed.): Karnataka #1 major (18.01), Manipur #1 NE/Hill, Chandigarh #1 UT/City.',
       'IMF World Economic Outlook (Oct 2026 — “Resilience Under Strain, Urgent Choices”): Global GDP 3.1% (2026) → 3.4% (2027); global headline CPI 4.7% (2026) → 4.1% (2027); India FY27 forecast 7.0%.',
       'IMF Global Financial Stability Report (Oct 2026 — “Resilience, Risk, and Transformation”): Warns of 3 near-term risks — (1) AI-driven market correction, (2) sovereign bond yield surges, (3) systemic cyber threats.',
-      'World Bank Reports: Global Economic Prospects (Jun 2026): global growth slowing to 2.5% in 2026 (weakest non-recession pace in ~20 yrs; India FY27 7.1%). Global Findex 2025: India adult account ownership jumped to 89% (women 89.2%, rural 89.9%; up from 77.5% in 2021 / 35% in 2011), though ~16% inactive & ~31% digitally enabled. WDR 2025: “Standards for Development”. WDR 2026: “The Promise of Artificial Intelligence” (“adopt, adapt, and advance” small-AI framework).',
+      'World Bank Reports: Global Economic Prospects (Jun 2026): global growth slowing to 2.5% in 2026 (weakest non-recession pace in ~20 yrs; India FY27 6.6% — later revised UP to 7.1% in the Oct 2026 India Development Update!). Global Findex 2025: India adult account ownership jumped to 89% (women 89.2%, rural 89.9%; up from 77.5% in 2021 / 35% in 2011), though ~16% inactive & ~31% digitally enabled. WDR 2025: “Standards for Development”. WDR 2026: “The Promise of Artificial Intelligence” (“adopt, adapt, and advance” small-AI framework).',
       'WEF Global Risks Report 2026 (21st ed., Jan 2026): Global #1 2-yr risk = Geoeconomic Confrontation (18%), #2 State-based armed conflict; 10-yr horizon dominated by environmental risks. India top 5 near-term risks: #1 Cybersecurity, #2 Income & Wealth Inequality, #3 Insufficient public services/social protection, #4 Economic downturn, #5 State-based armed conflict. (2027 ed. due 13 Jan 2027 — watch pre-exam!)',
     ],
     recallPairs: [
-      { label: 'FHI 1st / 2nd ed. #1', value: 'Odisha (67.8) · Arunachal (NE)' },
+      { label: 'FHI 2nd ed. (Mar 26) #1–3', value: 'OD · GA · JH (NE: AR)' },
       { label: 'EPI 2024 / SDG 23–24 #1', value: 'Maharashtra / Kerala & UK (79)' },
       { label: 'IMF WEO Oct 26 Global', value: '3.1% (2026) · 3.4% (2027)' },
       { label: 'WB GEP Jun 26 / Findex 25', value: 'Global 2.5% / India 89%' },
@@ -164,8 +164,8 @@ export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
     verifiedAsOf: '25 Dec 2026',
     sourceLabel: 'indiabudget.gov.in / prsindia.org / pib.gov.in',
     keyFacts: [
-      'Union Budget 2026–27 Top Ministry Allocations (BE): Defence ₹7,84,678 Cr (highest, ~14.7% of total spend; incl. ~₹2.19–2.31L Cr capex) | Road Transport & Highways ₹3,09,875 Cr | Railways ₹2,81,377 Cr | Home Affairs ₹2,55,234 Cr | Consumer Affairs, Food & PD ₹2,39,521 Cr (food subsidy >₹2.27L Cr).',
-      'Next Major Ministries (BE 2026–27): Rural Development ₹1,97,023 Cr (DoRD ₹1,94,369 Cr + DoLR ₹2,654 Cr) | Chemicals & Fertilizers ₹1,77,061 Cr (fertilizer subsidy ₹1,70,944 Cr) | Agriculture & FW ₹1,40,528.78 Cr (DoAFW ₹1,30,561.38 Cr; research ₹9,967 Cr) | Education ₹1,39,289.48 Cr (School ₹83,562.26 Cr + Higher ₹55,727.22 Cr) | Health & FW ₹1,06,530.42 Cr (+~10% vs RE; NHM ₹39,390 Cr, PM-ABHIM ₹4,770 Cr).',
+      'Union Budget 2026–27 Top Ministry Allocations (BE): Defence ₹7,84,678 Cr (highest, ~14.7% of total spend; incl. ~₹2.19–2.31L Cr capex) | Road Transport & Highways ₹3,09,875 Cr | Railways ₹2,81,377 Cr | Home Affairs ₹2,55,234 Cr | Consumer Affairs, Food & PD ₹2,39,521 Cr (food subsidy ₹2,27,629 Cr).',
+      'Next Major Ministries (BE 2026–27): Rural Development ₹1,97,023 Cr (DoRD ₹1,94,369 Cr + DoLR ₹2,654 Cr) | Chemicals & Fertilizers ₹1,77,061 Cr (Dept. of Fertilizers ₹1,70,944.53 Cr; NBS + Urea subsidy ₹1,70,799 Cr) | Agriculture & FW ₹1,40,528.78 Cr (DoAFW ₹1,30,561.38 Cr + DARE ₹9,967.40 Cr) | Education ₹1,39,289.48 Cr (School ₹83,562.26 Cr + Higher ₹55,727.22 Cr) | Health & FW ₹1,06,530.42 Cr (+~10% vs RE; NHM ₹39,390 Cr, PM-ABHIM ₹4,770 Cr).',
       'Economic Survey 2025–26 Sectoral GVA Growth (FY26 FAE): Agriculture & Allied 3.1% (decadal avg 4.5%: livestock 7.1%, fishing 8.8%; horticulture surpassed foodgrains for the first time!) | Industry 6.2% | Services 9.1% full year (9.3% in H1 FY26; record 56.4% share of GVA; India holds 4.3% share of global commercial services exports).',
       'Survey 2025–26 External & Remittances: India stayed #1 global remittance recipient at $135.4 Bn in FY25 (rising share from advanced economies). Forex reserves stood at $701.4 Bn (16 Jan 2026, ~11 months import cover).',
       'Survey 2025–26 Banking Health: SCB GNPA 2.2% and NNPA 0.5% (Sep 2025); YoY bank credit growth 14.5% (Dec 2025).',
@@ -272,12 +272,12 @@ export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
     verifiedAsOf: '25 Dec 2026',
     sourceLabel: 'pib.gov.in / moefcc / fao.org / mod.go.jp / un.org',
     keyFacts: [
-      'India’s 58 Tiger Reserves (latest additions): 56th Guru Ghasidas–Tamor Pingla (Chhattisgarh, 2024), 57th Ratapani (Madhya Pradesh, 2024), 58th Madhav Tiger Reserve (Shivpuri, Madhya Pradesh, Mar 2025).',
+      'India’s 58 Tiger Reserves (latest additions): 56th Guru Ghasidas–Tamor Pingla (Chhattisgarh, 2024), 57th Ratapani (Madhya Pradesh, 2024), 58th Madhav Tiger Reserve (Shivpuri, Madhya Pradesh, Mar 2025 — MP leads with 9 TRs).',
       'Major Airports in 2026 News: Noida Intl Airport (Jewar, UP — Phase-I inaugurated 28 Mar 2026, commercial ops 15 Jun 2026; UP cabinet cleared renaming proposal to Narendra Modi Intl Airport in Oct 2026) · Navi Mumbai Intl Airport (inaugurated 8 Oct 2025, domestic ops 25 Dec 2025, international ops 15 Jul 2026).',
       'Major Hydro Projects Approved (2026): Kamala HEP (1,720 MW, ₹26,069.50 Cr, NHPC+Arunachal, flood moderation) · Kalai-II HEP (1,200 MW, ₹14,105.83 Cr, Lohit River, THDC+Arunachal) · Small Hydro Power (SHP) Dev Scheme (₹2,584.60 Cr, 1–25 MW, FY27–31).',
       'Defence Exercises (H2 2026 additions): KAZIND 9th ed. (India–Kazakhstan, 28 Sep–11 Oct, Oskemen) · MALABAR 30th ed. (QUAD, Nov–Dec, Yokosuka Japan; INS Sahyadri) · SURYA KIRAN XX (20th ed., India–Nepal, 25 Nov–8 Dec, Saljhandi, Nepal).',
-      'Jul–Sep 2026 Days & Themes: 11 Jul Population (“Realizing the hopes and aspirations of young people – today and for the future”) · 29 Jul Tiger (“Coexistence in action: Scaling solutions for people and tigers”) · 23 Aug Space (“Towards Viksit Bharat: Innovating, Collaborating and Aspiring to Global Space Leadership”) · 29 Aug Sports (“Khelega Bharat, Jeetega Bharat”) · 16 Sep Ozone (“Global action for a cooler planet – Celebrating 10 years of sustainable cooling under the Kigali Amendment”) · 27 Sep Tourism (“Digital Agenda and Artificial Intelligence to Redesign Tourism”).',
-      'Oct–Dec 2026 Days & Themes: 16 Oct Food (“Innovate today. Nourish tomorrow.”) · 24 Oct UN Day (“Restoring Trust, Managing Transformation: A United Nations That Delivers for All”) · 14 Nov Diabetes (“Early Action on Diabetes”, 2026–27) · 26 Nov Constitution Day (“The Constitution @76: Dr. B.R. Ambedkar’s Constitutional Vision and the Future of Indian Democracy”) · 26 Nov National Milk Day (Verghese Kurien; Patna) · 5 Dec World Soil Day (“Tackle soil compaction, boost food production”) · 10 Dec Human Rights (“Making Humanity Together”) · 22 Dec Math (Ramanujan 139th) · 23 Dec Kisan Diwas (Charan Singh 124th) · 25 Dec Good Governance (“Prashasan Gaon ki Ore”).',
+      'Jul–Sep 2026 Days & Themes: 11 Jul Population (“Realizing the hopes and aspirations of young people – today and for the future”) · 29 Jul Tiger (“Coexistence in action: Scaling solutions for people and tigers”) · 23 Aug Space (“Towards Viksit Bharat: Innovating, Collaborating and Aspiring to Global Space Leadership”) · 29 Aug Sports (“Khelega Bharat, Jeetega Bharat”) · 16 Sep Ozone (“Global action for a cooler planet” — 10 yrs of Kigali Amendment) · 27 Sep Tourism (“Digital Agenda and Artificial Intelligence to Redesign Tourism”).',
+      'Oct–Dec 2026 Days & Themes: 16 Oct Food (“Innovate Today. Nourish Tomorrow.”) · 24 Oct UN Day (81st anniv.; 81st UNGA theme: “Restoring Trust, Managing Transformation: A United Nations That Delivers for All”) · 14 Nov Diabetes (“Early Action on Diabetes”, 2026–27) · 26 Nov Constitution Day (“The Constitution @77: Dr. B.R. Ambedkar’s Constitutional Vision and the Future of Indian Democracy”; earlier notices cited @76) · 26 Nov National Milk Day (Verghese Kurien; Patna) · 5 Dec World Soil Day (“Tackle soil compaction, boost food production”) · 10 Dec Human Rights (“Making Humanity Together”) · 22 Dec Math (Ramanujan 139th) · 23 Dec Kisan Diwas (Charan Singh 124th) · 25 Dec Good Governance (“Prashasan Gaon ki Ore”).',
     ],
     recallPairs: [
       { label: '58th Tiger Reserve', value: 'Madhav TR (Shivpuri, MP)' },
@@ -317,7 +317,7 @@ export const GA_MISSING_MATRIX_ACRONYM_FACTS: GaAcronymFact[] = [
   { id: 'ac-46', acronym: 'RBI-DPI', focusLetter: 'D', focusMeaning: 'Digital', fullForm: 'Reserve Bank of India – Digital Payments Index', category: 'Payments & Tech', oneLineContext: 'Half-yearly index, base Mar 2018 = 100 (Mar 2026: 536.85)' },
   { id: 'ac-47', acronym: 'ORBIO', focusLetter: 'O', focusMeaning: 'Ombudsman', fullForm: 'Office of the Reserve Bank of India Ombudsman', category: 'RBI & Banking', oneLineContext: '24 offices disposing 96.36% of complaints in FY26' },
   { id: 'ac-48', acronym: 'CMB', focusLetter: 'M', focusMeaning: 'Management', fullForm: 'Cash Management Bill', category: 'RBI & Banking', oneLineContext: 'GoI short-term zero-coupon bill with maturity <91 days' },
-  { id: 'ac-49', acronym: 'e-RUPI', focusLetter: 'U', focusMeaning: 'Unified/Voucher', fullForm: 'NPCI Prepaid Digital Voucher (person- & purpose-specific)', category: 'Payments & Tech', oneLineContext: 'Not CBDC (e₹)! SMS/QR voucher; ₹1 lakh govt cap' },
+  { id: 'ac-49', acronym: 'e-RUPI', fullForm: 'NPCI Prepaid Digital Voucher (person- & purpose-specific)', category: 'Payments & Tech', oneLineContext: 'Not CBDC (e₹)! SMS/QR voucher; ₹1 lakh govt cap' },
   { id: 'ac-50', acronym: 'TPBI', focusLetter: 'P', focusMeaning: 'Progress', fullForm: 'Report on Trend and Progress of Banking in India', category: 'Reports & Global', oneLineContext: 'Annual RBI report under Section 36(2), BR Act 1949' },
   { id: 'ac-51', acronym: 'NOF', focusLetter: 'O', focusMeaning: 'Owned', fullForm: 'Net Owned Fund', category: 'RBI & Banking', oneLineContext: 'NBFC statutory capital floor (₹10 Cr by 31 Mar 2027)' },
   { id: 'ac-52', acronym: 'NAMASTE', focusLetter: 'M', focusMeaning: 'Mechanised', fullForm: 'National Action for Mechanised Sanitation Ecosystem', category: 'Schemes', oneLineContext: 'MoSJE + MoHUA, ₹349.70 Cr outlay up to 2025–26' },
@@ -422,7 +422,7 @@ export const GA_ONELINER_FACTS: GaOneLinerFact[] = [
   // Reports & Indices (15)
   { id: 'ol-66', category: 'Reports & Indices', prompt: 'FSR Jun 2026 SCB GNPA / NNPA / Severe Stress (Mar 28)?', answer: '1.8% / 0.4% (0.39%) · Severe 3.8%–4.1% (base 1.9%)', monthTag: 'Jul 2026', priority: 'very-high' },
   { id: 'ol-67', category: 'Reports & Indices', prompt: 'TPBI 2024–25 SCB BS growth, RoA, RoE & CRAR?', answer: '+11.2% · RoA 1.4% · RoE 13.5% · CRAR 17.4%', monthTag: 'Static', priority: 'high' },
-  { id: 'ol-68', category: 'Reports & Indices', prompt: 'RCF 2025–26 theme?', answer: 'India’s External Sector: Navigating Global Turbulence', monthTag: 'Static', priority: 'high' },
+  { id: 'ol-68', category: 'Reports & Indices', prompt: 'RCF (2024–25 / 2025–26 cycle) theme?', answer: 'India’s External Sector: Navigating Global Turbulence', monthTag: 'Static', priority: 'high' },
   { id: 'ol-69', category: 'Reports & Indices', prompt: 'Payment Systems Report (Jun 2026) UPI volume/value share?', answer: '13,300 Cr txns (86.7% vol) · ₹172.6L Cr (9.6% val)', monthTag: 'Nov 2026', priority: 'very-high' },
   { id: 'ol-70', category: 'Reports & Indices', prompt: 'SEBI AR 2025–26 IPO rank, AMCs & equity MF AUM?', answer: '#1 count / #3 raised · 54 AMCs · ~₹32L Cr', monthTag: 'Aug 2026', priority: 'high' },
   { id: 'ol-71', category: 'Reports & Indices', prompt: 'NABARD AR 2025–26 BS, refinance & savings SHGs?', answer: '>₹10.9L Cr BS · ~₹4.5L Cr refi · 145.6L SHGs', monthTag: 'Static', priority: 'high' },
