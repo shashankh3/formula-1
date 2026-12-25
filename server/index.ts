@@ -497,6 +497,10 @@ app.use('/api/*', async (c, next) => {
   if (!playerId) {
     return c.json({ error: 'Invalid or expired token' }, 401);
   }
+  const existsRes = await pool.query(`SELECT 1 FROM players WHERE id = $1 LIMIT 1`, [playerId]);
+  if (existsRes.rows.length === 0) {
+    return c.json({ error: 'Session account no longer exists' }, 401);
+  }
   c.set('playerId', playerId);
   await next();
 });
