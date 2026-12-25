@@ -5360,6 +5360,7 @@ a {
 
 .ga-sheet-switch {
   display: inline-flex;
+  flex-wrap: wrap;
   background: #fff;
   border: 1px solid var(--line);
   border-radius: 10px;
@@ -5426,6 +5427,13 @@ a {
   padding: 3px 9px;
   border-radius: 7px;
   white-space: nowrap;
+}
+
+.ga-val-pill.wrap {
+  white-space: normal;
+  line-height: 1.4;
+  text-align: left;
+  max-width: 420px;
 }
 
 .ga-val-pill.masked {

@@ -1729,7 +1729,7 @@ export function GaView({
                           <td><span className="ga-badge">{row.category}</span></td>
                           <td><strong>{expandGaAbbreviations(row.prompt)}</strong></td>
                           <td>
-                            <span className={`ga-val-pill ${hidden ? 'masked' : ''}`}>
+                            <span className={`ga-val-pill wrap ${hidden ? 'masked' : ''}`}>
                               {hidden ? 'Reveal?' : expandGaAbbreviations(row.answer)}
                             </span>
                           </td>

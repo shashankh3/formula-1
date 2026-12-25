@@ -504,6 +504,10 @@ function resolveContextualExpansion(
     if (/^\s+(?:Act|Bill)\b/i.test(afterCtx) || /\b(?:nuclear|atomic|reactor|AERB)\b/i.test(`${beforeCtx} ${afterCtx}`)) {
       return 'Sustainable Harnessing and Advancement of Nuclear Energy for Transforming India';
     }
+  } else if (match === 'ECB') {
+    if (/\b(?:Basel|Lagarde|European|central bank|MoU|ESMA|Frankfurt|eurozone|President)\b/i.test(`${beforeCtx} ${afterCtx}`)) {
+      return 'European Central Bank';
+    }
   } else if (
     (match === 'PM-Surya Ghar' || match === 'PM–Surya Ghar' || match === 'PM Surya Ghar') &&
     /^\s*[:\-–]?\s*Muft\s+Bijli/i.test(afterCtx)

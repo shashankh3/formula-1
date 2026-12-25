@@ -449,7 +449,7 @@ export const GA_MISSING_MATRIX_QUESTIONS: GaQuestion[] = [
     sourceKind: 'static',
     monthBucket: 'Static Core',
     difficulty: 2,
-    prompt: 'Which state topped the Major States category in NITI Aayog’s latest published India Innovation Index (3rd edition)?',
+    prompt: 'Which state topped the Major States category in NITI Aayog’s latest published India Innovation Index (3rd edition, 2021 ed. released Jul 2022)?',
     options: ['Telangana', 'Maharashtra', 'Karnataka', 'Tamil Nadu', 'Haryana'],
     correctIndex: 2,
     explanation: 'Karnataka led Major States (18.01), Manipur topped NE & Hill States, and Chandigarh led UTs & City States.',

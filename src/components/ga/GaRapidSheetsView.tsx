@@ -109,7 +109,14 @@ export default function GaRapidSheetsView() {
               }}
               style={[styles.switchBtn, active && styles.switchBtnActive]}
             >
-              <Text style={[styles.switchTxt, active && styles.switchTxtActive]}>{t.label}</Text>
+              <Text
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.78}
+                style={[styles.switchTxt, active && styles.switchTxtActive]}
+              >
+                {t.label}
+              </Text>
             </Pressable>
           );
         })}
@@ -302,17 +309,15 @@ export default function GaRapidSheetsView() {
                 <Pressable
                   key={row.id}
                   onPress={() => quizMask && toggleReveal(row.id)}
-                  style={styles.numRow}
+                  style={styles.oneLinerCard}
                 >
-                  <View style={{ flex: 1, gap: 2 }}>
-                    <Text style={styles.numCat}>
-                      {row.category.toUpperCase()} · {row.monthTag}
-                    </Text>
-                    <Text style={styles.numItem}>{expandGaAbbreviations(row.prompt)}</Text>
-                  </View>
-                  <View style={[styles.valBadge, { maxWidth: 150 }, isHidden && styles.valBadgeHidden]}>
-                    <Text style={[styles.valBadgeTxt, { fontSize: 11.5 }, isHidden && styles.valBadgeHiddenTxt]}>
-                      {isHidden ? 'Tap?' : expandGaAbbreviations(row.answer)}
+                  <Text style={styles.numCat}>
+                    {row.category.toUpperCase()} · {row.monthTag}
+                  </Text>
+                  <Text style={styles.numItem}>{expandGaAbbreviations(row.prompt)}</Text>
+                  <View style={[styles.oneLinerAns, isHidden && styles.valBadgeHidden]}>
+                    <Text style={[styles.oneLinerAnsTxt, isHidden && styles.valBadgeHiddenTxt]}>
+                      {isHidden ? 'Tap to reveal answer' : expandGaAbbreviations(row.answer)}
                     </Text>
                   </View>
                 </Pressable>
@@ -339,6 +344,7 @@ const styles = StyleSheet.create({
   switchBtn: {
     flex: 1,
     paddingVertical: 8,
+    paddingHorizontal: 3,
     borderRadius: 9,
     alignItems: 'center',
   },
@@ -471,6 +477,30 @@ const styles = StyleSheet.create({
   valBadgeHiddenTxt: {
     color: '#FFFFFF',
     fontSize: 11,
+  },
+  oneLinerCard: {
+    backgroundColor: Colors.slateSurface,
+    borderRadius: Radii.sm,
+    borderWidth: 1,
+    borderColor: Colors.slateBorder,
+    padding: 12,
+    gap: 6,
+  },
+  oneLinerAns: {
+    alignSelf: 'flex-start',
+    maxWidth: '100%',
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    borderRadius: 8,
+    backgroundColor: Colors.navyTint,
+    borderWidth: 1,
+    borderColor: Colors.navyBorder,
+  },
+  oneLinerAnsTxt: {
+    fontSize: 12.5,
+    fontWeight: '800',
+    color: Colors.navyDeep,
+    lineHeight: 17,
   },
   acrCard: {
     backgroundColor: Colors.slateSurface,

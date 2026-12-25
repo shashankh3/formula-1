@@ -55,7 +55,7 @@ export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
       { label: 'Non-Maintainable Share', value: '42.76%' },
     ],
     examTraps: [
-      'RBI-DPI uses base March 2018 = 100 (5 parameters: Payment Enablers, Infrastructure-Demand & Supply, Performance, Consumer Centricity). FI-Index has NO base year (0–100 scale, 3 parameters: Access 35%, Usage 45%, Quality 20%).',
+      'RBI-DPI uses base March 2018 = 100 (5 parameters: Payment Performance 45%, Payment Enablers 25%, Supply-Side Infra 15%, Demand-Side Infra 10%, Consumer Centricity 5%). FI-Index has NO base year (0–100 scale, 3 parameters: Access 35%, Usage 45%, Quality 20%).',
       'Don’t confuse RB-IOS 2025–26 Annual Report disposal rate (96.36%) with maintainable resolution in favour of complainant (48.23%).',
     ],
     paper2Utility: {
@@ -127,7 +127,7 @@ export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
     },
     keyFacts: [
       'NITI Fiscal Health Index (FHI): 5 pillars (Quality of Expenditure, Revenue Mobilisation, Fiscal Prudence, Debt Index, Debt Sustainability). 1st ed. 2025 (18 major states): Odisha #1 (67.8), Chhattisgarh #2 (55.2), Goa #3 (53.6). 2nd ed. Mar 2026 (FY 2023–24; 18 major + 10 NE/Himalayan states): Major Achievers = #1 Odisha, #2 Goa, #3 Jharkhand (Chhattisgarh moved to #6, Front-Runner); NE/Himalayan #1 = Arunachal Pradesh.',
-      'Other NITI Aayog Indices: SDG India Index 2023–24 (4th ed., national avg 71 vs 66): Kerala & Uttarakhand tied #1 (79), TN #3 (78). Export Preparedness Index 2024 (4th ed., rel. Jan 2026): Maharashtra #1 large (TN, GJ next); Uttarakhand #1 small states. India Innovation Index (3rd ed.): Karnataka #1 major (18.01), Manipur #1 NE/Hill, Chandigarh #1 UT/City.',
+      'Other NITI Aayog Indices: SDG India Index 2023–24 (4th ed., national avg 71 vs 66): Kerala & Uttarakhand tied #1 (79), TN #3 (78). Export Preparedness Index 2024 (4th ed., rel. Jan 2026): Maharashtra #1 large (TN, GJ next); Uttarakhand #1 small states. India Innovation Index (3rd ed., 2021 ed. rel. Jul 2022): Karnataka #1 major (18.01), Manipur #1 NE/Hill, Chandigarh #1 UT/City.',
       'IMF World Economic Outlook (Oct 2026 — “Resilience Under Strain, Urgent Choices”): Global GDP 3.1% (2026) → 3.4% (2027); global headline CPI 4.7% (2026) → 4.1% (2027); India FY27 forecast 7.0%.',
       'IMF Global Financial Stability Report (Oct 2026 — “Resilience, Risk, and Transformation”): Warns of 3 near-term risks — (1) AI-driven market correction, (2) sovereign bond yield surges, (3) systemic cyber threats.',
       'World Bank Reports: Global Economic Prospects (Jun 2026): global growth slowing to 2.5% in 2026 (weakest non-recession pace in ~20 yrs; India FY27 6.6% — later revised UP to 7.1% in the Oct 2026 India Development Update!). Global Findex 2025: India adult account ownership jumped to 89% (women 89.2%, rural 89.9%; up from 77.5% in 2021 / 35% in 2011), though ~16% inactive & ~31% digitally enabled. WDR 2025: “Standards for Development”. WDR 2026: “The Promise of Artificial Intelligence” (“adopt, adapt, and advance” small-AI framework).',
@@ -336,7 +336,7 @@ export const GA_MISSING_MATRIX_REPORT_MATRIX: GaReportMatrixRow[] = [
   { id: 'rm-35', report: 'NABARD Annual Report', publisher: 'NABARD', frequency: 'Annual', indiaStat: 'BS >₹10.9L Cr (+11.3%) · Refinance ~₹4.5L Cr', benchmark: '145.6L savings SHGs', year: '2025–26' },
   { id: 'rm-36', report: 'SDG India Index (4th ed.)', publisher: 'NITI Aayog', frequency: 'Periodic', indiaStat: 'Avg 71 · Kerala & Uttarakhand #1 (79), TN 78', benchmark: 'Up from 66 (2020–21)', year: '2023–24' },
   { id: 'rm-37', report: 'Export Preparedness Index (4th ed.)', publisher: 'NITI Aayog', frequency: 'Annual / Periodic', indiaStat: 'Maharashtra #1 (large) · Uttarakhand #1 (small)', benchmark: 'TN & GJ follow MH', year: 'Jan 2026' },
-  { id: 'rm-38', report: 'India Innovation Index (3rd ed.)', publisher: 'NITI Aayog', frequency: 'Periodic', indiaStat: 'Karnataka #1 (18.01) · Manipur (NE) · Chandigarh (UT)', benchmark: 'Latest published ed.', year: 'Latest' },
+  { id: 'rm-38', report: 'India Innovation Index (3rd ed.)', publisher: 'NITI Aayog', frequency: 'Periodic', indiaStat: 'Karnataka #1 (18.01) · Manipur (NE) · Chandigarh (UT)', benchmark: '2021 ed. rel. Jul 2022 (latest published)', year: '2021 ed.' },
   { id: 'rm-39', report: 'World Development Report (WDR)', publisher: 'World Bank', frequency: 'Annual', indiaStat: '2026: Promise of AI (adopt, adapt, advance)', benchmark: '2025: Standards for Development', year: '2026' },
   { id: 'rm-40', report: 'FSR SCB Macro Stress Tests', publisher: 'RBI (FSDC Sub-Comm.)', frequency: 'Half-yearly', indiaStat: 'Baseline 1.9% · Severe 3.8%–4.1% (Mar 28)', benchmark: '46 SCBs · CET1 >5.5%', year: 'Jun 2026' },
 ];
@@ -365,7 +365,7 @@ export const GA_ONELINER_FACTS: GaOneLinerFact[] = [
   { id: 'ol-16', category: 'RBI & MPC', prompt: 'Bank of Baroda RBI penalty (announced Jul 2026)?', answer: '₹63.60 lakh (interest overcharge + CKYCR delay)', monthTag: 'Jul 2026', priority: 'high' },
   { id: 'ol-17', category: 'RBI & MPC', prompt: 'One Mobikwik Systems RBI penalty (Nov 2026)?', answer: '₹9.00 lakh (PPI transfer limit + fraud report delay)', monthTag: 'Nov 2026', priority: 'high' },
   { id: 'ol-18', category: 'RBI & MPC', prompt: 'Fusion Finance (Aug & Nov 2026) & Ola Financial (Sep 2026)?', answer: 'Fusion ₹2.70L + ₹7.50L · Ola ₹3.10L', monthTag: 'Nov 2026', priority: 'medium' },
-  { id: 'ol-19', category: 'RBI & MPC', prompt: 'RBI foreign central bank & market regulator MoUs (2026)?', answer: 'ECB (10 May 2026, Basel) & ESMA (Jan 2026, CCIL)', monthTag: 'Static', priority: 'high' },
+  { id: 'ol-19', category: 'RBI & MPC', prompt: 'RBI foreign central bank & market regulator MoUs (2026)?', answer: 'European Central Bank (10 May 2026, Basel) & ESMA (Jan 2026, CCIL)', monthTag: 'Static', priority: 'high' },
   { id: 'ol-20', category: 'RBI & MPC', prompt: 'RBI FY25–26 surplus transfer & gold holdings?', answer: '₹2,86,588 Cr (CRB 6.5%) · 880.52 tonnes gold', monthTag: 'Static', priority: 'very-high' },
 
   // Banking & Markets (15)
@@ -457,6 +457,6 @@ export const GA_ONELINER_FACTS: GaOneLinerFact[] = [
   { id: 'ol-96', category: 'Static GK', prompt: 'Kamala (1,720 MW) & Kalai-II (1,200 MW) HEPs state?', answer: 'Arunachal Pradesh (NHPC / THDC Lohit)', monthTag: 'Static', priority: 'medium' },
   { id: 'ol-97', category: 'Static GK', prompt: 'KAZIND 9th, MALABAR 30th & SURYA KIRAN XX venues?', answer: 'Oskemen (KAZ) · Yokosuka (JPN) · Saljhandi (NEP)', monthTag: 'Nov 2026', priority: 'high' },
   { id: 'ol-98', category: 'Static GK', prompt: 'World Ozone Day (16 Sep 2026) & Soil Day (5 Dec 2026) themes?', answer: '10 yrs Kigali Amendment · Tackle soil compaction', monthTag: 'Dec 2026', priority: 'high' },
-  { id: 'ol-99', category: 'Static GK', prompt: 'World Food Day (16 Oct) & Human Rights (10 Dec) 2026 themes?', answer: 'Innovate today. Nourish tomorrow. · Making Humanity Together', monthTag: 'Dec 2026', priority: 'high' },
+  { id: 'ol-99', category: 'Static GK', prompt: 'World Food Day (16 Oct) & Human Rights (10 Dec) 2026 themes?', answer: 'Innovate Today. Nourish Tomorrow. · Making Humanity Together', monthTag: 'Dec 2026', priority: 'high' },
   { id: 'ol-100', category: 'Static GK', prompt: 'Good Governance Day (25 Dec 2026) campaign theme?', answer: 'Prashasan Gaon ki Ore (Sushasan Saptah)', monthTag: 'Dec 2026', priority: 'high' },
 ];
