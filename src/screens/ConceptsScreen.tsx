@@ -23,6 +23,7 @@ import {
   X,
 } from 'lucide-react-native';
 import { ASHISH_ARORA_TIPS } from '../../shared/ashishAroraTips';
+import { CONCEPT_MASTERY_GUIDES } from '../../shared/conceptMasteryGuide';
 import { QUANT_CONCEPTS } from '../../shared/conceptsQuant';
 import { REASONING_CONCEPTS } from '../../shared/conceptsReasoning';
 import { ConceptLesson, ConceptSubject } from '../../shared/conceptsTypes';
@@ -184,6 +185,7 @@ function ConceptsScreen() {
       }
       if (!q) return true;
       const tip = ASHISH_ARORA_TIPS[l.id];
+      const guide = CONCEPT_MASTERY_GUIDES[l.id];
       const note = study.notes[l.id] ?? '';
       return (
         l.title.toLowerCase().includes(q) ||
@@ -193,6 +195,9 @@ function ConceptsScreen() {
         l.shortcut.toLowerCase().includes(q) ||
         l.commonTrap.toLowerCase().includes(q) ||
         note.toLowerCase().includes(q) ||
+        (guide?.intuitiveHook.toLowerCase().includes(q) ?? false) ||
+        (guide?.companionMethod.methodName.toLowerCase().includes(q) ?? false) ||
+        (guide?.companionMethod.coreTrick.toLowerCase().includes(q) ?? false) ||
         (tip?.methodName.toLowerCase().includes(q) ?? false) ||
         (tip?.coreTrick.toLowerCase().includes(q) ?? false) ||
         l.rules.some(
@@ -677,7 +682,7 @@ function ConceptsScreen() {
             <View style={{ flex: 1 }}>
               <Text style={styles.h1}>Concepts Handbook</Text>
               <Text style={styles.sub}>
-                Interactive labs, Ashish Sir tricks, recall mode & formula vault
+                Ashish & Kaushik tricks, slow-vs-fast comparisons, live labs & quizzes
               </Text>
             </View>
             <View style={styles.readCountBadge}>

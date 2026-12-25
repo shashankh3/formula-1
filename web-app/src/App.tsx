@@ -19,6 +19,7 @@ import type { GaMockRecord, GaPillarId } from '../../shared/gaTypes';
 import type {
   AiQuestionContext,
   AnalyticsResponseDTO,
+  ConceptSyncDTO,
   ExamFocus,
   GaSyncDTO,
   PlayerProfileDTO,
@@ -152,6 +153,7 @@ export function App() {
 
   const [pinnedIds, setPinnedIds] = useState<string[]>(() => loadPinnedCards());
   const [readIds, setReadIds] = useState<string[]>(() => loadReadChapters());
+  const [conceptSync, setConceptSync] = useState<ConceptSyncDTO>(() => loadConceptSyncLocal());
   const [matchBests, setMatchBests] = useState<Record<string, number>>(() => loadMatchBests());
   const [gaSync, setGaSync] = useState<GaSyncDTO | null>(() => loadGaSyncLocal());
   const [lastSyncedAt, setLastSyncedAt] = useState<string | null>(null);
@@ -159,11 +161,15 @@ export function App() {
   const gaLaunchSeqRef = useRef(1);
   const lastFocusPullRef = useRef(0);
   const readIdsRef = useRef<string[]>(readIds);
+  const conceptSyncRef = useRef<ConceptSyncDTO>(conceptSync);
   const pinnedIdsRef = useRef<string[]>(pinnedIds);
   const matchBestsRef = useRef<Record<string, number>>(matchBests);
   readIdsRef.current = readIds;
+  conceptSyncRef.current = conceptSync;
   pinnedIdsRef.current = pinnedIds;
   matchBestsRef.current = matchBests;
+  const noteSyncTimersRef = useRef<Record<string, number>>({});
+  const scrollSyncTimersRef = useRef<Record<string, number>>({});
   const pendingSyncOpsRef = useRef<SyncOp[]>([]);
   const isFlushingSyncRef = useRef(false);
 
@@ -176,9 +182,11 @@ export function App() {
     savePinnedCards(state.pinnedCardIds);
     saveMatchBests(state.levelBests);
     readIdsRef.current = state.concept.readIds;
+    conceptSyncRef.current = state.concept;
     pinnedIdsRef.current = state.pinnedCardIds;
     matchBestsRef.current = state.levelBests;
     setReadIds(state.concept.readIds);
+    setConceptSync(state.concept);
     setGaSync(state.ga);
     setPinnedIds(state.pinnedCardIds);
     setMatchBests(state.levelBests);
@@ -452,20 +460,138 @@ export function App() {
     [emitSyncOps]
   );
 
+  const updateConceptLocal = useCallback(
+    (updater: (prev: ConceptSyncDTO) => ConceptSyncDTO): ConceptSyncDTO => {
+      const next = updater(conceptSyncRef.current);
+      conceptSyncRef.current = next;
+      readIdsRef.current = next.readIds;
+      saveConceptSyncLocal(next);
+      setConceptSync(next);
+      setReadIds(next.readIds);
+      return next;
+    },
+    []
+  );
+
   const handleToggleRead = useCallback(
     (chapterId: string) => {
-      const prev = readIdsRef.current;
-      const exists = prev.includes(chapterId);
+      const exists = conceptSyncRef.current.readIds.includes(chapterId);
       const nextVal = !exists;
-      const next = exists ? prev.filter((id) => id !== chapterId) : [...prev, chapterId];
-      readIdsRef.current = next;
-      saveReadChapters(next);
-      const concept = loadConceptSyncLocal();
-      saveConceptSyncLocal({ ...concept, readIds: next, updatedAt: new Date().toISOString() });
-      setReadIds(next);
+      updateConceptLocal((prev) => ({
+        ...prev,
+        readIds: exists
+          ? prev.readIds.filter((id) => id !== chapterId)
+          : [...prev.readIds, chapterId],
+        updatedAt: new Date().toISOString(),
+      }));
       emitSyncOps([{ scope: 'concept_read', id: chapterId, value: nextVal }]);
     },
-    [emitSyncOps]
+    [emitSyncOps, updateConceptLocal]
+  );
+
+  const handleToggleBookmarkChapter = useCallback(
+    (chapterId: string) => {
+      const exists = conceptSyncRef.current.bookmarkedIds.includes(chapterId);
+      const nextVal = !exists;
+      updateConceptLocal((prev) => ({
+        ...prev,
+        bookmarkedIds: exists
+          ? prev.bookmarkedIds.filter((id) => id !== chapterId)
+          : [...prev.bookmarkedIds, chapterId],
+        updatedAt: new Date().toISOString(),
+      }));
+      emitSyncOps([{ scope: 'concept_bookmark', id: chapterId, value: nextVal }]);
+    },
+    [emitSyncOps, updateConceptLocal]
+  );
+
+  const handleToggleStarRule = useCallback(
+    (ruleKey: string) => {
+      const exists = conceptSyncRef.current.starredRuleKeys.includes(ruleKey);
+      const nextVal = !exists;
+      updateConceptLocal((prev) => ({
+        ...prev,
+        starredRuleKeys: exists
+          ? prev.starredRuleKeys.filter((k) => k !== ruleKey)
+          : [...prev.starredRuleKeys, ruleKey],
+        updatedAt: new Date().toISOString(),
+      }));
+      emitSyncOps([{ scope: 'concept_star_rule', id: ruleKey, value: nextVal }]);
+    },
+    [emitSyncOps, updateConceptLocal]
+  );
+
+  const handleChangeConceptNote = useCallback(
+    (chapterId: string, text: string) => {
+      updateConceptLocal((prev) => {
+        const notes = { ...prev.notes };
+        if (text.trim()) notes[chapterId] = text;
+        else delete notes[chapterId];
+        return { ...prev, notes, updatedAt: new Date().toISOString() };
+      });
+      if (noteSyncTimersRef.current[chapterId]) {
+        window.clearTimeout(noteSyncTimersRef.current[chapterId]);
+      }
+      noteSyncTimersRef.current[chapterId] = window.setTimeout(() => {
+        delete noteSyncTimersRef.current[chapterId];
+        emitSyncOps([{ scope: 'concept_note', id: chapterId, text }]);
+      }, 650);
+    },
+    [emitSyncOps, updateConceptLocal]
+  );
+
+  const handleConceptScroll = useCallback(
+    (chapterId: string, pct: number) => {
+      const cur = conceptSyncRef.current.scrollPctByLesson[chapterId] ?? 0;
+      if (pct <= cur) return;
+      updateConceptLocal((prev) => ({
+        ...prev,
+        scrollPctByLesson: {
+          ...prev.scrollPctByLesson,
+          [chapterId]: Math.max(prev.scrollPctByLesson[chapterId] ?? 0, pct),
+        },
+      }));
+      if (scrollSyncTimersRef.current[chapterId]) {
+        window.clearTimeout(scrollSyncTimersRef.current[chapterId]);
+      }
+      scrollSyncTimersRef.current[chapterId] = window.setTimeout(() => {
+        delete scrollSyncTimersRef.current[chapterId];
+        emitSyncOps([{ scope: 'concept_scroll', id: chapterId, pct }]);
+      }, 1500);
+    },
+    [emitSyncOps, updateConceptLocal]
+  );
+
+  const handleConceptQuizMastered = useCallback(
+    (chapterId: string) => {
+      const prev = conceptSyncRef.current;
+      if (prev.masteredQuizIds.includes(chapterId)) return;
+      updateConceptLocal((cur) => ({
+        ...cur,
+        masteredQuizIds: cur.masteredQuizIds.includes(chapterId)
+          ? cur.masteredQuizIds
+          : [...cur.masteredQuizIds, chapterId],
+        readIds: cur.readIds.includes(chapterId) ? cur.readIds : [...cur.readIds, chapterId],
+        updatedAt: new Date().toISOString(),
+      }));
+      emitSyncOps([
+        { scope: 'concept_quiz_mastered', id: chapterId, value: true },
+        { scope: 'concept_read', id: chapterId, value: true },
+      ]);
+    },
+    [emitSyncOps, updateConceptLocal]
+  );
+
+  const handleConceptLastLesson = useCallback(
+    (chapterId: string) => {
+      updateConceptLocal((prev) => ({
+        ...prev,
+        lastLessonId: chapterId,
+        updatedAt: new Date().toISOString(),
+      }));
+      emitSyncOps([{ scope: 'concept_last_lesson', id: chapterId }]);
+    },
+    [emitSyncOps, updateConceptLocal]
   );
 
   const handleRecordMatchBest = useCallback(
@@ -722,8 +848,20 @@ export function App() {
             <LibraryView
               initialChapterId={targetChapterId}
               readChapterIds={readIds}
+              conceptSync={conceptSync}
+              analytics={analytics}
               onToggleRead={handleToggleRead}
+              onToggleBookmark={handleToggleBookmarkChapter}
+              onToggleStarRule={handleToggleStarRule}
+              onChangeNote={handleChangeConceptNote}
+              onScrollProgress={handleConceptScroll}
+              onQuizMastered={handleConceptQuizMastered}
+              onOpenChapterTrack={handleConceptLastLesson}
               onPracticeTopic={(topicId) => handleStartDrill('topic_drill', topicId, 5)}
+              onAskTutor={(ctx) => {
+                setTutorCtx(ctx);
+                setTutorOpen(true);
+              }}
             />
           ) : null}
 

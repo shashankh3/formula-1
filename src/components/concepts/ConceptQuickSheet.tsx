@@ -4,6 +4,7 @@ import * as Haptics from 'expo-haptics';
 import { AlertTriangle, ArrowRight, Search, Star, X, Zap } from 'lucide-react-native';
 import { ASHISH_ARORA_TIPS } from '../../../shared/ashishAroraTips';
 import { ConceptLesson, ConceptSubject } from '../../../shared/conceptsTypes';
+import { DUAL_MASTER_TOOLKIT, DualMasterTool } from '../../../shared/dualMasterToolkit';
 import { QUANT_RULE_EXAMPLES } from '../../../shared/ruleExamplesQuant';
 import { REASONING_RULE_EXAMPLES } from '../../../shared/ruleExamplesReasoning';
 import { RuleQuickExample } from '../../../shared/ruleExamplesTypes';
@@ -16,12 +17,13 @@ const ALL_RULE_EXAMPLES: Record<string, RuleQuickExample> = {
   ...REASONING_RULE_EXAMPLES,
 };
 
-type SheetMode = 'formulas' | 'starred' | 'traps';
+type SheetMode = 'toolkit' | 'formulas' | 'starred' | 'traps';
 
 interface SheetRow {
   key: string;
-  kind: 'rule' | 'shortcut_trap';
-  lesson: ConceptLesson;
+  kind: 'rule' | 'shortcut_trap' | 'tool';
+  lesson?: ConceptLesson;
+  tool?: DualMasterTool;
   ruleIndex?: number;
   heading: string;
   detail: string;
@@ -46,14 +48,45 @@ function ConceptQuickSheet({
   onOpenLesson,
   bottomInset,
 }: Props) {
-  const [mode, setMode] = useState<SheetMode>('formulas');
+  const [mode, setMode] = useState<SheetMode>('toolkit');
   const [query, setQuery] = useState('');
+
+  const lessonById = useMemo(() => {
+    const m = new Map<string, ConceptLesson>();
+    for (const l of lessons) m.set(l.id, l);
+    return m;
+  }, [lessons]);
 
   const rows = useMemo<SheetRow[]>(() => {
     const q = query.trim().toLowerCase();
     const scoped =
       subject === 'all' ? lessons : lessons.filter((l) => l.subject === subject);
     const out: SheetRow[] = [];
+
+    if (mode === 'toolkit') {
+      for (const t of DUAL_MASTER_TOOLKIT) {
+        if (subject === 'quant' && t.category === 'Reasoning') continue;
+        if (subject === 'reasoning' && t.category !== 'Reasoning') continue;
+        const match =
+          !q ||
+          t.title.toLowerCase().includes(q) ||
+          t.oneLineFormula.toLowerCase().includes(q) ||
+          t.masterLabel.toLowerCase().includes(q) ||
+          t.examplePrompt.toLowerCase().includes(q) ||
+          t.category.toLowerCase().includes(q);
+        if (match) {
+          out.push({
+            key: t.id,
+            kind: 'tool',
+            tool: t,
+            lesson: lessonById.get(t.chapterId),
+            heading: t.title,
+            detail: t.oneLineFormula,
+          });
+        }
+      }
+      return out;
+    }
 
     for (const lesson of scoped) {
       const tip = ASHISH_ARORA_TIPS[lesson.id];
@@ -102,7 +135,7 @@ function ConceptQuickSheet({
     }
 
     return out;
-  }, [lessons, subject, mode, query, starredRuleSet]);
+  }, [lessons, lessonById, subject, mode, query, starredRuleSet]);
 
   const starredTotal = starredRuleSet.size;
 
@@ -128,9 +161,10 @@ function ConceptQuickSheet({
         <View style={styles.modeRow}>
           {(
             [
-              { id: 'formulas', label: 'All Formulas' },
+              { id: 'toolkit', label: 'Topper Tricks' },
+              { id: 'formulas', label: 'Formulas' },
               { id: 'starred', label: `Starred (${starredTotal})` },
-              { id: 'traps', label: 'Shortcuts & Traps' },
+              { id: 'traps', label: 'Traps' },
             ] as const
           ).map((m) => {
             const active = mode === m.id;
@@ -179,15 +213,78 @@ function ConceptQuickSheet({
           </View>
         }
         renderItem={({ item }) => {
-          if (item.kind === 'shortcut_trap') {
+          if (item.kind === 'tool' && item.tool) {
+            const t = item.tool;
+            const badgeBg =
+              t.master === 'ashish'
+                ? '#FEF3C7'
+                : t.master === 'kaushik'
+                ? '#E0E7FF'
+                : t.master === 'logic'
+                ? '#EDE9FE'
+                : '#DCFCE7';
+            const badgeFg =
+              t.master === 'ashish'
+                ? '#92400E'
+                : t.master === 'kaushik'
+                ? '#3730A3'
+                : t.master === 'logic'
+                ? '#5B21B6'
+                : '#166534';
+            return (
+              <View style={styles.card}>
+                <View style={styles.ruleTopRow}>
+                  <View style={[styles.toolBadge, { backgroundColor: badgeBg }]}>
+                    <Text style={[styles.toolBadgeTxt, { color: badgeFg }]}>
+                      {t.masterLabel}
+                    </Text>
+                  </View>
+                  <Text style={styles.toolSavedTxt}>{t.timeSaved}</Text>
+                </View>
+                <Text style={styles.ruleHeading}>{t.title}</Text>
+                <View style={styles.toolFormulaBox}>
+                  <Text style={styles.toolFormulaTxt}>{t.oneLineFormula}</Text>
+                </View>
+                <Text style={styles.ruleDetail}>
+                  <Text style={{ fontWeight: '700' }}>Use when: </Text>
+                  {t.useWhen}
+                </Text>
+                <View style={styles.quickExBox}>
+                  <Text style={styles.quickExPrompt}>{t.examplePrompt}</Text>
+                  {t.steps.map((s, sIdx) => (
+                    <Text key={sIdx} style={styles.quickExStep}>
+                      {sIdx + 1}. {s}
+                    </Text>
+                  ))}
+                  <Text style={styles.quickExAns}>Answer: {t.answer}</Text>
+                </View>
+                <View style={styles.trapBand}>
+                  <AlertTriangle size={12} color="#991B1B" style={{ marginTop: 2 }} />
+                  <Text style={styles.trapTxt}>{t.avoidTrap}</Text>
+                </View>
+                {item.lesson ? (
+                  <Pressable
+                    onPress={() => onOpenLesson(item.lesson!)}
+                    style={styles.openChBtn}
+                  >
+                    <Text style={styles.openChTxt}>Open Ch. {item.lesson.order}: {item.lesson.title}</Text>
+                    <ArrowRight size={13} color={Colors.navyMid} />
+                  </Pressable>
+                ) : null}
+              </View>
+            );
+          }
+
+          if (item.kind === 'shortcut_trap' && item.lesson) {
+            const lesson = item.lesson;
             return (
               <View style={styles.card}>
                 <Pressable
-                  onPress={() => onOpenLesson(item.lesson)}
+                  onPress={() => onOpenLesson(lesson)}
                   style={styles.cardChapterRow}
                 >
                   <Text style={styles.chapterChipTxt} numberOfLines={1}>
-                    {item.lesson.subject === 'quant' ? 'Quant' : 'Reasoning'} · Ch. {item.lesson.order} · {item.lesson.title}
+                    {lesson.subject === 'quant' ? 'Quant' : 'Reasoning'} · Ch. {lesson.order} · {lesson.title}
                   </Text>
                   <ArrowRight size={13} color={Colors.navyMid} />
                 </Pressable>
@@ -209,6 +306,8 @@ function ConceptQuickSheet({
             );
           }
 
+          if (!item.lesson) return null;
+          const lesson = item.lesson;
           const isStarred = starredRuleSet.has(item.key);
           const blocks = splitRuleBlocks(item.detail);
           const quickEx = ALL_RULE_EXAMPLES[item.key];
@@ -216,11 +315,11 @@ function ConceptQuickSheet({
             <View style={styles.card}>
               <View style={styles.ruleTopRow}>
                 <Pressable
-                  onPress={() => onOpenLesson(item.lesson)}
+                  onPress={() => onOpenLesson(lesson)}
                   style={styles.chapterPill}
                 >
                   <Text style={styles.chapterPillTxt} numberOfLines={1}>
-                    Ch. {item.lesson.order} · {item.lesson.title}
+                    Ch. {lesson.order} · {lesson.title}
                   </Text>
                 </Pressable>
                 <Pressable
@@ -323,7 +422,53 @@ const styles = StyleSheet.create({
   },
   modeRow: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: 7,
+  },
+  toolBadge: {
+    borderRadius: Radii.pill,
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+  },
+  toolBadgeTxt: {
+    fontSize: 10.5,
+    fontWeight: '800',
+  },
+  toolSavedTxt: {
+    color: '#14532D',
+    fontSize: 11,
+    fontWeight: '800',
+    fontVariant: ['tabular-nums'],
+  },
+  toolFormulaBox: {
+    backgroundColor: '#FAF7F2',
+    borderWidth: 1,
+    borderColor: '#E8E1D6',
+    borderRadius: 9,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+  },
+  toolFormulaTxt: {
+    color: Colors.navyDeep,
+    fontSize: 12.5,
+    fontWeight: '700',
+    lineHeight: 18,
+    fontVariant: ['tabular-nums'],
+  },
+  openChBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 6,
+    paddingTop: 6,
+    borderTopWidth: 1,
+    borderTopColor: '#EFE9DE',
+  },
+  openChTxt: {
+    flex: 1,
+    color: Colors.navyMid,
+    fontSize: 12,
+    fontWeight: '800',
   },
   modePill: {
     backgroundColor: '#FFFFFF',

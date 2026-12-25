@@ -1,24 +1,50 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  AlertTriangle,
+  ArrowLeft,
+  ArrowRight,
+  Award,
+  Bookmark,
   BookOpen,
   Check,
   CheckCircle2,
-  Search,
-  ArrowRight,
-  ArrowLeft,
-  Sparkles,
-  AlertTriangle,
   Clock,
+  Compass,
+  Eye,
+  EyeOff,
+  FlaskConical,
   Lightbulb,
+  MessageSquare,
+  PenLine,
+  Search,
+  Sparkles,
+  Star,
   X,
+  Zap,
 } from 'lucide-react';
 import { ASHISH_ARORA_TIPS } from '../../../shared/ashishAroraTips';
+import { CONCEPT_MASTERY_GUIDES } from '../../../shared/conceptMasteryGuide';
 import { QUANT_CONCEPTS } from '../../../shared/conceptsQuant';
 import { REASONING_CONCEPTS } from '../../../shared/conceptsReasoning';
+import {
+  DUAL_MASTER_TOOLKIT,
+  TOOLKIT_CATEGORIES,
+  type ToolkitCategory,
+} from '../../../shared/dualMasterToolkit';
 import { QUANT_RULE_EXAMPLES } from '../../../shared/ruleExamplesQuant';
 import { REASONING_RULE_EXAMPLES } from '../../../shared/ruleExamplesReasoning';
 import type { RuleQuickExample } from '../../../shared/ruleExamplesTypes';
+import type {
+  AiQuestionContext,
+  AnalyticsResponseDTO,
+  ConceptSyncDTO,
+} from '../../../shared/types';
 import { loadReaderTheme, ReaderTheme, saveReaderTheme } from '../api';
+import { ConceptChapterCheckWeb } from '../components/ConceptChapterCheckWeb';
+import {
+  ConceptInteractiveLab,
+  WEB_LAB_CHAPTER_IDS,
+} from '../components/ConceptInteractiveLab';
 import {
   FontScaleControl,
   READER_SCALE_META,
@@ -34,8 +60,17 @@ import {
 interface Props {
   initialChapterId?: string | null;
   readChapterIds: string[];
+  conceptSync: ConceptSyncDTO;
+  analytics?: AnalyticsResponseDTO | null;
   onToggleRead: (id: string) => void;
+  onToggleBookmark: (id: string) => void;
+  onToggleStarRule: (ruleKey: string) => void;
+  onChangeNote: (id: string, text: string) => void;
+  onScrollProgress: (id: string, pct: number) => void;
+  onQuizMastered: (id: string) => void;
+  onOpenChapterTrack: (id: string) => void;
   onPracticeTopic: (topicId: string) => void;
+  onAskTutor: (ctx: AiQuestionContext) => void;
 }
 
 const ALL_CHAPTERS = [...QUANT_CONCEPTS, ...REASONING_CONCEPTS];
@@ -43,6 +78,10 @@ const ALL_RULE_EXAMPLES: Record<string, RuleQuickExample> = {
   ...QUANT_RULE_EXAMPLES,
   ...REASONING_RULE_EXAMPLES,
 };
+
+function makeRuleKey(chapterId: string, idx: number): string {
+  return `${chapterId}:${idx}`;
+}
 
 function estimateChapterMin(chapterId: string): number {
   const ch = ALL_CHAPTERS.find((c) => c.id === chapterId);
@@ -73,13 +112,25 @@ function estimateChapterMin(chapterId: string): number {
 export function LibraryView({
   initialChapterId,
   readChapterIds,
+  conceptSync,
+  analytics,
   onToggleRead,
+  onToggleBookmark,
+  onToggleStarRule,
+  onChangeNote,
+  onScrollProgress,
+  onQuizMastered,
+  onOpenChapterTrack,
   onPracticeTopic,
+  onAskTutor,
 }: Props) {
-  const [mode, setMode] = useState<'chapters' | 'cheatsheet'>('chapters');
+  const [mode, setMode] = useState<'chapters' | 'toolkit' | 'cheatsheet'>('chapters');
+  const [cheatTab, setCheatTab] = useState<'methods' | 'starred'>('methods');
+  const [toolkitCat, setToolkitCat] = useState<'All' | ToolkitCategory>('All');
+  const [toolkitMaster, setToolkitMaster] = useState<'all' | 'ashish' | 'kaushik' | 'logic'>('all');
   const [subject, setSubject] = useState<'all' | 'quant' | 'reasoning'>('all');
   const [unitFilter, setUnitFilter] = useState<string>('all');
-  const [statusFilter, setStatusFilter] = useState<'all' | 'unread' | 'done'>('all');
+  const [statusFilter, setStatusFilter] = useState<'all' | 'saved' | 'unread' | 'done' | 'lab' | 'weak'>('all');
   const [search, setSearch] = useState('');
   const [openChapterId, setOpenChapterId] = useState<string | null>(
     initialChapterId && ALL_CHAPTERS.some((c) => c.id === initialChapterId)
@@ -88,7 +139,14 @@ export function LibraryView({
   );
   const [theme, setTheme] = useState<ReaderTheme>(() => loadReaderTheme());
   const [scale, setScale] = useReaderScale();
+  const [recallMode, setRecallMode] = useState(false);
+  const [revealedSteps, setRevealedSteps] = useState<Record<number, number>>({});
+  const [scrollPct, setScrollPct] = useState(0);
+  const [draftNote, setDraftNote] = useState('');
+  const [noteSaved, setNoteSaved] = useState(false);
   const topRef = useRef<HTMLDivElement>(null);
+  const maxPctRef = useRef(0);
+  const lastSentPctRef = useRef(-1);
 
   const scrollToTop = useCallback(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -108,6 +166,30 @@ export function LibraryView({
   }, [initialChapterId, scrollToTop]);
 
   const readSet = useMemo(() => new Set(readChapterIds), [readChapterIds]);
+  const bookmarkSet = useMemo(
+    () => new Set(conceptSync.bookmarkedIds),
+    [conceptSync.bookmarkedIds]
+  );
+  const starredSet = useMemo(
+    () => new Set(conceptSync.starredRuleKeys),
+    [conceptSync.starredRuleKeys]
+  );
+  const masteredSet = useMemo(
+    () => new Set(conceptSync.masteredQuizIds),
+    [conceptSync.masteredQuizIds]
+  );
+
+  const topicStatsMap = useMemo(() => {
+    const m = new Map<string, { accuracyPct: number; attempts: number; band: string }>();
+    for (const t of analytics?.topics ?? []) {
+      m.set(t.topicId, {
+        accuracyPct: t.accuracyPct,
+        attempts: t.attempts,
+        band: t.band,
+      });
+    }
+    return m;
+  }, [analytics?.topics]);
 
   const availableUnits = useMemo(() => {
     const list =
@@ -123,24 +205,85 @@ export function LibraryView({
     return ALL_CHAPTERS.filter((c) => {
       if (subject !== 'all' && c.subject !== subject) return false;
       if (effectiveUnit !== 'all' && c.unit !== effectiveUnit) return false;
+      if (statusFilter === 'saved' && !bookmarkSet.has(c.id)) return false;
       if (statusFilter === 'unread' && readSet.has(c.id)) return false;
       if (statusFilter === 'done' && !readSet.has(c.id)) return false;
+      if (statusFilter === 'lab' && !WEB_LAB_CHAPTER_IDS.has(c.id)) return false;
+      if (statusFilter === 'weak') {
+        const st = topicStatsMap.get(c.practiceTopicId);
+        if (!st || (st.band !== 'critical' && st.band !== 'needs_drill')) return false;
+      }
       if (!q) return true;
+      const g = CONCEPT_MASTERY_GUIDES[c.id];
+      const tip = ASHISH_ARORA_TIPS[c.id];
+      const note = conceptSync.notes[c.id] ?? '';
       return (
         c.title.toLowerCase().includes(q) ||
         c.unit.toLowerCase().includes(q) ||
         c.tagline.toLowerCase().includes(q) ||
+        c.simpleIdea.toLowerCase().includes(q) ||
+        note.toLowerCase().includes(q) ||
+        (g?.intuitiveHook.toLowerCase().includes(q) ?? false) ||
+        (g?.companionMethod.methodName.toLowerCase().includes(q) ?? false) ||
+        (tip?.methodName.toLowerCase().includes(q) ?? false) ||
         c.rules.some(
           (r) => r.heading.toLowerCase().includes(q) || r.detail.toLowerCase().includes(q)
         )
       );
     });
-  }, [subject, effectiveUnit, statusFilter, search, readSet]);
+  }, [subject, effectiveUnit, statusFilter, search, readSet, bookmarkSet, topicStatsMap, conceptSync.notes]);
 
   const active = useMemo(
     () => (openChapterId ? ALL_CHAPTERS.find((c) => c.id === openChapterId) ?? null : null),
     [openChapterId]
   );
+
+  const activeGuide = active ? CONCEPT_MASTERY_GUIDES[active.id] : undefined;
+  const activeTip = active ? ASHISH_ARORA_TIPS[active.id] : undefined;
+
+  useEffect(() => {
+    if (!active) return;
+    setRevealedSteps({});
+    setDraftNote(conceptSync.notes[active.id] ?? '');
+    setNoteSaved(false);
+    setScrollPct(0);
+    maxPctRef.current = 0;
+    lastSentPctRef.current = -1;
+    onOpenChapterTrack(active.id);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [active?.id]);
+
+  // Track scroll progress inside the workspace scroll container
+  useEffect(() => {
+    if (!active || mode !== 'chapters') return;
+    let scroller: HTMLElement | null = topRef.current?.parentElement ?? null;
+    while (scroller && !/(auto|scroll)/.test(window.getComputedStyle(scroller).overflowY)) {
+      scroller = scroller.parentElement;
+    }
+    const target: HTMLElement | Window = scroller ?? window;
+    const onScroll = () => {
+      let pct = 0;
+      if (target instanceof Window) {
+        const doc = document.documentElement;
+        const max = Math.max(1, doc.scrollHeight - window.innerHeight);
+        pct = Math.round((window.scrollY / max) * 100);
+      } else {
+        const max = Math.max(1, target.scrollHeight - target.clientHeight);
+        pct = Math.round((target.scrollTop / max) * 100);
+      }
+      const clamped = Math.max(0, Math.min(100, pct));
+      setScrollPct(clamped);
+      if (clamped > maxPctRef.current) {
+        maxPctRef.current = clamped;
+        if (clamped - lastSentPctRef.current >= 8 || clamped >= 95) {
+          lastSentPctRef.current = clamped;
+          onScrollProgress(active.id, clamped);
+        }
+      }
+    };
+    target.addEventListener('scroll', onScroll, { passive: true });
+    return () => target.removeEventListener('scroll', onScroll);
+  }, [active, mode, onScrollProgress]);
 
   const navList = useMemo(() => {
     if (!active) return filtered;
@@ -174,6 +317,7 @@ export function LibraryView({
   };
 
   const openChapter = (id: string) => {
+    setMode('chapters');
     setOpenChapterId(id);
     scrollToTop();
   };
@@ -183,9 +327,26 @@ export function LibraryView({
     scrollToTop();
   };
 
+  const jumpToSection = (sectionId: string) => {
+    const el = document.getElementById(sectionId);
+    if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  };
+
   const readDoneCount = useMemo(
     () => ALL_CHAPTERS.filter((c) => readSet.has(c.id)).length,
     [readSet]
+  );
+  const masteredCount = useMemo(
+    () => ALL_CHAPTERS.filter((c) => masteredSet.has(c.id)).length,
+    [masteredSet]
+  );
+
+  const lastLesson = useMemo(
+    () =>
+      conceptSync.lastLessonId
+        ? ALL_CHAPTERS.find((c) => c.id === conceptSync.lastLessonId) ?? null
+        : null,
+    [conceptSync.lastLessonId]
   );
 
   const cheatTips = useMemo(() => {
@@ -194,34 +355,135 @@ export function LibraryView({
       const ch = ALL_CHAPTERS.find((c) => c.id === chapterId);
       if (subject !== 'all' && ch && ch.subject !== subject) return false;
       if (!q) return true;
+      const g = CONCEPT_MASTERY_GUIDES[chapterId];
       return (
         tip.methodName.toLowerCase().includes(q) ||
         tip.coreTrick.toLowerCase().includes(q) ||
+        (g?.companionMethod.methodName.toLowerCase().includes(q) ?? false) ||
         (ch?.title.toLowerCase().includes(q) ?? false) ||
         (ch?.unit.toLowerCase().includes(q) ?? false)
       );
     });
   }, [search, subject]);
 
+  const starredRules = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    const out: {
+      key: string;
+      chapter: (typeof ALL_CHAPTERS)[number];
+      ruleIdx: number;
+      heading: string;
+      detail: string;
+      quickEx?: RuleQuickExample;
+    }[] = [];
+    for (const ch of ALL_CHAPTERS) {
+      if (subject !== 'all' && ch.subject !== subject) continue;
+      ch.rules.forEach((rule, idx) => {
+        const key = makeRuleKey(ch.id, idx);
+        if (!starredSet.has(key)) return;
+        if (
+          q &&
+          !ch.title.toLowerCase().includes(q) &&
+          !rule.heading.toLowerCase().includes(q) &&
+          !rule.detail.toLowerCase().includes(q)
+        ) {
+          return;
+        }
+        out.push({
+          key,
+          chapter: ch,
+          ruleIdx: idx,
+          heading: rule.heading,
+          detail: rule.detail,
+          quickEx: ALL_RULE_EXAMPLES[key],
+        });
+      });
+    }
+    return out;
+  }, [starredSet, subject, search]);
+
+  const filteredTools = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return DUAL_MASTER_TOOLKIT.filter((t) => {
+      if (toolkitCat !== 'All' && t.category !== toolkitCat) return false;
+      if (toolkitMaster === 'ashish' && t.master !== 'ashish' && t.master !== 'both') return false;
+      if (toolkitMaster === 'kaushik' && t.master !== 'kaushik' && t.master !== 'both') return false;
+      if (toolkitMaster === 'logic' && t.master !== 'logic') return false;
+      if (!q) return true;
+      return (
+        t.title.toLowerCase().includes(q) ||
+        t.oneLineFormula.toLowerCase().includes(q) ||
+        t.examplePrompt.toLowerCase().includes(q) ||
+        t.masterLabel.toLowerCase().includes(q)
+      );
+    });
+  }, [toolkitCat, toolkitMaster, search]);
+
   const scaleVars = {
     '--lib-zoom': READER_SCALE_META[scale].zoom,
   } as React.CSSProperties;
 
-  // Focused Full-Width Chapter Reader (zero cramped sidebar scrolling rail!)
+  // Focused Full-Width Chapter Reader
   if (mode === 'chapters' && active) {
+    const isBookmarked = bookmarkSet.has(active.id);
+    const isMastered = masteredSet.has(active.id);
+    const allExamples = [active.workedExample, ...(active.extraExamples ?? [])];
+    const hasLab = WEB_LAB_CHAPTER_IDS.has(active.id);
+
+    const askChapterAi = () => {
+      const topRules = active.rules
+        .slice(0, 4)
+        .map((r) => `${r.heading}: ${r.detail}`)
+        .join(' | ')
+        .slice(0, 560);
+      onAskTutor({
+        questionKey: `concept:${active.id}`,
+        topicId: active.practiceTopicId,
+        subtopic: active.unit,
+        prompt: `Chapter: ${active.title}. ${active.tagline}. Explain this super simply and help solve exam doubts using Ashish Arora / Kaushik Mohanty style shortcuts.`,
+        options: [],
+        correctOption: active.remember,
+        baseExplanation: `${active.shortcut} | Common trap: ${active.commonTrap} | Key rules: ${topRules}`.slice(
+          0,
+          590
+        ),
+      });
+    };
+
+    const jumpItems: { id: string; label: string }[] = [
+      { id: 'sec-idea', label: 'Simple Idea' },
+      ...(activeGuide ? [{ id: 'sec-compare', label: 'Slow vs Fast' }] : []),
+      ...(activeTip || activeGuide ? [{ id: 'sec-methods', label: 'Topper Methods' }] : []),
+      ...(hasLab ? [{ id: 'sec-lab', label: 'Live Lab' }] : []),
+      { id: 'sec-rules', label: 'Concepts' },
+      { id: 'sec-examples', label: 'Walkthroughs' },
+      { id: 'sec-traps', label: 'Traps' },
+      { id: 'sec-quiz', label: '3-Q Check' },
+      { id: 'sec-notes', label: 'Notes' },
+    ];
+
     return (
       <div className="lib-wrap" ref={topRef} style={scaleVars}>
         <div className={`lib-reader-dock theme-${theme}`}>
-          <button type="button" className="btn btn-ghost btn-sm" onClick={closeChapter}>
-            <ArrowLeft size={15} /> Back to Chapters
-          </button>
-
-          <span className="lib-dock-meta tabular">
-            Ch. {String(active.order).padStart(2, '0')} · {active.subject === 'quant' ? 'Quant' : 'Reasoning'}
-            {activeIdx >= 0 ? ` · ${activeIdx + 1}/${navList.length}` : ''}
-          </span>
+          <div className="lib-dock-left">
+            <button type="button" className="btn btn-ghost btn-sm" onClick={closeChapter}>
+              <ArrowLeft size={15} /> Chapters
+            </button>
+            <span className="lib-dock-meta tabular">
+              Ch. {String(active.order).padStart(2, '0')} · {active.subject === 'quant' ? 'Quant' : 'Reasoning'} · {scrollPct}%
+            </span>
+          </div>
 
           <div className="reader-controls">
+            <button
+              type="button"
+              className={`lib-icon-pill ${isBookmarked ? 'is-saved' : ''}`}
+              onClick={() => onToggleBookmark(active.id)}
+              title={isBookmarked ? 'Remove bookmark' : 'Bookmark chapter'}
+            >
+              <Bookmark size={14} fill={isBookmarked ? 'currentColor' : 'none'} />
+              <span>{isBookmarked ? 'Saved' : 'Save'}</span>
+            </button>
             <FontScaleControl scale={scale} onChange={setScale} />
             <div className="theme-switcher" aria-label="Reader theme">
               {(['white', 'chalk', 'obsidian'] as ReaderTheme[]).map((t) => (
@@ -236,29 +498,36 @@ export function LibraryView({
               ))}
             </div>
           </div>
+
+          <div className="lib-progress-line" aria-hidden="true">
+            <span style={{ width: `${scrollPct}%` }} />
+          </div>
+
+          <nav className="lib-jump-strip" aria-label="Jump to section">
+            {jumpItems.map((j) => (
+              <button key={j.id} type="button" onClick={() => jumpToSection(j.id)}>
+                {j.label}
+              </button>
+            ))}
+          </nav>
         </div>
 
         <article className={`reader-sheet theme-${theme} scale-${scale}`}>
-          {/* Chapter Meta */}
           <div className="reader-top">
             <div className="reader-tags">
               <span className="tag-pill tag-cobalt">
                 Ch. {String(active.order).padStart(2, '0')} · {active.subject === 'quant' ? 'Quant' : 'Reasoning'}
               </span>
               <span className="tag-pill tag-chalk">{active.unit}</span>
-              <span className="reader-meta-time">
+              <span className="reader-meta-time tabular">
                 <Clock size={13} /> {estReadMin} min read
               </span>
-              <span className="reader-meta-time">
-                {active.rules.length} concepts + examples
-              </span>
+              {isMastered ? (
+                <span className="lib-master-chip">
+                  <Award size={13} /> 3/3 Mastered
+                </span>
+              ) : null}
             </div>
-          </div>
-
-          {/* Chapter Title */}
-          <header className="reader-header">
-            <h1>{active.title}</h1>
-            <p className="reader-tagline">{active.tagline}</p>
             <div className="reader-exam-row">
               {active.examTags.map((tg) => (
                 <span key={tg} className="exam-chip">
@@ -266,41 +535,200 @@ export function LibraryView({
                 </span>
               ))}
             </div>
+          </div>
+
+          <header className="reader-header">
+            <h1>{active.title}</h1>
+            <p className="reader-tagline">{active.tagline}</p>
           </header>
 
-          {/* Simple Idea */}
-          <section className="reader-callout">
-            <h3>
-              <Lightbulb size={14} /> The Simple Idea
-            </h3>
-            <div className="callout-paras">
-              {simpleParagraphs.map((para, idx) => (
-                <p key={idx}>
-                  <MathText text={para} />
+          {/* 1. Zero-Jargon Hook + Simple Idea */}
+          <section id="sec-idea" className="reader-sec">
+            {activeGuide ? (
+              <div className="lib-hook-card">
+                <div className="lib-hook-title">
+                  <Lightbulb size={16} />
+                  <h3>Think Like This (10-Second Picture)</h3>
+                </div>
+                <p>
+                  <MathText text={normalizeReadableText(activeGuide.intuitiveHook)} />
                 </p>
-              ))}
+              </div>
+            ) : null}
+
+            <div className="reader-callout">
+              <h3>
+                <BookOpen size={14} /> The Simple Idea
+              </h3>
+              <div className="callout-paras">
+                {simpleParagraphs.map((para, idx) => (
+                  <p key={idx}>
+                    <MathText text={para} />
+                  </p>
+                ))}
+              </div>
             </div>
+
+            {active.whyItMatters ? (
+              <div className="reader-why">
+                <strong>Why it matters in the exam:</strong>{' '}
+                <span>
+                  <MathText text={normalizeReadableText(active.whyItMatters)} />
+                </span>
+              </div>
+            ) : null}
           </section>
 
-          {active.whyItMatters ? (
-            <div className="reader-why">
-              <strong>Why it matters:</strong>{' '}
-              <span>
-                <MathText text={normalizeReadableText(active.whyItMatters)} />
-              </span>
+          {/* 2. Slow Textbook Way vs Topper Shortcut Way */}
+          {activeGuide ? (
+            <section id="sec-compare" className="reader-sec">
+              <div className="reader-sec-head">
+                <h2>Textbook Way vs Topper Way</h2>
+                <span className="tabular">
+                  {activeGuide.comparison.normalSec} → {activeGuide.comparison.smartSec}
+                </span>
+              </div>
+
+              <div className="cmp-problem">
+                <MathText text={normalizeReadableText(activeGuide.comparison.samplePrompt)} />
+              </div>
+
+              <div className="cmp-grid">
+                <div className="cmp-panel is-slow">
+                  <div className="cmp-panel-head">
+                    <strong>{activeGuide.comparison.normalLabel ?? 'Usual Textbook Way'}</strong>
+                    <span className="cmp-time tabular">{activeGuide.comparison.normalSec}</span>
+                  </div>
+                  <ol>
+                    {activeGuide.comparison.normalWay.map((step, i) => (
+                      <li key={i}>
+                        <MathText text={normalizeReadableText(step)} />
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+
+                <div className="cmp-panel is-fast">
+                  <div className="cmp-panel-head">
+                    <strong>{activeGuide.comparison.smartLabel ?? 'Topper Shortcut Way'}</strong>
+                    <span className="cmp-time is-fast tabular">{activeGuide.comparison.smartSec}</span>
+                  </div>
+                  <ol>
+                    {activeGuide.comparison.smartWay.map((step, i) => (
+                      <li key={i}>
+                        <MathText text={normalizeReadableText(step)} />
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="cmp-ans">
+                    Answer: <strong><MathText text={normalizeReadableText(activeGuide.comparison.answer)} /></strong>
+                  </div>
+                </div>
+              </div>
+
+              <p className="cmp-why">
+                <strong>Why it is faster:</strong>{' '}
+                <MathText text={normalizeReadableText(activeGuide.comparison.whyFaster)} />
+              </p>
+            </section>
+          ) : null}
+
+          {/* 3. Dual Master Spotlight: Ashish Arora + Kaushik Mohanty (or Reasoning Zero-Error Logic) */}
+          {activeTip || activeGuide ? (
+            <section id="sec-methods" className="reader-sec">
+              <div className="reader-sec-head">
+                <h2>
+                  {active.subject === 'quant'
+                    ? 'Ashish Arora & Kaushik Mohanty Methods'
+                    : 'Speed Trick & Zero-Error Logic'}
+                </h2>
+                <span>Exam-tested habits</span>
+              </div>
+
+              <div className="dual-grid">
+                {activeTip ? (
+                  <div className="dual-card is-ashish">
+                    <div className="dual-head">
+                      <Zap size={15} />
+                      <span>Ashish Arora Style</span>
+                    </div>
+                    <h3>{activeTip.methodName}</h3>
+                    <p>
+                      <MathText text={normalizeReadableText(activeTip.coreTrick)} />
+                    </p>
+                    <ul>
+                      {activeTip.speedHabits.map((h, i) => (
+                        <li key={i}>
+                          <MathText text={normalizeReadableText(h)} />
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="dual-foot">
+                      <strong>Daily habit:</strong> {normalizeReadableText(activeTip.dailyDrill)}
+                    </div>
+                  </div>
+                ) : null}
+
+                {activeGuide ? (
+                  <div className={`dual-card ${active.subject === 'quant' ? 'is-kaushik' : 'is-logic'}`}>
+                    <div className="dual-head">
+                      <Compass size={15} />
+                      <span>{activeGuide.companionMethod.badge}</span>
+                    </div>
+                    <h3>{activeGuide.companionMethod.methodName}</h3>
+                    <p>
+                      <MathText text={normalizeReadableText(activeGuide.companionMethod.coreTrick)} />
+                    </p>
+                    <ul>
+                      {activeGuide.companionMethod.quickSteps.map((s, i) => (
+                        <li key={i}>
+                          <MathText text={normalizeReadableText(s)} />
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="dual-foot">
+                      <strong>Best when:</strong>{' '}
+                      <MathText text={normalizeReadableText(activeGuide.companionMethod.whenToUse)} />
+                    </div>
+                  </div>
+                ) : null}
+              </div>
+
+              {activeGuide ? (
+                <div className="bp-strip" aria-label="4-step solving blueprint">
+                  {activeGuide.mentalBlueprint.map((st, idx) => (
+                    <div key={idx} className="bp-step">
+                      <span className="bp-num tabular">{idx + 1}</span>
+                      <div>
+                        <strong>{st.label}</strong>
+                        <span>{st.hint}</span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              ) : null}
+            </section>
+          ) : null}
+
+          {/* 4. Interactive Formula Lab */}
+          {hasLab ? (
+            <div id="sec-lab">
+              <ConceptInteractiveLab chapterId={active.id} />
             </div>
           ) : null}
 
-          {/* Core Concepts + Detailed Worked Example Directly Below Each */}
-          <section className="reader-sec">
+          {/* 5. Core Concepts + Starrable + Immediate Worked Example */}
+          <section id="sec-rules" className="reader-sec">
             <div className="reader-sec-head">
               <h2>Core Concepts &amp; Worked Examples</h2>
-              <span>{active.rules.length} concepts</span>
+              <span>{active.rules.length} concepts · tap ☆ to save</span>
             </div>
 
             <div className="rules-stack">
               {active.rules.map((r, i) => {
-                const quickEx = ALL_RULE_EXAMPLES[`${active.id}:${i}`];
+                const ruleKey = makeRuleKey(active.id, i);
+                const isStarred = starredSet.has(ruleKey);
+                const quickEx = ALL_RULE_EXAMPLES[ruleKey];
                 return (
                   <div key={i} className="concept-block">
                     <div className="concept-main">
@@ -308,7 +736,16 @@ export function LibraryView({
                         <span className="concept-num tabular">
                           {String(i + 1).padStart(2, '0')}
                         </span>
-                        <h4>{cleanRuleHeading(r.heading)}</h4>
+                        <h4 style={{ flex: 1 }}>{cleanRuleHeading(r.heading)}</h4>
+                        <button
+                          type="button"
+                          className={`rule-star-btn ${isStarred ? 'is-on' : ''}`}
+                          onClick={() => onToggleStarRule(ruleKey)}
+                          aria-label={isStarred ? 'Remove from starred formulas' : 'Star formula to cheat sheet'}
+                          title={isStarred ? 'Saved in Starred' : 'Save to Starred Formulas'}
+                        >
+                          <Star size={16} fill={isStarred ? 'currentColor' : 'none'} />
+                        </button>
                       </div>
                       <RuleDetailBody detail={r.detail} />
                     </div>
@@ -357,92 +794,163 @@ export function LibraryView({
             </div>
           </section>
 
-          {/* Full Worked Walkthroughs */}
-          <section className="reader-sec">
+          {/* 6. Full Worked Walkthroughs + Recall Mode */}
+          <section id="sec-examples" className="reader-sec">
             <div className="reader-sec-head">
               <h2>Full Worked Walkthroughs</h2>
-              <span>
-                {1 + (active.extraExamples?.length ?? 0)}{' '}
-                {active.extraExamples?.length ? 'examples' : 'example'}
-              </span>
+              <button
+                type="button"
+                className={`recall-btn ${recallMode ? 'is-on' : ''}`}
+                onClick={() => {
+                  setRevealedSteps({});
+                  setRecallMode((v) => !v);
+                }}
+              >
+                {recallMode ? <EyeOff size={14} /> : <Eye size={14} />}
+                <span>{recallMode ? 'Recall Mode ON' : 'Hide Steps'}</span>
+              </button>
             </div>
 
             <div className="extra-ex-stack">
-              <div className="example-box">
-                <div className="ex-lbl">
-                  {active.workedExample.label ?? 'Main Worked Example'}
-                </div>
-                <div className="ex-prob">
-                  <MathText text={normalizeReadableText(active.workedExample.problem)} />
-                </div>
-                <ol className="ex-steps">
-                  {active.workedExample.steps.map((s, i) => (
-                    <li key={i}>
-                      <MathText text={normalizeReadableText(s)} />
-                    </li>
-                  ))}
-                </ol>
-                <div className="ex-ans">
-                  <span>Final Answer</span>
-                  <strong>{normalizeReadableText(active.workedExample.answer)}</strong>
-                </div>
-              </div>
-
-              {active.extraExamples?.map((ex, idx) => (
-                <div key={idx} className="example-box">
-                  <div className="ex-lbl">{ex.label ?? `Solved Pattern ${idx + 2}`}</div>
-                  <div className="ex-prob">
-                    <MathText text={normalizeReadableText(ex.problem)} />
+              {allExamples.map((ex, idx) => {
+                const shown = recallMode ? revealedSteps[idx] ?? 0 : ex.steps.length + 1;
+                const stepsVisible = Math.min(shown, ex.steps.length);
+                const ansVisible = !recallMode || shown > ex.steps.length;
+                return (
+                  <div key={idx} className="example-box">
+                    <div className="ex-lbl">{ex.label ?? `Solved Pattern ${idx + 1}`}</div>
+                    <div className="ex-prob">
+                      <MathText text={normalizeReadableText(ex.problem)} />
+                    </div>
+                    {stepsVisible > 0 ? (
+                      <ol className="ex-steps">
+                        {ex.steps.slice(0, stepsVisible).map((s, i) => (
+                          <li key={i}>
+                            <MathText text={normalizeReadableText(s)} />
+                          </li>
+                        ))}
+                      </ol>
+                    ) : null}
+                    {ansVisible ? (
+                      <div className="ex-ans">
+                        <span>Final Answer</span>
+                        <strong>{normalizeReadableText(ex.answer)}</strong>
+                      </div>
+                    ) : null}
+                    {recallMode ? (
+                      <div className="recall-actions">
+                        {!ansVisible ? (
+                          <>
+                            <button
+                              type="button"
+                              className="btn btn-primary btn-sm"
+                              onClick={() =>
+                                setRevealedSteps((prev) => ({
+                                  ...prev,
+                                  [idx]: Math.min(ex.steps.length + 1, (prev[idx] ?? 0) + 1),
+                                }))
+                              }
+                            >
+                              {stepsVisible < ex.steps.length
+                                ? `Reveal Step ${stepsVisible + 1}`
+                                : 'Reveal Answer'}
+                            </button>
+                            <button
+                              type="button"
+                              className="btn btn-ghost btn-sm"
+                              onClick={() =>
+                                setRevealedSteps((prev) => ({
+                                  ...prev,
+                                  [idx]: ex.steps.length + 1,
+                                }))
+                              }
+                            >
+                              Show All
+                            </button>
+                          </>
+                        ) : (
+                          <button
+                            type="button"
+                            className="btn btn-ghost btn-sm"
+                            onClick={() => setRevealedSteps((prev) => ({ ...prev, [idx]: 0 }))}
+                          >
+                            Hide Again
+                          </button>
+                        )}
+                      </div>
+                    ) : null}
                   </div>
-                  <ol className="ex-steps">
-                    {ex.steps.map((s, i) => (
-                      <li key={i}>
-                        <MathText text={normalizeReadableText(s)} />
-                      </li>
-                    ))}
-                  </ol>
-                  <div className="ex-ans">
-                    <span>Final Answer</span>
-                    <strong>{normalizeReadableText(ex.answer)}</strong>
-                  </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </section>
 
-          {/* Exam Shortcut + Common Trap */}
-          <div className="reader-pair">
-            <div className="reader-box box-shortcut">
-              <h4>
-                <Sparkles size={15} /> Exam Shortcut
-              </h4>
+          {/* 7. Exam Shortcut + Common Trap + When to Skip */}
+          <section id="sec-traps" className="reader-sec">
+            <div className="reader-pair">
+              <div className="reader-box box-shortcut">
+                <h4>
+                  <Sparkles size={15} /> Exam Shortcut
+                </h4>
+                <p>
+                  <MathText text={normalizeReadableText(active.shortcut)} />
+                </p>
+              </div>
+              <div className="reader-box box-trap">
+                <h4>
+                  <AlertTriangle size={15} /> Common Trap
+                </h4>
+                <p>
+                  <MathText text={normalizeReadableText(active.commonTrap)} />
+                </p>
+              </div>
+            </div>
+
+            {active.whenToSkip ? (
+              <div className="reader-skip">
+                <strong>When to skip:</strong>{' '}
+                <MathText text={normalizeReadableText(active.whenToSkip)} />
+              </div>
+            ) : null}
+
+            <div className="reader-remember">
+              <span className="rem-tag">Key Takeaway</span>
               <p>
-                <MathText text={normalizeReadableText(active.shortcut)} />
+                <MathText text={normalizeReadableText(active.remember)} />
               </p>
             </div>
-            <div className="reader-box box-trap">
-              <h4>
-                <AlertTriangle size={15} /> Common Trap
-              </h4>
-              <p>
-                <MathText text={normalizeReadableText(active.commonTrap)} />
-              </p>
-            </div>
+          </section>
+
+          {/* 8. Inline 3-Q Quick Chapter Check */}
+          <div id="sec-quiz">
+            <ConceptChapterCheckWeb
+              lesson={active}
+              alreadyMastered={isMastered}
+              onMastered={onQuizMastered}
+            />
           </div>
 
-          {active.whenToSkip ? (
-            <div className="reader-skip">
-              <strong>When to skip:</strong>{' '}
-              <MathText text={normalizeReadableText(active.whenToSkip)} />
+          {/* 9. Personal Notes (Synced Across Devices!) */}
+          <section id="sec-notes" className="lib-note-card">
+            <div className="lib-note-head">
+              <h3>
+                <PenLine size={15} /> My Chapter Notes
+              </h3>
+              {noteSaved ? <span className="lib-note-saved">Synced automatically</span> : null}
             </div>
-          ) : null}
-
-          <div className="reader-remember">
-            <span className="rem-tag">Key Takeaway</span>
-            <p>
-              <MathText text={normalizeReadableText(active.remember)} />
-            </p>
-          </div>
+            <textarea
+              className="lib-note-input"
+              rows={3}
+              value={draftNote}
+              placeholder="Write your own mnemonic, trap reminder, or quick trick for this chapter…"
+              onChange={(e) => {
+                const val = e.target.value;
+                setDraftNote(val);
+                onChangeNote(active.id, val);
+                setNoteSaved(true);
+              }}
+            />
+          </section>
 
           {/* Chapter Actions */}
           <div className="reader-actions">
@@ -454,12 +962,15 @@ export function LibraryView({
               <Check size={16} />
               {readSet.has(active.id) ? 'Completed' : 'Mark Chapter Read'}
             </button>
+            <button type="button" className="btn-ghost" onClick={askChapterAi}>
+              <MessageSquare size={15} /> Ask AI Tutor
+            </button>
             <button
               type="button"
               className="btn-primary-dark"
               onClick={() => onPracticeTopic(active.practiceTopicId)}
             >
-              Drill {active.practiceTopicId} <ArrowRight size={15} />
+              Drill 5 Questions <ArrowRight size={15} />
             </button>
           </div>
 
@@ -498,13 +1009,13 @@ export function LibraryView({
     );
   }
 
-  // Clean Browse Grid (Chapters or Cheat Sheet) — ZERO cramped sidebar scroll!
+  // Browse Hub: 36 Chapters · Topper Methods Toolkit · Cheat Sheet & Starred
   return (
     <div className="lib-wrap" ref={topRef} style={scaleVars}>
       {/* Compact Header & Controls */}
       <div className="lib-top-bar">
         <div className="lib-top-left">
-          <div className="lib-mode-row lib-mode-inline">
+          <div className="lib-mode-row lib-mode-inline lib-mode-3">
             <button
               type="button"
               className={mode === 'chapters' ? 'is-active' : ''}
@@ -514,17 +1025,27 @@ export function LibraryView({
             </button>
             <button
               type="button"
+              className={mode === 'toolkit' ? 'is-active' : ''}
+              onClick={() => {
+                setOpenChapterId(null);
+                setMode('toolkit');
+              }}
+            >
+              Topper Methods
+            </button>
+            <button
+              type="button"
               className={mode === 'cheatsheet' ? 'is-active' : ''}
               onClick={() => {
                 setOpenChapterId(null);
                 setMode('cheatsheet');
               }}
             >
-              Cheat Sheet
+              Cheat Sheet ({conceptSync.starredRuleKeys.length}★)
             </button>
           </div>
           <span className="lib-progress-pill tabular">
-            <CheckCircle2 size={13} /> {readDoneCount}/{ALL_CHAPTERS.length} read
+            <CheckCircle2 size={13} /> {readDoneCount}/{ALL_CHAPTERS.length} read · {masteredCount} aced
           </span>
         </div>
 
@@ -545,6 +1066,41 @@ export function LibraryView({
         </div>
       </div>
 
+      {/* Continue Reading Banner */}
+      {mode === 'chapters' && lastLesson && !search.trim() && statusFilter === 'all' && effectiveUnit === 'all' ? (
+        <button
+          type="button"
+          className="lib-continue-card"
+          onClick={() => openChapter(lastLesson.id)}
+        >
+          <div className="lib-continue-info">
+            <span className="lib-continue-label">
+              Continue Ch. {String(lastLesson.order).padStart(2, '0')} ·{' '}
+              {lastLesson.subject === 'quant' ? 'Quant' : 'Reasoning'}
+            </span>
+            <strong>{lastLesson.title}</strong>
+            <div className="lib-continue-track">
+              <span
+                style={{
+                  width: `${Math.max(
+                    6,
+                    readSet.has(lastLesson.id)
+                      ? 100
+                      : conceptSync.scrollPctByLesson[lastLesson.id] ?? 0
+                  )}%`,
+                }}
+              />
+            </div>
+          </div>
+          <span className="lib-continue-go">
+            {readSet.has(lastLesson.id)
+              ? 'Review'
+              : `${conceptSync.scrollPctByLesson[lastLesson.id] ?? 0}%`}{' '}
+            <ArrowRight size={15} />
+          </span>
+        </button>
+      ) : null}
+
       {/* Compact Filter Toolbar */}
       <div className="lib-filter-bar">
         <div className="lib-search lib-search-flex">
@@ -553,8 +1109,10 @@ export function LibraryView({
             type="search"
             placeholder={
               mode === 'chapters'
-                ? 'Search chapters, concepts, formulas…'
-                : 'Search speed shortcuts & methods…'
+                ? 'Search chapters, analogies, shortcuts, formulas, or your notes…'
+                : mode === 'toolkit'
+                ? 'Search JSM, 3:3:1, AB Rule, Cross-Mult, Thread…'
+                : 'Search speed shortcuts or starred rules…'
             }
             value={search}
             onChange={(e) => setSearch(e.target.value)}
@@ -566,33 +1124,60 @@ export function LibraryView({
           ) : null}
         </div>
 
-        <div className="lib-subj-row lib-subj-inline">
-          {(
-            [
-              { id: 'all', label: 'All (36)' },
-              { id: 'quant', label: `Quant (${QUANT_CONCEPTS.length})` },
-              { id: 'reasoning', label: `Reasoning (${REASONING_CONCEPTS.length})` },
-            ] as const
-          ).map((s) => (
-            <button
-              key={s.id}
-              type="button"
-              className={subject === s.id ? 'is-active' : ''}
-              onClick={() => {
-                setSubject(s.id);
-                setUnitFilter('all');
-              }}
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
-
-        {mode === 'chapters' ? (
-          <div className="ga-status-switch" role="group" aria-label="Filter by completion">
+        {mode !== 'toolkit' ? (
+          <div className="lib-subj-row lib-subj-inline">
+            {(
+              [
+                { id: 'all', label: 'All (36)' },
+                { id: 'quant', label: `Quant (${QUANT_CONCEPTS.length})` },
+                { id: 'reasoning', label: `Reasoning (${REASONING_CONCEPTS.length})` },
+              ] as const
+            ).map((s) => (
+              <button
+                key={s.id}
+                type="button"
+                className={subject === s.id ? 'is-active' : ''}
+                onClick={() => {
+                  setSubject(s.id);
+                  setUnitFilter('all');
+                }}
+              >
+                {s.label}
+              </button>
+            ))}
+          </div>
+        ) : (
+          <div className="lib-subj-row lib-subj-inline lib-master-switch">
             {(
               [
                 { id: 'all', label: 'All' },
+                { id: 'ashish', label: 'Ashish' },
+                { id: 'kaushik', label: 'Kaushik' },
+                { id: 'logic', label: 'Logic' },
+              ] as const
+            ).map((m) => (
+              <button
+                key={m.id}
+                type="button"
+                className={toolkitMaster === m.id ? 'is-active' : ''}
+                onClick={() => setToolkitMaster(m.id)}
+              >
+                {m.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {mode === 'chapters' ? (
+        <>
+          <div className="ga-chip-strip">
+            {(
+              [
+                { id: 'all', label: 'All' },
+                { id: 'saved', label: `Saved (${conceptSync.bookmarkedIds.length})` },
+                { id: 'lab', label: 'Live Labs' },
+                { id: 'weak', label: 'Weak Areas' },
                 { id: 'unread', label: 'Unread' },
                 { id: 'done', label: 'Done' },
               ] as const
@@ -600,18 +1185,15 @@ export function LibraryView({
               <button
                 key={st.id}
                 type="button"
-                className={statusFilter === st.id ? 'active' : ''}
+                className={`ga-filter-chip ${statusFilter === st.id ? 'active' : ''}`}
                 onClick={() => setStatusFilter(st.id)}
               >
                 {st.label}
               </button>
             ))}
+            <span className="ga-count-hint tabular">{filtered.length} shown</span>
           </div>
-        ) : null}
-      </div>
 
-      {mode === 'chapters' ? (
-        <>
           <div className="ga-chip-strip">
             <button
               type="button"
@@ -630,20 +1212,32 @@ export function LibraryView({
                 {u}
               </button>
             ))}
-            <span className="ga-count-hint tabular">{filtered.length} shown</span>
           </div>
 
           {filtered.length > 0 ? (
             <div className="lib-card-grid">
               {filtered.map((ch) => {
                 const isRead = readSet.has(ch.id);
+                const isSaved = bookmarkSet.has(ch.id);
+                const isMastered = masteredSet.has(ch.id);
+                const hasLab = WEB_LAB_CHAPTER_IDS.has(ch.id);
+                const hasNote = Boolean(conceptSync.notes[ch.id]);
+                const pct = conceptSync.scrollPctByLesson[ch.id] ?? 0;
                 const isQuant = ch.subject === 'quant';
+                const stats = topicStatsMap.get(ch.practiceTopicId);
                 return (
-                  <button
+                  <div
                     key={ch.id}
-                    type="button"
                     className={`lib-chapter-card ${isRead ? 'is-read' : ''}`}
+                    role="button"
+                    tabIndex={0}
                     onClick={() => openChapter(ch.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openChapter(ch.id);
+                      }
+                    }}
                   >
                     <span
                       className={`lib-card-stripe ${isQuant ? 'is-quant' : 'is-reas'}`}
@@ -653,17 +1247,35 @@ export function LibraryView({
                         <span className={`lib-card-eyebrow ${isQuant ? 'is-quant' : 'is-reas'}`}>
                           Ch. {String(ch.order).padStart(2, '0')} · {isQuant ? 'Quant' : 'Reasoning'} · {ch.unit}
                         </span>
-                        {isRead ? (
-                          <CheckCircle2 size={15} className="read-ok" />
-                        ) : null}
+                        <div className="lib-card-icons">
+                          <button
+                            type="button"
+                            className={`lib-card-bm ${isSaved ? 'is-on' : ''}`}
+                            aria-label={isSaved ? 'Remove bookmark' : 'Bookmark chapter'}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onToggleBookmark(ch.id);
+                            }}
+                          >
+                            <Bookmark size={14} fill={isSaved ? 'currentColor' : 'none'} />
+                          </button>
+                          {isRead ? <CheckCircle2 size={15} className="read-ok" /> : null}
+                        </div>
                       </div>
                       <h3>{ch.title}</h3>
                       <p>{ch.tagline}</p>
                       <div className="lib-card-foot">
                         <span className="lib-card-meta tabular">
-                          {ch.rules.length} concepts + examples
+                          {ch.rules.length} rules{hasLab ? ' · Lab' : ''}
+                          {hasNote ? ' · Note' : ''}
+                          {!isRead && pct > 0 ? ` · ${pct}%` : ''}
                         </span>
                         <span className="lib-card-tags">
+                          {isMastered ? (
+                            <span className="lib-mini-tag is-ok">3/3</span>
+                          ) : stats && stats.attempts > 0 && (stats.band === 'critical' || stats.band === 'needs_drill') ? (
+                            <span className="lib-mini-tag is-warn">{stats.accuracyPct}%</span>
+                          ) : null}
                           {ch.examTags.slice(0, 2).map((tg) => (
                             <span key={tg} className="lib-mini-tag">
                               {tg}
@@ -672,7 +1284,7 @@ export function LibraryView({
                         </span>
                       </div>
                     </div>
-                  </button>
+                  </div>
                 );
               })}
             </div>
@@ -682,35 +1294,180 @@ export function LibraryView({
             </div>
           )}
         </>
+      ) : mode === 'toolkit' ? (
+        <div className="surface-card lib-toolkit-wrap">
+          <div className="card-head">
+            <div>
+              <h1>Topper Shortcut Toolkit</h1>
+              <p className="card-sub">
+                20 high-ROI speed weapons inspired by Ashish Arora (Studified), Kaushik Mohanty (Career Definer), and zero-error Reasoning logic.
+              </p>
+            </div>
+            <Zap size={20} className="dim-ico" />
+          </div>
+
+          <div className="ga-chip-strip">
+            {TOOLKIT_CATEGORIES.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                className={`ga-filter-chip ${toolkitCat === cat ? 'active' : ''}`}
+                onClick={() => setToolkitCat(cat)}
+              >
+                {cat}
+              </button>
+            ))}
+            <span className="ga-count-hint tabular">{filteredTools.length} methods</span>
+          </div>
+
+          <div className="tk-grid">
+            {filteredTools.map((tool) => (
+              <article key={tool.id} className={`tk-card is-${tool.master}`}>
+                <div className="tk-top">
+                  <span className={`tk-badge is-${tool.master}`}>{tool.masterLabel}</span>
+                  <span className="tk-saved tabular">{tool.timeSaved}</span>
+                </div>
+                <h3>{tool.title}</h3>
+                <div className="tk-formula tabular">
+                  <MathText text={normalizeReadableText(tool.oneLineFormula)} />
+                </div>
+                <p className="tk-when">
+                  <strong>Use when:</strong> {tool.useWhen}
+                </p>
+                <div className="tk-ex">
+                  <div className="tk-ex-q">
+                    <MathText text={normalizeReadableText(tool.examplePrompt)} />
+                  </div>
+                  <ol>
+                    {tool.steps.map((s, idx) => (
+                      <li key={idx}>
+                        <MathText text={normalizeReadableText(s)} />
+                      </li>
+                    ))}
+                  </ol>
+                  <div className="tk-ex-ans">
+                    Answer: <strong>{tool.answer}</strong>
+                  </div>
+                </div>
+                <p className="tk-trap">
+                  <AlertTriangle size={13} /> <span>{tool.avoidTrap}</span>
+                </p>
+                <button
+                  type="button"
+                  className="tk-link"
+                  onClick={() => openChapter(tool.chapterId)}
+                >
+                  Open full chapter <ArrowRight size={14} />
+                </button>
+              </article>
+            ))}
+          </div>
+        </div>
       ) : (
         <div className="surface-card lib-cheat-card">
           <div className="card-head">
             <div>
-              <h1>Speed Maths Cheat Sheet</h1>
+              <h1>Speed Maths Cheat Sheet &amp; Starred Rules</h1>
               <p className="card-sub">
-                Essential shortcuts, splits, and verification rules at a glance.
+                Switch between all 36 dual-master summaries and the rules you starred across web &amp; mobile.
               </p>
             </div>
-            <BookOpen size={20} className="dim-ico" />
+            <div className="ga-status-switch" role="group" aria-label="Cheat sheet view">
+              <button
+                type="button"
+                className={cheatTab === 'methods' ? 'active' : ''}
+                onClick={() => setCheatTab('methods')}
+              >
+                All 36 Methods
+              </button>
+              <button
+                type="button"
+                className={cheatTab === 'starred' ? 'active' : ''}
+                onClick={() => setCheatTab('starred')}
+              >
+                Starred ({conceptSync.starredRuleKeys.length})
+              </button>
+            </div>
           </div>
-          <div className="cheat-grid">
-            {cheatTips.map(([chapterId, tip]) => {
-              const ch = ALL_CHAPTERS.find((c) => c.id === chapterId);
-              return (
-                <div key={chapterId} className="cheat-card">
-                  <span className="cheat-cat">{ch?.title ?? ch?.unit ?? 'Method'}</span>
-                  <h3>{tip.methodName}</h3>
-                  <p>{normalizeReadableText(tip.coreTrick)}</p>
-                  <ul className="cheat-habits">
-                    {tip.speedHabits.map((h, i) => (
-                      <li key={i}>{normalizeReadableText(h)}</li>
-                    ))}
-                  </ul>
-                  <div className="cheat-ex">{normalizeReadableText(tip.dailyDrill)}</div>
+
+          {cheatTab === 'methods' ? (
+            <div className="cheat-grid">
+              {cheatTips.map(([chapterId, tip]) => {
+                const ch = ALL_CHAPTERS.find((c) => c.id === chapterId);
+                const g = CONCEPT_MASTERY_GUIDES[chapterId];
+                return (
+                  <div key={chapterId} className="cheat-card">
+                    <span className="cheat-cat">{ch?.title ?? ch?.unit ?? 'Method'}</span>
+                    <h3>{tip.methodName}</h3>
+                    <p>{normalizeReadableText(tip.coreTrick)}</p>
+                    {g ? (
+                      <div className="cheat-companion">
+                        <strong>{g.companionMethod.badge}:</strong> {g.companionMethod.methodName}
+                      </div>
+                    ) : null}
+                    <ul className="cheat-habits">
+                      {tip.speedHabits.map((h, i) => (
+                        <li key={i}>{normalizeReadableText(h)}</li>
+                      ))}
+                    </ul>
+                    <div className="cheat-ex">{normalizeReadableText(tip.dailyDrill)}</div>
+                    {ch ? (
+                      <button
+                        type="button"
+                        className="tk-link"
+                        style={{ marginTop: 6 }}
+                        onClick={() => openChapter(ch.id)}
+                      >
+                        Read chapter <ArrowRight size={13} />
+                      </button>
+                    ) : null}
+                  </div>
+                );
+              })}
+            </div>
+          ) : starredRules.length > 0 ? (
+            <div className="cheat-grid">
+              {starredRules.map((item) => (
+                <div key={item.key} className="cheat-card">
+                  <div className="tk-top">
+                    <span className="cheat-cat">
+                      Ch. {item.chapter.order} · {item.chapter.title}
+                    </span>
+                    <button
+                      type="button"
+                      className="rule-star-btn is-on"
+                      onClick={() => onToggleStarRule(item.key)}
+                      title="Remove star"
+                    >
+                      <Star size={15} fill="currentColor" />
+                    </button>
+                  </div>
+                  <h3>{cleanRuleHeading(item.heading)}</h3>
+                  <RuleDetailBody detail={item.detail} />
+                  {item.quickEx ? (
+                    <div className="cheat-ex">
+                      <strong>Ex:</strong> {normalizeReadableText(item.quickEx.prompt)} →{' '}
+                      <strong>{normalizeReadableText(item.quickEx.answer)}</strong>
+                    </div>
+                  ) : null}
+                  <button
+                    type="button"
+                    className="tk-link"
+                    style={{ marginTop: 6 }}
+                    onClick={() => openChapter(item.chapter.id)}
+                  >
+                    Open chapter <ArrowRight size={13} />
+                  </button>
                 </div>
-              );
-            })}
-          </div>
+              ))}
+            </div>
+          ) : (
+            <div className="ga-box">
+              <p style={{ margin: 0 }}>
+                No starred rules yet. Open any chapter and tap the star icon next to a formula to build your exam-eve revision deck (synced with mobile!).
+              </p>
+            </div>
+          )}
         </div>
       )}
     </div>

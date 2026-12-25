@@ -24,6 +24,7 @@ import {
   BookOpen,
   CheckCircle2,
   Clock,
+  Compass,
   Eye,
   EyeOff,
   FlaskConical,
@@ -38,6 +39,7 @@ import {
   Zap,
 } from 'lucide-react-native';
 import { ASHISH_ARORA_TIPS } from '../../../shared/ashishAroraTips';
+import { CONCEPT_MASTERY_GUIDES } from '../../../shared/conceptMasteryGuide';
 import { ConceptLesson } from '../../../shared/conceptsTypes';
 import { QUANT_RULE_EXAMPLES } from '../../../shared/ruleExamplesQuant';
 import { REASONING_RULE_EXAMPLES } from '../../../shared/ruleExamplesReasoning';
@@ -70,7 +72,7 @@ const FONT_STEPS = [
   { label: 'L', body: 18, line: 29.5 },
 ] as const;
 
-type SectionId = 'idea' | 'tricks' | 'visual' | 'lab' | 'rules' | 'examples' | 'traps' | 'quiz' | 'notes';
+type SectionId = 'idea' | 'compare' | 'tricks' | 'visual' | 'lab' | 'rules' | 'examples' | 'traps' | 'quiz' | 'notes';
 
 const THEME_ORDER: ReaderThemeId[] = ['paper', 'light', 'night'];
 
@@ -189,6 +191,7 @@ function ConceptReaderModal({
 
   const [scrollPct, setScrollPct] = useState(0);
   const [revealedSteps, setRevealedSteps] = useState<Record<number, number>>({});
+  const [methodTab, setMethodTab] = useState<'ashish' | 'companion'>('ashish');
   const [draftNote, setDraftNote] = useState(noteText);
   const [noteSavedFlash, setNoteSavedFlash] = useState(false);
 
@@ -205,6 +208,7 @@ function ConceptReaderModal({
     lastReportedRef.current = -1;
     setScrollPct(0);
     setRevealedSteps({});
+    setMethodTab('ashish');
     setNoteSavedFlash(false);
     if (lesson) {
       const t = setTimeout(() => {
@@ -215,6 +219,7 @@ function ConceptReaderModal({
   }, [lesson?.id]);
 
   const tip = lesson ? ASHISH_ARORA_TIPS[lesson.id] : undefined;
+  const guide = lesson ? CONCEPT_MASTERY_GUIDES[lesson.id] : undefined;
   const labConfig = lesson ? CHAPTER_LAB_MAP[lesson.id] : undefined;
   const diagramProps = useMemo(
     () => (lesson ? getDiagramPropsForLesson(lesson) : null),
@@ -224,7 +229,8 @@ function ConceptReaderModal({
   const jumpChips = useMemo<{ id: SectionId; label: string }[]>(() => {
     if (!lesson) return [];
     const list: { id: SectionId; label: string }[] = [{ id: 'idea', label: 'Idea' }];
-    if (tip) list.push({ id: 'tricks', label: 'Tricks' });
+    if (guide) list.push({ id: 'compare', label: 'Compare' });
+    if (tip || guide) list.push({ id: 'tricks', label: 'Tricks' });
     list.push({ id: 'visual', label: 'Visual' });
     if (labConfig) list.push({ id: 'lab', label: 'Lab' });
     list.push({ id: 'rules', label: 'Rules' });
@@ -233,7 +239,7 @@ function ConceptReaderModal({
     list.push({ id: 'quiz', label: 'Quiz' });
     list.push({ id: 'notes', label: 'Notes' });
     return list;
-  }, [lesson, tip, labConfig]);
+  }, [lesson, tip, guide, labConfig]);
 
   const recordSectionY = useCallback((id: SectionId, y: number) => {
     sectionYRef.current[id] = y;
@@ -563,108 +569,388 @@ function ConceptReaderModal({
               </View>
             ) : null}
 
-            {/* 1. Understand It Simply */}
+            {/* 1. Think Like This Hook + Understand It Simply */}
             <View
               onLayout={(e) => recordSectionY('idea', e.nativeEvent.layout.y)}
-              style={[
-                styles.ideaBookBlock,
-                { backgroundColor: theme.blueBg, borderLeftColor: theme.blueAccent },
-              ]}
+              style={{ gap: 12 }}
             >
-              <View style={styles.secHeadRow}>
-                <Lightbulb size={15} color={theme.blueAccent} strokeWidth={2.4} />
-                <Text style={[styles.secHeading, { color: theme.blueAccent }]}>
-                  Understand it simply
-                </Text>
-              </View>
-              <View style={{ gap: 13 }}>
-                {lesson.simpleIdea.split('\n\n').map((para, pIdx) => (
+              {guide ? (
+                <View
+                  style={[
+                    styles.hookBox,
+                    { backgroundColor: theme.surface, borderColor: theme.blueBorder },
+                  ]}
+                >
+                  <View style={styles.secHeadRow}>
+                    <Sparkles size={14} color={theme.blueAccent} strokeWidth={2.4} />
+                    <Text style={[styles.secHeading, { color: theme.blueAccent }]}>
+                      Think like this (10-second picture)
+                    </Text>
+                  </View>
                   <Text
-                    key={pIdx}
                     style={[
                       styles.prose,
                       { color: theme.ink, fontSize: fs.body, lineHeight: fs.line },
                     ]}
                   >
-                    {para}
+                    {guide.intuitiveHook}
                   </Text>
-                ))}
+                </View>
+              ) : null}
+
+              <View
+                style={[
+                  styles.ideaBookBlock,
+                  { backgroundColor: theme.blueBg, borderLeftColor: theme.blueAccent },
+                ]}
+              >
+                <View style={styles.secHeadRow}>
+                  <Lightbulb size={15} color={theme.blueAccent} strokeWidth={2.4} />
+                  <Text style={[styles.secHeading, { color: theme.blueAccent }]}>
+                    Understand it simply
+                  </Text>
+                </View>
+                <View style={{ gap: 13 }}>
+                  {lesson.simpleIdea.split('\n\n').map((para, pIdx) => (
+                    <Text
+                      key={pIdx}
+                      style={[
+                        styles.prose,
+                        { color: theme.ink, fontSize: fs.body, lineHeight: fs.line },
+                      ]}
+                    >
+                      {para}
+                    </Text>
+                  ))}
+                </View>
               </View>
             </View>
 
-            {/* 2. Ashish Arora Sir Style Spotlight */}
-            {tip ? (
+            {/* 1B. Textbook Way vs Topper Shortcut Way */}
+            {guide ? (
               <View
-                onLayout={(e) => recordSectionY('tricks', e.nativeEvent.layout.y)}
+                onLayout={(e) => recordSectionY('compare', e.nativeEvent.layout.y)}
                 style={[
-                  styles.ashishCard,
-                  {
-                    backgroundColor: theme.amberBg,
-                    borderColor: theme.amberBorder,
-                    borderLeftColor: theme.amberAccent,
-                  },
+                  styles.cmpWrap,
+                  { backgroundColor: theme.surface, borderColor: theme.border },
                 ]}
               >
-                <View style={styles.ashishTopRow}>
-                  <View style={[styles.ashishBadge, { backgroundColor: theme.amberAccent }]}>
-                    <Zap size={11} color="#FFFFFF" fill="#FFFFFF" />
-                    <Text
-                      style={[
-                        styles.ashishBadgeTxt,
-                        theme.isDark && { color: Colors.navyDeep },
-                      ]}
-                    >
-                      ASHISH ARORA SIR STYLE
+                <View style={styles.rulesHeadRow}>
+                  <Text style={[styles.secHeadingLarge, { color: theme.ink }]}>
+                    Slow vs topper way
+                  </Text>
+                  <View style={[styles.cmpSpeedBadge, { backgroundColor: theme.sageBg }]}>
+                    <Text style={[styles.cmpSpeedTxt, { color: theme.sageInk }]}>
+                      {guide.comparison.normalSec} → {guide.comparison.smartSec}
                     </Text>
                   </View>
                 </View>
-                <Text style={[styles.ashishMethod, { color: theme.amberInk }]}>
-                  {tip.methodName}
-                </Text>
+
                 <Text
                   style={[
-                    styles.prose,
-                    { color: theme.ink, fontSize: fs.body - 0.3, lineHeight: fs.line - 0.5 },
+                    styles.cmpPrompt,
+                    { color: theme.ink, backgroundColor: theme.surfaceAlt, fontSize: fs.body - 0.8 },
                   ]}
                 >
-                  {tip.coreTrick}
+                  {guide.comparison.samplePrompt}
                 </Text>
-                <View style={styles.ashishBullets}>
-                  {tip.speedHabits.map((h, i) => (
-                    <View key={i} style={styles.ashishBulletRow}>
-                      <View style={[styles.ashishDot, { backgroundColor: theme.amberAccent }]} />
+
+                <View
+                  style={[
+                    styles.cmpBox,
+                    { backgroundColor: theme.roseBg, borderColor: theme.roseBorder },
+                  ]}
+                >
+                  <View style={styles.rulesHeadRow}>
+                    <Text style={[styles.cmpBoxTitle, { color: theme.roseInk }]}>
+                      {guide.comparison.normalLabel ?? 'Usual Textbook Way'}
+                    </Text>
+                    <Text style={[styles.cmpBoxTime, { color: theme.roseInk }]}>
+                      {guide.comparison.normalSec}
+                    </Text>
+                  </View>
+                  {guide.comparison.normalWay.map((st, i) => (
+                    <Text
+                      key={i}
+                      style={[
+                        styles.prose,
+                        { color: theme.roseInk, fontSize: fs.body - 1.3, lineHeight: fs.line - 3.5 },
+                      ]}
+                    >
+                      {i + 1}. {st}
+                    </Text>
+                  ))}
+                </View>
+
+                <View
+                  style={[
+                    styles.cmpBox,
+                    { backgroundColor: theme.sageBg, borderColor: theme.sageBorder },
+                  ]}
+                >
+                  <View style={styles.rulesHeadRow}>
+                    <Text style={[styles.cmpBoxTitle, { color: theme.sageInk }]}>
+                      {guide.comparison.smartLabel ?? 'Topper Shortcut Way'}
+                    </Text>
+                    <Text style={[styles.cmpBoxTime, { color: theme.sageInk }]}>
+                      {guide.comparison.smartSec}
+                    </Text>
+                  </View>
+                  {guide.comparison.smartWay.map((st, i) => (
+                    <Text
+                      key={i}
+                      style={[
+                        styles.prose,
+                        { color: theme.sageInk, fontSize: fs.body - 1.2, lineHeight: fs.line - 3.2 },
+                      ]}
+                    >
+                      {i + 1}. {st}
+                    </Text>
+                  ))}
+                  <Text style={[styles.cmpAns, { color: theme.sageInk }]}>
+                    Answer: {guide.comparison.answer}
+                  </Text>
+                </View>
+
+                <Text style={[styles.cmpWhy, { color: theme.muted }]}>
+                  <Text style={{ fontWeight: '800', color: theme.ink }}>Why faster: </Text>
+                  {guide.comparison.whyFaster}
+                </Text>
+              </View>
+            ) : null}
+
+            {/* 2. Dual Master Spotlight: Ashish Arora & Kaushik Mohanty (or Reasoning Zero-Error Logic) */}
+            {tip || guide ? (
+              <View
+                onLayout={(e) => recordSectionY('tricks', e.nativeEvent.layout.y)}
+                style={{ gap: 12 }}
+              >
+                {tip && guide ? (
+                  <View
+                    style={[
+                      styles.dualToggle,
+                      { backgroundColor: theme.surfaceAlt, borderColor: theme.border },
+                    ]}
+                  >
+                    <Pressable
+                      onPress={() => {
+                        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+                        setMethodTab('ashish');
+                      }}
+                      style={[
+                        styles.dualToggleBtn,
+                        methodTab === 'ashish' && { backgroundColor: theme.amberAccent },
+                      ]}
+                    >
+                      <Zap
+                        size={12}
+                        color={methodTab === 'ashish' ? (theme.isDark ? Colors.navyDeep : '#FFFFFF') : theme.muted}
+                        fill={methodTab === 'ashish' ? (theme.isDark ? Colors.navyDeep : '#FFFFFF') : 'transparent'}
+                      />
                       <Text
                         style={[
-                          styles.ashishBulletTxt,
+                          styles.dualToggleTxt,
                           {
-                            color: theme.amberInk,
-                            fontSize: fs.body - 0.5,
-                            lineHeight: fs.line - 1.5,
+                            color:
+                              methodTab === 'ashish'
+                                ? theme.isDark
+                                  ? Colors.navyDeep
+                                  : '#FFFFFF'
+                                : theme.muted,
                           },
                         ]}
                       >
-                        {h}
+                        Ashish Arora
+                      </Text>
+                    </Pressable>
+                    <Pressable
+                      onPress={() => {
+                        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+                        setMethodTab('companion');
+                      }}
+                      style={[
+                        styles.dualToggleBtn,
+                        methodTab === 'companion' && { backgroundColor: theme.blueAccent },
+                      ]}
+                    >
+                      <Compass
+                        size={12}
+                        color={methodTab === 'companion' ? '#FFFFFF' : theme.muted}
+                      />
+                      <Text
+                        style={[
+                          styles.dualToggleTxt,
+                          { color: methodTab === 'companion' ? '#FFFFFF' : theme.muted },
+                        ]}
+                      >
+                        {lesson.subject === 'quant' ? 'Kaushik Mohanty' : 'Zero-Error Logic'}
+                      </Text>
+                    </Pressable>
+                  </View>
+                ) : null}
+
+                {methodTab === 'companion' && guide ? (
+                  <View
+                    style={[
+                      styles.ashishCard,
+                      {
+                        backgroundColor: theme.blueBg,
+                        borderColor: theme.blueBorder,
+                        borderLeftColor: theme.blueAccent,
+                      },
+                    ]}
+                  >
+                    <View style={styles.ashishTopRow}>
+                      <View style={[styles.ashishBadge, { backgroundColor: theme.blueAccent }]}>
+                        <Compass size={11} color="#FFFFFF" />
+                        <Text style={styles.ashishBadgeTxt}>
+                          {guide.companionMethod.badge.toUpperCase()}
+                        </Text>
+                      </View>
+                    </View>
+                    <Text style={[styles.ashishMethod, { color: theme.ink }]}>
+                      {guide.companionMethod.methodName}
+                    </Text>
+                    <Text
+                      style={[
+                        styles.prose,
+                        { color: theme.ink, fontSize: fs.body - 0.3, lineHeight: fs.line - 0.5 },
+                      ]}
+                    >
+                      {guide.companionMethod.coreTrick}
+                    </Text>
+                    <View style={styles.ashishBullets}>
+                      {guide.companionMethod.quickSteps.map((h, i) => (
+                        <View key={i} style={styles.ashishBulletRow}>
+                          <View style={[styles.ashishDot, { backgroundColor: theme.blueAccent }]} />
+                          <Text
+                            style={[
+                              styles.ashishBulletTxt,
+                              {
+                                color: theme.ink,
+                                fontSize: fs.body - 0.5,
+                                lineHeight: fs.line - 1.5,
+                              },
+                            ]}
+                          >
+                            {h}
+                          </Text>
+                        </View>
+                      ))}
+                    </View>
+                    <View
+                      style={[
+                        styles.ashishDrillStrip,
+                        {
+                          backgroundColor: theme.isDark
+                            ? 'rgba(255,255,255,0.06)'
+                            : 'rgba(255,255,255,0.78)',
+                        },
+                      ]}
+                    >
+                      <Text style={[styles.ashishDrillLbl, { color: theme.blueAccent }]}>
+                        BEST WHEN
+                      </Text>
+                      <Text style={[styles.ashishDrillTxt, { color: theme.ink }]}>
+                        {guide.companionMethod.whenToUse}
                       </Text>
                     </View>
-                  ))}
-                </View>
-                <View
-                  style={[
-                    styles.ashishDrillStrip,
-                    {
-                      backgroundColor: theme.isDark
-                        ? 'rgba(255,255,255,0.06)'
-                        : 'rgba(255,255,255,0.75)',
-                    },
-                  ]}
-                >
-                  <Text style={[styles.ashishDrillLbl, { color: theme.amberAccent }]}>
-                    DAILY HABIT
-                  </Text>
-                  <Text style={[styles.ashishDrillTxt, { color: theme.amberInk }]}>
-                    {tip.dailyDrill}
-                  </Text>
-                </View>
+                  </View>
+                ) : tip ? (
+                  <View
+                    style={[
+                      styles.ashishCard,
+                      {
+                        backgroundColor: theme.amberBg,
+                        borderColor: theme.amberBorder,
+                        borderLeftColor: theme.amberAccent,
+                      },
+                    ]}
+                  >
+                    <View style={styles.ashishTopRow}>
+                      <View style={[styles.ashishBadge, { backgroundColor: theme.amberAccent }]}>
+                        <Zap size={11} color="#FFFFFF" fill="#FFFFFF" />
+                        <Text
+                          style={[
+                            styles.ashishBadgeTxt,
+                            theme.isDark && { color: Colors.navyDeep },
+                          ]}
+                        >
+                          ASHISH ARORA SIR STYLE
+                        </Text>
+                      </View>
+                    </View>
+                    <Text style={[styles.ashishMethod, { color: theme.amberInk }]}>
+                      {tip.methodName}
+                    </Text>
+                    <Text
+                      style={[
+                        styles.prose,
+                        { color: theme.ink, fontSize: fs.body - 0.3, lineHeight: fs.line - 0.5 },
+                      ]}
+                    >
+                      {tip.coreTrick}
+                    </Text>
+                    <View style={styles.ashishBullets}>
+                      {tip.speedHabits.map((h, i) => (
+                        <View key={i} style={styles.ashishBulletRow}>
+                          <View style={[styles.ashishDot, { backgroundColor: theme.amberAccent }]} />
+                          <Text
+                            style={[
+                              styles.ashishBulletTxt,
+                              {
+                                color: theme.amberInk,
+                                fontSize: fs.body - 0.5,
+                                lineHeight: fs.line - 1.5,
+                              },
+                            ]}
+                          >
+                            {h}
+                          </Text>
+                        </View>
+                      ))}
+                    </View>
+                    <View
+                      style={[
+                        styles.ashishDrillStrip,
+                        {
+                          backgroundColor: theme.isDark
+                            ? 'rgba(255,255,255,0.06)'
+                            : 'rgba(255,255,255,0.75)',
+                        },
+                      ]}
+                    >
+                      <Text style={[styles.ashishDrillLbl, { color: theme.amberAccent }]}>
+                        DAILY HABIT
+                      </Text>
+                      <Text style={[styles.ashishDrillTxt, { color: theme.amberInk }]}>
+                        {tip.dailyDrill}
+                      </Text>
+                    </View>
+                  </View>
+                ) : null}
+
+                {guide ? (
+                  <View style={styles.bpGrid}>
+                    {guide.mentalBlueprint.map((bp, i) => (
+                      <View
+                        key={i}
+                        style={[
+                          styles.bpCard,
+                          { backgroundColor: theme.surface, borderColor: theme.border },
+                        ]}
+                      >
+                        <View style={[styles.bpNum, { backgroundColor: theme.blueAccent }]}>
+                          <Text style={styles.bpNumTxt}>{i + 1}</Text>
+                        </View>
+                        <View style={{ flex: 1 }}>
+                          <Text style={[styles.bpLabel, { color: theme.ink }]}>{bp.label}</Text>
+                          <Text style={[styles.bpHint, { color: theme.muted }]}>{bp.hint}</Text>
+                        </View>
+                      </View>
+                    ))}
+                  </View>
+                ) : null}
               </View>
             ) : null}
 
@@ -1973,5 +2259,116 @@ const styles = StyleSheet.create({
     color: Colors.navyDeep,
     fontSize: 14,
     fontWeight: '800',
+  },
+  hookBox: {
+    borderWidth: 1,
+    borderRadius: 13,
+    paddingHorizontal: 15,
+    paddingVertical: 13,
+    gap: 6,
+  },
+  cmpWrap: {
+    borderWidth: 1,
+    borderRadius: 14,
+    padding: 15,
+    gap: 11,
+  },
+  cmpSpeedBadge: {
+    borderRadius: Radii.pill,
+    paddingHorizontal: 9,
+    paddingVertical: 4,
+  },
+  cmpSpeedTxt: {
+    fontSize: 11.5,
+    fontWeight: '800',
+    fontVariant: ['tabular-nums'],
+  },
+  cmpPrompt: {
+    borderRadius: 10,
+    paddingHorizontal: 11,
+    paddingVertical: 9,
+    fontWeight: '700',
+    lineHeight: 20,
+  },
+  cmpBox: {
+    borderWidth: 1,
+    borderRadius: 11,
+    padding: 12,
+    gap: 6,
+  },
+  cmpBoxTitle: {
+    fontSize: 12.5,
+    fontWeight: '800',
+  },
+  cmpBoxTime: {
+    fontSize: 11.5,
+    fontWeight: '800',
+    fontVariant: ['tabular-nums'],
+  },
+  cmpAns: {
+    fontSize: 13,
+    fontWeight: '800',
+    marginTop: 2,
+  },
+  cmpWhy: {
+    fontSize: 12.5,
+    lineHeight: 18,
+  },
+  dualToggle: {
+    flexDirection: 'row',
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 4,
+    gap: 4,
+  },
+  dualToggleBtn: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 5,
+    borderRadius: 9,
+    paddingVertical: 8,
+  },
+  dualToggleTxt: {
+    fontSize: 12.5,
+    fontWeight: '800',
+  },
+  bpGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: 8,
+  },
+  bpCard: {
+    width: '48.5%',
+    flexGrow: 1,
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 8,
+    borderWidth: 1,
+    borderRadius: 11,
+    padding: 10,
+  },
+  bpNum: {
+    width: 20,
+    height: 20,
+    borderRadius: 99,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 1,
+  },
+  bpNumTxt: {
+    color: '#FFFFFF',
+    fontSize: 11,
+    fontWeight: '800',
+  },
+  bpLabel: {
+    fontSize: 12,
+    fontWeight: '800',
+  },
+  bpHint: {
+    fontSize: 11,
+    lineHeight: 15.5,
+    marginTop: 1,
   },
 });

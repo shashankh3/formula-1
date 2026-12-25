@@ -19,6 +19,7 @@ export const ASHISH_ARORA_TIPS: Record<string, AshishAroraChapterTip> = {
     speedHabits: [
       'Always circle "of" first so it runs BEFORE "÷".',
       'Check Unit Digit first (1 second), then Digital Sum (2 seconds).',
+      'Split fast multipliers mentally: ×11 (shift-add), ×25 (÷4×100), ×125 (÷8×1000), ×99 (×100 − n).',
       'NEVER touch Digital Sum on Approximation or when denominator simplifies to 3, 6, or 9.',
     ],
     dailyDrill: 'Checklist Step 1: solve 10 exact Simplification Qs daily targeting <15s each without rough-sheet clutter.',
@@ -138,7 +139,7 @@ export const ASHISH_ARORA_TIPS: Record<string, AshishAroraChapterTip> = {
     coreTrick:
       'Pick a clean round Assumed Base sitting right in the middle of the cluster and track ONLY tiny +/− gaps! Cancel matching pairs (+4 and −4 = 0) before dividing the tiny leftover by N.',
     speedHabits: [
-      'NEVER forget group weights: multiply each group’s gap by its headcount/ratio!',
+      'For unequal groups (boys/girls, class A/B), switch to Junior Satisfaction (JSM) — zero negatives!',
       'New member joins → shift × (N + 1).  One replaces another → shift × N.',
       'Works brilliantly on long DI table average comparisons without summing 4-digit rows.',
     ],
