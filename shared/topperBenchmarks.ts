@@ -26,16 +26,17 @@ export interface TrackTopperProfile {
 }
 
 /**
- * Curated exam-pattern reference benchmarks calibrated to published RBI Grade A (Paper 1),
- * SBI PO Prelims, and SBI PO Mains Quant & Reasoning topper ranges (99th-percentile target).
- * Transparently labeled in UI as reference benchmarks — not fabricated live user rows.
+ * Curated practice reference benchmarks aligned to published RBI Grade A (Paper 1: 50 Q + 50 R),
+ * SBI PO Prelims (revised 2025: 30 Q + 30 R + 40 Eng), and SBI PO Mains Quant & Reasoning structures.
+ * Note: `cutoffPct` represents QuantFlow's internal accuracy/readiness target bar (NOT official raw exam cutoffs),
+ * and `avgSec` reflects rapid micro-drill flashcard pacing (not full-length exam question pacing).
  */
 export const TOPPER_BENCHMARKS: Record<ExamFocus, TrackTopperProfile> = {
   'rbi-grade-a': {
     examFocus: 'rbi-grade-a',
     label: 'RBI Grade A Topper (99%ile Ref)',
     referenceNote:
-      'Calibrated to RBI Grade A Paper 1 Quant & Reasoning (−⅓ penalty, 45m/section) high-percentile reference targets.',
+      'Paper 1 (−⅓ penalty, 50m/50 Qs Q & R): avgSec = rapid drill target; Target % = QuantFlow readiness bar.',
     overall: {
       accuracyPct: 90,
       avgResponseMs: 6500,
@@ -48,18 +49,18 @@ export const TOPPER_BENCHMARKS: Record<ExamFocus, TrackTopperProfile> = {
     },
     pillars: {
       speed_math: { targetScore: 90, accuracyPct: 95, avgSec: 4.5, examWeightLabel: '10–12% Q', marksPerSection: 6 },
-      series_quad: { targetScore: 88, accuracyPct: 93, avgSec: 6.5, examWeightLabel: '12–16% Q', marksPerSection: 8 },
-      di_ratios: { targetScore: 85, accuracyPct: 90, avgSec: 7.5, examWeightLabel: '25–30% Q', marksPerSection: 14 },
-      mains_logic: { targetScore: 78, accuracyPct: 86, avgSec: 9.0, examWeightLabel: '10–15% Q/R', marksPerSection: 7 },
-      arithmetic: { targetScore: 82, accuracyPct: 88, avgSec: 8.0, examWeightLabel: '22–26% Q', marksPerSection: 12 },
-      reasoning: { targetScore: 86, accuracyPct: 92, avgSec: 6.5, examWeightLabel: '45–50% R', marksPerSection: 16 },
+      series_quad: { targetScore: 88, accuracyPct: 93, avgSec: 6.5, examWeightLabel: '16–20% Q', marksPerSection: 9 },
+      di_ratios: { targetScore: 85, accuracyPct: 90, avgSec: 7.5, examWeightLabel: '30% Q', marksPerSection: 15 },
+      mains_logic: { targetScore: 78, accuracyPct: 86, avgSec: 9.0, examWeightLabel: '14–16% Q/R', marksPerSection: 8 },
+      arithmetic: { targetScore: 82, accuracyPct: 88, avgSec: 8.0, examWeightLabel: '24% Q', marksPerSection: 12 },
+      reasoning: { targetScore: 86, accuracyPct: 92, avgSec: 6.5, examWeightLabel: '50m / 50 Qs R', marksPerSection: 25 },
     },
   },
   'sbi-po-pre': {
     examFocus: 'sbi-po-pre',
     label: 'SBI PO Prelims Topper (99%ile Ref)',
     referenceNote:
-      'Calibrated to SBI PO Prelims (20m Quant + 20m Reasoning, −¼ penalty) speed-cutoff reference targets.',
+      'Revised 2025 pattern (30 Q + 30 R + 40 Eng, 20m each, −¼ penalty): avgSec = rapid drill target; Target % = QuantFlow accuracy bar (historical UR overall cutoff ~58–62/100).',
     overall: {
       accuracyPct: 92,
       avgResponseMs: 5800,
@@ -71,19 +72,19 @@ export const TOPPER_BENCHMARKS: Record<ExamFocus, TrackTopperProfile> = {
       cutoffPct: 80,
     },
     pillars: {
-      speed_math: { targetScore: 92, accuracyPct: 96, avgSec: 4.0, examWeightLabel: '12–15% Q', marksPerSection: 5 },
-      series_quad: { targetScore: 90, accuracyPct: 95, avgSec: 5.5, examWeightLabel: '25–30% Q', marksPerSection: 10 },
-      di_ratios: { targetScore: 88, accuracyPct: 92, avgSec: 6.8, examWeightLabel: '30–35% Q', marksPerSection: 12 },
-      mains_logic: { targetScore: 75, accuracyPct: 85, avgSec: 8.5, examWeightLabel: '5–8% Q/R', marksPerSection: 3 },
-      arithmetic: { targetScore: 84, accuracyPct: 89, avgSec: 7.5, examWeightLabel: '28–32% Q', marksPerSection: 10 },
-      reasoning: { targetScore: 90, accuracyPct: 94, avgSec: 5.5, examWeightLabel: '60%+ R', marksPerSection: 18 },
+      speed_math: { targetScore: 92, accuracyPct: 96, avgSec: 4.0, examWeightLabel: '10–13% Q', marksPerSection: 4 },
+      series_quad: { targetScore: 90, accuracyPct: 95, avgSec: 5.5, examWeightLabel: '20–27% Q', marksPerSection: 7 },
+      di_ratios: { targetScore: 88, accuracyPct: 92, avgSec: 6.8, examWeightLabel: '30–35% Q', marksPerSection: 10 },
+      mains_logic: { targetScore: 75, accuracyPct: 85, avgSec: 8.5, examWeightLabel: '0–5% Q/R', marksPerSection: 1 },
+      arithmetic: { targetScore: 84, accuracyPct: 89, avgSec: 7.5, examWeightLabel: '25–30% Q', marksPerSection: 8 },
+      reasoning: { targetScore: 90, accuracyPct: 94, avgSec: 5.5, examWeightLabel: '30 Qs / 30m R', marksPerSection: 30 },
     },
   },
   'sbi-po-mains': {
     examFocus: 'sbi-po-mains',
     label: 'SBI PO Mains Topper (99%ile Ref)',
     referenceNote:
-      'Calibrated to SBI PO Mains (Data Analysis + Reasoning, −¼ penalty, high-selection accuracy) reference targets.',
+      'Data Analysis + Reasoning (−¼ penalty, high-selection accuracy): avgSec = rapid drill target; Target % = QuantFlow accuracy bar (actual UR Mains cutoffs: 87.5/250 in 2024, 75/250 in 2025).',
     overall: {
       accuracyPct: 86,
       avgResponseMs: 8200,
@@ -97,10 +98,10 @@ export const TOPPER_BENCHMARKS: Record<ExamFocus, TrackTopperProfile> = {
     pillars: {
       speed_math: { targetScore: 84, accuracyPct: 92, avgSec: 5.0, examWeightLabel: '5–8% DA', marksPerSection: 4 },
       series_quad: { targetScore: 80, accuracyPct: 88, avgSec: 8.0, examWeightLabel: '8–12% DA', marksPerSection: 6 },
-      di_ratios: { targetScore: 82, accuracyPct: 87, avgSec: 9.0, examWeightLabel: '55–65% DA', marksPerSection: 18 },
+      di_ratios: { targetScore: 82, accuracyPct: 87, avgSec: 9.0, examWeightLabel: '45–55% DA', marksPerSection: 22 },
       mains_logic: { targetScore: 80, accuracyPct: 85, avgSec: 9.5, examWeightLabel: '20–25% DA/R', marksPerSection: 14 },
       arithmetic: { targetScore: 78, accuracyPct: 84, avgSec: 9.0, examWeightLabel: '12–18% DA', marksPerSection: 8 },
-      reasoning: { targetScore: 80, accuracyPct: 86, avgSec: 8.5, examWeightLabel: '50%+ R', marksPerSection: 16 },
+      reasoning: { targetScore: 80, accuracyPct: 86, avgSec: 8.5, examWeightLabel: 'Reasoning Sec', marksPerSection: 25 },
     },
   },
 };

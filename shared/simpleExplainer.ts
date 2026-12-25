@@ -264,7 +264,7 @@ const TRAP_PLAIN_HOOK: Record<string, ConceptGuide> = {
   fraction_family_confusion: {
     plain:
       'Convert the percentage to its base unit fraction family (1/6, 1/7, 1/8, 1/9, 1/12, 1/16) and multiply by the numerator instead of doing long division.',
-    hook: 'Lock 1/8 = 12.5%, 1/16 = 6.25%, 1/6 = 16.66%, 1/7 = 14.28%, 1/12 = 8.33%.',
+    hook: 'Lock 1/8 = 12.5%, 1/16 = 6.25%, 1/6 = 16.67%, 1/7 = 14.29%, 1/12 = 8.33%.',
   },
   reverse_rank_27_slip: {
     plain:

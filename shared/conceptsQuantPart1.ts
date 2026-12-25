@@ -226,7 +226,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
       {
         heading: '4. The 1/24 = 4.166% Mains Signature',
         detail:
-          'Since 1/12 = 8⅓% (8.3333%), dividing by 2 gives 1/24 = 4⅙% (4.1667%, commonly written 4.166% or 4.17% in Indian banking papers). SBI PO Mains and RBI Grade A love planting this figure in salary, markup, and income-ratio caselets to spook students who only memorized up to 1/16.\n\nShortcut multipliers: "4.166% more" = ×(25/24), and "4.166% less" = ×(23/24). Whenever you see decimals ending in ".166%" or ".833%" (since 5/6 = 83.33% and 1/12 = 8.33%), test multiples of 1/24 or 1/12 immediately!',
+          'Since 1/12 = 8⅓% (8.3333%), dividing by 2 gives 1/24 = 4⅙% (exact 4.1667%, rounded 4.17%, often truncated as 4.166% in Indian banking papers). SBI PO Mains and RBI Grade A love planting this figure in salary, markup, and income-ratio caselets to spook students who only memorized up to 1/16.\n\nShortcut multipliers: "4.1667% more" = ×(25/24), and "4.1667% less" = ×(23/24). Whenever you see decimals ending in ".166%" / ".167%" or ".833%" (since 5/6 = 83.33% and 1/12 = 8.33%), test multiples of 1/24 or 1/12 immediately!',
       },
       {
         heading: '5. Base Splitting (Friendly Blocks)',
@@ -282,7 +282,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
         answer: '+5 pp, and +25% relative growth',
       },
     ],
-    shortcut: 'See ".166%" think 1/24. See ".28% / .56% / .84%" think 1/7 family. See ".5%" think 1/8 family. See ".33% / .67%" think 1/3, 1/6, or 1/12.',
+    shortcut: 'See ".166%/.167%" think 1/24. See cyclic ".29/.57/.86/.14/.43/.71" (or truncated ".28/.56/.84") think 1/7 family. See ".5%" think 1/8 family. See ".33% / .67%" think 1/3, 1/6, or 1/12.',
     commonTrap: 'Dividing by the new number instead of the old/original number (the word after "than"), or confusing "+5 pp" with "+5% growth".',
     whenToSkip: 'Never skip percentage basics — memorize 1/2 to 1/25 once and every DI & Arithmetic chapter immediately feels twice as easy.',
     remember: 'Word after "than" or "of" goes underneath. Swap A% of B = B% of A.',
@@ -809,7 +809,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
       {
         heading: '3. Fraction Behavior (0 < x < 1)',
         detail:
-          'Normal intuition says "squaring makes numbers bigger, square-rooting makes them smaller". Between 0 and 1, EVERY single instinct flips completely backwards! Multiplying a fraction by itself takes a piece of a piece, shrinking it further toward 0, while dividing by a tiny fraction explodes upward.\n\nRank order for ANY x in (0, 1) — verify with x = 0.5: x³ (0.125) < x² (0.25) < x (0.5) < √x (≈0.707) < 1 < 1/x (2). Also memorize the negative-fraction flip for −1 < x < 0: even powers turn positive (x² > 0 > x > x³!). Check both zones whenever x² vs x³ appears.',
+          'Normal intuition says "squaring makes numbers bigger, square-rooting makes them smaller". Between 0 and 1, EVERY single instinct flips completely backwards! Multiplying a fraction by itself takes a piece of a piece, shrinking it further toward 0, while dividing by a tiny fraction explodes upward.\n\nRank order for ANY x in (0, 1) — verify with x = 0.5: x³ (0.125) < x² (0.25) < x (0.5) < √x (≈0.707) < 1 < 1/x (2). Also memorize the negative-fraction flip for −1 < x < 0 — verify with x = −0.5: x² (0.25) > 0 > x³ (−0.125) > x (−0.5)! Check both zones whenever x² vs x³ appears.',
       },
       {
         heading: '4. Negative × Negative Explosion (Mains Classic!)',

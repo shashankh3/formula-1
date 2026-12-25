@@ -99,9 +99,9 @@ export const QUANT_RULE_EXAMPLES_PART_1: Record<string, RuleQuickExample> = {
       'Notice the question asks for an APPROXIMATE value, so skip Digital Sum completely.',
       'Round opposite ways: 49.96 → 50 (+0.04) and 16.04 → 16 (−0.04).',
       'Multiply directly: 50 × 16 = 800.',
-      'Sanity check: exact value = 801.36 — rounding shifted the mod-9 DS from 9 (for 801) to 8 (for 800)!',
+      'Sanity check: exact value = 801.3584 — rounding shifted the mod-9 DS from 2 (8+0+1+3+5+8+4 = 29 → 2) to 8 (for 800)!',
     ],
-    answer: '800  (exact: 801.36)',
+    answer: '800  (exact: 801.3584)',
     takeaway: 'Digital Sum catches exact mistakes only — rounding destroys mod-9 remainders immediately.',
   },
 

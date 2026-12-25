@@ -85,7 +85,7 @@ function getDiagram(chapterId: string): DiagramMeta | null {
             <text x="405" y="37" textAnchor="middle" fill="#fde68a" fontSize="10.5" fontWeight="800">1/9=11.1%</text>
             <rect x="434" y="16" width="106" height="32" rx="8" fill="#475569" />
             <text x="487" y="37" textAnchor="middle" fill="#fff" fontSize="10.5" fontWeight="800">Rest: 1/11..1/24</text>
-            <text x="280" y="74" textAnchor="middle" fill={ink} fontSize="12" fontWeight="700">Swap: A% of B = B% of A   ·   1/12 = 8.33%   ·   1/16 = 6.25%   ·   1/24 = 4.166%</text>
+            <text x="280" y="74" textAnchor="middle" fill={ink} fontSize="12" fontWeight="700">Swap: A% of B = B% of A   ·   1/12 = 8.33%   ·   1/16 = 6.25%   ·   1/24 = 4.17% (4.1667%)</text>
             <text x="280" y="96" textAnchor="middle" fill={muted} fontSize="11" fontWeight="600">&gt;100% split: 137.5% = 1 + 3/8 = 11/8   ·   Denominator = word after “of” or “than”</text>
           </svg>
         ),
@@ -259,7 +259,7 @@ function getDiagram(chapterId: string): DiagramMeta | null {
                 <text x={pt.x} y="85" textAnchor="middle" fill={muted} fontSize="10.5" fontWeight="700">{pt.sub}</text>
               </g>
             ))}
-            <text x="280" y="24" textAnchor="middle" fill={ink} fontSize="12" fontWeight="800">4-Point Stress Test (x² vs x flips at +0.5!)</text>
+            <text x="280" y="24" textAnchor="middle" fill={ink} fontSize="12" fontWeight="800">4-Point Stress Test (x² vs x flips at 0 and 1 — test +0.5!)</text>
             <text x="280" y="105" textAnchor="middle" fill={muted} fontSize="10.5" fontWeight="600">Even count of negatives multiplies positive · Cancel shared positive terms first</text>
           </svg>
         ),
@@ -655,12 +655,12 @@ function getDiagram(chapterId: string): DiagramMeta | null {
         render: () => (
           <svg viewBox="0 0 560 108" className="cdw-svg" role="img" aria-label="Ranking overlap formula">
             <rect x="24" y="16" width="246" height="62" rx="12" fill="rgba(10,143,91,0.09)" stroke={emerald} />
-            <text x="147" y="39" textAnchor="middle" fill={emerald} fontSize="12.5" fontWeight="800">Simple (L + R &lt; Total)</text>
+            <text x="147" y="39" textAnchor="middle" fill={emerald} fontSize="12.5" fontWeight="800">Simple (L + R ≤ Total)</text>
             <text x="147" y="61" textAnchor="middle" fill={ink} fontSize="12.5" fontWeight="700">Between = Total − (L + R)</text>
             <rect x="290" y="16" width="246" height="62" rx="12" fill="rgba(207,42,42,0.09)" stroke={crimson} />
             <text x="413" y="39" textAnchor="middle" fill={crimson} fontSize="12.5" fontWeight="800">Overlap (L + R &gt; Total + 1)</text>
             <text x="413" y="61" textAnchor="middle" fill={ink} fontSize="12.5" fontWeight="700">Between = (L + R) − Total − 2</text>
-            <text x="280" y="98" textAnchor="middle" fill={muted} fontSize="11" fontWeight="700">Single person: Total = L + R − 1   ·   Words: number letters 1..N &amp; check twin anagrams</text>
+            <text x="280" y="98" textAnchor="middle" fill={muted} fontSize="10.8" fontWeight="700">Same person: L + R = Total + 1   ·   Total = L + R − 1   ·   Words: number letters 1..N &amp; check anagrams</text>
           </svg>
         ),
       };

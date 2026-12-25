@@ -13,7 +13,7 @@ export function computeSpeedScore(avgMs: number, targetMs: number): number {
   if (avgMs <= 0) return 75;
   if (avgMs <= targetMs) return 100;
   const ratio = avgMs / targetMs;
-  // Smooth decay: 1x -> 100, 2x -> 65, 3x -> 35, >=4x -> 20
+  // Smooth decay: 1x -> 100, 2x -> 65, 3x -> 30, >=3.29x -> 20
   return Math.round(clamp(100 - (ratio - 1) * 35, 20, 100));
 }
 

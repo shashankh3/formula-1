@@ -101,8 +101,8 @@ function getGaDiagram(id: string): GaDiag | null {
         render: () => (
           <svg viewBox="0 0 560 112" className="ga-diag-svg" role="img" aria-label="DMT 2026 cash limits bar chart">
             {[
-              { lbl: 'BC Cash Pay-in', w: 60, val: '₹5,000 / txn  (₹25k / mo)', y: 18, c: '#2547ff' },
-              { lbl: 'Cash Pay-out', w: 120, val: '₹10,000 / txn  (₹25k / mo)', y: 50, c: '#0a8f5b' },
+              { lbl: 'BC Cash Pay-in', w: 30, val: '₹5,000 / txn  (₹25k / mo)', y: 18, c: '#2547ff' },
+              { lbl: 'Cash Pay-out', w: 60, val: '₹10,000 / txn  (₹25k / mo)', y: 50, c: '#0a8f5b' },
               { lbl: 'Branch NEFT Cash', w: 300, val: '₹50,000 / txn', y: 82, c: '#b45309' },
             ].map((b) => (
               <g key={b.lbl}>
@@ -118,7 +118,7 @@ function getGaDiagram(id: string): GaDiag | null {
     case 'banking-psl-sfb-pca-narcl':
       return {
         title: 'Priority Sector Lending (PSL) Targets — Key Bars (% of ANBC / CEOBSE)',
-        caption: 'SFB overall target was cut from 75% to 60% w.e.f. FY25–26 (40% mandatory + 20% flexible).',
+        caption: 'SFB overall target was cut from 75% to 60% w.e.f. FY25–26 (40% mandatory + 20% flex). *New SFB min capital raised ₹200 Cr → ₹300 Cr (28 Nov 2025).',
         render: () => (
           <svg viewBox="0 0 560 132" className="ga-diag-svg" role="img" aria-label="PSL targets bar chart">
             {[
@@ -135,7 +135,7 @@ function getGaDiagram(id: string): GaDiag | null {
               </g>
             ))}
             <text x="458" y="84" textAnchor="middle" fill="#475569" fontSize="10.2" fontWeight="700">Micro Ent.: 7.5%</text>
-            <text x="458" y="102" textAnchor="middle" fill="#475569" fontSize="10.2" fontWeight="700">SFB Cap: ₹200 Cr</text>
+            <text x="458" y="102" textAnchor="middle" fill="#475569" fontSize="10.2" fontWeight="700">SFB Cap: ₹300 Cr*</text>
             <text x="458" y="119" textAnchor="middle" fill="#475569" fontSize="10.2" fontWeight="700">PB Cap: ₹100 Cr</text>
           </svg>
         ),

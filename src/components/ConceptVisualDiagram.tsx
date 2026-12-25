@@ -225,7 +225,7 @@ function renderChapterScene(chapterId: string) {
               <SvgText x={p.x} y={50} fontSize={8.8} fontWeight="bold" fill={p.c === gold ? navy : '#FFF'} textAnchor="middle">{p.l}</SvgText>
             </React.Fragment>
           ))}
-          <SvgText x={150} y={78} fontSize={8.5} fontWeight="bold" fill={slate} textAnchor="middle">x² vs x flips at +0.5 → Always test fractions &amp; negatives!</SvgText>
+          <SvgText x={150} y={78} fontSize={8.5} fontWeight="bold" fill={slate} textAnchor="middle">x² vs x flips at 0 and 1 (test +0.5!) → Always check fractions &amp; negatives!</SvgText>
         </Svg>
       );
     case 'q-ages-partnership':
@@ -809,7 +809,7 @@ function renderSvgScene(
         <SvgText x={105} y={39} fontSize={8} fontWeight="bold" fill="#FFF" textAnchor="middle">1/6</SvgText>
         <Rect x={127.3} y={25} width={34} height={22} fill={gold} />
         <SvgText x={144} y={39} fontSize={8} fontWeight="bold" fill={navy} textAnchor="middle">1/8</SvgText>
-        <SvgText x={150} y={66} fontSize={9.2} fontWeight="bold" fill={slate} textAnchor="middle">1/6=16⅔%  •  1/7=14.28%  •  1/8=12.5%  •  1/9=11.11%</SvgText>
+        <SvgText x={150} y={66} fontSize={9.2} fontWeight="bold" fill={slate} textAnchor="middle">1/6=16⅔%  •  1/7=14.29%  •  1/8=12.5%  •  1/9=11.11%</SvgText>
         <SvgText x={150} y={80} fontSize={8.8} fontWeight="bold" fill={navyMid} textAnchor="middle">1/12=8⅓%  •  1/15=6⅔%  •  1/16=6.25%</SvgText>
       </Svg>
     );

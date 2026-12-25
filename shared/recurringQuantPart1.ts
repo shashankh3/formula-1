@@ -333,7 +333,7 @@ export const RECURRING_QUANT_PART_1: Omit<QuestionSpec, 'selectionReason'>[] = [
     topicId: 'pct-to-fractions',
     topicLabel: '% → Fraction',
     subtopic: 'Mixed',
-    cardId: 'pf-83-33',
+    cardId: 'pf-83-3',
     cardLabel: '83⅓% = 5/6',
     skillType: 'calculation',
     trapTag: 'fraction_family_confusion',

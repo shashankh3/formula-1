@@ -41,7 +41,7 @@ export const ASHISH_ARORA_TIPS: Record<string, AshishAroraChapterTip> = {
       'Never multiply percentages column-by-column! Split awkward % into friendly 50%, 25%, 10%, 5%, and 1% chunks (37% = 40% − 3%), and memorize the full 1/2 to 1/20 reciprocal table plus >100% splits (137.5% = 11/8).',
     speedHabits: [
       'Use Swap Trick whenever the right number is friendlier: 16% of 75 = 75% of 16 = 12.',
-      'Spotting .28/.56/.84? Think 1/7 family immediately! Spotting .166? Think 1/24!',
+      'Spotting cyclic .29/.57/.86/.14/.43/.71 (or truncated .28/.56/.84)? Think 1/7 family! Spotting .166/.167? Think 1/24!',
       'Read the word right after "than" or "of" — that ALWAYS sits in the denominator.',
     ],
     dailyDrill: 'Spend 3 minutes reciting 1/6 to 1/20 and sibling multiples (3/8, 5/8, 5/6, 2/7, 4/7) aloud daily.',
@@ -185,7 +185,7 @@ export const ASHISH_ARORA_TIPS: Record<string, AshishAroraChapterTip> = {
     speedHabits: [
       'Leak/outlet pipe = negative daily efficiency.',
       'For "4M + 6W with 2M = 3W", turn the entire team into one unit (12W) immediately.',
-      'Half-work in 1:4 time = full-work in 1:2 time → efficiency 2:1!',
+      'Half-work : Full-work time = 1:4 ⇒ full-work time 1:2 → efficiency 2:1! (Both half-work in 1:4 would be 4:1.)',
     ],
     dailyDrill: 'Solve 5 Work & Pipes Qs in Checklist Step 5 purely via LCM units.',
   },

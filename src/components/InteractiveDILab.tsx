@@ -450,7 +450,11 @@ function InteractiveDILab({ singleLab }: { singleLab?: LabMode }) {
               Mix Ratio = {rLeft} : {rRight}  (Low : High)
             </Text>
             <Text style={styles.verdictReason}>
-              Low price sits closer to Mean ₹{meanVal} → gets larger share! Subtract diagonally every time.
+              {dLeft > dRight
+                ? `Low price sits closer to Mean ₹${meanVal} → gets the larger share! Subtract diagonally.`
+                : dLeft < dRight
+                ? `High price sits closer to Mean ₹${meanVal} → gets the larger share! Subtract diagonally.`
+                : `Mean ₹${meanVal} sits exactly halfway → equal 1 : 1 share! Subtract diagonally.`}
             </Text>
           </View>
         </View>

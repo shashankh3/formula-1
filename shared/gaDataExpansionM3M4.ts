@@ -841,7 +841,7 @@ export const GA_M3M4_EXPANSION_QUESTIONS: GaQuestion[] = [
 export const GA_EXTRA_NUMBER_FACTS: GaNumberFact[] = [
   { id: 'nf-36', category: 'Banking Ratio', item: 'SFB Overall PSL Target', value: '60%', note: 'Cut from 75% (RBI/2025-26/61): 40% mandatory + 20% flex', verifiedAsOf: '23 Dec 2026', priority: 'very-high' },
   { id: 'nf-37', category: 'Banking Ratio', item: 'Domestic SCB PSL / Agri / SMF', value: '40% / 18% / 10%', note: 'Weaker sections 12% of ANBC/CEOBSE', verifiedAsOf: '23 Dec 2026', priority: 'very-high' },
-  { id: 'nf-38', category: 'Banking Ratio', item: 'SFB / Payments Bank Min Capital', value: '₹200 Cr / ₹100 Cr', note: 'Both keep 15% min CRAR', verifiedAsOf: '23 Dec 2026', priority: 'very-high' },
+  { id: 'nf-38', category: 'Banking Ratio', item: 'SFB / Payments Bank Min Capital', value: '₹300 Cr / ₹100 Cr', note: 'SFB raised from ₹200 Cr (28 Nov 2025 guidelines; UCB ₹150→₹300 Cr in 5 yrs); both 15% min CRAR', verifiedAsOf: '25 Dec 2026', priority: 'very-high' },
   { id: 'nf-39', category: 'Banking Ratio', item: 'Digital Lending DLG (FLDG) Cap', value: '5%', note: 'Max default loss guarantee on loan portfolio', verifiedAsOf: '23 Dec 2026', priority: 'very-high' },
   { id: 'nf-40', category: 'Banking Ratio', item: 'India CET-1 / Leverage / NSFR', value: '5.5% / 3.5% / 100%', note: 'D-SIB Leverage Ratio = 4%', verifiedAsOf: '23 Dec 2026', priority: 'high' },
   { id: 'nf-41', category: 'Payment Limit', item: 'UPI Lite (Txn / Wallet)', value: '₹1,000 / ₹5,000', note: 'PIN-less on-device rail', verifiedAsOf: '23 Dec 2026', priority: 'very-high' },
