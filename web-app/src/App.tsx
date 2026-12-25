@@ -97,7 +97,46 @@ function readInitialRoute(): WebRoute {
 export function App() {
   const [route, setRoute] = useState<WebRoute>(readInitialRoute);
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
+  const [sidebarHovered, setSidebarHovered] = useState(false);
+  const hoverCloseTimerRef = useRef<number | null>(null);
   const [paletteOpen, setPaletteOpen] = useState(false);
+
+  const openSidebarHover = useCallback(() => {
+    if (hoverCloseTimerRef.current !== null) {
+      window.clearTimeout(hoverCloseTimerRef.current);
+      hoverCloseTimerRef.current = null;
+    }
+    setSidebarHovered(true);
+  }, []);
+
+  const scheduleSidebarHide = useCallback(() => {
+    if (hoverCloseTimerRef.current !== null) {
+      window.clearTimeout(hoverCloseTimerRef.current);
+    }
+    hoverCloseTimerRef.current = window.setTimeout(() => {
+      setSidebarHovered(false);
+      hoverCloseTimerRef.current = null;
+    }, 220);
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (hoverCloseTimerRef.current !== null) {
+        window.clearTimeout(hoverCloseTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        setSidebarHovered(false);
+        setMobileNavOpen(false);
+      }
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, []);
   const [tutorOpen, setTutorOpen] = useState(false);
   const [tutorCtx, setTutorCtx] = useState<AiQuestionContext | null>(null);
   const [activeDISet, setActiveDISet] = useState<MultiQuestionDISet | null>(null);
@@ -429,6 +468,7 @@ export function App() {
   const navigate = (next: WebRoute) => {
     setRoute(next);
     setMobileNavOpen(false);
+    setSidebarHovered(false);
     if (window.location.hash !== `#${next}`) {
       window.history.replaceState(null, '', next === 'overview' ? window.location.pathname : `#${next}`);
     }
@@ -439,13 +479,27 @@ export function App() {
 
   return (
     <div className="app-shell">
+      {/* Desktop left-edge hover trigger strip (reveals auto-hidden sidebar) */}
+      <div
+        className="sidebar-hover-zone"
+        onMouseEnter={openSidebarHover}
+        onMouseLeave={scheduleSidebarHide}
+        aria-hidden="true"
+      >
+        <span className="sidebar-edge-pill" />
+      </div>
+
       {/* Mobile Sidebar Backdrop */}
       {mobileNavOpen ? (
         <div className="sidebar-backdrop" onClick={() => setMobileNavOpen(false)} />
       ) : null}
 
-      {/* Left Fixed Desktop Sidebar */}
-      <aside className={`sidebar ${mobileNavOpen ? 'is-open' : ''}`}>
+      {/* Auto-Hiding Left Sidebar Overlay (hover left edge or click menu button) */}
+      <aside
+        className={`sidebar ${mobileNavOpen ? 'is-open' : ''} ${sidebarHovered ? 'is-peek' : ''}`}
+        onMouseEnter={openSidebarHover}
+        onMouseLeave={scheduleSidebarHide}
+      >
         <div className="sidebar-top">
           <a href="/" className="sb-brand" title="Back to QuantFlow website">
             <svg width="28" height="28" viewBox="0 0 64 64" fill="none" aria-hidden="true">
@@ -534,8 +588,12 @@ export function App() {
             <button
               type="button"
               className="menu-toggle-web"
-              onClick={() => setMobileNavOpen(true)}
-              aria-label="Open menu"
+              onClick={() => {
+                if (window.innerWidth > 860) setSidebarHovered((v) => !v);
+                else setMobileNavOpen(true);
+              }}
+              aria-label="Toggle navigation"
+              title="Menu (or hover left edge)"
             >
               <Menu size={20} />
             </button>
