@@ -135,12 +135,25 @@ export function DISetModal({ diSet, onClose }: Props) {
             {diSet.kind === 'seating' ? (
               <div className="di-seating-wrap">
                 {diSet.seatingLabels ? (
-                  <div className="seat-ring">
-                    {diSet.seatingLabels.map((lbl, i) => (
-                      <span key={i} className="seat-chip">
-                        {i + 1}. {lbl}
-                      </span>
-                    ))}
+                  <div className="di-seat-svg-wrap">
+                    <svg viewBox="0 0 240 220" className="di-modal-svg" role="img" aria-label="Circular seating table diagram">
+                      <circle cx="120" cy="110" r="72" fill="#f1f5f9" stroke="#0b2545" strokeWidth="2.5" strokeDasharray="5 4" />
+                      <text x="120" y="106" textAnchor="middle" fill="#0b2545" fontSize="11" fontWeight="800">FACING</text>
+                      <text x="120" y="121" textAnchor="middle" fill="#0b2545" fontSize="11" fontWeight="800">CENTER</text>
+                      <text x="120" y="206" textAnchor="middle" fill="#475569" fontSize="9.5" fontWeight="700">Left = Clockwise (CW)  ·  Right = Anti-clockwise (ACW)</text>
+                      {diSet.seatingLabels.map((lbl, i, arr) => {
+                        const deg = (i * 360) / arr.length;
+                        const [sx, sy] = polar(120, 110, 72, deg);
+                        return (
+                          <g key={`${lbl}-${i}`}>
+                            <circle cx={sx} cy={sy} r="18" fill={i === 0 ? '#2547ff' : '#0b2545'} stroke="#fff" strokeWidth="2.5" />
+                            <text x={sx} y={sy + 4.5} textAnchor="middle" fill="#fff" fontSize="12" fontWeight="800">
+                              {lbl}
+                            </text>
+                          </g>
+                        );
+                      })}
+                    </svg>
                   </div>
                 ) : null}
                 {diSet.seatingClues ? (

@@ -45,6 +45,7 @@ import {
 } from '../../../shared/gaData';
 import { expandGaAbbreviations } from '../../../shared/gaAbbreviations';
 import { GA_CAPSULE_OVERVIEWS } from '../../../shared/gaCapsuleOverviews';
+import { GaDiagramWeb } from '../components/GaDiagramWeb';
 import {
   addDaysToIsoDate,
   buildGaQuizSession,
@@ -1372,6 +1373,8 @@ export function GaView({
                     <p>{ex(activeCapsule.overview ?? GA_CAPSULE_OVERVIEWS[activeCapsule.id] ?? '')}</p>
                   </div>
                 ) : null}
+
+                <GaDiagramWeb capsuleId={activeCapsule.id} />
 
                 {activeCapsule.rbiLens ? (
                   <div className="ga-box">

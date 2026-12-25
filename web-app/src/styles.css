@@ -7766,3 +7766,131 @@ a {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ---------- Diagrams, GA Visuals & Reading Comfort Polish ---------- */
+.cdw-card {
+  margin: 0;
+  padding: 18px 20px;
+  border-radius: 16px;
+  border: 1px solid var(--r-border-strong);
+  background: var(--r-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cdw-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--r-ink);
+}
+
+.cdw-head svg {
+  color: var(--r-accent);
+}
+
+.cdw-stage {
+  border-radius: 12px;
+  border: 1px solid var(--r-border);
+  background: var(--r-bg);
+  padding: 12px;
+  overflow-x: auto;
+}
+
+.cdw-svg {
+  display: block;
+  width: 100%;
+  max-width: 680px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.cdw-cap {
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: var(--r-muted);
+  max-width: 72ch;
+}
+
+/* GA Structural Diagrams */
+.ga-diag-box {
+  margin: 14px 0;
+  padding: 16px 18px;
+  border-radius: 14px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ga-diag-head {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 0.94rem;
+  font-weight: 800;
+  color: #0b2545;
+}
+
+.ga-diag-stage {
+  border-radius: 10px;
+  background: #f8fafc;
+  padding: 10px;
+  overflow-x: auto;
+}
+
+.ga-diag-svg {
+  display: block;
+  width: 100%;
+  max-width: 660px;
+  height: auto;
+  margin: 0 auto;
+}
+
+.ga-diag-cap {
+  font-size: 0.82rem;
+  line-height: 1.48;
+  color: #475569;
+  max-width: 72ch;
+}
+
+/* DI Seating Table SVG Wrap */
+.di-seat-svg-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 8px 0;
+}
+
+/* Reading Comfort: comfortable prose measure on wide desktops while grids stay wide */
+.lib-wrap .callout-paras,
+.lib-wrap .reader-why,
+.lib-wrap .rule-detail-body {
+  max-width: 74ch;
+}
+
+.lib-wrap .reader-sheet {
+  gap: 28px;
+}
+
+/* Hide clunky scrollbar arrows on AI chat textarea */
+.ai-composer textarea {
+  min-height: 44px;
+  overflow-y: auto;
+  scrollbar-width: none;
+}
+
+.ai-composer textarea::-webkit-scrollbar {
+  display: none;
+}
+
+.ai-bubble-text {
+  white-space: pre-wrap;
+  line-height: 1.56;
+}

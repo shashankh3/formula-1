@@ -41,6 +41,7 @@ import type {
 } from '../../../shared/types';
 import { loadReaderTheme, ReaderTheme, saveReaderTheme } from '../api';
 import { ConceptChapterCheckWeb } from '../components/ConceptChapterCheckWeb';
+import { ConceptDiagramWeb } from '../components/ConceptDiagramWeb';
 import {
   ConceptInteractiveLab,
   WEB_LAB_CHAPTER_IDS,
@@ -243,6 +244,7 @@ export function LibraryView({
 
   useEffect(() => {
     if (!active) return;
+    setRecallMode(false);
     setRevealedSteps({});
     setDraftNote(conceptSync.notes[active.id] ?? '');
     setNoteSaved(false);
@@ -454,6 +456,7 @@ export function LibraryView({
       { id: 'sec-idea', label: 'Simple Idea' },
       ...(activeGuide ? [{ id: 'sec-compare', label: 'Slow vs Fast' }] : []),
       ...(activeTip || activeGuide ? [{ id: 'sec-methods', label: 'Topper Methods' }] : []),
+      { id: 'sec-visual', label: 'Diagram' },
       ...(hasLab ? [{ id: 'sec-lab', label: 'Live Lab' }] : []),
       { id: 'sec-rules', label: 'Concepts' },
       { id: 'sec-examples', label: 'Walkthroughs' },
@@ -709,6 +712,11 @@ export function LibraryView({
               ) : null}
             </section>
           ) : null}
+
+          {/* 3B. Bespoke Visual Memory Diagram */}
+          <div id="sec-visual">
+            <ConceptDiagramWeb chapterId={active.id} title={active.title} />
+          </div>
 
           {/* 4. Interactive Formula Lab */}
           {hasLab ? (

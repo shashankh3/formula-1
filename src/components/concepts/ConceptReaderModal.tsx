@@ -965,6 +965,7 @@ function ConceptReaderModal({
               <View style={theme.isDark ? styles.lightDiagramFrame : undefined}>
                 <ConceptVisualDiagram
                   topicId={diagramProps.topicId}
+                  chapterId={lesson.id}
                   trapTag={diagramProps.trapTag}
                   subtopic={diagramProps.subtopic}
                   prompt={diagramProps.prompt}

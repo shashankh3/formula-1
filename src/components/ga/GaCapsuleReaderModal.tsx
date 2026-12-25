@@ -38,6 +38,7 @@ import { expandGaAbbreviations } from '../../../shared/gaAbbreviations';
 import { GA_CAPSULE_OVERVIEWS } from '../../../shared/gaCapsuleOverviews';
 import { GaCapsule, GaPillarId } from '../../../shared/gaTypes';
 import { Colors, Radii } from '../../theme/colors';
+import GaCapsuleDiagram from './GaCapsuleDiagram';
 
 interface Props {
   capsule: GaCapsule | null;
@@ -232,6 +233,8 @@ export default function GaCapsuleReaderModal({
               </Text>
             </View>
           ) : null}
+
+          <GaCapsuleDiagram capsuleId={capsule.id} />
 
           {/* RBI 3-Lens Card */}
           {capsule.rbiLens ? (

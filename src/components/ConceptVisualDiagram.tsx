@@ -41,6 +41,7 @@ export function usePillarMedia(): Partial<Record<SkillPillarId, string>> {
 
 interface Props {
   topicId: string;
+  chapterId?: string;
   trapTag?: string | null;
   subtopic?: string;
   cardId?: string | null;
@@ -172,12 +173,228 @@ function getDiagramCaption(topicId: string, trapTag?: string | null, ctx?: Diagr
   }
 }
 
+function renderChapterScene(chapterId: string) {
+  const navy = Colors.navyDeep;
+  const navyMid = Colors.navyMid;
+  const gold = Colors.reserveGold;
+  const emerald = Colors.emerald;
+  const crimson = Colors.crimson;
+  const slate = '#64748B';
+  const violet = '#6D28D9';
+
+  switch (chapterId) {
+    case 'q-number-system':
+      return (
+        <Svg width="100%" height={90} viewBox="0 0 300 90">
+          <Rect x={14} y={20} width={64} height={36} rx={8} fill={navy} />
+          <SvgText x={46} y={42} fontSize={11} fontWeight="bold" fill={Colors.reserveGoldBright} textAnchor="middle">÷ 72</SvgText>
+          <Line x1={78} y1={38} x2={106} y2={24} stroke={navyMid} strokeWidth={2} />
+          <Line x1={78} y1={38} x2={106} y2={52} stroke={emerald} strokeWidth={2} />
+          <Rect x={106} y={10} width={180} height={26} rx={6} fill={Colors.navyTint} />
+          <SvgText x={196} y={27} fontSize={9.2} fontWeight="bold" fill={navy} textAnchor="middle">÷ 8 → Last 3 digits</SvgText>
+          <Rect x={106} y={42} width={180} height={26} rx={6} fill="#ECFDF5" />
+          <SvgText x={196} y={59} fontSize={9.2} fontWeight="bold" fill="#065F46" textAnchor="middle">÷ 9 → Sum of digits</SvgText>
+          <SvgText x={150} y={82} fontSize={8.2} fontWeight="bold" fill={slate} textAnchor="middle">Split coprime (88→8×11) · 91 = 7×13 (NOT prime!)</SvgText>
+        </Svg>
+      );
+    case 'q-hcf-lcm-primes':
+      return (
+        <Svg width="100%" height={90} viewBox="0 0 300 90">
+          <Rect x={10} y={12} width={134} height={52} rx={9} fill={Colors.navyTint} />
+          <SvgText x={77} y={32} fontSize={9.5} fontWeight="bold" fill={navy} textAnchor="middle">HCF ≤ Smallest</SvgText>
+          <SvgText x={77} y={48} fontSize={8.5} fontWeight="bold" fill={slate} textAnchor="middle">Divides |A − B| gap</SvgText>
+          <Rect x={156} y={12} width={134} height={52} rx={9} fill="#ECFDF5" />
+          <SvgText x={223} y={32} fontSize={9.5} fontWeight="bold" fill="#065F46" textAnchor="middle">LCM ≥ Largest</SvgText>
+          <SvgText x={223} y={48} fontSize={8.5} fontWeight="bold" fill="#065F46" textAnchor="middle">LCM = HCF × a × b</SvgText>
+          <SvgText x={150} y={80} fontSize={8.5} fontWeight="bold" fill={navyMid} textAnchor="middle">HCF × LCM = A × B · 37 × 3 = 111 (repdigits ÷37!)</SvgText>
+        </Svg>
+      );
+    case 'q-quantity-compare':
+      return (
+        <Svg width="100%" height={90} viewBox="0 0 300 90">
+          <SvgText x={150} y={18} fontSize={9.5} fontWeight="bold" fill={navy} textAnchor="middle">4-POINT BOUNDARY STRESS TEST</SvgText>
+          <Line x1={22} y1={46} x2={278} y2={46} stroke={navy} strokeWidth={2} />
+          {[
+            { x: 46, l: '−2', c: crimson },
+            { x: 112, l: '−0.5', c: gold },
+            { x: 188, l: '+0.5', c: navyMid },
+            { x: 254, l: '+2', c: emerald },
+          ].map((p) => (
+            <React.Fragment key={p.l}>
+              <Circle cx={p.x} cy={46} r={14} fill={p.c} />
+              <SvgText x={p.x} y={50} fontSize={8.8} fontWeight="bold" fill={p.c === gold ? navy : '#FFF'} textAnchor="middle">{p.l}</SvgText>
+            </React.Fragment>
+          ))}
+          <SvgText x={150} y={78} fontSize={8.5} fontWeight="bold" fill={slate} textAnchor="middle">x² vs x flips at +0.5 → Always test fractions &amp; negatives!</SvgText>
+        </Svg>
+      );
+    case 'q-ages-partnership':
+      return (
+        <Svg width="100%" height={90} viewBox="0 0 300 90">
+          <Rect x={10} y={14} width={134} height={56} rx={9} fill={Colors.navyTint} />
+          <SvgText x={77} y={33} fontSize={9.2} fontWeight="bold" fill={navy} textAnchor="middle">AGES: Frozen Gap</SvgText>
+          <SvgText x={77} y={50} fontSize={8.5} fontWeight="bold" fill={slate} textAnchor="middle">Equalize |A − B| first</SvgText>
+          <SvgText x={77} y={63} fontSize={7.8} fontWeight="bold" fill={navyMid} textAnchor="middle">N people +t → +N×t</SvgText>
+          <Rect x={156} y={14} width={134} height={56} rx={9} fill="#ECFDF5" />
+          <SvgText x={223} y={33} fontSize={9.2} fontWeight="bold" fill="#065F46" textAnchor="middle">PARTNERSHIP</SvgText>
+          <SvgText x={223} y={50} fontSize={8.5} fontWeight="bold" fill="#065F46" textAnchor="middle">Capital × Months</SvgText>
+          <SvgText x={223} y={63} fontSize={7.8} fontWeight="bold" fill="#065F46" textAnchor="middle">STAYED (not joined!)</SvgText>
+          <SvgText x={150} y={83} fontSize={8.2} fontWeight="bold" fill={slate} textAnchor="middle">Slash zeros &amp; GCD(months) before multiplying</SvgText>
+        </Svg>
+      );
+    case 'q-mensuration':
+      return (
+        <Svg width="100%" height={90} viewBox="0 0 300 90">
+          {[
+            { t: '1D Fence', s: 'm · 2(l+b)', x: 8, bg: Colors.navyTint, fg: navy },
+            { t: '2D Paint', s: 'Hemi 3πr²!', x: 104, bg: '#FEF3C7', fg: '#92400E' },
+            { t: '3D Water', s: 'Cone ⅓ cyl', x: 200, bg: '#ECFDF5', fg: '#065F46' },
+          ].map((b) => (
+            <React.Fragment key={b.t}>
+              <Rect x={b.x} y={14} width={92} height={48} rx={9} fill={b.bg} />
+              <SvgText x={b.x + 46} y={33} fontSize={9.2} fontWeight="bold" fill={b.fg} textAnchor="middle">{b.t}</SvgText>
+              <SvgText x={b.x + 46} y={50} fontSize={8.5} fontWeight="bold" fill={b.fg} textAnchor="middle">{b.s}</SvgText>
+            </React.Fragment>
+          ))}
+          <SvgText x={150} y={80} fontSize={8.5} fontWeight="bold" fill={navyMid} textAnchor="middle">Melting: V_big = N × V_small (cancel π!) · π=22/7 → check ÷11</SvgText>
+        </Svg>
+      );
+    case 'q-geometry-trig-apgp':
+      return (
+        <Svg width="100%" height={90} viewBox="0 0 300 90">
+          <Polygon points="20,72 96,72 96,18" fill="rgba(37,71,255,0.12)" stroke={navyMid} strokeWidth={2} />
+          <SvgText x={58} y={85} fontSize={8} fontWeight="bold" fill={navy} textAnchor="middle">Base</SvgText>
+          <SvgText x={104} y={48} fontSize={8} fontWeight="bold" fill={emerald}>H</SvgText>
+          <SvgText x={198} y={26} fontSize={9} fontWeight="bold" fill={navy} textAnchor="middle">tan 30°=1/√3 · 45°=1 · 60°=√3</SvgText>
+          <SvgText x={198} y={45} fontSize={8.5} fontWeight="bold" fill={emerald} textAnchor="middle">Triplets: 3-4-5 · 5-12-13 · 8-15-17</SvgText>
+          <SvgText x={198} y={64} fontSize={8.5} fontWeight="bold" fill={navyMid} textAnchor="middle">AP: a+(n−1)d · GP: a·r^(n−1)</SvgText>
+          <SvgText x={198} y={81} fontSize={7.8} fontWeight="bold" fill={slate} textAnchor="middle">Cancel primes before big powers</SvgText>
+        </Svg>
+      );
+    case 'r-direction-sense':
+      return (
+        <Svg width="100%" height={92} viewBox="0 0 300 92">
+          <Line x1={58} y1={18} x2={58} y2={76} stroke={navy} strokeWidth={2} />
+          <Line x1={26} y1={47} x2={90} y2={47} stroke={navy} strokeWidth={2} />
+          <Line x1={58} y1={47} x2={82} y2={24} stroke={emerald} strokeWidth={2.5} />
+          <Circle cx={82} cy={24} r={3.5} fill={emerald} />
+          <SvgText x={58} y={13} fontSize={8} fontWeight="bold" fill={navyMid} textAnchor="middle">N</SvgText>
+          <SvgText x={58} y={87} fontSize={8} fontWeight="bold" fill={gold} textAnchor="middle">S</SvgText>
+          <SvgText x={96} y={50} fontSize={8} fontWeight="bold" fill={emerald}>E</SvgText>
+          <SvgText x={18} y={50} fontSize={8} fontWeight="bold" fill={crimson} textAnchor="middle">W</SvgText>
+          <SvgText x={200} y={28} fontSize={9.2} fontWeight="bold" fill={navy} textAnchor="middle">NESW CANCEL GRID</SvgText>
+          <SvgText x={200} y={45} fontSize={8.8} fontWeight="bold" fill={emerald} textAnchor="middle">Δx = E − W  ·  Δy = N − S</SvgText>
+          <SvgText x={200} y={62} fontSize={8.5} fontWeight="bold" fill={navyMid} textAnchor="middle">Triplets: (6,8)→10 · (5,12)→13</SvgText>
+          <SvgText x={200} y={78} fontSize={8} fontWeight="bold" fill={crimson} textAnchor="middle">Facing South: Left = EAST!</SvgText>
+        </Svg>
+      );
+    case 'r-words-ranking':
+      return (
+        <Svg width="100%" height={88} viewBox="0 0 300 88">
+          <Rect x={10} y={12} width={134} height={50} rx={9} fill="#ECFDF5" />
+          <SvgText x={77} y={32} fontSize={9} fontWeight="bold" fill="#065F46" textAnchor="middle">Simple (L+R &lt; T)</SvgText>
+          <SvgText x={77} y={48} fontSize={8.5} fontWeight="bold" fill="#065F46" textAnchor="middle">Mid = T − (L + R)</SvgText>
+          <Rect x={156} y={12} width={134} height={50} rx={9} fill="#FEF2F2" />
+          <SvgText x={223} y={32} fontSize={9} fontWeight="bold" fill="#991B1B" textAnchor="middle">Overlap (L+R &gt; T)</SvgText>
+          <SvgText x={223} y={48} fontSize={8.5} fontWeight="bold" fill="#991B1B" textAnchor="middle">Mid = (L+R) − T − 2</SvgText>
+          <SvgText x={150} y={77} fontSize={8.5} fontWeight="bold" fill={slate} textAnchor="middle">Single person: Total = L + R − 1 · Check twin anagrams</SvgText>
+        </Svg>
+      );
+    case 'r-input-output-ds':
+      return (
+        <Svg width="100%" height={88} viewBox="0 0 300 88">
+          {[
+            { t: '1. FINAL', s: 'Spot rule', x: 10, bg: navy, fg: Colors.reserveGoldBright },
+            { t: '2. 1-Letter', s: 'c 42 a 19', x: 106, bg: navyMid, fg: '#FFF' },
+            { t: '3. Auto-skip', s: '0 steps!', x: 202, bg: emerald, fg: '#FFF' },
+          ].map((b, i) => (
+            <React.Fragment key={b.t}>
+              <Rect x={b.x} y={16} width={88} height={46} rx={8} fill={b.bg} />
+              <SvgText x={b.x + 44} y={36} fontSize={9.2} fontWeight="bold" fill={b.fg} textAnchor="middle">{b.t}</SvgText>
+              <SvgText x={b.x + 44} y={51} fontSize={8} fontWeight="bold" fill={b.fg} textAnchor="middle">{b.s}</SvgText>
+              {i < 2 ? <SvgText x={b.x + 93} y={43} fontSize={10} fontWeight="bold" fill={slate} textAnchor="middle">→</SvgText> : null}
+            </React.Fragment>
+          ))}
+          <SvgText x={150} y={78} fontSize={8.3} fontWeight="bold" fill={slate} textAnchor="middle">DS: Sealed boxes · 2 valid orders = NOT sufficient</SvgText>
+        </Svg>
+      );
+    case 'r-critical-reasoning':
+      return (
+        <Svg width="100%" height={88} viewBox="0 0 300 88">
+          {[
+            { t: 'Kill Extremes', s: 'all/only/never', x: 8, bg: '#FEF2F2', fg: '#991B1B' },
+            { t: 'Negate It', s: 'Stem breaks?', x: 104, bg: Colors.navyTint, fg: navy },
+            { t: 'Scope Check', s: 'NEW vs OLD', x: 200, bg: '#ECFDF5', fg: '#065F46' },
+          ].map((b) => (
+            <React.Fragment key={b.t}>
+              <Rect x={b.x} y={14} width={92} height={48} rx={9} fill={b.bg} />
+              <SvgText x={b.x + 46} y={34} fontSize={9} fontWeight="bold" fill={b.fg} textAnchor="middle">{b.t}</SvgText>
+              <SvgText x={b.x + 46} y={49} fontSize={8} fontWeight="bold" fill={b.fg} textAnchor="middle">{b.s}</SvgText>
+            </React.Fragment>
+          ))}
+          <SvgText x={150} y={78} fontSize={8.2} fontWeight="bold" fill={slate} textAnchor="middle">Cause = problem (5× fraud) · Effect = policy / committee</SvgText>
+        </Svg>
+      );
+    case 'r-series-analogy-odd':
+      return (
+        <Svg width="100%" height={88} viewBox="0 0 300 88">
+          <Rect x={10} y={14} width={134} height={48} rx={9} fill="#ECFDF5" />
+          <SvgText x={77} y={34} fontSize={9.2} fontWeight="bold" fill="#065F46" textAnchor="middle">L+R / R+L → ADD</SvgText>
+          <SvgText x={77} y={49} fontSize={8} fontWeight="bold" fill="#065F46" textAnchor="middle">Anchor LAST side</SvgText>
+          <Rect x={156} y={14} width={134} height={48} rx={9} fill={Colors.navyTint} />
+          <SvgText x={223} y={34} fontSize={9.2} fontWeight="bold" fill={navy} textAnchor="middle">L+L / R+R → SUB</SvgText>
+          <SvgText x={223} y={49} fontSize={8} fontWeight="bold" fill={navyMid} textAnchor="middle">Factor blanks 3×4, 4×4</SvgText>
+          <SvgText x={150} y={78} fontSize={8.2} fontWeight="bold" fill={crimson} textAnchor="middle">Composite traps: 51, 57, 87, 91, 119 are NOT prime!</SvgText>
+        </Svg>
+      );
+    case 'r-clocks-calendars':
+      return (
+        <Svg width="100%" height={88} viewBox="0 0 300 88">
+          <Rect x={10} y={12} width={134} height={54} rx={9} fill={Colors.navyTint} />
+          <SvgText x={77} y={31} fontSize={9.2} fontWeight="bold" fill={navy} textAnchor="middle">|30H − 5.5M|</SvgText>
+          <SvgText x={77} y={46} fontSize={8} fontWeight="bold" fill={navyMid} textAnchor="middle">5.5M = 5M + M/2</SvgText>
+          <SvgText x={77} y={58} fontSize={7.8} fontWeight="bold" fill={slate} textAnchor="middle">Mirror: 11:60 − H:M</SvgText>
+          <Rect x={156} y={12} width={134} height={54} rx={9} fill="#FEF3C7" />
+          <SvgText x={223} y={31} fontSize={9.2} fontWeight="bold" fill="#92400E" textAnchor="middle">Odd Days mod 7</SvgText>
+          <SvgText x={223} y={46} fontSize={8} fontWeight="bold" fill="#92400E" textAnchor="middle">31d=+3 · 30d=+2</SvgText>
+          <SvgText x={223} y={58} fontSize={7.8} fontWeight="bold" fill="#92400E" textAnchor="middle">Leap century ÷400!</SvgText>
+          <SvgText x={150} y={80} fontSize={8.2} fontWeight="bold" fill={slate} textAnchor="middle">0° &amp; 180° happen 11×/12h · 1900 is NOT leap!</SvgText>
+        </Svg>
+      );
+    case 'r-nonverbal-cubes-venn':
+      return (
+        <Svg width="100%" height={88} viewBox="0 0 300 88">
+          {[
+            { t: '3-Face', f: '8', x: 8, bg: crimson },
+            { t: '2-Face', f: '12(n−2)', x: 80, bg: gold },
+            { t: '1-Face', f: '6(n−2)²', x: 152, bg: navyMid },
+            { t: '0-Face', f: '(n−2)³', x: 224, bg: emerald },
+          ].map((b) => (
+            <React.Fragment key={b.t}>
+              <Rect x={b.x} y={16} width={66} height={46} rx={8} fill={b.bg} />
+              <SvgText x={b.x + 33} y={34} fontSize={8} fontWeight="bold" fill={b.bg === gold ? navy : '#FFF'} textAnchor="middle">{b.t}</SvgText>
+              <SvgText x={b.x + 33} y={51} fontSize={9} fontWeight="bold" fill={b.bg === gold ? navy : '#FFF'} textAnchor="middle">{b.f}</SvgText>
+            </React.Fragment>
+          ))}
+          <SvgText x={150} y={78} fontSize={8.2} fontWeight="bold" fill={violet} textAnchor="middle">Sum = n³ · Cuts = 3(n−1) · 3×3 grid = 14 squares!</SvgText>
+        </Svg>
+      );
+    default:
+      return null;
+  }
+}
+
 function renderSvgScene(
   topicId: string,
   trapTag?: string | null,
   methodKind?: StudifiedTip['kind'],
-  ctx?: DiagramContext
+  ctx?: DiagramContext,
+  chapterId?: string
 ) {
+  if (chapterId) {
+    const bespoke = renderChapterScene(chapterId);
+    if (bespoke) return bespoke;
+  }
   const navy = Colors.navyDeep;
   const navyMid = Colors.navyMid;
   const gold = Colors.reserveGold;
@@ -788,6 +1005,7 @@ function renderSvgScene(
 
 function ConceptVisualDiagramInner({
   topicId,
+  chapterId,
   trapTag,
   subtopic,
   cardId,
@@ -870,7 +1088,7 @@ function ConceptVisualDiagramInner({
         </View>
       </View>
 
-      <View style={styles.svgBox}>{renderSvgScene(topicId, trapTag, studified.kind, ctx)}</View>
+      <View style={styles.svgBox}>{renderSvgScene(topicId, trapTag, studified.kind, ctx, chapterId)}</View>
 
       <Text style={styles.caption}>{caption}</Text>
 

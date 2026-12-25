@@ -44,14 +44,16 @@ const QUESTION_STARTERS = [
 ];
 
 function renderSimpleBold(text: string): React.ReactNode {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
-  return parts.map((part, idx) =>
-    part.startsWith('**') && part.endsWith('**') && part.length > 4 ? (
-      <strong key={idx}>{part.slice(2, -2)}</strong>
-    ) : (
-      <React.Fragment key={idx}>{part}</React.Fragment>
-    )
-  );
+  const parts = text.split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g);
+  return parts.map((part, idx) => {
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return <strong key={idx}>{part.slice(2, -2)}</strong>;
+    }
+    if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+      return <em key={idx}>{part.slice(1, -1)}</em>;
+    }
+    return <React.Fragment key={idx}>{part}</React.Fragment>;
+  });
 }
 
 export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }: Props) {
@@ -223,7 +225,7 @@ export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }
           }}
         >
           <textarea
-            rows={1}
+            rows={2}
             placeholder={
               questionContext
                 ? 'Ask a doubt on this chapter or question…'

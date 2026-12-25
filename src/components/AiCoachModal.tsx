@@ -59,7 +59,7 @@ const QUESTION_STARTERS = [
 ];
 
 function renderFormattedMessage(content: string, isUser: boolean) {
-  const parts = content.split(/(\*\*[^*]+\*\*)/g);
+  const parts = content.split(/(\*\*[^*\n]+\*\*|\*[^*\n]+\*)/g);
   return (
     <Text style={[styles.bubbleTxt, isUser && styles.userBubbleTxt]}>
       {parts.map((part, i) => {
@@ -67,6 +67,13 @@ function renderFormattedMessage(content: string, isUser: boolean) {
           return (
             <Text key={i} style={{ fontWeight: '900' }}>
               {part.slice(2, -2)}
+            </Text>
+          );
+        }
+        if (part.startsWith('*') && part.endsWith('*') && part.length > 2) {
+          return (
+            <Text key={i} style={{ fontStyle: 'italic' }}>
+              {part.slice(1, -1)}
             </Text>
           );
         }
