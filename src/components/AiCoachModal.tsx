@@ -31,10 +31,17 @@ interface Props {
 }
 
 const GENERAL_STARTERS = [
-  'Give me a 20-min Quant game plan today',
-  'Teach AB Rule with 2 fast examples',
-  'How do I stop negative-marking traps?',
-  'Explain Cross-Multiplication without x & y',
+  'Explain Repo, SDF, MSF, CRR & SLR in very simple words',
+  'Summarize RBI circulars & reports from past 6 months',
+  'Teach Percentage to Fraction shortcut with easy examples',
+  'Explain "Only a few A are B" syllogism simply',
+];
+
+const GA_STARTERS = [
+  'Explain this GA topic in super simple words',
+  'Give me a short memory trick for these numbers',
+  'What mistake or swap do exams ask here?',
+  'Make 3 easy practice MCQs from this topic',
 ];
 
 const CONCEPT_STARTERS = [
@@ -46,9 +53,9 @@ const CONCEPT_STARTERS = [
 
 const QUESTION_STARTERS = [
   'Explain this like I am a complete beginner',
-  'Show the fastest 5-second mental shortcut',
+  'Show the easiest step-by-step method',
   'Why is the tempting wrong option wrong?',
-  'Give me a 1-line memory hook for this trap',
+  'Give me a 1-line memory hook for this',
 ];
 
 function renderFormattedMessage(content: string, isUser: boolean) {
@@ -168,7 +175,10 @@ function AiCoachModal({ visible, onClose, questionContext }: Props) {
   };
 
   const isConceptThread = Boolean(questionContext?.questionKey.startsWith('concept:'));
-  const starters = isConceptThread
+  const isGaThread = Boolean(questionContext?.questionKey.startsWith('ga:') || questionContext?.topicId.startsWith('ga-'));
+  const starters = isGaThread
+    ? GA_STARTERS
+    : isConceptThread
     ? CONCEPT_STARTERS
     : questionContext
     ? QUESTION_STARTERS
@@ -194,7 +204,7 @@ function AiCoachModal({ visible, onClose, questionContext }: Props) {
               </View>
             </View>
             <Text style={styles.headerSub}>
-              {track.shortLabel} ({track.penaltyLabel}) • Shortcuts & Doubts
+              {track.shortLabel} ({track.penaltyLabel}) • GA, Quant &amp; Reasoning
             </Text>
           </View>
           <Pressable onPress={handleClear} style={styles.iconBtn}>
@@ -232,10 +242,10 @@ function AiCoachModal({ visible, onClose, questionContext }: Props) {
               <Text style={styles.emptyTitle}>
                 {questionContext
                   ? 'Ask anything about this question'
-                  : 'Your RBI & SBI PO Quant Sensei'}
+                  : 'Your Simple GA, Quant & Reasoning Tutor'}
               </Text>
               <Text style={styles.emptySub}>
-                Your personal ruthless mentor for RBI Grade A, SBI PO Pre/Mains & Quant/Reasoning shortcuts. Scores & accuracy are tracked strictly.
+                Ask about any RBI circular, report, survey, scheme, static GK, Quant problem, or Reasoning puzzle — explained in very simple everyday English.
               </Text>
               <View style={styles.chipsWrap}>
                 {starters.map((prompt) => (
@@ -269,7 +279,7 @@ function AiCoachModal({ visible, onClose, questionContext }: Props) {
           {sending ? (
             <View style={[styles.bubble, styles.aiBubble, styles.typingBubble]}>
               <ActivityIndicator size="small" color={Colors.navyMid} />
-              <Text style={styles.typingTxt}>Thinking with shortcut logic…</Text>
+              <Text style={styles.typingTxt}>Writing a simple answer…</Text>
             </View>
           ) : null}
 
@@ -288,12 +298,12 @@ function AiCoachModal({ visible, onClose, questionContext }: Props) {
             placeholder={
               questionContext
                 ? 'Ask a doubt on this exact question…'
-                : 'Ask any Quant, DI, Reasoning or strategy doubt…'
+                : 'Ask anything about GA, Quant, or Reasoning…'
             }
             placeholderTextColor={Colors.slateDim}
             style={styles.input}
             multiline
-            maxLength={1200}
+            maxLength={2000}
             returnKeyType="send"
             onSubmitEditing={() => handleSend()}
           />

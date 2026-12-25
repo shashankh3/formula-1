@@ -16,9 +16,10 @@ interface Props {
 }
 
 const STARTERS = [
-  'Give me a 10-second shortcut for reverse percentages',
-  'When is a quadratic question an instant CND?',
-  'Explain "Only a few A are B" with a quick rule',
+  'Explain Repo Rate, SDF, MSF, CRR & SLR in simple words',
+  'Tell me about RBI Money Mule SOP & DMT 2026 cash limits',
+  'Give me an easy shortcut for reverse percentages',
+  'Explain "Only a few A are B" with a simple example',
 ];
 
 export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }: Props) {
@@ -27,7 +28,6 @@ export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }
   const [loading, setLoading] = useState(false);
   const [sending, setSending] = useState(false);
   const [configured, setConfigured] = useState<boolean | null>(null);
-  const [modelName, setModelName] = useState('');
   const [err, setErr] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement | null>(null);
 
@@ -41,7 +41,6 @@ export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }
         if (!alive) return;
         if (status) {
           setConfigured(status.configured);
-          setModelName(status.model);
         }
         if (hist?.messages) setMessages(hist.messages);
       })
@@ -102,8 +101,8 @@ export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }
               <Sparkles size={17} />
             </span>
             <div>
-              <h2>AI Quant Tutor</h2>
-              <p>{configured === false ? 'Offline mode' : modelName || 'Live Fireworks AI'}</p>
+              <h2>AI Mentor · GA, Quant &amp; Reasoning</h2>
+              <p>{configured === false ? 'Offline mode' : 'Simple explanations for every topic'}</p>
             </div>
           </div>
           <div className="ai-head-actions">
@@ -138,7 +137,7 @@ export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }
             </div>
           ) : messages.length === 0 ? (
             <div className="ai-empty-start">
-              <p>Ask for shortcuts, trap breakdowns, alternative methods, or paste a doubt from any chapter.</p>
+              <p>Ask anything about <strong>General Awareness</strong> (RBI circulars, reports, surveys, schemes, static GK), <strong>Quant</strong>, or <strong>Reasoning</strong> — answered in simple, easy English.</p>
               <div className="ai-starters">
                 {STARTERS.map((s) => (
                   <button key={s} type="button" className="ai-starter-btn" onClick={() => submit(s)}>
@@ -173,7 +172,7 @@ export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }
         >
           <input
             type="text"
-            placeholder={questionContext ? 'Ask about this question…' : 'Ask a quant or reasoning doubt…'}
+            placeholder={questionContext ? 'Ask about this question…' : 'Ask anything about GA, Quant, or Reasoning…'}
             value={draft}
             onChange={(e) => setDraft(e.target.value)}
             disabled={sending}

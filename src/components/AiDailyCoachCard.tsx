@@ -43,8 +43,8 @@ export default function AiDailyCoachCard({ onStartDrill, onOpenChat }: Props) {
           <Sparkles size={15} color={Colors.reserveGoldBright} strokeWidth={2.5} />
         </View>
         <View style={{ flex: 1 }}>
-          <Text style={styles.title}>Ruthless Mentor Briefing</Text>
-          <Text style={styles.sub}>Reads your real accuracy, speed & repeated mistakes</Text>
+          <Text style={styles.title}>Personal AI Study Plan</Text>
+          <Text style={styles.sub}>Simple daily plan from your Quant, Reasoning &amp; GA stats</Text>
         </View>
       </View>
 

@@ -38,6 +38,7 @@ import {
   getFireworksModel,
   isFireworksConfigured,
 } from './ai/fireworks';
+import { retrieveKnowledgeContext } from './ai/knowledge';
 import {
   AI_PROMPT_VERSION,
   buildCoachChatSystemPrompt,
@@ -1566,7 +1567,7 @@ function sanitizeQuestionContext(raw: unknown): AiQuestionContext | null {
       : '';
   const prompt =
     typeof obj.prompt === 'string' && obj.prompt.trim().length > 0
-      ? obj.prompt.trim().slice(0, 800)
+      ? obj.prompt.trim().slice(0, 1600)
       : '';
   const correctOption =
     typeof obj.correctOption === 'string' && obj.correctOption.trim().length > 0
@@ -1610,7 +1611,7 @@ function sanitizeQuestionContext(raw: unknown): AiQuestionContext | null {
       useCat
         ? cat.explanation
         : typeof obj.baseExplanation === 'string'
-        ? obj.baseExplanation.trim().slice(0, 600)
+        ? obj.baseExplanation.trim().slice(0, 1200)
         : undefined,
     isSkipped: Boolean(obj.isSkipped),
     responseTimeMs:
@@ -1692,7 +1693,11 @@ app.post('/api/ai/explain', async (c) => {
       });
     }
 
-    const { system, user } = buildDeepExplainPrompts({ question, examFocus });
+    const knowledgeSnippets = retrieveKnowledgeContext(
+      `${question.topicId} ${question.subtopic ?? ''} ${question.prompt} ${question.correctOption}`,
+      3
+    );
+    const { system, user } = buildDeepExplainPrompts({ question, examFocus, knowledgeSnippets });
     const aiRes = await callFireworksChat({
       messages: [
         { role: 'system', content: system },
@@ -1923,7 +1928,7 @@ app.post('/api/ai/chat', async (c) => {
   }>().catch(() => null);
 
   const userMessage =
-    typeof body?.message === 'string' ? body.message.trim().slice(0, 1500) : '';
+    typeof body?.message === 'string' ? body.message.trim().slice(0, 2000) : '';
   if (!userMessage) {
     return c.json({ error: 'message is required' }, 400);
   }
@@ -1947,6 +1952,15 @@ app.post('/api/ai/chat', async (c) => {
       .slice(0, 3)
       .map((t) => `${t.shortLabel} (${t.accuracyPct}%)`);
     const topTraps = analytics.trapPatterns.slice(0, 3).map((t) => `${t.title} (${t.errorCount}x)`);
+    const qSec = analytics.sections.quant;
+    const rSec = analytics.sections.reasoning;
+    const gSec = analytics.sections.ga;
+    const sectionSummary = `Quant ${qSec.readinessScore}% (${qSec.overallAccuracyPct}% acc, ${qSec.chaptersReadCount}/${qSec.chaptersTotalCount} ch read) | Reasoning ${rSec.readinessScore}% (${rSec.overallAccuracyPct}% acc, ${rSec.chaptersReadCount}/${rSec.chaptersTotalCount} ch read) | GA ${gSec.readinessPct}% (${gSec.capsulesRead}/${gSec.capsulesTotal} capsules read, ${gSec.accuracyPct}% acc, ${gSec.dueSrsCount} SRS due, ${gSec.gaStreak}d streak)`;
+
+    const knowledgeSnippets = retrieveKnowledgeContext(
+      `${userMessage} ${questionContext?.prompt ?? ''} ${questionContext?.topicId ?? ''} ${questionContext?.subtopic ?? ''}`,
+      5
+    );
 
     const systemPrompt = buildCoachChatSystemPrompt({
       examFocus: analytics.player.examFocus,
@@ -1958,8 +1972,10 @@ app.post('/api/ai/chat', async (c) => {
         streak: analytics.player.currentStreak,
         weakestTopics,
         topTraps,
+        sectionSummary,
       },
       questionContext,
+      knowledgeSnippets,
     });
 
     const histRes = await client.query<{ role: 'user' | 'assistant'; content: string }>(
