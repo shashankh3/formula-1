@@ -1092,7 +1092,7 @@ export const GA_BANKING_QUESTIONS: GaQuestion[] = [
       '20–22 January 2027',
     ],
     correctIndex: 1,
-    explanation: 'Per PRID 64116, the next MPC meeting is scheduled for February 3–5, 2027 — after the January 18, 2027 RBI Grade A exam.',
+    explanation: 'Per RBI Press Release 2026-2027/1638, the next MPC meeting is scheduled for February 3–5, 2027 — after the January 18, 2027 RBI Grade A exam.',
     sourceLabel: 'rbi.org.in (Press Release: 2026-2027/1638)',
     verifiedAsOf: '4 Dec 2026',
     capsuleId: 'rbi-mpc-dec-2026',
