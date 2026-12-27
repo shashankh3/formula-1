@@ -1345,14 +1345,14 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         ministry: 'Ministry of Earth Sciences / Ministry of External Affairs',
         category: 'International',
         headline:
-          'The Union Cabinet approved India’s ratification of the BBNJ Agreement — the “High Seas Treaty” — on 10 December 2026; it is the third implementing agreement under UNCLOS and entered into force internationally on 17 January 2026.',
+          'PIB release PRID 2347874 (10 December 2026) announced Union Cabinet approval for India’s ratification of the BBNJ Agreement — the “High Seas Treaty” — the third implementing agreement under UNCLOS, which entered into force internationally on 17 January 2026.',
         keyPoints: [
           'BBNJ Agreement (Biodiversity Beyond National Jurisdiction) is the third implementing agreement under UNCLOS, after the 1994 Part XI agreement and the 1995 Fish Stocks Agreement.',
-          'Entered into force internationally on 17 January 2026 (120 days after the 60th ratification); UN Treaty Collection records India’s ratification instrument deposited 4 December 2026 (Cabinet approved 10 Dec; enters into force for India 3 January 2027).',
+          'Entered into force internationally on 17 January 2026 (120 days after the 60th ratification); UN Treaty Collection records India’s ratification instrument deposited 4 December 2026 (entry into force for India: 3 January 2027), while PIB’s announcement of Cabinet approval is dated 10 December 2026.',
           'Covers marine genetic resources, area-based management tools (including MPAs), environmental impact assessments, capacity building and transfer of marine technology.',
         ],
         examAngle:
-          'Treaty card: BBNJ = High Seas Treaty, third UNCLOS implementing agreement, global entry 17 Jan 2026; India instrument deposited 4 Dec 2026 (Cabinet approval 10 Dec; eff. for India 3 Jan 2027).',
+          'Treaty card: BBNJ = High Seas Treaty, third UNCLOS implementing agreement, global entry 17 Jan 2026; India UN deposit 4 Dec 2026 (eff. for India 3 Jan 2027); PIB Cabinet-approval release 10 Dec 2026.',
         trap:
           'BBNJ is not the Biodiversity Convention (CBD) and not a climate treaty; it regulates areas beyond national jurisdiction under UNCLOS.',
         sourceLabel: 'PIB · PRID 2347874',

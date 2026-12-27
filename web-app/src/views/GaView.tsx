@@ -308,7 +308,7 @@ export function GaView({
   const readSet = useMemo(() => new Set(study.readCapsuleIds), [study.readCapsuleIds]);
   const bmCapSet = useMemo(() => new Set(study.bookmarkedCapsuleIds), [study.bookmarkedCapsuleIds]);
   const bmQSet = useMemo(() => new Set(study.bookmarkedQuestionIds), [study.bookmarkedQuestionIds]);
-  const daysToExam = useMemo(() => getDaysToExam(), []);
+  const daysToExam = getDaysToExam();
 
   const readiness = useMemo(
     () =>
@@ -341,13 +341,27 @@ export function GaView({
     ? ALL_GA_CAPSULES.find((c) => c.id === activeCapsuleId) ?? null
     : null;
 
+  const timelineCapsules = useMemo(() => {
+    const items =
+      revMonth === 'All'
+        ? ALL_GA_CAPSULES
+        : ALL_GA_CAPSULES.filter((c) => c.monthBucket === revMonth);
+    return [...items].sort(
+      (a, b) => MONTH_ORDER.indexOf(a.monthBucket) - MONTH_ORDER.indexOf(b.monthBucket)
+    );
+  }, [revMonth]);
+
   const navList = useMemo(() => {
     if (!activeCapsule) return filteredCapsules;
-    if (capsuleReturnMode === 'revision') return ALL_GA_CAPSULES;
+    if (capsuleReturnMode === 'revision') {
+      return timelineCapsules.some((c) => c.id === activeCapsule.id)
+        ? timelineCapsules
+        : ALL_GA_CAPSULES;
+    }
     return filteredCapsules.some((c) => c.id === activeCapsule.id)
       ? filteredCapsules
       : ALL_GA_CAPSULES;
-  }, [activeCapsule, capsuleReturnMode, filteredCapsules]);
+  }, [activeCapsule, capsuleReturnMode, filteredCapsules, timelineCapsules]);
 
   const activeCapIdx = activeCapsule ? navList.findIndex((c) => c.id === activeCapsule.id) : -1;
   const prevCapsule = activeCapIdx > 0 ? navList[activeCapIdx - 1] : null;
@@ -444,6 +458,7 @@ export function GaView({
       qStartRef.current = Date.now();
       elapsedByIdRef.current = {};
       completedRef.current = false;
+      setActiveCapsuleId(null);
     },
     [study, updateStudy, onEmitSyncOps]
   );
@@ -605,6 +620,12 @@ export function GaView({
   const effectivePibCategory: GaPibCategory | 'All' =
     pibCategory === 'All' || pibAvailableCats.includes(pibCategory) ? pibCategory : 'All';
 
+  useEffect(() => {
+    if (!pibQueryActive && pibCategory !== 'All' && !pibAvailableCats.includes(pibCategory)) {
+      setPibCategory('All');
+    }
+  }, [pibQueryActive, pibCategory, pibAvailableCats]);
+
   const pibFilteredItems = useMemo(() => {
     const q = pibQuery.trim().toLowerCase();
     if (q) {
@@ -635,7 +656,6 @@ export function GaView({
 
   const pibFilteredWatch = useMemo(() => {
     const q = pibQuery.trim().toLowerCase();
-    if (q && effectivePibCategory !== 'All') return [];
     const out: { month: GaPibMonth; watch: GaPibWatchItem }[] = [];
     for (const m of GA_PIB_MONTHS) {
       if (!q && m.id !== pibSelectedMonth.id) continue;
@@ -666,16 +686,6 @@ export function GaView({
       ),
     [study.attemptsByQuestion]
   );
-
-  const timelineCapsules = useMemo(() => {
-    const items =
-      revMonth === 'All'
-        ? ALL_GA_CAPSULES
-        : ALL_GA_CAPSULES.filter((c) => c.monthBucket === revMonth);
-    return [...items].sort(
-      (a, b) => MONTH_ORDER.indexOf(a.monthBucket) - MONTH_ORDER.indexOf(b.monthBucket)
-    );
-  }, [revMonth]);
 
   // Active CBT Quiz view
   if (session) {
@@ -1665,7 +1675,7 @@ export function GaView({
                               {hidden ? 'Reveal?' : row.value}
                             </span>
                           </td>
-                          <td>{expandGaAbbreviations(row.note)}</td>
+                          <td>{hidden ? <span className="dim">Click to reveal note</span> : expandGaAbbreviations(row.note)}</td>
                           <td className="dim">{row.verifiedAsOf}</td>
                         </tr>
                       );
@@ -1692,7 +1702,7 @@ export function GaView({
                       {row.focusLetter ? <span className="ga-badge gold">“{row.focusLetter}” = {hidden ? '???' : row.focusMeaning}</span> : null}
                     </div>
                     <p className={hidden ? 'masked-txt' : ''}>{hidden ? 'Click to reveal full form' : row.fullForm}</p>
-                    <span className="ctx">{expandGaAbbreviations(row.oneLineContext)}</span>
+                    <span className="ctx">{hidden ? 'Context hidden during self-test' : expandGaAbbreviations(row.oneLineContext)}</span>
                   </button>
                 );
               })}
@@ -2002,6 +2012,11 @@ export function GaView({
 
           {pibQueryActive && pibFilteredWatch.length > 0 ? (
             <div className="ga-pib-watch-grid">
+              {effectivePibCategory !== 'All' ? (
+                <p className="ga-pib-window" style={{ gridColumn: '1 / -1', margin: 0 }}>
+                  Matching watchlist streams (uncategorised — shown alongside “{effectivePibCategory}” search results):
+                </p>
+              ) : null}
               {pibFilteredWatch.map(({ month, watch }) => {
                 const hidden = pibMask && !pibRevealed.has(watch.id);
                 const seen = new Set<string>();

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import {
@@ -48,6 +48,12 @@ export default function GaPibView() {
   const effectiveCategory: GaPibCategory | 'All' =
     category === 'All' || availableCats.includes(category) ? category : 'All';
 
+  useEffect(() => {
+    if (!queryActive && category !== 'All' && !availableCats.includes(category)) {
+      setCategory('All');
+    }
+  }, [queryActive, category, availableCats]);
+
   const filteredItems = useMemo<{ month: GaPibMonth; item: GaPibItem }[]>(() => {
     const q = query.trim().toLowerCase();
     if (q) {
@@ -78,7 +84,6 @@ export default function GaPibView() {
 
   const filteredWatch = useMemo<{ month: GaPibMonth; watch: GaPibWatchItem }[]>(() => {
     const q = query.trim().toLowerCase();
-    if (q && effectiveCategory !== 'All') return [];
     const out: { month: GaPibMonth; watch: GaPibWatchItem }[] = [];
     for (const m of GA_PIB_MONTHS) {
       if (!q && m.id !== selectedMonth.id) continue;
@@ -466,6 +471,11 @@ export default function GaPibView() {
       {/* Watchlist hits in search */}
       {queryActive && filteredWatch.length > 0 ? (
         <View style={styles.list}>
+          {effectiveCategory !== 'All' ? (
+            <Text style={styles.monthHeadMeta}>
+              Matching watchlist streams (uncategorised — shown alongside “{effectiveCategory}” results):
+            </Text>
+          ) : null}
           {filteredWatch.map(({ month, watch }) => renderWatchCard(month, watch, true))}
         </View>
       ) : null}

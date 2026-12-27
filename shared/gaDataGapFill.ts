@@ -194,7 +194,7 @@ export const GA_GAPFILL_CAPSULES: GaCapsule[] = [
     sourceLabel: 'PIB / Ministry of Law & Justice / MEA / Ministry of Commerce',
     keyFacts: [
       'Constitution (107th Amendment) Act, 2026 — assent on 12 December 2026: raises the Lok Sabha constitutional ceiling to 850 seats (uniform 50% expansion per State/UT ≈ 815 from 543; inter-state freeze to 2051); women’s reservation to take effect after delimitation through Article 334A; Lok Sabha passed the linked 132nd Amendment Bill on 1 December and Rajya Sabha on 3 December 2026; companion laws: Delimitation (Second) Act, 2026 and Union Territories Laws (Amendment) Second Act, 2026.',
-      'BBNJ Agreement (“High Seas Treaty”): third implementing agreement under UNCLOS; entered into force internationally on 17 January 2026 (120 days after the 60th ratification); India deposited its instrument of ratification on 4 December 2026 (Union Cabinet approved ratification 10 December 2026; enters into force for India 3 January 2027). Covers marine genetic resources, area-based management tools/MPAs, EIAs, capacity building and transfer of marine technology.',
+      'BBNJ Agreement (“High Seas Treaty”): third implementing agreement under UNCLOS; entered into force internationally on 17 January 2026 (120 days after the 60th ratification); UN Treaty Collection records India’s instrument of ratification deposited on 4 December 2026 (entry into force for India: 3 January 2027), while PIB PRID 2347874 announcing Cabinet approval is dated 10 December 2026. Covers marine genetic resources, area-based management tools/MPAs, EIAs, capacity building and transfer of marine technology.',
       'India–EU Free Trade Agreement signed in Brussels on 16 December 2026 (talks ended 27 January 2026): India cuts/eliminates tariffs on 96.6% of EU goods exports to India (saving EU exporters ~€4 billion/year in duties), while the EU grants preferential access on 99.5% of India’s export value (~97% of EU tariff lines); Horizon Europe association agreed; ratification pending.',
       'India–US Interim Bilateral Trade Agreement: 14 Dec 2026 joint statement / substantial conclusion announced 15 December 2026; target USD 500 billion bilateral trade by 2030 (distinct from India’s intent to purchase USD 500 billion of US products over 5 years); takes effect after final text signature and legal procedures; India protected dairy, meat/poultry, GM foods, maize, cereals, millets, ethanol and tobacco.',
       'India–Canada CEPA: negotiations concluded 12 December 2026 (joint statement 13 December; formally began 2 March 2026); Canada eliminates tariffs on 97.77% of tariff lines covering 99.64% of trade value; signing planned in 2027; PM Modi’s Canada visit (11–12 December 2026) yielded 21 outcomes and annual summits.',
@@ -217,7 +217,7 @@ export const GA_GAPFILL_CAPSULES: GaCapsule[] = [
     examTraps: [
       'The Bill was the 132nd Amendment Bill but the enacted law is the Constitution (107th Amendment) Act, 2026 — a guaranteed numbering trap.',
       'India–EU FTA was signed but not yet in force; India–US deal was “substantially concluded”; India–Canada CEPA was concluded with signing planned for 2027.',
-      'BBNJ is the third UNCLOS implementing agreement and entered into force on 17 January 2026 — not the date India’s Cabinet approved ratification (10 December 2026; instrument deposited 4 Dec 2026, eff. 3 Jan 2027).',
+      'BBNJ is the third UNCLOS implementing agreement and entered into force globally on 17 January 2026 — do not confuse that with India’s UN deposit (4 Dec 2026; eff. for India 3 Jan 2027) or the PIB Cabinet-approval release date (10 Dec 2026, PRID 2347874).',
     ],
     memoryHook: 'Bill 132 → Act 107 (850-seat ceiling) · BBNJ in force 17 Jan 2026 · EU signed 16 Dec · US 15 Dec $500bn · Canada 12 Dec · magnet Hyderabad.',
   },
@@ -880,7 +880,7 @@ export const GA_GAPFILL_QUESTIONS: GaQuestion[] = [
       { left: 'A. India–EU Free Trade Agreement', right: '1. Signed in Brussels on 16 Dec 2026; ratification pending' },
       { left: 'B. India–US Interim Bilateral Trade Agreement', right: '2. Joint statement 14 Dec / conclusion announced 15 Dec 2026; pending final text/legal steps' },
       { left: 'C. India–Canada CEPA', right: '3. Negotiations concluded 12 Dec 2026 (joint statement 13 Dec); signing planned in 2027' },
-      { left: 'D. BBNJ High Seas Treaty', right: '4. In force globally from 17 Jan 2026; India’s Cabinet approved ratification on 10 Dec 2026' },
+      { left: 'D. BBNJ High Seas Treaty', right: '4. In force globally 17 Jan 2026; India UN deposit 4 Dec / PIB release 10 Dec 2026' },
     ],
     options: [
       'A-1, B-2, C-3, D-4',
@@ -891,7 +891,7 @@ export const GA_GAPFILL_QUESTIONS: GaQuestion[] = [
     ],
     correctIndex: 0,
     explanation:
-      'Correct pairing: EU FTA signed 16 Dec 2026; US interim deal substantially concluded 15 Dec 2026; Canada CEPA concluded 12 Dec 2026 (joint statement 13 Dec) with signing in 2027; BBNJ in force 17 Jan 2026 and India’s Cabinet approved ratification 10 Dec 2026 (instrument deposited 4 Dec 2026, eff. 3 Jan 2027).',
+      'Correct pairing: EU FTA signed 16 Dec 2026; US interim deal substantially concluded 15 Dec 2026; Canada CEPA concluded 12 Dec 2026 (joint statement 13 Dec) with signing in 2027; BBNJ in force globally 17 Jan 2026, with UN recording India’s ratification deposit on 4 Dec 2026 (eff. for India 3 Jan 2027) and PIB PRID 2347874 announcing Cabinet approval dated 10 Dec 2026.',
     trapNote: 'Signed ≠ in force; substantial conclusion ≠ signature.',
     sourceLabel: 'PIB / Ministry of External Affairs',
     verifiedAsOf: '24 Dec 2026',
@@ -917,8 +917,8 @@ export const GA_GAPFILL_QUESTIONS: GaQuestion[] = [
     ],
     correctIndex: 1,
     explanation:
-      'BBNJ entered into force globally on 17 January 2026 — 120 days after the 60th ratification. India deposited its instrument on 4 December 2026 (Cabinet approval announced 10 December 2026; enters into force for India 3 January 2027); the EU FTA was signed on 16 December 2026.',
-    trapNote: '17 January 2026 = global entry into force; 10 December 2026 = India’s Cabinet ratification approval.',
+      'BBNJ entered into force globally on 17 January 2026 — 120 days after the 60th ratification. UN Treaty Collection records India’s instrument deposited on 4 December 2026 (entry into force for India: 3 January 2027), while PIB PRID 2347874 announcing Cabinet approval is dated 10 December 2026; the EU FTA was signed on 16 December 2026.',
+    trapNote: '17 January 2026 = global entry into force; 4 Dec 2026 = UN deposit record (eff. 3 Jan 2027); 10 Dec 2026 = PIB Cabinet-approval release date.',
     sourceLabel: 'PIB PRID 2347874',
     verifiedAsOf: '24 Dec 2026',
     capsuleId: 'ca-gapfill-h2-2026',

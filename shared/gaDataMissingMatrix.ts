@@ -86,7 +86,7 @@ export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
       topCountryOrBenchmark: 'TPBI 2025–26 edition still pending as of 27 Dec 2026 (latest published: 2024–25).',
     },
     keyFacts: [
-      'RBI Report on Trend and Progress of Banking in India (TPBI) 2024–25 (BR Act s.36(2), rel. late Dec 2025): SCB consolidated balance sheet grew 11.2%; RoA 1.4% & RoE 13.5% (H1 FY26: RoA 1.3%, RoE 12.5%); GNPA 2.2% Mar 2025 → 2.1% Sep 2025; CRAR 17.4%. Payments Banks deposits jumped 57% to ₹25,605 Cr.',
+      'RBI Report on Trend and Progress of Banking in India (TPBI) 2024–25 (BR Act s.36(2), rel. late Dec 2025): SCB consolidated balance sheet grew 11.2%; RoA 1.4% & RoE 13.5% (H1 FY26: RoA 1.3%, RoE 12.5%); GNPA 2.2% Mar 2025 → 2.1% Sep 2025 (note: Economic Survey 2025–26 reports 2.2% for Sep 2025 on its cited basis); CRAR 17.4%. Payments Banks deposits jumped 57% to ₹25,605 Cr.',
       'TPBI Bank Frauds Split: Card & internet frauds led by VOLUME (number of cases), while loan/advances frauds led by VALUE (amount involved).',
       'RBI Report on Currency and Finance (RCF) 2024–25 / 2025–26 cycle (prepared by DEPR): Theme “India’s External Sector: Navigating Global Turbulence” — examines supply-chain shifts, geopolitical volatility, and external resilience.',
       'SEBI Annual Report 2025–26 (rel. Aug 2026): India ranked #1 globally in IPO count and #3 in capital raised. Equity MF gross mobilisation >₹7.8L Cr, net inflows >₹3.46L Cr, equity AUM ~₹32L Cr. Active MF AMCs rose 46 → 54; domestic FoFs 14 → 49. Demat accounts crossed 21.6 Cr; DigiLocker integration launched for demat/MF holdings.',
@@ -168,7 +168,7 @@ export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
       'Next Major Ministries (BE 2026–27): Rural Development ₹1,97,023 Cr (DoRD ₹1,94,369 Cr + DoLR ₹2,654 Cr) | Chemicals & Fertilizers ₹1,77,061 Cr (Dept. of Fertilizers ₹1,70,944.53 Cr; NBS + Urea subsidy ₹1,70,799 Cr) | Agriculture & FW ₹1,40,528.78 Cr (DoAFW ₹1,30,561.38 Cr + DARE ₹9,967.40 Cr) | Education ₹1,39,289.48 Cr (School ₹83,562.26 Cr + Higher ₹55,727.22 Cr) | Health & FW ₹1,06,530.42 Cr (+~10% vs RE; NHM ₹39,390 Cr, PM-ABHIM ₹4,770 Cr).',
       'Economic Survey 2025–26 Sectoral GVA Growth (FY26 FAE): Agriculture & Allied 3.1% (decadal avg 4.5%: livestock 7.1%, fishing 8.8%; horticulture surpassed foodgrains for the first time!) | Industry 6.2% | Services 9.1% full year (9.3% in H1 FY26; record 56.4% share of GVA; India holds 4.3% share of global commercial services exports).',
       'Survey 2025–26 External & Remittances: India stayed #1 global remittance recipient at $135.4 Bn in FY25 (rising share from advanced economies). Forex reserves stood at $701.4 Bn (16 Jan 2026, ~11 months import cover).',
-      'Survey 2025–26 Banking Health: SCB GNPA 2.2% and NNPA 0.5% (Sep 2025); YoY bank credit growth 14.5% (Dec 2025).',
+      'Survey 2025–26 Banking Health: SCB GNPA 2.2% and NNPA 0.5% (Sep 2025; note: RBI TPBI 2024–25 reports 2.1% for Sep 2025 on its cited basis); YoY bank credit growth 14.5% (Dec 2025).',
     ],
     recallPairs: [
       { label: 'Top Budget Ministry', value: 'Defence ₹7,84,678 Cr (14.7%)' },
@@ -330,7 +330,7 @@ export const GA_MISSING_MATRIX_ACRONYM_FACTS: GaAcronymFact[] = [
   { id: 'ac-55', acronym: 'SMILE', focusLetter: 'L', focusMeaning: 'Livelihood', fullForm: 'Support for Marginalized Individuals for Livelihood and Enterprise', category: 'Schemes', oneLineContext: 'MoSJE ₹365 Cr umbrella scheme (transgender & begging)' },
   { id: 'ac-56', acronym: 'AVYAY', focusLetter: 'V', focusMeaning: 'Vayo', fullForm: 'Atal Vayo Abhyuday Yojana', category: 'Schemes', oneLineContext: 'MoSJE umbrella for senior citizens (includes RVY)' },
   { id: 'ac-57', acronym: 'ESMA', focusLetter: 'S', focusMeaning: 'Securities', fullForm: 'European Securities and Markets Authority', category: 'Reports & Global', oneLineContext: 'Signed Jan 2026 MoU with RBI for CCIL recognition' },
-  { id: 'ac-60', acronym: 'SAJAG', focusLetter: 'J', focusMeaning: 'Objective', fullForm: 'Statistical Alert & Objective Analysis of Grievances', category: 'Schemes', oneLineContext: 'NCH dashboard launched 24 Dec 2026 (National Consumer Day)' },
+  { id: 'ac-60', acronym: 'SAJAG', fullForm: 'Statistical Alert & Objective Analysis of Grievances', category: 'Schemes', oneLineContext: 'NCH dashboard launched 24 Dec 2026 (National Consumer Day)' },
   { id: 'ac-61', acronym: 'EPM', focusLetter: 'P', focusMeaning: 'Promotion', fullForm: 'Export Promotion Mission', category: 'Schemes', oneLineContext: '₹25,060 Cr (FY26–31): Niryat Protsahan + Niryat Disha (DGFT)' },
 ];
 

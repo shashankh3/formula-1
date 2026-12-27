@@ -224,7 +224,7 @@ export const GA_ABBREVIATIONS: Record<string, string> = {
   InvITs: 'Infrastructure Investment Trusts',
   IPO: 'Initial Public Offering',
   IPOs: 'Initial Public Offerings',
-  FPO: 'Follow-on Public Offer',
+  FPO: 'Further Public Offer',
   ASBA: 'Applications Supported by Blocked Amount',
   NSE: 'National Stock Exchange',
   BSE: 'Bombay Stock Exchange',
@@ -688,6 +688,7 @@ export function expandGaAbbreviations(
     }
     return `${prefix}${match} (${full})`;
   })
+    .replace(/\bIFSC \(Indian Financial System\) ([Cc]ode)\b/g, 'IFSC $1 (Indian Financial System Code)')
     .replace(/\bMAB \(Man and the Biosphere\) Biosphere\b/g, 'MAB Biosphere (Man and the Biosphere)')
     .replace(/\bGIFT \(Gujarat International Finance Tec-City\) City\b/g, 'GIFT City (Gujarat International Finance Tec-City)')
     .replace(/\bDoctors\/CA\b(?! \()/g, 'Doctors/CA (Chartered Accountants)');

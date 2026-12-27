@@ -202,7 +202,9 @@ export default function GaRapidSheetsView() {
                       {row.category.toUpperCase()} · {row.verifiedAsOf}
                     </Text>
                     <Text style={styles.numItem}>{expandGaAbbreviations(row.item)}</Text>
-                    <Text style={styles.numNote}>{expandGaAbbreviations(row.note)}</Text>
+                    <Text style={styles.numNote}>
+                      {isHidden ? 'Tap to reveal note & value' : expandGaAbbreviations(row.note)}
+                    </Text>
                   </View>
                   <View style={[styles.valBadge, isHidden && styles.valBadgeHidden]}>
                     <Text style={[styles.valBadgeTxt, isHidden && styles.valBadgeHiddenTxt]}>
@@ -243,7 +245,9 @@ export default function GaRapidSheetsView() {
                 ) : (
                   <Text style={styles.acrFull}>{row.fullForm}</Text>
                 )}
-                <Text style={styles.acrCtx}>{expandGaAbbreviations(row.oneLineContext)}</Text>
+                <Text style={styles.acrCtx}>
+                  {isHidden ? 'Context hidden during self-test' : expandGaAbbreviations(row.oneLineContext)}
+                </Text>
               </Pressable>
             );
           })}
@@ -275,7 +279,9 @@ export default function GaRapidSheetsView() {
                 <Text style={styles.repStat}>
                   {isHidden ? 'Tap to reveal India rank / stat' : expandGaAbbreviations(row.indiaStat)}
                 </Text>
-                <Text style={styles.repBench}>{row.benchmark}</Text>
+                <Text style={styles.repBench}>
+                  {isHidden ? 'Benchmark hidden during self-test' : row.benchmark}
+                </Text>
               </Pressable>
             );
           })}
