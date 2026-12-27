@@ -18,7 +18,12 @@ import {
   PAPER2_SELF_RUBRIC,
   PRECIS_GOLDEN_RULES,
 } from '../../shared/englishData';
-import { EXAM_TRACKS, SKILL_PILLARS } from '../../shared/examCatalog';
+import {
+  EXAM_TRACKS,
+  BANK_RBI_LEVELS,
+  BANK_RBI_APPLIED_QUESTIONS,
+  SKILL_PILLARS,
+} from '../../shared/examCatalog';
 import { GA_ABBREVIATIONS } from '../../shared/gaAbbreviations';
 import { GA_CAPSULE_OVERVIEWS } from '../../shared/gaCapsuleOverviews';
 import {
@@ -26,6 +31,7 @@ import {
   GA_ACRONYM_FACTS,
   GA_ELITE_CHEAT_SHEET,
   GA_NUMBER_FACTS,
+  GA_ONELINER_FACTS,
   GA_PIB_MONTHS,
   GA_QUESTION_BY_ID,
   GA_REPORT_MATRIX,
@@ -105,6 +111,53 @@ const QUERY_SYNONYMS: Record<string, string[]> = {
   sync: ['code', 'device', 'cloud', 'progress', 'cross'],
   dojo: ['decks', 'cards', 'match', 'madness', 'fractions', 'squares', 'cubes'],
   app: ['website', 'quantflow', 'features', 'library', 'decks', 'analytics', 'ledger'],
+  // Finance & Banking Quant
+  ear: ['effective', 'annual', 'rate', 'compounding', 'quarterly', 'nominal'],
+  nim: ['net', 'interest', 'margin', 'nii', 'earning', 'assets'],
+  nii: ['net', 'interest', 'income', 'nim', 'earned', 'expended'],
+  fisher: ['real', 'nominal', 'inflation', 'exact', 'interest'],
+  ytm: ['bond', 'yield', 'maturity', 'zero', 'coupon', 'price', 'inverse'],
+  bond: ['ytm', 'zero', 'coupon', 'face', 'value', 'inverse', 'yield'],
+  bep: ['break', 'even', 'fixed', 'cost', 'variable', 'contribution', 'units'],
+  breakeven: ['break', 'even', 'fixed', 'cost', 'variable', 'contribution', 'units'],
+  quick: ['acid', 'test', 'current', 'ratio', 'inventory', 'prepaid'],
+  'acid-test': ['quick', 'ratio', 'inventory', 'prepaid', 'current'],
+  multiplier: ['money', 'crr', 'deposit', 'credit', 'creation'],
+  rule72: ['double', 'tripling', '114', 'compounding'],
+  '72': ['double', '114', 'triple', 'compounding', 'rule'],
+  '114': ['triple', '72', 'double', 'compounding', 'rule'],
+  // RBI Statutes & Crossover GA
+  eblr: ['external', 'benchmark', 'lending', 'rate', 'reset', 'transmission', 'repo'],
+  mss: ['market', 'stabilisation', 'scheme', 'sterilise', 'forex', 'omo'],
+  pca: ['prompt', 'corrective', 'action', 'crar', 'nnpa', 'leverage', 'roa'],
+  deaf: ['unclaimed', 'udgam', '10', 'years', 'inoperative', 'deposit'],
+  lcr: ['liquidity', 'coverage', 'ratio', 'hqla', '30', 'days', 'nsfr'],
+  nsfr: ['net', 'stable', 'funding', 'ratio', '365', 'year', 'lcr'],
+  bop: ['balance', 'payments', 'capital', 'current', 'account', 'fdi', 'ecb', 'remittances'],
+  primary: ['deficit', 'fiscal', 'interest', 'payments', 'zero'],
+  '44a': ['amalgamation', 'merger', 'voluntary', 'rbl', 'emirates', 'nbd'],
+  '12(2)': ['voting', 'rights', '26%', 'cap', 'private', 'bank'],
+  '22': ['sole', 'note', 'issue', 'banknotes', 'rbi', 'act'],
+  // DI, Puzzles & I/O
+  venn: ['three', 'circle', 'caselet', 'exactly', 'least', 'most', 'upi', 'cards', 'netbanking'],
+  flat: ['floor', 'west', 'east', 'puzzle', 'residential'],
+  parallel: ['dual', 'row', 'north', 'south', 'diagonal'],
+  box: ['stack', 'vertical', 'files', 'puzzle', 'rbi'],
+  mixed: ['circular', 'inside', 'outside', 'facing', 'seating'],
+  // Objective English & Paper II Descriptive
+  english: ['grammar', 'error', 'spotting', 'cloze', 'reading', 'comprehension', 'parajumble', 'connector', 'swap', 'filler'],
+  rc: ['reading', 'comprehension', 'passage', 'tone', 'inference', 'eblr'],
+  cloze: ['blank', 'filler', 'polarity', 'word', 'swap', 'mule'],
+  parajumble: ['para', 'jumble', 'opener', 'mandatory', 'pair', 'connector'],
+  precis: ['précis', 'summary', 'one-third', 'compression', 'title', 'paper'],
+  précis: ['precis', 'summary', 'one-third', 'compression', 'title', 'paper'],
+  essay: ['descriptive', 'paper', 'rubric', 'word', 'count', 'prompt', 'short'],
+  descriptive: ['paper', 'essay', 'precis', 'précis', 'rubric', '45', '30'],
+  rubric: ['self', 'scoring', 'checklist', '10-point', 'paper'],
+  subjunctive: ['mandative', 'ensure', 'base', 'verb', 'recommend', 'insist'],
+  inversion: ['scarcely', 'hardly', 'sooner', 'seldom', 'never', 'rarely'],
+  pure: ['quant', 'mains', 'reas', 'exclude', 'filter'],
+  cheat: ['rapid', 'sheet', '1-page', 'master', 'summary', 'revision'],
 };
 
 const ALL_RULE_EXAMPLES: Record<string, RuleQuickExample> = {
@@ -263,6 +316,21 @@ function buildIndex(): { docs: KnowledgeDoc[]; idf: Map<string, number> } {
       snippet: `[GA Report] ${rm.report} — Publisher: ${rm.publisher} (${rm.frequency}, ${rm.year}). Key Stat: ${rm.indiaStat}. Note: ${rm.benchmark}.`,
     });
   }
+  // 5b. Rapid One-Liners (110 facts grouped cleanly by category so zero truncation)
+  const oneLinerChunk = 8;
+  for (let i = 0; i < GA_ONELINER_FACTS.length; i += oneLinerChunk) {
+    const slice = GA_ONELINER_FACTS.slice(i, i + oneLinerChunk);
+    const catSet = Array.from(new Set(slice.map((x) => x.category))).join(', ');
+    const text = slice.map((x) => `${x.prompt} → ${x.answer} (${x.monthTag})`).join(' | ');
+    addDoc(docs, {
+      id: `ga-ol:${i}`,
+      groupKey: `ga-ol:${i}`,
+      section: 'ga',
+      title: `GA Rapid One-Liners: ${catSet}`,
+      rawSearch: `one liner rapid fire ${catSet} ${text}`,
+      snippet: `[GA Rapid One-Liners · ${catSet}] ${text}`.slice(0, 1400),
+    });
+  }
 
   // 6. All Official GA Abbreviations (indexed individually so lookups hit 100%)
   const abbrEntries = Object.entries(GA_ABBREVIATIONS);
@@ -383,25 +451,107 @@ function buildIndex(): { docs: KnowledgeDoc[]; idf: Map<string, number> } {
     });
   }
 
-  // 10. Exam Tracks, Pillars, DI Sets & Triage Rules
+  // 10. Exam Tracks, Pillars, Exam Catalog Decks (incl. RBI Finance & Banking Quant!), Applied MCQs, DI/Puzzle/I-O Sets & Triage
   addDoc(docs, {
     id: 'exam-tracks-overview',
     groupKey: 'app:exams',
     section: 'app',
     title: 'Exam Tracks, Negative Marking & Time Plans',
-    rawSearch: 'rbi grade a sbi po prelims mains ssc negative marking penalty time plan exam focus game plan',
-    snippet: `[Exam Tracks] ${EXAM_TRACKS.map((t) => `${t.label} (${t.penaltyLabel}): ${t.subtitle}. ${t.gamePlanNote ?? ''}`).join(' | ')} | Pillars: ${SKILL_PILLARS.map((p) => `${p.label} (target ${p.targetScore})`).join(', ')}.`,
+    rawSearch: 'rbi grade a sbi po prelims mains ssc negative marking penalty time plan exam focus game plan pure quant filter exclude mains reas',
+    snippet: `[Exam Tracks] ${EXAM_TRACKS.map((t) => `${t.label} (${t.penaltyLabel}): ${t.subtitle}. ${t.gamePlanNote ?? ''}`).join(' | ')} | Pillars: ${SKILL_PILLARS.map((p) => `${p.label} (target ${p.targetScore})`).join(', ')}. Pure-Quant DS & Q1/Q2 drill excludes subtopic "Mains Reas." (coded blood, input-output, critical reasoning) so Quant timers stay pure.`,
     priorityBoost: 2,
   });
+
+  // 10a. All Exam Catalog Cards & Applied MCQs (especially RBI Finance & Banking Quant, DS/Q1-Q2, DI, Quadratic, Series, Reasoning!)
+  for (const lvl of BANK_RBI_LEVELS) {
+    const isFinQuant = lvl.id === 'rbi-finance-quant';
+    const section: KnowledgeDoc['section'] =
+      lvl.id === 'bank-reasoning' ? 'reasoning' : 'quant';
+    const blitzText = lvl.blitzPairs.map((b) => `${b.left} = ${b.right}`).join(' | ');
+    addDoc(docs, {
+      id: `deck:${lvl.id}`,
+      groupKey: `deck:${lvl.id}`,
+      section,
+      title: `${lvl.title} (${lvl.badge})`,
+      rawSearch: `${lvl.id} ${lvl.title} ${lvl.shortLabel} ${lvl.description} ${blitzText}`,
+      snippet: `[Deck · ${lvl.shortLabel}] ${lvl.title}: ${lvl.description} Quick pairs: ${blitzText}`.slice(0, 1200),
+      priorityBoost: isFinQuant ? 3 : 1,
+    });
+    for (const card of lvl.cards) {
+      addDoc(docs, {
+        id: `deck-card:${lvl.id}:${card.id}`,
+        groupKey: `deck:${lvl.id}:${card.id}`,
+        section,
+        title: `${lvl.shortLabel}: ${card.front}`,
+        rawSearch: `${lvl.id} ${lvl.shortLabel} ${card.category ?? ''} ${card.front} ${card.primary} ${card.secondary ?? ''} ${card.detail ?? ''} ${card.trap ?? ''}`,
+        snippet: `[${lvl.shortLabel} Rule · ${card.category ?? 'Core'}] ${card.front}: ${card.primary}${card.secondary ? ` | Example: ${card.secondary}` : ''}${card.detail ? ` | ${card.detail}` : ''}${card.trap ? ` | ${card.trap}` : ''}`.slice(0, 1100),
+        priorityBoost: isFinQuant ? 3 : 1,
+      });
+    }
+  }
+  for (const q of BANK_RBI_APPLIED_QUESTIONS) {
+    const isFinQuant = q.topicId === 'rbi-finance-quant';
+    const section: KnowledgeDoc['section'] =
+      q.topicId === 'bank-reasoning' || q.subtopic === 'Mains Reas.' ? 'reasoning' : 'quant';
+    addDoc(docs, {
+      id: `app-q:${q.questionKey}`,
+      groupKey: `app-q:${q.topicId}:${q.subtopic ?? 'core'}`,
+      section,
+      title: `${q.topicLabel} MCQ (${q.subtopic ?? 'Core'}): ${q.cardLabel}`,
+      rawSearch: `${q.topicId} ${q.topicLabel} ${q.subtopic ?? ''} ${q.cardLabel} ${q.prompt} ${q.correctOption} ${q.explanation} ${q.trapTag ?? ''}`,
+      snippet: `[Verified ${q.topicLabel} MCQ · ${q.subtopic ?? 'Core'}] Q: ${q.prompt} | Correct: ${q.correctOption} | Why: ${q.explanation}`.slice(0, 950),
+      priorityBoost: isFinQuant ? 2 : 0,
+    });
+  }
+
   for (const di of MULTI_Q_DI_SETS) {
+    const isReason =
+      di.kind === 'seating' ||
+      di.kind === 'circular_mixed' ||
+      di.kind === 'floor_puzzle' ||
+      di.kind === 'floor_flat' ||
+      di.kind === 'linear_row' ||
+      di.kind === 'parallel_row' ||
+      di.kind === 'box_stack' ||
+      di.kind === 'input_output';
+    const section: KnowledgeDoc['section'] = isReason ? 'reasoning' : 'quant';
+    const tableInfo = di.tableRows
+      ? ` Table(${(di.tableHeaders ?? []).join('/')}): ${di.tableRows.map((r) => r.join(', ')).join(' ; ')}`
+      : '';
+    const pieInfo = di.pieSlices
+      ? ` Pie(${di.pieTotalLabel ?? ''}): ${di.pieSlices.map((s) => `${s.label} ${s.angle}° (${s.pct}%)`).join(', ')}`
+      : '';
+    const pieRatioInfo = di.pieTableRows
+      ? ` Ratios: ${di.pieTableRows.map((r) => r.join(' ')).join(' ; ')}`
+      : '';
+    const clueInfo = di.puzzleClues ? ` Clues: ${di.puzzleClues.join(' ')}` : '';
+    const seatClueInfo = di.seatingClues ? ` Clues: ${di.seatingClues.join(' ')}` : '';
+    const caseletInfo = di.caseletPassage ? ` Passage: ${di.caseletPassage.replace(/\n+/g, ' ')}` : '';
+    const ioInfo = di.ioIllustration
+      ? ` Illustration: ${di.ioIllustration.map((r) => `${r.label}: ${r.text}`).join(' | ')}${di.ioExamInput ? ` | Exam Input: ${di.ioExamInput}` : ''}`
+      : '';
+    const quickKey = di.questions
+      .map((q, qi) => `Q${qi + 1}: ${q.correctOption}`)
+      .join(' | ');
     addDoc(docs, {
       id: `di-set:${di.id}`,
-      groupKey: `app:di`,
-      section: 'quant',
-      title: `DI Set: ${di.title}`,
-      rawSearch: `di set caselet ${di.title} ${di.examTag} ${di.description} ${di.tableNote ?? ''}`,
-      snippet: `[DI Practice Set · ${di.examTag}] ${di.title}: ${di.description} Target: ${di.targetTotalSec}s, penalty −${di.negativePenalty}.`,
+      groupKey: `di:${di.id}`,
+      section,
+      title: `${isReason ? 'Puzzle/I-O Set' : 'DI Set'}: ${di.title}`,
+      rawSearch: `di puzzle io set ${di.kind} ${di.title} ${di.examTag} ${di.description} ${di.tableNote ?? ''}${tableInfo}${pieInfo}${pieRatioInfo}${clueInfo}${seatClueInfo}${caseletInfo}${ioInfo}`,
+      snippet: `[${isReason ? 'Reasoning Set' : 'DI Set'} · ${di.examTag}] ${di.title}: ${di.description}${tableInfo}${pieInfo}${pieRatioInfo}${caseletInfo}${clueInfo}${seatClueInfo}${ioInfo}${di.tableNote ? ` Note: ${di.tableNote}` : ''} | Verified Answers: ${quickKey}`.slice(0, 1750),
+      priorityBoost: 5,
     });
+    for (const q of di.questions) {
+      addDoc(docs, {
+        id: `di-q:${di.id}:${q.id}`,
+        groupKey: `di:${di.id}`,
+        section,
+        title: `Set Q: ${q.prompt.slice(0, 72)}`,
+        rawSearch: `${di.id} ${di.title} ${q.prompt} ${q.correctOption} ${q.explanation} ${q.trapNote ?? ''}`,
+        snippet: `[${di.title} · Q] ${q.prompt} | Correct: ${q.correctOption} | Simple solve: ${q.explanation}${q.trapNote ? ` | Trap: ${q.trapNote}` : ''}`.slice(0, 900),
+      });
+    }
   }
   addDoc(docs, {
     id: 'triage-skip-guide',
@@ -425,28 +575,28 @@ function buildIndex(): { docs: KnowledgeDoc[]; idf: Map<string, number> } {
   for (const ch of OBJECTIVE_ENGLISH_CHAPTERS) {
     addDoc(docs, {
       id: `english:chapter:${ch.id}`,
-      groupKey: 'english:chapters',
+      groupKey: `english:ch:${ch.id}`,
       section: 'english',
       title: `Objective English Chapter ${ch.order}: ${ch.title}`,
       rawSearch: `objective english chapter ${ch.tag} ${ch.title} ${ch.points.join(' ')}`,
-      snippet: `[Paper I English Chapter ${ch.order} · ${ch.tag}] ${ch.title}: ${ch.points.join(' ')}`.slice(0, 1400),
+      snippet: `[Paper I English Chapter ${ch.order} · ${ch.tag}] ${ch.title}: ${ch.points.join(' ')}`.slice(0, 1550),
       priorityBoost: 2,
     });
   }
   for (const psg of Object.values(ENGLISH_PASSAGES)) {
     addDoc(docs, {
       id: `english:passage:${psg.id}`,
-      groupKey: 'english:passages',
+      groupKey: `english:psg:${psg.id}`,
       section: 'english',
       title: psg.title,
       rawSearch: `english passage ${psg.kind} ${psg.title} ${psg.text}`,
-      snippet: `[Paper I English ${psg.kind.toUpperCase()}] ${psg.title}: ${psg.text}`.slice(0, 1400),
+      snippet: `[Paper I English ${psg.kind.toUpperCase()}] ${psg.title}: ${psg.text}`.slice(0, 1550),
     });
   }
   for (const r of OBJECTIVE_ENGLISH_RULES) {
     addDoc(docs, {
       id: `english:rule:${r.id}`,
-      groupKey: 'english:grammar',
+      groupKey: `english:rule:${r.id}`,
       section: 'english',
       title: `English Grammar Rule ${r.order}: ${r.title}`,
       rawSearch: `objective english grammar rule error spotting ${r.title} ${r.rule} ${r.example} ${r.trap}`,
@@ -456,11 +606,11 @@ function buildIndex(): { docs: KnowledgeDoc[]; idf: Map<string, number> } {
   for (const q of OBJECTIVE_ENGLISH_QUESTIONS) {
     addDoc(docs, {
       id: `english:mcq:${q.questionKey}`,
-      groupKey: 'english:mcq',
+      groupKey: `english:mcq:${q.subtopic}`,
       section: 'english',
       title: `English MCQ (${q.subtopic}): ${q.prompt.slice(0, 64)}`,
       rawSearch: `objective english mcq ${q.subtopic} ${q.prompt} ${q.correctOption} ${q.explanation}`,
-      snippet: `[Paper I English MCQ · ${q.subtopic}] ${q.prompt} | Answer: ${q.correctOption} | Why: ${q.explanation}`.slice(0, 820),
+      snippet: `[Paper I English MCQ · ${q.subtopic}] ${q.prompt} | Answer: ${q.correctOption} | Why: ${q.explanation}`.slice(0, 880),
     });
   }
   for (const essay of PAPER2_MODEL_ESSAYS) {
@@ -496,13 +646,24 @@ function buildIndex(): { docs: KnowledgeDoc[]; idf: Map<string, number> } {
     });
   }
   addDoc(docs, {
-    id: 'english:paper2-rubric-prompts',
+    id: 'english:paper2-rubric',
     groupKey: 'english:rubric',
     section: 'english',
-    title: 'Paper II 10-Point Self-Scoring Rubric & 12 Timed Practice Prompts',
-    rawSearch: `paper 2 rubric self scoring checklist 12 practice prompts ${PAPER2_SELF_RUBRIC.map((r) => r.criterion).join(' ')} ${PAPER2_PRACTICE_PROMPTS.map((p) => `${p.title} ${p.dataCues}`).join(' ')}`,
-    snippet: `[Paper II Rubric] ${PAPER2_SELF_RUBRIC.map((r) => `${r.order}. ${r.criterion}`).join(' | ')} | [12 Prompts] ${PAPER2_PRACTICE_PROMPTS.map((p) => `${p.order}. ${p.title} (${p.dataCues})`).join(' | ')}`.slice(0, 1500),
+    title: 'Paper II 10-Point Self-Scoring Rubric (Descriptive English)',
+    rawSearch: `paper 2 descriptive rubric self scoring checklist 10 point ${PAPER2_SELF_RUBRIC.map((r) => r.criterion).join(' ')}`,
+    snippet: `[Paper II 10-Point Self-Scoring Rubric] ${PAPER2_SELF_RUBRIC.map((r) => `${r.order}. ${r.criterion}`).join(' | ')}`,
+    priorityBoost: 2,
   });
+  for (const pp of PAPER2_PRACTICE_PROMPTS) {
+    addDoc(docs, {
+      id: `english:prompt:${pp.id}`,
+      groupKey: `english:prompt:${pp.id}`,
+      section: 'english',
+      title: `Paper II Prompt ${pp.order}: ${pp.title}`,
+      rawSearch: `paper 2 descriptive essay practice prompt ${pp.order} ${pp.title} ${pp.dataCues}`,
+      snippet: `[Paper II Timed Practice Prompt #${pp.order}] ${pp.title} — Verified Data Cues: ${pp.dataCues}`,
+    });
+  }
 
   // 11. Complete QuantFlow App & Website Guide
   addDoc(docs, {
@@ -544,7 +705,9 @@ export function retrieveKnowledgeContext(query: string, maxItems = 7): string[] 
   const wantsRateOrMpc = /\b(repo|sdf|msf|crr|slr|mpc|bank rate|inflation|cpi|policy rate|monetary policy|sanjay malhotra)\b/.test(qLower);
   const wantsKaushik = /\b(kaushik|mohanty|career definer|jsm|junior satisfaction|pascal|3:3:1|unitary|stoppage|constant substance)\b/.test(qLower);
   const wantsAshish = /\b(ashish|arora|studified|checklist|base split|digital sum|ab rule|cross mult)\b/.test(qLower);
-  const wantsAppGuide = /\b(sync code|black ledger|match madness|how to use|where is|in the app|on the website|library|topper methods|recall mode)\b/.test(qLower);
+  const wantsAppGuide = /\b(sync code|black ledger|match madness|how to use|where is|in the app|on the website|library|topper methods|recall mode|pure[- ]quant|cheat sheet|1[- ]page)\b/.test(qLower);
+  const wantsFinQuant = /\b(money multiplier|fisher|real rate|nominal|ear|effective annual|rule of 72|rule of 114|break[- ]?even|bep|quick ratio|acid[- ]test|nim|net interest margin|bond price|zero[- ]coupon|ytm)\b/.test(qLower);
+  const wantsEnglish = /\b(grammar|error spotting|cloze|parajumble|para jumble|rc|reading comprehension|precis|précis|essay|paper ii|paper 2|rubric|subjunctive|inversion|word swap|connector|double filler)\b/.test(qLower);
 
   const scored: { doc: KnowledgeDoc; score: number }[] = [];
 
@@ -585,7 +748,9 @@ export function retrieveKnowledgeContext(query: string, maxItems = 7): string[] 
     ) {
       score += 5;
     }
-    if (wantsAppGuide && doc.section === 'app') score += 10;
+    if (wantsAppGuide && (doc.section === 'app' || doc.id.startsWith('ga-cheat:'))) score += 10;
+    if (wantsFinQuant && doc.groupKey.startsWith('deck:rbi-finance-quant')) score += 12;
+    if (wantsEnglish && doc.section === 'english') score += 6;
 
     score += doc.priorityBoost ?? 0;
 
