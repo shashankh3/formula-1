@@ -179,6 +179,75 @@ const StickyDataContent = React.memo(function StickyDataContent({
           </View>
         </View>
       ) : null}
+
+      {diSet.kind === 'caselet' && diSet.caseletPassage ? (
+        <View style={styles.caseletBox}>
+          <Text style={styles.puzzleKicker}>READ &amp; EXTRACT MATRIX</Text>
+          <Text style={styles.caseletTxt}>{diSet.caseletPassage}</Text>
+        </View>
+      ) : null}
+
+      {diSet.kind === 'floor_puzzle' ? (
+        <View style={styles.puzzleRowWrap}>
+          <View style={styles.floorStack}>
+            {[6, 5, 4, 3, 2, 1].map((fl) => (
+              <View key={fl} style={styles.floorSlot}>
+                <Text style={styles.floorNum}>F{fl}</Text>
+                <Text style={styles.floorHint}>{fl % 2 === 1 ? 'Odd' : 'Even'}</Text>
+              </View>
+            ))}
+          </View>
+          <View style={[styles.pieLegend, { gap: 3 }]}>
+            {diSet.puzzleClues?.map((cl, idx) => (
+              <Text key={idx} style={styles.clueTxt}>• {cl}</Text>
+            ))}
+          </View>
+        </View>
+      ) : null}
+
+      {diSet.kind === 'linear_row' ? (
+        <View style={{ gap: 8 }}>
+          <Text style={styles.puzzleKicker}>NORTH-FACING ROW (↑ LEFT → RIGHT)</Text>
+          <View style={styles.linearStrip}>
+            {[1, 2, 3, 4, 5, 6, 7].map((pos) => (
+              <View key={pos} style={styles.linearSlot}>
+                <Text style={styles.linearArrow}>↑</Text>
+                <Text style={styles.linearPos}>{pos}</Text>
+              </View>
+            ))}
+          </View>
+          <View style={{ gap: 3 }}>
+            {diSet.puzzleClues?.map((cl, idx) => (
+              <Text key={idx} style={styles.clueTxt}>• {cl}</Text>
+            ))}
+          </View>
+        </View>
+      ) : null}
+
+      {diSet.kind === 'input_output' ? (
+        <View style={{ gap: 6 }}>
+          {diSet.ioIllustration ? (
+            <View style={styles.ioCard}>
+              <Text style={styles.puzzleKicker}>ILLUSTRATION PATTERN</Text>
+              {diSet.ioIllustration.map((row) => (
+                <View key={row.label} style={styles.ioRow}>
+                  <Text style={styles.ioLabel}>{row.label}</Text>
+                  <Text style={styles.ioCode}>{row.text}</Text>
+                </View>
+              ))}
+            </View>
+          ) : null}
+          {diSet.ioExamInput ? (
+            <View style={styles.ioExamCard}>
+              <Text style={styles.ioExamKicker}>EXAM INPUT TO SOLVE</Text>
+              <Text style={styles.ioExamTxt}>{diSet.ioExamInput}</Text>
+            </View>
+          ) : null}
+          {diSet.puzzleClues?.map((cl, idx) => (
+            <Text key={idx} style={styles.clueTxt}>• {cl}</Text>
+          ))}
+        </View>
+      ) : null}
     </View>
   );
 });
@@ -651,6 +720,127 @@ const styles = StyleSheet.create({
     fontSize: 11,
     fontWeight: '700',
     lineHeight: 15,
+  },
+  caseletBox: {
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: Colors.slateBorder,
+    borderRadius: 10,
+    padding: 10,
+    gap: 5,
+  },
+  caseletTxt: {
+    color: Colors.slateText,
+    fontSize: 11.5,
+    fontWeight: '600',
+    lineHeight: 16.5,
+  },
+  puzzleKicker: {
+    color: Colors.navyMid,
+    fontSize: 9.5,
+    fontWeight: '900',
+    letterSpacing: 0.6,
+  },
+  puzzleRowWrap: {
+    flexDirection: 'row',
+    gap: 10,
+    alignItems: 'flex-start',
+  },
+  floorStack: {
+    width: 78,
+    gap: 3,
+  },
+  floorSlot: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderStyle: 'dashed',
+    borderColor: Colors.navyBorder,
+    borderRadius: 6,
+    paddingHorizontal: 6,
+    paddingVertical: 3,
+  },
+  floorNum: {
+    color: Colors.navyDeep,
+    fontSize: 10.5,
+    fontWeight: '900',
+  },
+  floorHint: {
+    color: Colors.slateDim,
+    fontSize: 9.5,
+    fontWeight: '700',
+  },
+  linearStrip: {
+    flexDirection: 'row',
+    gap: 4,
+  },
+  linearSlot: {
+    flex: 1,
+    alignItems: 'center',
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderStyle: 'dashed',
+    borderColor: Colors.navyBorder,
+    borderRadius: 7,
+    paddingVertical: 4,
+  },
+  linearArrow: {
+    color: Colors.navyMid,
+    fontSize: 9,
+    fontWeight: '900',
+    lineHeight: 10,
+  },
+  linearPos: {
+    color: Colors.navyDeep,
+    fontSize: 11,
+    fontWeight: '900',
+  },
+  ioCard: {
+    backgroundColor: '#F8FAFC',
+    borderWidth: 1,
+    borderColor: Colors.slateBorder,
+    borderRadius: 9,
+    padding: 8,
+    gap: 3,
+  },
+  ioRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+  },
+  ioLabel: {
+    width: 44,
+    color: Colors.navyMid,
+    fontSize: 10,
+    fontWeight: '900',
+  },
+  ioCode: {
+    flex: 1,
+    color: Colors.navyDeep,
+    fontSize: 10.5,
+    fontWeight: '700',
+    fontVariant: ['tabular-nums'],
+  },
+  ioExamCard: {
+    backgroundColor: Colors.navyDeep,
+    borderRadius: 9,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+    gap: 2,
+  },
+  ioExamKicker: {
+    color: Colors.reserveGoldBright,
+    fontSize: 9,
+    fontWeight: '900',
+    letterSpacing: 0.6,
+  },
+  ioExamTxt: {
+    color: '#FFFFFF',
+    fontSize: 12,
+    fontWeight: '800',
+    fontVariant: ['tabular-nums'],
   },
   tRow: {
     flexDirection: 'row',

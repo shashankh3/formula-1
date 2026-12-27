@@ -4,6 +4,16 @@ import { QUANT_CONCEPTS } from '../../shared/conceptsQuant';
 import { REASONING_CONCEPTS } from '../../shared/conceptsReasoning';
 import { MULTI_Q_DI_SETS, TRIAGE_ITEMS } from '../../shared/diSetsData';
 import { DUAL_MASTER_TOOLKIT } from '../../shared/dualMasterToolkit';
+import {
+  OBJECTIVE_ENGLISH_QUESTIONS,
+  OBJECTIVE_ENGLISH_RULES,
+  PAPER2_BLUEPRINT,
+  PAPER2_ESSAY_BLUEPRINTS,
+  PAPER2_EXAM_DAY_RULES,
+  PAPER2_MODEL_ESSAYS,
+  PAPER2_MODEL_PRECIS,
+  PRECIS_GOLDEN_RULES,
+} from '../../shared/englishData';
 import { EXAM_TRACKS, SKILL_PILLARS } from '../../shared/examCatalog';
 import { GA_ABBREVIATIONS } from '../../shared/gaAbbreviations';
 import { GA_CAPSULE_OVERVIEWS } from '../../shared/gaCapsuleOverviews';
@@ -28,7 +38,7 @@ import {
 interface KnowledgeDoc {
   id: string;
   groupKey: string;
-  section: 'ga' | 'quant' | 'reasoning' | 'toolkit' | 'app';
+  section: 'ga' | 'quant' | 'reasoning' | 'english' | 'toolkit' | 'app';
   title: string;
   searchText: string;
   titleTokens: Set<string>;
@@ -384,14 +394,77 @@ function buildIndex(): { docs: KnowledgeDoc[]; idf: Map<string, number> } {
     snippet: `[Attempt vs Skip Triage] ${TRIAGE_ITEMS.map((tr) => `${tr.correct.toUpperCase()} (${tr.topic}): "${tr.prompt}" — ${tr.reason}`).join(' | ')}`,
   });
 
+  // 10b. RBI Grade A Paper I Objective English & Paper II Descriptive English
+  addDoc(docs, {
+    id: 'english:paper2-blueprint',
+    groupKey: 'english:blueprint',
+    section: 'english',
+    title: 'RBI Grade A Paper II Descriptive English Blueprint & Rules',
+    rawSearch: `rbi grade a paper 2 descriptive english essay precis 30 marks 45 minutes blueprint rules word limit proofreading ${PAPER2_BLUEPRINT.map((b) => `${b.task} ${b.window} ${b.targetStructure}`).join(' ')} ${PRECIS_GOLDEN_RULES.map((r) => `${r.title} ${r.detail}`).join(' ')} ${PAPER2_EXAM_DAY_RULES.map((r) => `${r.title} ${r.detail}`).join(' ')}`,
+    snippet: `[Paper II Descriptive English · 30 Marks / 45 Min] Timing: ${PAPER2_BLUEPRINT.map((b) => `${b.window} ${b.task} (${b.marks})`).join(' | ')}. Précis Rules: ${PRECIS_GOLDEN_RULES.map((r) => r.title).join(', ')}. Exam-Day Rules: ${PAPER2_EXAM_DAY_RULES.map((r) => r.title).join('; ')}.`.slice(0, 1200),
+    priorityBoost: 2,
+  });
+  for (const r of OBJECTIVE_ENGLISH_RULES) {
+    addDoc(docs, {
+      id: `english:rule:${r.id}`,
+      groupKey: 'english:grammar',
+      section: 'english',
+      title: `English Grammar Rule ${r.order}: ${r.title}`,
+      rawSearch: `objective english grammar rule error spotting ${r.title} ${r.rule} ${r.example} ${r.trap}`,
+      snippet: `[Paper I English Rule ${r.order}] ${r.title}: ${r.rule} Example: ${r.example} Trap: ${r.trap}`,
+    });
+  }
+  for (const q of OBJECTIVE_ENGLISH_QUESTIONS) {
+    addDoc(docs, {
+      id: `english:mcq:${q.questionKey}`,
+      groupKey: 'english:mcq',
+      section: 'english',
+      title: `English MCQ (${q.subtopic}): ${q.prompt.slice(0, 64)}`,
+      rawSearch: `objective english mcq ${q.subtopic} ${q.prompt} ${q.correctOption} ${q.explanation}`,
+      snippet: `[Paper I English MCQ · ${q.subtopic}] ${q.prompt} | Answer: ${q.correctOption} | Why: ${q.explanation}`.slice(0, 820),
+    });
+  }
+  for (const essay of PAPER2_MODEL_ESSAYS) {
+    addDoc(docs, {
+      id: `english:essay:${essay.id}`,
+      groupKey: `english:essay:${essay.id}`,
+      section: 'english',
+      title: `Model Short Essay ${essay.order}: ${essay.title}`,
+      rawSearch: `paper 2 model essay descriptive ${essay.themeTag} ${essay.title} ${essay.dataAnchors.join(' ')} ${essay.paragraphs.join(' ')}`,
+      snippet: `[Paper II Model Essay ${essay.order} · ${essay.themeTag}] ${essay.title} (${essay.targetWordRange}): Anchors: ${essay.dataAnchors.join(', ')}. ${essay.paragraphs.join(' ')}`.slice(0, 1500),
+      priorityBoost: 2,
+    });
+  }
+  for (const p of PAPER2_MODEL_PRECIS) {
+    addDoc(docs, {
+      id: `english:precis:${p.id}`,
+      groupKey: `english:precis:${p.id}`,
+      section: 'english',
+      title: `Model Précis ${p.order}: ${p.precisTitle}`,
+      rawSearch: `paper 2 model precis summary compression ${p.label} ${p.precisTitle} ${p.precisBody} ${p.whatWasPreserved ?? ''}`,
+      snippet: `[Paper II ${p.label}] Title: ${p.precisTitle}. Summary: ${p.precisBody}${p.whatWasPreserved ? ` | Preserved: ${p.whatWasPreserved}` : ''}`.slice(0, 1200),
+      priorityBoost: 2,
+    });
+  }
+  for (const bp of PAPER2_ESSAY_BLUEPRINTS) {
+    addDoc(docs, {
+      id: `english:bp:${bp.id}`,
+      groupKey: 'english:blueprints',
+      section: 'english',
+      title: `Essay Blueprint ${bp.order}: ${bp.title}`,
+      rawSearch: `paper 2 essay blueprint topic 2026 2027 ${bp.themeTag} ${bp.title} ${bp.dataAnchors.join(' ')} ${bp.structure.join(' ')}`,
+      snippet: `[Paper II Essay Blueprint · ${bp.themeTag}] ${bp.title}. Data anchors: ${bp.dataAnchors.join(' | ')}. Structure: ${bp.structure.join(' → ')}.`.slice(0, 1100),
+    });
+  }
+
   // 11. Complete QuantFlow App & Website Guide
   addDoc(docs, {
     id: 'quantflow-platform-guide',
     groupKey: 'app:guide',
     section: 'app',
     title: 'QuantFlow App & Website Feature Guide',
-    rawSearch: 'how to use quantflow app website tabs overview library decks match madness general awareness ga pib analytics black ledger sync code recall mode topper methods interactive lab',
-    snippet: `[QuantFlow Guide] Website (quantflow-reserve.vercel.app/app) & Mobile App share 2-way Sync Code progress: • Overview / Today: exam switch (RBI Grade A −⅓, SBI Pre/Mains −¼), daily streak, readiness & quick drills. • Daily Test / Quest: timed MCQs + Weakness Drills + Topic Drills + Explain with Sensei. • Decks & Match Madness: spaced speed-math flashcards (fractions, squares 10–50, cubes 1–30, primes, alphabet mirror 27, Studified Playbook) + timed matching game. • Concepts / Library (36 Chapters): 24 Quant + 12 Reasoning with 10s analogies, Slow vs Topper comparisons, Ashish Arora & Kaushik Mohanty / Zero-Error Logic cards, 14 live interactive labs on web (9 native labs on mobile), Recall Mode (Hide Steps), Star ☆ formulas, inline 3-Q Chapter Check, personal notes, and 20-method Topper Methods Toolkit. • General Awareness (GA): RBI/Banking/Economy/Reports/Static capsules, monthly PIB releases, Rapid Sheets, Smart SRS revision, full GA mocks. • Analytics & Black Ledger: readiness, NPA recovery, trap patterns, wrong/skipped review vault, Sync Code linking across phone & browser.`,
+    rawSearch: 'how to use quantflow app website tabs overview library decks match madness general awareness ga pib english paper 2 essay precis analytics black ledger sync code recall mode topper methods interactive lab',
+    snippet: `[QuantFlow Guide] Website (quantflow-reserve.vercel.app/app) & Mobile App share 2-way Sync Code progress: • Overview / Today: exam switch (RBI Grade A −⅓, SBI Pre/Mains −¼), daily streak, readiness, 8 split-screen DI/Puzzle sets (Pie, Credit Table, Missing Branch Table, UPI Caselet, Circular Seating, 6-Floor Puzzle, 7-Analyst Row, Machine I/O) & quick drills. • Daily Test / Quest: timed MCQs + Weakness Drills + Topic Drills + Explain with Sensei. • Decks & Match Madness: spaced speed-math flashcards (incl. RBI Finance Quant, fractions, squares 10–50, cubes 1–30, primes, alphabet mirror 27, Studified Playbook) + timed matching game. • Concepts / Library (36 Chapters): 24 Quant + 12 Reasoning with 10s analogies, Slow vs Topper comparisons, Ashish Arora & Kaushik Mohanty / Zero-Error Logic cards, 14 live interactive labs on web (9 native labs on mobile), Recall Mode, Star ☆ formulas, inline 3-Q Chapter Check, personal notes, and 20-method Topper Methods Toolkit. • English & Paper II: Paper I grammar rules + 10 MCQs; Paper II Descriptive (30 marks / 45 min) 45-min blueprint, 3 complete model short essays, 3 model précis, 5 high-probability 2026–27 essay blueprints, timed writing pad with live word counter & saved drafts. • General Awareness (GA): RBI/Banking/Economy/Reports/Static capsules, monthly PIB releases, Rapid Sheets, Smart SRS revision, full GA mocks. • Analytics & Black Ledger: readiness, NPA recovery, trap patterns, wrong/skipped review vault, Sync Code linking across phone & browser.`,
     priorityBoost: 2,
   });
 

@@ -30,6 +30,7 @@ import { ConceptLesson, ConceptSubject } from '../../shared/conceptsTypes';
 import { AiQuestionContext } from '../../shared/types';
 import ConceptQuickSheet from '../components/concepts/ConceptQuickSheet';
 import ConceptReaderModal from '../components/concepts/ConceptReaderModal';
+import EnglishPaper2Modal from '../components/english/EnglishPaper2Modal';
 import { CHAPTER_LAB_MAP, estimateReadMin } from '../components/concepts/conceptThemes';
 import { useDailyCoach } from '../context/DailyCoachContext';
 import { useHabit, useHabitActions } from '../context/HabitContext';
@@ -76,6 +77,7 @@ function ConceptsScreen() {
   const [unitFilter, setUnitFilter] = useState<string>('All');
   const [search, setSearch] = useState('');
   const [activeLesson, setActiveLesson] = useState<ConceptLesson | null>(null);
+  const [englishOpen, setEnglishOpen] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -437,6 +439,32 @@ function ConceptsScreen() {
   const renderListHeader = useMemo(() => {
     return (
       <View style={styles.listHeaderStack}>
+        {/* English & Paper II Quick Launcher */}
+        {!search.trim() && smartFilter === 'all' && unitFilter === 'All' ? (
+          <Pressable
+            onPress={() => {
+              Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+              setEnglishOpen(true);
+            }}
+            style={({ pressed }) => [styles.continueCard, pressed && { opacity: 0.92 }]}
+          >
+            <View style={{ flex: 1, gap: 3 }}>
+              <Text style={styles.continueKicker}>
+                RBI GRADE A · PAPER I &amp; PAPER II DESCRIPTIVE
+              </Text>
+              <Text style={styles.continueTitle} numberOfLines={1}>
+                English, Model Essays &amp; Précis Studio
+              </Text>
+              <Text style={{ color: PAPER_MUTED, fontSize: 11.5, fontWeight: '600' }} numberOfLines={1}>
+                3 Essays · 3 Précis · 5 Blueprints · Timed 14m Pad · 10 Rules + MCQs
+              </Text>
+            </View>
+            <View style={styles.continueArrow}>
+              <PenLine size={16} color={Colors.navyDeep} strokeWidth={2.5} />
+            </View>
+          </Pressable>
+        ) : null}
+
         {/* Continue Reading Card */}
         {lastLesson && !search.trim() && smartFilter === 'all' && unitFilter === 'All' ? (
           <Pressable
@@ -832,6 +860,7 @@ function ConceptsScreen() {
         onPractice={handlePractice}
         onAskTutor={handleAskTutor}
       />
+      <EnglishPaper2Modal visible={englishOpen} onClose={() => setEnglishOpen(false)} />
     </View>
   );
 }

@@ -2,11 +2,16 @@ import React, { useMemo } from 'react';
 import {
   ArrowRight,
   ArrowUpRight,
+  Building2,
+  FileText,
   Flame,
   Newspaper,
+  PenLine,
   Play,
+  Rows3,
   ShieldAlert,
   Sparkles,
+  Terminal,
   Zap,
   PieChart,
   Table2,
@@ -27,6 +32,7 @@ interface Props {
   onSelectExam: (focus: ExamFocus) => void;
   onOpenDaily: () => void;
   onOpenGa: () => void;
+  onOpenEnglish: () => void;
   onStartDrill: (mode: 'weakness_drill' | 'topic_drill', topicId: string | null, count: number) => void;
   onOpenDeck: (deckId: string) => void;
   onOpenLibrary: () => void;
@@ -45,6 +51,7 @@ export function OverviewView({
   onSelectExam,
   onOpenDaily,
   onOpenGa,
+  onOpenEnglish,
   onStartDrill,
   onOpenDeck,
   onOpenLibrary,
@@ -124,6 +131,9 @@ export function OverviewView({
             </button>
             <button type="button" className="btn-dark-outline" onClick={onOpenGa}>
               <Newspaper size={16} /> RBI GA Desk (50Q)
+            </button>
+            <button type="button" className="btn-dark-outline" onClick={onOpenEnglish}>
+              <PenLine size={16} /> English &amp; Paper II
             </button>
             <button
               type="button"
@@ -219,13 +229,25 @@ export function OverviewView({
           <div className="card-head">
             <div>
               <span className="tag-pill tag-chalk">SPLIT-SCREEN CBT LAB</span>
-              <h2>Multi-Question DI &amp; Seating Sets</h2>
+              <h2>Multi-Question DI &amp; Puzzle Sets</h2>
             </div>
           </div>
           <div className="di-set-list">
             {MULTI_Q_DI_SETS.map((set) => {
               const Icon =
-                set.kind === 'pie_chart' ? PieChart : set.kind === 'table' ? Table2 : Users;
+                set.kind === 'pie_chart'
+                  ? PieChart
+                  : set.kind === 'table'
+                  ? Table2
+                  : set.kind === 'caselet'
+                  ? FileText
+                  : set.kind === 'floor_puzzle'
+                  ? Building2
+                  : set.kind === 'linear_row'
+                  ? Rows3
+                  : set.kind === 'input_output'
+                  ? Terminal
+                  : Users;
               return (
                 <button
                   key={set.id}

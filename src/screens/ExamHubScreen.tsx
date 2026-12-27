@@ -14,17 +14,22 @@ import {
   ArrowRight,
   BarChart3,
   BookOpen,
+  Building2,
   Clock,
+  FileText,
   Flame,
   GitCompareArrows,
   Layers,
+  PenLine,
   PieChart,
   Play,
+  Rows3,
   ShieldAlert,
   ShieldCheck,
   Sigma,
   Sparkles,
   Table2,
+  Terminal,
   TrendingUp,
   Users,
   Zap,
@@ -44,6 +49,7 @@ import { ExamFocus } from '../../shared/types';
 import ConceptVisualDiagram from '../components/ConceptVisualDiagram';
 import DailyMomentumCard from '../components/DailyMomentumCard';
 import DISetRunnerModal from '../components/DISetRunnerModal';
+import EnglishPaper2Modal from '../components/english/EnglishPaper2Modal';
 import RuthlessMentorCard from '../components/RuthlessMentorCard';
 import SimpleExplanationCard from '../components/SimpleExplanationCard';
 import DojoFlipCard from '../components/DojoFlipCard';
@@ -94,6 +100,7 @@ function ExamHubScreen() {
   const [switchingExam, setSwitchingExam] = useState(false);
   const [activeDISet, setActiveDISet] = useState<MultiQuestionDISet | null>(null);
   const [triageOpen, setTriageOpen] = useState(false);
+  const [englishOpen, setEnglishOpen] = useState(false);
   const [studifiedFilter, setStudifiedFilter] = useState<string>('All');
   const [hqTab, setHqTab] = useState<'practice' | 'learn' | 'labs'>('practice');
 
@@ -340,6 +347,25 @@ function ExamHubScreen() {
               <Pressable
                 onPress={() => {
                   Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+                  setEnglishOpen(true);
+                }}
+                style={({ pressed }) => [styles.senseiStrip, pressed && { opacity: 0.9 }]}
+              >
+                <View style={[styles.senseiStripIcon, { backgroundColor: Colors.navyMid }]}>
+                  <PenLine size={15} color={Colors.reserveGoldBright} strokeWidth={2.4} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.senseiStripTitle}>English &amp; Paper II (Descriptive)</Text>
+                  <Text style={styles.senseiStripSub}>
+                    3 Model Essays · 3 Précis · 5 Blueprints · Timed Pad · 10 MCQs
+                  </Text>
+                </View>
+                <ArrowRight size={15} color={Colors.navyDeep} strokeWidth={2.4} />
+              </Pressable>
+
+              <Pressable
+                onPress={() => {
+                  Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
                   openSensei(null);
                 }}
                 style={({ pressed }) => [styles.senseiStrip, pressed && { opacity: 0.9 }]}
@@ -422,6 +448,14 @@ function ExamHubScreen() {
                           <PieChart size={14} color={Colors.navyDeep} strokeWidth={2.4} />
                         ) : setItem.kind === 'table' ? (
                           <Table2 size={14} color={Colors.navyDeep} strokeWidth={2.4} />
+                        ) : setItem.kind === 'caselet' ? (
+                          <FileText size={14} color={Colors.navyDeep} strokeWidth={2.4} />
+                        ) : setItem.kind === 'floor_puzzle' ? (
+                          <Building2 size={14} color={Colors.navyDeep} strokeWidth={2.4} />
+                        ) : setItem.kind === 'linear_row' ? (
+                          <Rows3 size={14} color={Colors.navyDeep} strokeWidth={2.4} />
+                        ) : setItem.kind === 'input_output' ? (
+                          <Terminal size={14} color={Colors.navyDeep} strokeWidth={2.4} />
                         ) : (
                           <Users size={14} color={Colors.navyDeep} strokeWidth={2.4} />
                         )}
@@ -646,6 +680,7 @@ function ExamHubScreen() {
 
       <DISetRunnerModal diSet={activeDISet} onClose={() => setActiveDISet(null)} />
       <TriageDrillModal visible={triageOpen} onClose={() => setTriageOpen(false)} />
+      <EnglishPaper2Modal visible={englishOpen} onClose={() => setEnglishOpen(false)} />
     </View>
   );
 }

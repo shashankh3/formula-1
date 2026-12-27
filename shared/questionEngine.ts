@@ -1146,6 +1146,7 @@ export interface AdaptiveSelectionInput {
   seed: string;
   examFocus?: ExamFocus;
   targetTopicId?: string | null;
+  excludeSubtopics?: string[];
   topicMastery: Record<string, { masteryScore: number; attempts: number; avgResponseMs: number }>;
   cardMastery: Record<
     string,
@@ -1171,6 +1172,12 @@ export function selectAdaptiveQuestions(input: AdaptiveSelectionInput): Question
   }
 
   if (pool.length === 0) pool = catalog;
+
+  if (input.excludeSubtopics && input.excludeSubtopics.length > 0) {
+    const excludeSet = new Set(input.excludeSubtopics);
+    const filtered = pool.filter((q) => !q.subtopic || !excludeSet.has(q.subtopic));
+    if (filtered.length > 0) pool = filtered;
+  }
 
   const rng = mulberry32(hashString(input.seed));
   const examMeta = EXAM_TRACK_MAP[input.examFocus ?? 'rbi-grade-a'];

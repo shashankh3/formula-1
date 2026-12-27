@@ -165,6 +165,93 @@ export function DISetModal({ diSet, onClose }: Props) {
                 ) : null}
               </div>
             ) : null}
+
+            {diSet.kind === 'caselet' && diSet.caseletPassage ? (
+              <div className="di-caselet-box">
+                <div className="di-puzzle-kicker">READ &amp; EXTRACT MATRIX</div>
+                {diSet.caseletPassage.split(/\n+/).map((para, i) => (
+                  <p key={i} className="di-caselet-para">
+                    {para}
+                  </p>
+                ))}
+              </div>
+            ) : null}
+
+            {diSet.kind === 'floor_puzzle' ? (
+              <div className="di-puzzle-wrap">
+                <div className="di-puzzle-kicker">BLANK FLOOR STACK (TOP → BOTTOM)</div>
+                <div className="di-floor-grid">
+                  {[6, 5, 4, 3, 2, 1].map((fl) => (
+                    <div key={fl} className="di-floor-row">
+                      <span className="di-floor-num tabular">F{fl}</span>
+                      <span className="di-floor-slot">{fl % 2 === 1 ? 'Odd floor' : 'Even floor'}</span>
+                    </div>
+                  ))}
+                </div>
+                {diSet.puzzleClues ? (
+                  <ul className="seat-clues">
+                    {diSet.puzzleClues.map((clue, i) => (
+                      <li key={i}>{clue}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            ) : null}
+
+            {diSet.kind === 'linear_row' ? (
+              <div className="di-puzzle-wrap">
+                <div className="di-puzzle-kicker">NORTH-FACING ROW (↑ LEFT → RIGHT)</div>
+                <div className="di-linear-strip">
+                  {[1, 2, 3, 4, 5, 6, 7].map((pos) => (
+                    <div key={pos} className="di-linear-slot">
+                      <span className="di-linear-arrow">↑</span>
+                      <strong className="tabular">{pos}</strong>
+                    </div>
+                  ))}
+                </div>
+                <div className="di-linear-ends">
+                  <span>Left end (1)</span>
+                  <span>Mid (4)</span>
+                  <span>Right end (7)</span>
+                </div>
+                {diSet.puzzleClues ? (
+                  <ul className="seat-clues">
+                    {diSet.puzzleClues.map((clue, i) => (
+                      <li key={i}>{clue}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            ) : null}
+
+            {diSet.kind === 'input_output' ? (
+              <div className="di-puzzle-wrap">
+                {diSet.ioIllustration ? (
+                  <div className="di-io-box">
+                    <div className="di-puzzle-kicker">ILLUSTRATION PATTERN</div>
+                    {diSet.ioIllustration.map((row) => (
+                      <div key={row.label} className="di-io-row">
+                        <span className="di-io-lbl">{row.label}</span>
+                        <code className="di-io-code">{row.text}</code>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+                {diSet.ioExamInput ? (
+                  <div className="di-io-exam">
+                    <div className="di-puzzle-kicker">EXAM INPUT TO SOLVE</div>
+                    <code className="di-io-exam-code">{diSet.ioExamInput}</code>
+                  </div>
+                ) : null}
+                {diSet.puzzleClues ? (
+                  <ul className="seat-clues">
+                    {diSet.puzzleClues.map((clue, i) => (
+                      <li key={i}>{clue}</li>
+                    ))}
+                  </ul>
+                ) : null}
+              </div>
+            ) : null}
           </div>
 
           {/* Right Question Runner */}
@@ -252,7 +339,7 @@ export function DISetModal({ diSet, onClose }: Props) {
                 </button>
               ) : (
                 <button type="button" className="btn-accent" onClick={onClose}>
-                  Finish DI Set
+                  Finish Set
                 </button>
               )}
             </div>

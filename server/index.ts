@@ -282,7 +282,13 @@ function formatSessionRow(
 async function generateAdaptiveQuestionsForPlayer(
   client: PoolClient,
   playerId: string,
-  opts: { count: number; seed: string; examFocus?: ExamFocus; targetTopicId?: string | null }
+  opts: {
+    count: number;
+    seed: string;
+    examFocus?: ExamFocus;
+    targetTopicId?: string | null;
+    excludeSubtopics?: string[];
+  }
 ): Promise<QuestionSpec[]> {
   const pRes = await client.query<{ pinned_card_ids: string[]; exam_focus: string }>(
     `SELECT pinned_card_ids, exam_focus FROM players WHERE id = $1`,
@@ -357,6 +363,7 @@ async function generateAdaptiveQuestionsForPlayer(
     seed: opts.seed,
     examFocus,
     targetTopicId: opts.targetTopicId,
+    excludeSubtopics: opts.excludeSubtopics,
     topicMastery,
     cardMastery,
     pinnedCardIds,
@@ -679,6 +686,7 @@ app.post('/api/drills', async (c) => {
     date?: unknown;
     mode?: unknown;
     targetTopicId?: unknown;
+    excludeSubtopics?: unknown;
     count?: unknown;
   }>().catch(() => null);
 
@@ -689,6 +697,9 @@ app.post('/api/drills', async (c) => {
     typeof body?.targetTopicId === 'string' && body.targetTopicId.length > 0
       ? body.targetTopicId
       : null;
+  const excludeSubtopics = Array.isArray(body?.excludeSubtopics)
+    ? body.excludeSubtopics.filter((x): x is string => typeof x === 'string' && x.length > 0)
+    : undefined;
   const count =
     typeof body?.count === 'number' && Number.isFinite(body.count)
       ? clamp(Math.round(body.count), 5, 15)
@@ -699,6 +710,7 @@ app.post('/api/drills', async (c) => {
       count,
       seed: `${playerId}:${questDate}:${mode}:${targetTopicId ?? 'weak'}:${Date.now()}`,
       targetTopicId,
+      excludeSubtopics,
     });
 
     const ins = await client.query<{
