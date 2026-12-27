@@ -107,9 +107,9 @@ function getDiagram(chapterId: string): DiagramMeta | null {
 
             <rect x="166" y="14" width="176" height="90" rx="12" fill={surface} stroke={line} strokeWidth="1.5" />
             <text x="254" y="38" textAnchor="middle" fill={cobalt} fontSize="12" fontWeight="800">Base-50 &amp; Base-100</text>
-            <text x="254" y="60" textAnchor="middle" fill={ink} fontSize="12" fontWeight="700">(50±d)² = (25±d) | d²</text>
-            <text x="254" y="80" textAnchor="middle" fill={ink} fontSize="12" fontWeight="700">(100±d)² = (n±d) | d²</text>
-            <text x="254" y="96" textAnchor="middle" fill={muted} fontSize="10" fontWeight="600">Keep 2 digits right (47²=22|09)</text>
+            <text x="254" y="59" textAnchor="middle" fill={ink} fontSize="11.2" fontWeight="700">(50±d)² → L: 25±d · R: d²</text>
+            <text x="254" y="78" textAnchor="middle" fill={ink} fontSize="11.2" fontWeight="700">(100±d)² → L: n±d · R: d²</text>
+            <text x="254" y="96" textAnchor="middle" fill={muted} fontSize="10" fontWeight="600">2 digits on R (47²: 22 &amp; 09 → 2,209)</text>
 
             <rect x="362" y="14" width="176" height="90" rx="12" fill="rgba(10,143,91,0.08)" stroke={emerald} strokeWidth="1.5" />
             <text x="450" y="38" textAnchor="middle" fill={emerald} fontSize="12" fontWeight="800">Cube-Root Ending Flip</text>

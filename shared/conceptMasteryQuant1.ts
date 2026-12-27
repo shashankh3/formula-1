@@ -105,21 +105,21 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
       ],
     },
     comparison: {
-      samplePrompt: 'A’s income is 14.28% more than B’s. If A earns ₹3,200, find B’s income.',
+      samplePrompt: 'A’s income is 14²/₇% (14.29%) more than B’s. If A earns ₹3,200, find B’s income.',
       normalSec: '~48s',
       normalWay: [
-        'Lets B = x and sets x + (14.28/100)x = 3,200.',
-        'Writes 114.28x = 320,000.',
-        'Divides 320,000 ÷ 114.28 clumsily on rough paper.',
+        'Lets B = x and sets x + (14.29/100)x = 3,200.',
+        'Writes 114.29x = 320,000.',
+        'Divides 320,000 ÷ 114.29 clumsily on rough paper.',
       ],
       smartSec: '~6s',
       smartWay: [
-        '14.28% = 1/7 → B : A = 7 : 8.',
+        '14²/₇% = 1/7 → B is 7 parts, A is 7 + 1 = 8 parts (B : A = 7 : 8).',
         'Given A = 3,200 (8 parts) → 1 part = 3,200 ÷ 8 = ₹400.',
         'B = 7 × ₹400 = ₹2,800.',
       ],
       answer: '₹2,800',
-      whyFaster: 'Converting 14.28% to 1/7 collapses ugly decimal division into 32 ÷ 8 × 7.',
+      whyFaster: 'Converting 14²/₇% to 1/7 collapses ugly decimal division into 32 ÷ 8 × 7.',
     },
     mentalBlueprint: [
       { label: 'Spot the Base', hint: 'Word right after "of" or "than" = bottom' },
@@ -139,9 +139,9 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
       whenToUse:
         'Any square between 26²–125², perfect square/cube roots, and CI power factors like 1.07².',
       quickSteps: [
-        'For 26–75: d = |n − 50|, write (25 ± d) | d² (always 2 right digits).',
-        'For 76–125: d = |n − 100|, write (n ± d) | d² (carry left if d ≥ 10).',
-        'For ∛: flip ending digit (2↔8, 3↔7), chop last 3 digits, pick largest cube ≤ left.',
+        'For 26–75: let d = |n − 50|. First part = (25 ± d); last 2 digits = d² (pad with 0 if <10, carry 1+ left if ≥100).',
+        'For 76–125: let d = |n − 100|. First part = (n ± d); last 2 digits = d² (carry left if d ≥ 10).',
+        'For ∛: flip ending digit (2↔8, 3↔7) to get UNITS digit; drop last 3 digits and pick largest cube ≤ left for TENS digit; combine both.',
       ],
     },
     comparison: {
@@ -154,16 +154,16 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
       ],
       smartSec: '~7s',
       smartWay: [
-        '47² (d = 3 below 50): (25 − 3) | 03² = 22|09 = 2,209.',
-        '∛12,167: ends in 7 → flip to 3; chop 167 → left is 12 (2³=8 ≤ 12 < 27) → 23.',
+        '47² (d = 3 below 50): first part = 25 − 3 = 22; last 2 digits = 3² = 09 (pad 0 to make 2 digits) → join 22 & 09 = 2,209.',
+        '∛12,167: ends in 7 → flip (3↔7, since 3³ = 27) gives units digit = 3. Drop last 3 digits (167) → left is 12. Since 2³ = 8 ≤ 12 < 27 = 3³, tens digit = 2. Combine tens (2) + units (3) = 23.',
         'Add: 2,209 + 23 = 2,232.',
       ],
       answer: '2,232',
-      whyFaster: 'Base-50 and the 3↔7 cube flip turn two long multiplications into instant pattern lookups.',
+      whyFaster: 'Base-50 splits the square into two tiny chunks (22 and 09), and the 3↔7 cube flip reads units (3) + tens (2) = 23 instantly.',
     },
     mentalBlueprint: [
       { label: 'Pick Nearest Base', hint: '50 (anchor 25) or 100 (anchor n±d)' },
-      { label: 'Pad 2 Right Digits', hint: '47² = 22|09, carry if d ≥ 10' },
+      { label: 'Pad 2 Right Digits', hint: '47²: left 22, right 09 → 2,209' },
       { label: 'Cube Last-Digit Flip', hint: 'Only 2↔8 & 3↔7 swap; others stay' },
       { label: 'Lock √ Sign Rule', hint: 'x² = 16 → ±4 · √16 → +4 only' },
     ],
@@ -195,8 +195,9 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
       smartWay: [
         'Split 72 = 8 × 9 (coprime!). Test 8 first on last 3 digits "A8B".',
         'For largest B, try B = 8 → "A88" ÷ 8 requires A even (0, 2, 4, 6, 8).',
-        'Sum of digits = 4+7+A+8+8 = 27 + A → divisible by 9 gives A = 9 (odd, fails!) or A = 0.',
-        'Check B = 0 → "A80" ÷ 8 requires A even; 19+A div 9 → A = 8! Max A+B = 8+0 = 8 (same as 0+8 = 8).',
+        'Sum of digits = 4+7+A+8+8 = 27 + A → divisible by 9 gives A = 9 (odd, fails!) or A = 0 (A+B = 8).',
+        'Check other even B: B = 2, 6 fail ÷4 (82, 86 not ÷4); B = 4 needs odd A for ÷8, but 23+A ÷9 gives A = 4 (even, fails!).',
+        'B = 0 → "A80" ÷ 8 needs A even; 19+A ÷9 gives A = 8! Max A+B = 8 (from 0+8 or 8+0).',
       ],
       answer: '8  (valid pairs: A=0,B=8 and A=8,B=0)',
       whyFaster: 'Splitting 72 into 8 × 9 eliminates brute-force long division completely.',
@@ -254,7 +255,7 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Double-Gap Ladder & End-Ratio Estimate',
       coreTrick:
-        'Check the ratio of the LAST two numbers first (roughly 1×, 2×, 3×, 4×?). That single glance tells you whether to take gaps or test multipliers. For Wrong Series, write all gaps in one neat row — a single wrong term always corrupts two adjacent gaps.',
+        'Check the ratio of the LAST two numbers first (roughly 1×, 2×, 3×, 4×?). That single glance tells you whether to take gaps or test multipliers. For Wrong Series, write all gaps in one neat row — a wrong middle term corrupts two adjacent gaps (1 gap if first/last).',
       whenToUse:
         'Missing and Wrong Number Series in Prelims & RBI Grade A.',
       quickSteps: [
@@ -282,7 +283,7 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
     mentalBlueprint: [
       { label: 'Judge Slope First', hint: 'Gentle = +/− · Steep = × · Dip = ×0.5' },
       { label: 'Scan Right → Left', hint: 'Biggest numbers expose the multiplier' },
-      { label: 'Check 2 Broken Links', hint: 'Wrong term always spoils both neighbors' },
+      { label: 'Check 2 Broken Links', hint: 'Middle wrong term breaks both (1 if end)' },
       { label: '40-Second Skip Cap', hint: 'Never let 1 series eat 2 Prelims mins' },
     ],
   },

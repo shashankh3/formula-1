@@ -49,9 +49,9 @@ export const ASHISH_ARORA_TIPS: Record<string, AshishAroraChapterTip> = {
   'q-squares-cubes-roots': {
     methodName: 'Speed Foundation (Tables 30, Squares 50, Cubes 30)',
     coreTrick:
-      'Speed Math foundation beats blind mock spamming! Pair Base-50 squares ((25±d) | d²) with the 2-second cube-root flip (only 2↔8 and 3↔7 swap; every other ending digit stays itself).',
+      'Speed Math foundation beats blind mock spamming! Pair Base-50 squares (first part = 25 ± d, last 2 digits = d²) with the 2-second cube-root flip (only 2↔8 and 3↔7 swap; every other ending digit stays itself).',
     speedHabits: [
-      'Keep 2 digits on the right in Base-50: 47² = 22|09, carry extra digit when d ≥ 10 (62² = 38|44).',
+      'Always keep 2 digits on the right in Base-50: 47² → left 25−3 = 22, right 3² = 09 → 2,209. Carry extra digit left when d ≥ 10: 62² → left 25+12 = 37, right 12² = 144 → carry 1 → 38 & 44 = 3,844.',
       'Spot 256, 512, 1024, 4096 immediately as powers of 2 (and 0.8⁴ = 0.4096!).',
       'Remember the exam favourite: x² = 16 gives ±4, while √16 gives +4 ONLY.',
     ],

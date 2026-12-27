@@ -81,14 +81,14 @@ const TOPIC_PLAIN_GUIDE: Record<
       calc: 'Gap from 50 is 4 → left side = 25 − 4 = 21, right side = 4² = 16',
       result: '46² = 2,116',
     },
-    hook: 'Above 50: (25 + d) | d².  Below 50: (25 − d) | d².  Keep right side as 2 digits!',
+    hook: 'Base-50: Left = 25 ± d, last 2 digits = d² (pad with 0 if d ≤ 3, carry left if d ≥ 10).',
   },
   'cubes-1-30': {
     plain:
       'Cube roots look scary, but the last digit instantly reveals which number produced it.',
     example: {
       setup: 'Find ∛1,728',
-      calc: 'Ends in 8 → flip 8 to 2; ignore last 3 digits → left is 1 (1³ ≤ 1)',
+      calc: 'Ends in 8 → flip (2↔8, since 2³=8) gives units = 2. Drop 728 → left is 1 (1³=1 ≤ 1 < 8=2³) → tens = 1. Combine 1 & 2',
       result: '∛1,728 = 12',
     },
     hook: 'Only 2↔8 and 3↔7 flip their last digit. Every other digit stays the same!',

@@ -826,9 +826,9 @@ function renderSvgScene(
         <SvgText x={116} y={35} fontSize={9.5} fontWeight="bold" fill={navy} textAnchor="middle">ab</SvgText>
         <SvgText x={74} y={70} fontSize={9.5} fontWeight="bold" fill={navy} textAnchor="middle">ab</SvgText>
         <SvgText x={116} y={70} fontSize={9.5} fontWeight="bold" fill="#FFF" textAnchor="middle">b²</SvgText>
-        <SvgText x={150} y={32} fontSize={10} fontWeight="bold" fill={navy}>Base-50 Trick:</SvgText>
-        <SvgText x={150} y={48} fontSize={9.5} fontWeight="bold" fill={navyMid}>(50 ± d)² =</SvgText>
-        <SvgText x={150} y={64} fontSize={10} fontWeight="bold" fill={emerald}>(25 ± d) | d²</SvgText>
+        <SvgText x={150} y={30} fontSize={10} fontWeight="bold" fill={navy}>Base-50: (50 ± d)²</SvgText>
+        <SvgText x={150} y={48} fontSize={9.5} fontWeight="bold" fill={navyMid}>Left = 25 ± d</SvgText>
+        <SvgText x={150} y={64} fontSize={9.5} fontWeight="bold" fill={emerald}>Right = d² (2 digits)</SvgText>
       </Svg>
     );
   }

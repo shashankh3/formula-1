@@ -304,22 +304,22 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
       {
         heading: '1. Base-50 Square Formula (26² to 75²)',
         detail:
-          'Expanding (50 ± d)² gives 2,500 ± 100d + d² — which simply puts (25 ± d) in the hundreds place and d² in the last two digits! This lets you square any integer from 26 to 75 mentally in 2 seconds using only 1²–25².\n\nProcedure: find d = |n − 50|. Left = 25 ± d (minus below 50, plus above). Right = d², written as EXACTLY 2 digits (pad with 0 if d ≤ 3, carry extra hundreds digit left if d² ≥ 100!). Examples: 47² (d=3) = 22|09 = 2,209. 56² (d=6) = 31|36 = 3,136. 62² (d=12) = 37|144 → carry 1 → 3,844. Trap: forgetting the pad zero (47² ≠ 229) or carry!',
+          'Expanding (50 ± d)² gives 2,500 ± 100d + d² — which simply puts (25 ± d) in the hundreds place and d² in the last two digits! This lets you square any integer from 26 to 75 mentally in 2 seconds using only 1²–25².\n\nProcedure: find d = |n − 50|. First part (left) = 25 ± d (minus below 50, plus above). Last 2 digits (right) = d², written as EXACTLY 2 digits (pad with 0 if d ≤ 3, carry extra hundreds digit left if d² ≥ 100!). Examples: 47² (d=3): left 22, right 09 → 2,209. 56² (d=6): left 31, right 36 → 3,136. 62² (d=12): left 37, right 144 → carry 1 left → 38 & 44 = 3,844. Trap: forgetting the pad zero (47² ≠ 229) or carry!',
       },
       {
         heading: '2. Base-100 Square Formula (76² to 125²)',
         detail:
-          'Expanding (100 ± d)² gives 10,000 ± 200d + d², which equals 100 × (n ± d) + d². Because (100 ± 2d) is just the number n shifted again by its own distance ±d from 100, there is no "25" anchor to remember here.\n\nProcedure: find d = |n − 100|. Left = n − d (if below 100) or n + d (if above). Right = d² in EXACTLY 2 digits (pad leading 0 if d ≤ 3, carry left if d ≥ 10!). Examples: 96² (d=4) = 92|16 = 9,216. 107² (d=7) = 114|49 = 11,449. Ideal for compound interest 2-year factors like 1.07² = 1.1449!',
+          'Expanding (100 ± d)² gives 10,000 ± 200d + d², which equals 100 × (n ± d) + d². Because (100 ± 2d) is just the number n shifted again by its own distance ±d from 100, there is no "25" anchor to remember here.\n\nProcedure: find d = |n − 100|. First part (left) = n − d (if below 100) or n + d (if above). Last 2 digits (right) = d² in EXACTLY 2 digits (pad leading 0 if d ≤ 3, carry left if d ≥ 10!). Examples: 96² (d=4): left 92, right 16 → 9,216. 107² (d=7): left 114, right 49 → 11,449. Ideal for compound interest 2-year factors like 1.07² = 1.1449!',
       },
       {
         heading: '3. Numbers Ending in 5',
         detail:
-          'For any number written as 10n + 5, expanding (10n + 5)² gives 100n² + 100n + 25 = 100n(n + 1) + 25. So every square ending in 5 always finishes with "25", while the digits to the left equal n × (n + 1).\n\nExamples: 35² → 3×4 | 25 = 1,225. 75² → 7×8 | 25 = 5,625. 115² → 11×12 | 25 = 13,225. Bonus exam trick: this instantly helps estimate √3,025 = 55 or bracket non-squares like √4,200 (just below 65² = 4,225) in Mensuration and Quadratics!',
+          'For any number written as 10n + 5, expanding (10n + 5)² gives 100n² + 100n + 25 = 100n(n + 1) + 25. So every square ending in 5 always finishes with "25", while the digits to the left equal n × (n + 1).\n\nExamples: 35² → 3×4 = 12, attach 25 → 1,225. 75² → 7×8 = 56, attach 25 → 5,625. 115² → 11×12 = 132, attach 25 → 13,225. Bonus exam trick: this instantly helps estimate √3,025 = 55 or bracket non-squares like √4,200 (just below 65² = 4,225) in Mensuration and Quadratics!',
       },
       {
         heading: '4. Cube Root Last-Digit Flip',
         detail:
-          'In base-10 arithmetic, the unit digit of a cube uniquely matches the unit digit of its root — no two digits collide! Even easier, 8 of the 10 digits keep themselves unchanged: 0→0, 1→1, 4→4, 5→5, 6→6, 9→9. Only TWO complement pairs (adding to 10) flip: 2↔8 (since 2³=8, 8³=512) and 3↔7 (3³=27, 7³=343).\n\nProcedure: read the last digit (flip if 2, 3, 7, 8) for the unit digit; hide the last 3 digits and take the largest cube ≤ the remaining left part for the tens digit. Strict rule: works ONLY on EXACT perfect cubes (up to 6 digits).',
+          'In base-10 arithmetic, the unit digit of a cube uniquely matches the unit digit of its root — no two digits collide! Even easier, 8 of the 10 digits keep themselves unchanged: 0→0, 1→1, 4→4, 5→5, 6→6, 9→9. Only TWO complement pairs (adding to 10) flip: 2↔8 (since 2³=8, 8³=512) and 3↔7 (3³=27, 7³=343).\n\nProcedure: read the last digit (flip if 2, 3, 7, 8) for the UNITS digit; drop the last 3 digits and take the largest cube ≤ the remaining left part for the TENS digit; combine tens + units (e.g. ∛12,167: 7 flips to 3 units; drop 167 → 12 has 2³=8 ≤ 12 < 27=3³ → 2 tens → 23). Strict rule: works ONLY on EXACT perfect cubes (up to 6 digits).',
       },
       {
         heading: '5. Square Root End-Digit Filter',

@@ -55,7 +55,7 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
       coreTrick:
         'Kill the bulky (1 + R/100)³ formula forever! Take R% of P to get a, R% of a to get b, and R% of b to get c. Multiply by 2:1 (for 2Y) or 3:3:1 (for 3Y). Even better: the FIRST term is always SI, and everything after it is directly (CI − SI)!',
       whenToUse:
-        'Exact 2Y/3Y CI totals, (CI − SI) differences, and awkward rates like 12.5% or 16.66%.',
+        'Exact 2Y/3Y CI totals, (CI − SI) differences, and awkward rates like 12.5% or 16⅔%.',
       quickSteps: [
         'For 3Y: compute a = R% of P → b = R% of a → c = R% of b.',
         'CI = 3a + 3b + c  |  SI = 3a  |  (CI − SI) = 3b + c.',
@@ -112,9 +112,9 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
       ],
       smartSec: '~3s',
       smartWay: [
-        'Price rises +25% = +1/4.',
-        'Keep top (1) frozen, add to bottom (4+1 = 5): −1/5.',
-        'Usage drop = 20%.',
+        'Price rises +25% = +1/4 (goes from 4 parts → 5 parts).',
+        'To keep bill constant, Qty flips 5 → 4 (drop of 1 out of 5 = −1/5).',
+        'Usage drop = 1/5 = 20%.',
       ],
       answer: '20% drop',
       whyFaster: 'Adding numerator to denominator replaces the entire 100-table calculation in 2 seconds.',
@@ -432,7 +432,7 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
       smartSec: '~6s',
       smartWay: [
         'Equate volumes, cancel π and 1/3 immediately: 4 × R³ = N × r² × h.',
-        '4 × 6 × 6 × 6 = N × 9 × 4 → cancel 4, cancel 9 against 36 → N = 4 × 6 = 24!',
+        '4 × 6 × 6 × 6 = N × 9 × 4 → cancel 4 on both sides; cancel 9 against (6×6 = 36) leaving 4 → N = 4 × 6 = 24!',
       ],
       answer: '24 cones',
       whyFaster: 'Cancelling π and 1/3 before multiplying turns ugly decimal division into 4 × 6.',

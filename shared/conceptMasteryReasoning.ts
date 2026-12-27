@@ -185,7 +185,7 @@ export const CONCEPT_MASTERY_REASONING: Record<string, ConceptMasteryGuide> = {
       smartSec: '~5s',
       smartWay: [
         'Spot Sum-27 mirror: C(3)+X(24)=27, A(1)+Z(26)=27, T(20)+G(7)=27.',
-        'DOG = (4, 15, 7) → 27 − each = (23, 12, 20) = W L T!',
+        'DOG = (4, 15, 7) → subtract from 27: 27−4 = 23 (W), 27−15 = 12 (L), 27−7 = 20 (T) → WLT!',
       ],
       answer: 'WLT',
       whyFaster: 'EJOTY + Sum-27 finds mirror letters mentally without writing 52 alphabet letters.',
@@ -221,7 +221,7 @@ export const CONCEPT_MASTERY_REASONING: Record<string, ConceptMasteryGuide> = {
       ],
       smartSec: '~4s',
       smartWay: [
-        'Check L + R = 14 + 12 = 26 > 20 → OVERLAP case!',
+        'Check L + R = 14 + 12 = 26 > 21 (Total + 1) → OVERLAP case!',
         'Between = (L + R) − Total − 2 = 26 − 20 − 2 = 4 people!',
       ],
       answer: '4 people',
@@ -229,7 +229,7 @@ export const CONCEPT_MASTERY_REASONING: Record<string, ConceptMasteryGuide> = {
     },
     mentalBlueprint: [
       { label: 'Single Seat Formula', hint: 'Total = L + R − 1 (drop double count)' },
-      { label: 'Compare L+R vs T', hint: 'Less = simple · More = overlap (−2!)' },
+      { label: 'Compare L+R vs T', hint: '≤ T: simple · > T+1: overlap (−2!)' },
       { label: 'Number Word Letters', hint: 'Label 1,2,3… to avoid index swaps' },
       { label: 'Check Twin Anagrams', hint: 'Pause 3s: RATE/TEAR/TARE triggers Y!' },
     ],
@@ -259,8 +259,8 @@ export const CONCEPT_MASTERY_REASONING: Record<string, ConceptMasteryGuide> = {
       smartSec: '~10s',
       smartWay: [
         'Snip into Thread 1..8 (Left = +1→, Right = ←−1). Put C at slot 1.',
-        '"who" = B (nearest) → B is 3rd right (−3) = slot 6.',
-        'A is 2nd left of B (+2) = slot 8 → directly 1st right of C!',
+        '"who" = B (nearest) → 3rd right of 1 wraps back (1 → 8 → 7 → 6) = slot 6.',
+        'A is 2nd left of B (+2: 6 → 7 → 8) = slot 8, which is 1 step right of C (slot 1)!',
       ],
       answer: 'A sits 1st right of C',
       whyFaster: 'Straight-line slots + pronoun lock prevent CW/ACW confusion and erasing.',
@@ -408,7 +408,7 @@ export const CONCEPT_MASTERY_REASONING: Record<string, ConceptMasteryGuide> = {
       ],
       smartSec: '~5s',
       smartWay: [
-        '30 × 8 = 240  |  5.5 × 20 = 100 + 10 = 110.',
+        '30 × 8 = 240  |  5.5 × 20 = (5×20) + (20÷2) = 100 + 10 = 110.',
         '|240 − 110| = 130° (≤180° already!).',
       ],
       answer: '130°',
@@ -447,7 +447,7 @@ export const CONCEPT_MASTERY_REASONING: Record<string, ConceptMasteryGuide> = {
       smartWay: [
         'n³ = 64 → n = 4 → (n − 2) = 2.',
         '2-face (edges) = 12 × 2 = 24  |  0-face (core) = 2³ = 8.',
-        'Sanity sum: 8 + 24 + 6(4) + 8 = 64 ✓!',
+        'Sanity sum: 8 (3-face) + 24 (2-face) + 24 (1-face) + 8 (0-face) = 64 ✓!',
       ],
       answer: '2-face = 24, 0-face = 8',
       whyFaster: 'Formula + n³ sanity sum guarantees 100% accuracy without drawing 3D boxes.',
