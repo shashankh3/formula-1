@@ -47,11 +47,11 @@ const TOPIC_PLAIN_GUIDE: Record<
     plain:
       'Think of 1 whole pizza as 100%. Knowing the size of common slices lets you skip slow long division in every DI & Percentage question.',
     example: {
-      setup: 'Find 16.66% of 360',
-      calc: '16.66% is just 1/6 → divide 360 by 6',
+      setup: 'Find 16.67% of 360',
+      calc: '16.67% is just 1/6 → divide 360 by 6',
       result: '360 ÷ 6 = 60 (done in 2 seconds!)',
     },
-    hook: 'Master 1/8 = 12.5% and 1/6 = 16.66% first — most other fractions are doubles or halves of them.',
+    hook: 'Master 1/8 = 12.5% and 1/6 = 16.67% first — most other fractions are doubles or halves of them.',
   },
   'pct-to-fractions': {
     plain:
@@ -431,7 +431,7 @@ function resolveQuestionGuide(params: SimpleExplanationInput): ConceptGuide | nu
     return {
       plain:
         'When Price × Quantity stays constant, an increase of +x/y in one forces a drop of −x/(y+x) in the other so the product balances right back to 1.',
-      hook: 'AB Rule: +x/y rise → −x/(y+x) drop (e.g. +1/5 → −1/6 = −16.66%).',
+      hook: 'AB Rule: +x/y rise → −x/(y+x) drop (e.g. +1/5 → −1/6 = −16.67%).',
     };
   }
   if (cardId === 'st-di-cancel' || key.includes('cancel-pool')) {

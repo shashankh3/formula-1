@@ -90,12 +90,12 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
   },
   'q-pct-fractions': {
     intuitiveHook:
-      'A percentage is just a nickname for a fraction out of 100 — 16.66% is literally one slice of a 6-slice pizza. And whenever a percentage looks awkward, you can legally swap A% of B into B% of A!',
+      'A percentage is just a nickname for a fraction out of 100 — 16⅔% (16.67%) is literally one slice of a 6-slice pizza. And whenever a percentage looks awkward, you can legally swap A% of B into B% of A!',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Ratio Scaling From Fraction Families',
       coreTrick:
-        'Convert every "% more / % less" immediately into a tiny integer pair: "28.56% more" = +2/7 means Old : New = 7 : 9. Once you live in small whole-number ratios, you avoid decimals, 100s, and multi-step formulas across the entire Arithmetic paper.',
+        'Convert every "% more / % less" immediately into a tiny integer pair: "28.57% more" = +2/7 means Old : New = 7 : 9. Once you live in small whole-number ratios, you avoid decimals, 100s, and multi-step formulas across the entire Arithmetic paper.',
       whenToUse:
         'In word problems linking two salaries, prices, marks, or successive percentage changes.',
       quickSteps: [

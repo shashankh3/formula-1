@@ -8,22 +8,22 @@ import { MathText } from './MathText';
 export function normalizeReadableText(input: string): string {
   return input
     .replace(/144⁴\/₉%/g, '144.44%')
-    .replace(/266⅔%/g, '266.66%')
-    .replace(/116⅔%/g, '116.66%')
-    .replace(/16⅔%/g, '16.66%')
+    .replace(/266⅔%/g, '266.67%')
+    .replace(/116⅔%/g, '116.67%')
+    .replace(/16⅔%/g, '16.67%')
     .replace(/83⅓%/g, '83.33%')
-    .replace(/66⅔%/g, '66.66%')
+    .replace(/66⅔%/g, '66.67%')
     .replace(/33⅓%/g, '33.33%')
-    .replace(/14²\/₇%/g, '14.28%')
+    .replace(/14²\/₇%/g, '14.29%')
     .replace(/11¹\/₉%/g, '11.11%')
     .replace(/9¹\/₁₁%/g, '9.09%')
     .replace(/8⅓%/g, '8.33%')
     .replace(/7⁹\/₁₃%/g, '7.69%')
     .replace(/7¹\/₇%/g, '7.14%')
-    .replace(/6⅔%/g, '6.66%')
-    .replace(/16⅔/g, '16.66%')
+    .replace(/6⅔%/g, '6.67%')
+    .replace(/16⅔/g, '16.67%')
     .replace(/83⅓/g, '83.33%')
-    .replace(/14²\/₇/g, '14.28%')
+    .replace(/14²\/₇/g, '14.29%')
     .replace(/33⅓%/g, '33.33%');
 }
 

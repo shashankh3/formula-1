@@ -93,7 +93,7 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Ratio Table Before → After',
       coreTrick:
-        'For 2 or more successive percentage steps (especially fractional ones like +12.5%, +16.66%, −20%), stack tiny Initial → Final integer columns and multiply vertically (cancelling cross-wise between the two columns!).',
+        'For 2 or more successive percentage steps (especially fractional ones like +12.5%, +16⅔%, −20%), stack tiny Initial → Final integer columns and multiply vertically (cancelling cross-wise between the two columns!).',
       whenToUse:
         '2-step constant-product flips (use AB rule), or 3+ successive steps (use Initial:Final columns).',
       quickSteps: [

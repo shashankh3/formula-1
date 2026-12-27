@@ -7,7 +7,7 @@ export interface DojoCardItem {
   front: string; // e.g. "17²", "14³", "19 × 7", "1/7", or "Stream Speed (given D, U)"
   primary: string; // e.g. "289", "2,744", "(D − U) / 2"
   secondary?: string; // e.g. "0.1428", "Half the gap between D & U"
-  detail?: string; // e.g. "2/7=28.56%, 3/7=42.85%"
+  detail?: string; // e.g. "2/7=28.57%, 3/7=42.86%"
   trap?: string; // optional exam-trap callout for formula cards
   category?: string; // optional sub-filter tag
   primeBase?: number; // for prime tables filter
@@ -100,41 +100,41 @@ export const DOJO_LEVELS: DojoLevelData[] = [
     badge: '22 RATIOS',
     description: 'Core 1/2 → 1/20 ratio conversions and exam multiples. Tap to flip.',
     blitzPairs: [
-      { left: '1/6', right: '16.66%' },
-      { left: '1/7', right: '14.28%' },
+      { left: '1/6', right: '16.67%' },
+      { left: '1/7', right: '14.29%' },
       { left: '3/8', right: '37.5%' },
       { left: '1/9', right: '11.11%' },
       { left: '1/11', right: '9.09%' },
       { left: '1/12', right: '8.33%' },
       { left: '1/14', right: '7.14%' },
-      { left: '1/15', right: '6.66%' },
+      { left: '1/15', right: '6.67%' },
       { left: '1/16', right: '6.25%' },
       { left: '4/7', right: '57.14%' },
       { left: '5/6', right: '83.33%' },
     ],
     cards: [
       { id: 'f-1-2', front: '1/2', primary: '50%', secondary: '0.50', detail: '3/2 = 150%' },
-      { id: 'f-1-3', front: '1/3', primary: '33.33%', secondary: '0.333', detail: '2/3 = 66.66%' },
+      { id: 'f-1-3', front: '1/3', primary: '33.33%', secondary: '0.333', detail: '2/3 = 66.67%' },
       { id: 'f-1-4', front: '1/4', primary: '25%', secondary: '0.25', detail: '3/4 = 75%' },
       { id: 'f-1-5', front: '1/5', primary: '20%', secondary: '0.20', detail: '2/5=40%, 3/5=60%' },
-      { id: 'f-1-6', front: '1/6', primary: '16.66%', secondary: '0.1667', detail: '5/6 = 83.33%' },
-      { id: 'f-1-7', front: '1/7', primary: '14.28%', secondary: '0.1428', detail: '2/7=28.56%, 3/7=42.85%' },
+      { id: 'f-1-6', front: '1/6', primary: '16.67%', secondary: '0.1667', detail: '5/6 = 83.33%' },
+      { id: 'f-1-7', front: '1/7', primary: '14.29%', secondary: '0.1429', detail: '2/7=28.57%, 3/7=42.86%' },
       { id: 'f-1-8', front: '1/8', primary: '12.5%', secondary: '0.125', detail: '3/8=37.5%, 5/8=62.5%' },
       { id: 'f-1-9', front: '1/9', primary: '11.11%', secondary: '0.111', detail: '2/9=22.22%, 4/9=44.44%' },
       { id: 'f-1-10', front: '1/10', primary: '10%', secondary: '0.10', detail: '3/10=30%, 7/10=70%' },
       { id: 'f-1-11', front: '1/11', primary: '9.09%', secondary: '0.0909', detail: '2/11=18.18%, 3/11=27.27%' },
-      { id: 'f-1-12', front: '1/12', primary: '8.33%', secondary: '0.0833', detail: '5/12=41.66%, 7/12=58.33%' },
+      { id: 'f-1-12', front: '1/12', primary: '8.33%', secondary: '0.0833', detail: '5/12=41.67%, 7/12=58.33%' },
       { id: 'f-1-13', front: '1/13', primary: '7.69%', secondary: '0.0769', detail: '2/13 = 15.38%' },
-      { id: 'f-1-14', front: '1/14', primary: '7.14%', secondary: '0.0714', detail: '3/14 = 21.42%' },
-      { id: 'f-1-15', front: '1/15', primary: '6.66%', secondary: '0.0667', detail: '2/15=13.33%, 4/15=26.66%' },
+      { id: 'f-1-14', front: '1/14', primary: '7.14%', secondary: '0.0714', detail: '3/14 = 21.43%' },
+      { id: 'f-1-15', front: '1/15', primary: '6.67%', secondary: '0.0667', detail: '2/15=13.33%, 4/15=26.67%' },
       { id: 'f-1-16', front: '1/16', primary: '6.25%', secondary: '0.0625', detail: '3/16=18.75%, 7/16=43.75%' },
       { id: 'f-1-17', front: '1/17', primary: '5.88%', secondary: '0.0588', detail: '2/17 = 11.76%' },
-      { id: 'f-1-18', front: '1/18', primary: '5.55%', secondary: '0.0556', detail: '5/18 = 27.77%' },
-      { id: 'f-1-19', front: '1/19', primary: '5.26%', secondary: '0.0526', detail: '2/19 = 10.52%' },
+      { id: 'f-1-18', front: '1/18', primary: '5.56%', secondary: '0.0556', detail: '5/18 = 27.78%' },
+      { id: 'f-1-19', front: '1/19', primary: '5.26%', secondary: '0.0526', detail: '2/19 = 10.53%' },
       { id: 'f-1-20', front: '1/20', primary: '5%', secondary: '0.05', detail: '3/20=15%, 7/20=35%' },
       { id: 'f-3-8', front: '3/8', primary: '37.5%', secondary: '0.375', detail: 'Exam staple: 3 × 12.5%' },
-      { id: 'f-4-7', front: '4/7', primary: '57.14%', secondary: '0.5714', detail: '4 × 14.28%' },
-      { id: 'f-5-6', front: '5/6', primary: '83.33%', secondary: '0.8333', detail: '5 × 16.66%' },
+      { id: 'f-4-7', front: '4/7', primary: '57.14%', secondary: '0.5714', detail: '4 × 14.29%' },
+      { id: 'f-5-6', front: '5/6', primary: '83.33%', secondary: '0.8333', detail: '5 × 16.67%' },
     ],
   },
 

@@ -613,7 +613,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
     shortcut: 'Memorize the gap triplet (2, 12, 36, 80, 150) = n³ + n² and (2, 3, 6, 15, 45) = ×1.5, ×2, ×2.5, ×3 — they repeat across SBI PO Mains!',
     commonTrap: 'Staring at a Wrong Number Series for 90 seconds out of ego, or assuming 9 is prime inside prime gaps.',
     whenToSkip: 'STRICT 35-second cap on any Wrong Number Series! If two sweeps show no pattern, hit Skip immediately — never sacrifice 3 easy DI questions for 1 stubborn series.',
-    remember: 'Slow = subtract. Dip = ×0.5. Steep = multiply. Wrong term = fix 2 links or skip at 35s.',
+    remember: 'Slow = subtract. Dip = ×0.5. Steep = multiply. Wrong middle term = fix 2 links (1 if end) or skip at 35s.',
   },
   {
     id: 'q-quadratic',

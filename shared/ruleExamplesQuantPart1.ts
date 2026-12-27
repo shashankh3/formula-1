@@ -596,7 +596,7 @@ export const QUANT_RULE_EXAMPLES_PART_1: Record<string, RuleQuickExample> = {
       'Verify the SECOND link with 95: 95 × 2 + 1 = 191 ✓ — both neighbours fixed!',
     ],
     answer: '98  (should be 95)',
-    takeaway: 'A true wrong term breaks both links around it — confirm your fix repairs the next term too.',
+    takeaway: 'A wrong middle term breaks both links around it (1 link if first/last) — confirm your fix repairs the next term too.',
   },
   'q-number-series:6': {
     title: 'Quadratic-Fed Mains Series',

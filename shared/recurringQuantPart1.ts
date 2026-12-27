@@ -963,7 +963,7 @@ export const RECURRING_QUANT_PART_1: Omit<QuestionSpec, 'selectionReason'>[] = [
     topicLabel: 'Number Series',
     subtopic: 'Wrong Term',
     cardId: 'st-wrong-series',
-    cardLabel: 'Wrong Term Breaks Both Neighbor Gaps',
+    cardLabel: 'Wrong Middle Term Breaks Both Neighbor Gaps',
     skillType: 'trap',
     trapTag: 'series_wrong_term_trap',
     difficulty: 2,

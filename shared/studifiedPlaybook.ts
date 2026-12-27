@@ -306,7 +306,7 @@ export function getStudifiedTipForTopic(
   if (trapTag === 'series_wrong_term_trap') {
     return {
       methodName: '2-Link Verification + R→L Scan',
-      tip: 'Check slow diff vs fast × / ×0.5 dip, scan right-to-left, and confirm a wrong term breaks 2 consecutive gaps.',
+      tip: 'Check slow diff vs fast × / ×0.5 dip, scan right-to-left, and confirm a wrong middle term breaks 2 consecutive gaps (1 if first/last).',
       kind: 'wrong_series_2link',
     };
   }
@@ -358,7 +358,7 @@ export function getStudifiedTipForTopic(
     case 'pct-to-fractions':
       return {
         methodName: 'Reciprocal Split Method',
-        tip: 'Lock 1/2 → 1/20 reciprocals, then build complex % by splitting (e.g. 41.66% = 50% − 8.33%).',
+        tip: 'Lock 1/2 → 1/20 reciprocals, then build complex % by splitting (e.g. 41.67% = 50% − 8.33%).',
         kind: 'base_split',
       };
     case 'squares-10-20':
@@ -483,15 +483,15 @@ export const STUDIFIED_APPLIED_QUESTIONS: Omit<QuestionSpec, 'selectionReason'>[
     topicLabel: 'DI & Pie',
     subtopic: 'AB Rule',
     cardId: 'st-ab-rule',
-    cardLabel: 'AB Rule: +20% ⇒ −16.66%',
+    cardLabel: 'AB Rule: +20% ⇒ −16.67%',
     skillType: 'calculation',
     trapTag: 'pct_more_vs_of_trap',
     difficulty: 2,
     targetMs: 7000,
     prompt: 'Constant Product (AB Rule): Sugar price rises by 20%. Cut consumption by how much to keep spend constant?',
-    options: ['16.66%', '20%', '25%', '15%'],
-    correctOption: '16.66%',
-    explanation: 'When price goes UP, use the AB Rule shortcut: +20% equals +1/5. Keep the top number (1) and add it to the bottom (5 + 1 = 6) to get the required drop: −1/6 = 16.66%. Check: if price rises from ₹5 to ₹6, you cut 1 out of 6 = 16.66% less!',
+    options: ['16.67%', '20%', '25%', '15%'],
+    correctOption: '16.67%',
+    explanation: 'When price goes UP, use the AB Rule shortcut: +20% equals +1/5. Keep the top number (1) and add it to the bottom (5 + 1 = 6) to get the required drop: −1/6 = 16.67% (sometimes printed 16.66%). Check: if price rises from ₹5 to ₹6, you cut 1 out of 6 = 16.67% less!',
   },
   {
     questionKey: 'st:ba:cross-mult-inc',
