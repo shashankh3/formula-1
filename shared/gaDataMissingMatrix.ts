@@ -38,7 +38,7 @@ export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
       frequency: 'DPI half-yearly · FI-Index & RB-IOS annual',
       themeOrScope: 'Measures digitisation of payments, depth of financial inclusion, and grievance-redressal performance across 24 ORBIOs.',
       indiaRankOrKeyStat: 'RBI-DPI Mar 2026: 536.85 · FI-Index Mar 2026: 70.0 · RB-IOS FY26 disposal: 96.36%.',
-      topCountryOrBenchmark: 'Sep 2026 RBI-DPI not yet published as of 25 Dec 2026 (due Jan/Feb 2027).',
+      topCountryOrBenchmark: 'Sep 2026 RBI-DPI not yet published as of 27 Dec 2026 (due Jan/Feb 2027).',
     },
     keyFacts: [
       'RBI Digital Payments Index (RBI-DPI, base March 2018 = 100): Reached 536.85 for March 2026, up from 516.76 in September 2025. Sep 2026 reading is not yet released.',
@@ -83,7 +83,7 @@ export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
       frequency: 'Annual',
       themeOrScope: 'Statutory sector health reviews across banking, external macro research, capital markets, and rural credit/refinance.',
       indiaRankOrKeyStat: 'TPBI SCB RoA 1.4%, CRAR 17.4% · SEBI #1 IPO count · NABARD BS >₹10.9L Cr.',
-      topCountryOrBenchmark: 'TPBI 2025–26 edition still pending as of 25 Dec 2026 (latest published: 2024–25).',
+      topCountryOrBenchmark: 'TPBI 2025–26 edition still pending as of 27 Dec 2026 (latest published: 2024–25).',
     },
     keyFacts: [
       'RBI Report on Trend and Progress of Banking in India (TPBI) 2024–25 (BR Act s.36(2), rel. late Dec 2025): SCB consolidated balance sheet grew 11.2%; RoA 1.4% & RoE 13.5% (H1 FY26: RoA 1.3%, RoE 12.5%); GNPA 2.2% Mar 2025 → 2.1% Sep 2025; CRAR 17.4%. Payments Banks deposits jumped 57% to ₹25,605 Cr.',
@@ -265,11 +265,11 @@ export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
     unitId: 18,
     recencyWindow: 'rolling_6_months',
     title: 'Tiger Reserves, Airports, Hydro, Defence & Days+Themes (2026)',
-    tagline: '58 Tiger Reserves • Jewar & NMIA • MALABAR 30th • 16 Official Themes',
+    tagline: '58 Tiger Reserves • Jewar & NMIA • MALABAR 30th • 18 Official Themes',
     priority: 'high',
     sourceKind: 'current',
     monthBucket: 'Dec 2026',
-    verifiedAsOf: '25 Dec 2026',
+    verifiedAsOf: '27 Dec 2026',
     sourceLabel: 'pib.gov.in / moefcc / fao.org / mod.go.jp / un.org',
     keyFacts: [
       'India’s 58 Tiger Reserves (latest additions): 56th Guru Ghasidas–Tamor Pingla (Chhattisgarh, 2024), 57th Ratapani (Madhya Pradesh, 2024), 58th Madhav Tiger Reserve (Shivpuri, Madhya Pradesh, Mar 2025 — MP leads with 9 TRs).',
@@ -277,7 +277,7 @@ export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
       'Major Hydro Projects Approved (2026): Kamala HEP (1,720 MW, ₹26,069.50 Cr, NHPC+Arunachal, flood moderation) · Kalai-II HEP (1,200 MW, ₹14,105.83 Cr, Lohit River, THDC+Arunachal) · Small Hydro Power (SHP) Dev Scheme (₹2,584.60 Cr, 1–25 MW, FY27–31).',
       'Defence Exercises (H2 2026 additions): KAZIND 9th ed. (India–Kazakhstan, 28 Sep–11 Oct, Oskemen) · MALABAR 30th ed. (QUAD, Nov–Dec, Yokosuka Japan; INS Sahyadri) · SURYA KIRAN XX (20th ed., India–Nepal, 25 Nov–8 Dec, Saljhandi, Nepal).',
       'Jul–Sep 2026 Days & Themes: 11 Jul Population (“Realizing the hopes and aspirations of young people – today and for the future”) · 29 Jul Tiger (“Coexistence in action: Scaling solutions for people and tigers”) · 23 Aug Space (“Towards Viksit Bharat: Innovating, Collaborating and Aspiring to Global Space Leadership”) · 29 Aug Sports (“Khelega Bharat, Jeetega Bharat”) · 16 Sep Ozone (“Global action for a cooler planet” — 10 yrs of Kigali Amendment) · 27 Sep Tourism (“Digital Agenda and Artificial Intelligence to Redesign Tourism”).',
-      'Oct–Dec 2026 Days & Themes: 16 Oct Food (“Innovate Today. Nourish Tomorrow.”) · 24 Oct UN Day (81st anniv.; 81st UNGA theme: “Restoring Trust, Managing Transformation: A United Nations That Delivers for All”) · 14 Nov Diabetes (“Early Action on Diabetes”, 2026–27) · 26 Nov Constitution Day (“The Constitution @77: Dr. B.R. Ambedkar’s Constitutional Vision and the Future of Indian Democracy”; earlier notices cited @76) · 26 Nov National Milk Day (Verghese Kurien; Patna) · 5 Dec World Soil Day (“Tackle soil compaction, boost food production”) · 10 Dec Human Rights (“Making Humanity Together”) · 22 Dec Math (Ramanujan 139th) · 23 Dec Kisan Diwas (Charan Singh 124th) · 25 Dec Good Governance (“Prashasan Gaon ki Ore”).',
+      'Oct–Dec 2026 Days & Themes: 16 Oct Food (“Innovate Today. Nourish Tomorrow.”) · 24 Oct UN Day (81st anniv.; 81st UNGA theme: “Restoring Trust, Managing Transformation: A United Nations That Delivers for All”) · 14 Nov Diabetes (“Early Action on Diabetes”, 2026–27) · 26 Nov Constitution Day (“The Constitution @77: Dr. B.R. Ambedkar’s Constitutional Vision and the Future of Indian Democracy”; earlier notices cited @76) · 26 Nov National Milk Day (Verghese Kurien; Patna) · 5 Dec World Soil Day (“Tackle soil compaction, boost food production”) · 10 Dec Human Rights (“Making Humanity Together”) · 22 Dec Math (Ramanujan 139th) · 23 Dec Kisan Diwas (Charan Singh 124th) · 24 Dec National Consumer Day (“Technology-Enabled Consumer Protection: Safe Products and Smart Governance”; 40 yrs CPA 1986) · 25 Dec Good Governance (“Prashasan Gaon ki Ore”; 102nd Vajpayee birth anniv.) · 26 Dec Veer Baal Diwas (PMRBP 2026: 22 children).',
     ],
     recallPairs: [
       { label: '58th Tiger Reserve', value: 'Madhav TR (Shivpuri, MP)' },
@@ -311,6 +311,10 @@ export const GA_MISSING_MATRIX_NUMBER_FACTS: GaNumberFact[] = [
   { id: 'nf-78', category: 'Counts', item: 'Cash Management Bills (CMBs)', value: '<91 days', note: 'Zero-coupon GoI instrument; first issued May 2010', verifiedAsOf: '25 Dec 2026', priority: 'high' },
   { id: 'nf-79', category: 'Counts', item: 'India Tiger Reserves Total', value: '58', note: '58th: Madhav TR (MP, Mar 2025); 57th: Ratapani', verifiedAsOf: '25 Dec 2026', priority: 'high' },
   { id: 'nf-80', category: 'Schemes & Savings', item: 'NAMASTE / SMILE Outlay (MoSJE)', value: '₹349.7 / ₹365 Cr', note: 'Sanitation/waste pickers & transgender/begging rehab', verifiedAsOf: '25 Dec 2026', priority: 'medium' },
+  { id: 'nf-85', category: 'Counts', item: 'India Forex Reserves (18 Dec 2026 WSS)', value: 'US$ 700.87 Bn', note: '₹6,471,516 Cr (−$1.17B WoW) · rel. 25 Dec 2026', verifiedAsOf: '25 Dec 2026', priority: 'very-high' },
+  { id: 'nf-86', category: 'Budget & Fiscal', item: 'Railways Total Capex FY 2026–27', value: '₹2,93,030 Cr', note: '~₹1.20L Cr safety; GBS ₹2,78,030 Cr · 7 accidents to Nov 26', verifiedAsOf: '26 Dec 2026', priority: 'very-high' },
+  { id: 'nf-87', category: 'Budget & Fiscal', item: 'Total Exports (FY26 / Apr–Nov FY27)', value: '$862.8B / $645.07B', note: 'Apr–Nov FY27 +15.26% YoY (goods + services)', verifiedAsOf: '27 Dec 2026', priority: 'very-high' },
+  { id: 'nf-88', category: 'Counts', item: 'PMRBP 2026 Awardees (26 Dec)', value: '22 children', note: '16 States/UTs · 6 categories · 3 posthumous Bravery', verifiedAsOf: '26 Dec 2026', priority: 'high' },
 ];
 
 export const GA_MISSING_MATRIX_ACRONYM_FACTS: GaAcronymFact[] = [
@@ -326,6 +330,8 @@ export const GA_MISSING_MATRIX_ACRONYM_FACTS: GaAcronymFact[] = [
   { id: 'ac-55', acronym: 'SMILE', focusLetter: 'L', focusMeaning: 'Livelihood', fullForm: 'Support for Marginalized Individuals for Livelihood and Enterprise', category: 'Schemes', oneLineContext: 'MoSJE ₹365 Cr umbrella scheme (transgender & begging)' },
   { id: 'ac-56', acronym: 'AVYAY', focusLetter: 'V', focusMeaning: 'Vayo', fullForm: 'Atal Vayo Abhyuday Yojana', category: 'Schemes', oneLineContext: 'MoSJE umbrella for senior citizens (includes RVY)' },
   { id: 'ac-57', acronym: 'ESMA', focusLetter: 'S', focusMeaning: 'Securities', fullForm: 'European Securities and Markets Authority', category: 'Reports & Global', oneLineContext: 'Signed Jan 2026 MoU with RBI for CCIL recognition' },
+  { id: 'ac-60', acronym: 'SAJAG', focusLetter: 'J', focusMeaning: 'Objective', fullForm: 'Statistical Alert & Objective Analysis of Grievances', category: 'Schemes', oneLineContext: 'NCH dashboard launched 24 Dec 2026 (National Consumer Day)' },
+  { id: 'ac-61', acronym: 'EPM', focusLetter: 'P', focusMeaning: 'Promotion', fullForm: 'Export Promotion Mission', category: 'Schemes', oneLineContext: '₹25,060 Cr (FY26–31): Niryat Protsahan + Niryat Disha (DGFT)' },
 ];
 
 export const GA_MISSING_MATRIX_REPORT_MATRIX: GaReportMatrixRow[] = [
@@ -339,6 +345,7 @@ export const GA_MISSING_MATRIX_REPORT_MATRIX: GaReportMatrixRow[] = [
   { id: 'rm-38', report: 'India Innovation Index (3rd ed.)', publisher: 'NITI Aayog', frequency: 'Periodic', indiaStat: 'Karnataka #1 (18.01) · Manipur (NE) · Chandigarh (UT)', benchmark: '2021 ed. rel. Jul 2022 (latest published)', year: '2021 ed.' },
   { id: 'rm-39', report: 'World Development Report (WDR)', publisher: 'World Bank', frequency: 'Annual', indiaStat: '2026: Promise of AI (adopt, adapt, advance)', benchmark: '2025: Standards for Development', year: '2026' },
   { id: 'rm-40', report: 'FSR SCB Macro Stress Tests', publisher: 'RBI (FSDC Sub-Comm.)', frequency: 'Half-yearly', indiaStat: 'Baseline 1.9% · Severe 3.8%–4.1% (Mar 28)', benchmark: '46 SCBs · CET1 >5.5%', year: 'Jun 2026' },
+  { id: 'rm-43', report: 'India’s Export Journey 2026', publisher: 'MoCI / PIB', frequency: 'Year-End Review', indiaStat: 'FY26 $862.8B · Apr–Nov FY27 $645.07B (+15.26%)', benchmark: '5th straight record year (27 Dec 26)', year: '2026' },
 ];
 
 /**
@@ -459,4 +466,16 @@ export const GA_ONELINER_FACTS: GaOneLinerFact[] = [
   { id: 'ol-98', category: 'Static GK', prompt: 'World Ozone Day (16 Sep 2026) & Soil Day (5 Dec 2026) themes?', answer: 'Global action for a cooler planet (10y Kigali) · Tackle soil compaction', monthTag: 'Dec 2026', priority: 'high' },
   { id: 'ol-99', category: 'Static GK', prompt: 'World Food Day (16 Oct) & Human Rights (10 Dec) 2026 themes?', answer: 'Innovate Today. Nourish Tomorrow. · Making Humanity Together', monthTag: 'Dec 2026', priority: 'high' },
   { id: 'ol-100', category: 'Static GK', prompt: 'Good Governance Day (25 Dec 2026) campaign theme?', answer: 'Prashasan Gaon ki Ore (Sushasan Saptah)', monthTag: 'Dec 2026', priority: 'high' },
+
+  // Late-Dec 2026 Verified Refresh (22–27 Dec 2026)
+  { id: 'ol-101', category: 'RBI & MPC', prompt: 'RBI DPSS trio (24 Dec 2026): 483 / 484 / 485?', answer: '483 OpGov · 484 CustProt (TAT/ODR) · 485 Misc (QR/CPFIR)', monthTag: 'Dec 2026', priority: 'very-high' },
+  { id: 'ol-102', category: 'RBI & MPC', prompt: 'RBI 11 Governance directions (22 Dec 26) CRO/CCO/HIA rules?', answer: '≥3 yrs tenure · ≤2 levels below MD · no outsourcing · decoupled pay', monthTag: 'Dec 2026', priority: 'very-high' },
+  { id: 'ol-103', category: 'RBI & MPC', prompt: 'RBI Bulletin (24 Dec 26) H1 FY27 GFD Centre vs States?', answer: 'Centre 42.1% BE · States 32.3% BE (FY26: 36.5% / 43.9%)', monthTag: 'Dec 2026', priority: 'very-high' },
+  { id: 'ol-104', category: 'Reports & Indices', prompt: 'Top upheld RB-IOS FY26 complaint category (Dec Bulletin)?', answer: 'Digital payments, cards & txn failures (21.6%)', monthTag: 'Dec 2026', priority: 'high' },
+  { id: 'ol-105', category: 'Banking & Markets', prompt: 'SEBI simplified KRA KYC (eff. 24 Dec 26) timelines?', answer: 'Upload 3 wd · Closure 5 wd · Unused download delink 21 wd', monthTag: 'Dec 2026', priority: 'very-high' },
+  { id: 'ol-106', category: 'Budget & Survey', prompt: 'India forex reserves (WSS 18 Dec, rel. 25 Dec 2026)?', answer: 'US$ 700,869 M (~$700.87 Bn / ₹6,471,516 Cr, −$1.17B WoW)', monthTag: 'Dec 2026', priority: 'very-high' },
+  { id: 'ol-107', category: 'Schemes & PIB', prompt: 'National Consumer Day 2026 (24 Dec) theme & dashboard?', answer: 'Technology-Enabled Consumer Protection · SAJAG (40 yrs CPA)', monthTag: 'Dec 2026', priority: 'high' },
+  { id: 'ol-108', category: 'Schemes & PIB', prompt: 'MeitY Online Safety paper (24 Dec 26) redressal & deadline?', answer: '3-tier (Platform/State/Natl) · comments till 31 Jan 2027', monthTag: 'Dec 2026', priority: 'high' },
+  { id: 'ol-109', category: 'CA & Intl', prompt: 'PMRBP 2026 (26 Dec) & 6th Chief Secretaries Conf. (26–27 Dec)?', answer: '22 kids (16 States/UTs, 3 posth.) · New Delhi, PM Modi chair', monthTag: 'Dec 2026', priority: 'very-high' },
+  { id: 'ol-110', category: 'Budget & Survey', prompt: 'Railways YER (26 Dec) & Exports Journey (27 Dec 2026)?', answer: '₹2.93L Cr capex (7 acc.) · $862.8B FY26 / $645.07B Apr–Nov (+15.26%)', monthTag: 'Dec 2026', priority: 'very-high' },
 ];

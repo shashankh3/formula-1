@@ -433,6 +433,30 @@ export const GA_ABBREVIATIONS: Record<string, string> = {
   SG: 'Secretary-General',
   GM: 'General Manager',
   HQ: 'Headquarters',
+
+  // Late-Dec 2026 Additions (DPSS, Governance, SEBI KYC, Consumer Day, Safety, Mines, Exports)
+  CPFIR: 'Central Payments Fraud Information Registry',
+  KRA: 'KYC Registration Agency',
+  KRAs: 'KYC Registration Agencies',
+  CRO: 'Chief Risk Officer',
+  CCO: 'Chief Compliance Officer',
+  HIA: 'Head of Internal Audit',
+  FATCA: 'Foreign Account Tax Compliance Act',
+  PEP: 'Politically Exposed Person',
+  SAJAG: 'Statistical Alert & Objective Analysis of Grievances',
+  NCH: 'National Consumer Helpline',
+  CPA: 'Consumer Protection Act',
+  CCPA: 'Central Consumer Protection Authority',
+  NTH: 'National Test House',
+  DARPG: 'Department of Administrative Reforms and Public Grievances',
+  PMRBP: 'Pradhan Mantri Rashtriya Bal Puraskar',
+  CSAM: 'Child Sexual Abuse Material',
+  MMDR: 'Mines and Minerals – Development and Regulation',
+  GSI: 'Geological Survey of India',
+  NMEDT: 'National Mineral Exploration and Development Trust',
+  EPM: 'Export Promotion Mission',
+  UBA: 'Universal Braking Algorithm',
+  FIT: 'Flexible Inflation Targeting',
   HQs: 'Headquarters',
   AI: 'Artificial Intelligence',
   'R&D': 'Research and Development',
@@ -541,6 +565,10 @@ function resolveContextualExpansion(
   } else if (match === 'ICC') {
     if (/\b(?:NBFC|NBFCs|MFI|Factor|NOF|Investment and Credit|Credit Company)\b/i.test(`${beforeCtx} ${afterCtx}`)) {
       return 'Investment and Credit Company';
+    }
+  } else if (match === 'BIS') {
+    if (/\b(?:standard|standards|hallmark|hallmarking|consumer|product|products|certification|AYUSH|NTH|Bureau)\b/i.test(`${beforeCtx} ${afterCtx}`)) {
+      return 'Bureau of Indian Standards';
     }
   } else if (match === 'DPI') {
     if (/(?:536\.85|516\.76|493\.22|Digital Payments|Mar(?:ch)?\s*2026|base\s*(?:Mar|2018)|half-yearly)/i.test(`${beforeCtx} ${afterCtx}`)) {

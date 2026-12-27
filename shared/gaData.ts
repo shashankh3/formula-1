@@ -94,6 +94,7 @@ const CAPSULE_UNIT_OVERRIDE: Record<string, GaUnitId> = {
   'rbi-mpc-h2-2026-liquidity': 2,
   'rbi-july-1-18-2026': 3,
   'rbi-circulars-h2-2026': 3,
+  'rbi-sebi-year-end-2026': 3,
   // Banking, markets & deals
   'nbfc-sbr-regulators': 6,
   'regulators-aifis-markets-2026': 6,

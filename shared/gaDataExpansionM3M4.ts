@@ -7,9 +7,9 @@ import {
 } from './gaTypes';
 
 /**
- * Module 3 (Units 11–15, rolling window: 1 Jul – 25 Dec 2026)
+ * Module 3 (Units 11–15, rolling window: 1 Jul – 27 Dec 2026)
  * Module 4 (Units 16–18, current-linked static anchors)
- * Plus explicit Jan 2027 (Pending) tracker for 25 Dec 2026 – 18 Jan 2027.
+ * Plus explicit Jan 2027 (Pending) tracker for 28 Dec 2026 – 18 Jan 2027.
  */
 export const GA_M3M4_EXPANSION_CAPSULES: GaCapsule[] = [
   // 1–18 July 2026 National, Global, Index, GST & Sports
@@ -322,34 +322,36 @@ export const GA_M3M4_EXPANSION_CAPSULES: GaCapsule[] = [
     memoryHook: 'Narasimham=Reforms · Nachiket=PB · Nayak=Governance · Urjit=MPC · Jalan=CRB · U.K. Sinha=MSME.',
   },
 
-  // TRACKER: Final Pre-Exam Window (24 Dec 2026 – 18 Jan 2027)
+  // TRACKER: Final Pre-Exam Window (28 Dec 2026 – 18 Jan 2027)
   {
     id: 'tracker-dec24-jan18-pending',
     pillar: 'rbi-mpc',
     moduleId: 'module-3',
     unitId: 13,
     recencyWindow: 'rolling_4_months',
-    title: 'Pending Window Watchlist (24 Dec 2026 – 18 Jan 2027)',
-    tagline: 'Final 26-day refresh checklist before RBI Grade A exam (no fabricated data)',
+    title: 'Pending Window Watchlist (28 Dec 2026 – 18 Jan 2027)',
+    tagline: 'Final 22-day refresh checklist before RBI Grade A exam (no fabricated data)',
     priority: 'high',
     sourceKind: 'current',
     monthBucket: 'Jan 2027 (Pending)',
-    verifiedAsOf: 'Awaiting release',
+    verifiedAsOf: 'Watchlist as of 27 Dec 2026',
     sourceLabel: 'Pre-Exam Refresh Checklist',
     keyFacts: [
-      'RBI Financial Stability Report (FSR) — December 2026 edition (typically released last week of December).',
-      'RBI Report on Trend and Progress of Banking in India (TPBI) — 2025–26 edition (annual December release).',
+      'RBI Financial Stability Report (FSR) — December 2026 edition (still pending as of 27 Dec 2026; typically released around 30–31 Dec).',
+      'RBI Report on Trend and Progress of Banking in India (TPBI) — 2025–26 edition (still pending as of 27 Dec 2026; annual late-December statutory release under BR Act s.36(2)).',
       'Kotak Mahindra Bank MD & CEO handover: Anup Kumar Saha takes charge (1 Jan 2027) after Ashok Vaswani steps down (31 Dec 2026).',
-      'December 2026 gross GST collections (released 1 Jan 2027) & December CPI/WPI/IIP prints.',
-      'National Sports Awards (2026 cycle) / Year-end Cabinet approvals / early January 2027 Important Days (e.g., 9 Jan Pravasi Bharatiya Diwas, 12 Jan National Youth Day, 15 Jan Army Day).',
-      'Note: Next MPC meeting is 3–5 Feb 2027 — AFTER the 18 Jan 2027 exam; 64th MPC (4 Dec 2026, Repo 6.00%) remains active for the exam.',
+      'December 2026 gross GST collections (released 1 Jan 2027) & December CPI/WPI/IIP prints, plus latest weekly RBI forex reserves (last verified: US$ 700.87 Bn, week ended 18 Dec 2026).',
+      'CGST/IGST/UTGST (Amendment) Bills, 2026: passed by Lok Sabha on 24 Dec 2026, still awaiting Rajya Sabha and Presidential assent as of 27 Dec 2026 (proposed IGST eff. 1 Jan 2027; CGST/UTGST eff. 1 Apr 2027).',
+      'Early January 2027 items to track: 19th Pravasi Bharatiya Divas (7–9 Jan, Kolkata), National Youth Day (12 Jan), WEF Global Risks Report 2027 (13 Jan), Army Day (15 Jan), National Startup Day (16 Jan). (Note: 2025-cycle National Sports Awards were already conferred 13 Nov 2026 — 17 Arjuna, no Khel Ratna; track only if a separate 2026 list is announced.)',
+      'Post-exam events (do NOT mix into pre-exam facts): WEF Davos (18–22 Jan), Padma Awards (25 Jan), Republic Day (26 Jan), Union Budget 2027–28 (1 Feb), 65th MPC (3–5 Feb 2027). 64th MPC (4 Dec 2026, Repo 6.00%) stays active.',
     ],
     recallPairs: [
-      { label: 'Verified Cutoff Today', value: '25 Dec 2026' },
+      { label: 'Verified Cutoff Today', value: '27 Dec 2026' },
+      { label: 'Remaining Days to Exam', value: '22 days (28 Dec – 18 Jan)' },
       { label: 'Exam Date', value: '18 Jan 2027' },
       { label: 'Full Exam Window', value: '1 Jul 2026 – 18 Jan 2027' },
     ],
-    memoryHook: 'Never study guessed future news — refresh FSR Dec, TPBI, Dec GST & 1–18 Jan notices as released.',
+    memoryHook: 'Never study guessed future news — refresh FSR Dec, TPBI, Dec GST & 28 Dec–18 Jan notices as released.',
   },
 ];
 

@@ -119,7 +119,7 @@ export const GA_CAPSULE_OVERVIEWS: Record<string, string> = {
   'static-banks-committees-2026':
     'Quick-recall static anchors covering the headquarters and current heads of India’s major public and private sector banks, alongside landmark government/RBI committees that shaped modern Indian banking reforms.',
   'tracker-dec24-jan18-pending':
-    'A transparent pre-exam checklist covering items scheduled between 25 Dec 2026 and 18 Jan 2027—events that have not occurred yet as of 25 Dec 2026—so you can refresh only verified releases without studying guessed future facts.',
+    'A transparent pre-exam checklist covering items scheduled between 28 Dec 2026 and 18 Jan 2027—events that have not occurred yet as of 27 Dec 2026—so you can refresh only verified releases without studying guessed future facts.',
   'static-geography-culture-anchors':
     'Current-linked geography and culture anchors: India’s newest UNESCO World Heritage Site (Sarnath), UNESCO Intangible Cultural Heritage (Henna), UN Tourism’s Best Tourism Village (Dholavira), Ramsar wetlands, Biosphere Reserves and GI tags—with the static place facts exams pair them with.',
   'static-finance-instruments-anchors':
@@ -155,5 +155,9 @@ export const GA_CAPSULE_OVERVIEWS: Record<string, string> = {
   'static-cmbs-erupi-mosje-2026':
     'Fills core static banking, payment, welfare, and RBI FAQ gaps: sub-91-day Cash Management Bills (CMBs), NPCI’s purpose-specific e-RUPI digital voucher, flagship schemes under the Ministry of Social Justice & Empowerment (MoSJE), and statutory capital/NOF rules.',
   'static-gk-parks-tigers-airports-days-2026':
-    'Current-linked static GK tying recent news to geography, infrastructure, defence, and calendars: India’s 58 Tiger Reserves, newly operational international airports (Jewar & Navi Mumbai), 2026 hydro approvals, H2 2026 defence exercises, and official 2026 themes for 16 important days.',
+    'Current-linked static GK tying recent news to geography, infrastructure, defence, and calendars: India’s 58 Tiger Reserves, newly operational international airports (Jewar & Navi Mumbai), 2026 hydro approvals, H2 2026 defence exercises, and official 2026 themes for 18 important days.',
+  'rbi-sebi-year-end-2026':
+    'Late-December 2026 regulatory wrap: RBI’s three consolidated Payment Systems Master Directions (RBI/DPSS/2026-27/483–485, 24 Dec), 11 Governance control-function amendments (22 Dec), RBI Bulletin December 2026 fiscal & Ombudsman findings, and SEBI’s simplified KRA-centric KYC rules (effective 24 Dec).',
+  'ca-year-end-dec24-27-2026':
+    'Verified current-affairs wrap for 24–27 December 2026: National Consumer Day (40 yrs CPA 1986, SAJAG), MeitY Online Safety 3-tier consultation paper, Good Governance Week (102nd Vajpayee birth anniv.), Railways Year-End Review (₹2.93L Cr capex), PMRBP 2026 (22 children), 6th Chief Secretaries Conference, Mines Year-End Review, India’s Export Journey ($862.8B FY26; $645.07B Apr–Nov FY27), and Mann Ki Baat Ep. 141.',
 };

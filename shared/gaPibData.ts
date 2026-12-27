@@ -6,10 +6,10 @@ import type { GaPibMonth } from './gaTypes';
  *
  * Jul–Dec 2026 are verified from official PIB releases and cross-checked with
  * the issuing Ministry / regulator. January 2027 is a forward-looking watchlist:
- * as of 25 December 2026 those releases have not happened yet, so they are
+ * as of 27 December 2026 those releases have not happened yet, so they are
  * tracked as streams to watch — never presented as facts.
  */
-export const GA_PIB_VERIFIED_ASOF = '25 Dec 2026';
+export const GA_PIB_VERIFIED_ASOF = '27 Dec 2026';
 export const GA_PIB_DEFAULT_MONTH_ID = 'dec-2026';
 
 export const GA_PIB_MONTHS: GaPibMonth[] = [
@@ -20,7 +20,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     shortLabel: 'Jul',
     windowLabel: '1–31 Jul 2026',
     status: 'verified',
-    verifiedAsOf: '25 Dec 2026',
+    verifiedAsOf: '27 Dec 2026',
     summary:
       'A heavy Cabinet month: the new rural employment law came into force, the 16th Finance Commission’s local-body grants were deliberated, Modified UDAN was launched (cleared 25 Mar), Semicon 2.0 and PM Surya Sarovar were cleared, and the Index of Core Industries moved to its 2022-23 base with iron ore as the ninth industry.',
     sourceLabel: 'pib.gov.in · PRID-linked official releases · Ministry cross-checks',
@@ -275,7 +275,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     shortLabel: 'Aug',
     windowLabel: '1–31 Aug 2026',
     status: 'verified',
-    verifiedAsOf: '25 Dec 2026',
+    verifiedAsOf: '27 Dec 2026',
     summary:
       'August’s PIB flow was dominated by flagship scheme milestones (PM-VBRY, PM Surya Ghar, e-Shram, PMJDY, PMFBY), Cabinet rollouts (Khelo India + ANSFs, Samudra Manthan), 300 GW non-fossil power, MPMS notification, Sarnath’s World Heritage listing, and Q1 FY27 GDP on 31 August.',
     sourceLabel: 'pib.gov.in · Ministry releases · PRID cross-checks',
@@ -549,7 +549,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     shortLabel: 'Sep',
     windowLabel: '1–30 Sep 2026',
     status: 'verified',
-    verifiedAsOf: '25 Dec 2026',
+    verifiedAsOf: '27 Dec 2026',
     summary:
       'September pivoted from diplomacy (SCO Bishkek, 18th BRICS Summit in New Delhi) to hard economics: August CPI at 4.82% with WPI at 9.92%, CGTMSE-on-TReDS, H2 borrowing, Rabi MSP 2027-28, and Green Energy Corridor Phase-III.',
     sourceLabel: 'pib.gov.in · MoSPI · CCEA releases',
@@ -783,7 +783,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     shortLabel: 'Oct',
     windowLabel: '1–31 Oct 2026',
     status: 'verified',
-    verifiedAsOf: '25 Dec 2026',
+    verifiedAsOf: '27 Dec 2026',
     summary:
       'October delivered the 57th GST Council package, the IDBI Bank strategic sale, two new Ramsar sites taking India to 103 (Sukhna & Sauj Jheel), NPPA’s 30% trade-margin cap on cancer drugs, the EPFO wage-ceiling hike and a new banking-reform committee.',
     sourceLabel: 'pib.gov.in · GST Council · CCEA · DPIIT',
@@ -826,7 +826,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         examAngle:
           'Council + numbers: 57th GST Council (Oct 2026) — recommended Sec 69 omitted, Sec 132 prosecution ₹1 cr → ₹5 cr, Sec 125 general penalty ₹25,000 → ₹10,000.',
         trap:
-          'Passed by Lok Sabha on 24 Dec 2026, but pending Rajya Sabha and Presidential assent — NOT yet law as of 25 Dec 2026 (CGST/UTGST eff. 1 Apr 2027; IGST eff. 1 Jan 2027).',
+          'Passed by Lok Sabha on 24 Dec 2026, but pending Rajya Sabha and Presidential assent — NOT yet law as of 27 Dec 2026 (CGST/UTGST eff. 1 Apr 2027; IGST eff. 1 Jan 2027).',
         sourceLabel: 'PIB · PRID 2320934',
       },
       {
@@ -1038,7 +1038,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     shortLabel: 'Nov',
     windowLabel: '1–30 Nov 2026',
     status: 'verified',
-    verifiedAsOf: '25 Dec 2026',
+    verifiedAsOf: '27 Dec 2026',
     summary:
       'November’s big PIB themes were energy storage and critical minerals (VGF 92 GWh, lithium–nickel capex support), manufacturing (CIE, NIPU-2026), financial inclusion (Stand-Up India), Q2 GDP at 7.9% and the first trial Overall Services Production Index.',
     sourceLabel: 'pib.gov.in · CCEA · MoSPI · ISA Assembly',
@@ -1290,11 +1290,11 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     month: 'Dec 2026',
     label: 'December 2026',
     shortLabel: 'Dec',
-    windowLabel: '1–25 Dec 2026',
+    windowLabel: '1–27 Dec 2026',
     status: 'verified',
-    verifiedAsOf: '25 Dec 2026',
+    verifiedAsOf: '27 Dec 2026',
     summary:
-      'December packed constitutional history (107th Amendment Act), the India–EU FTA signing, India–US interim trade agreement and India–Canada CEPA conclusion, the HDR 2026 high-human-development milestone, the UN Tourism award for Dholavira and the MSMED Amendment Act status update.',
+      'December packed constitutional history (107th Amendment Act), the India–EU FTA signing, India–US interim trade agreement and India–Canada CEPA conclusion, HDR 2026, Dholavira, MSMED status, plus the 24–27 Dec wave: National Consumer Day (SAJAG), MeitY Online Safety paper, Good Governance Week, PMRBP 2026, 6th Chief Secretaries Conference, and Year-End Reviews (Railways, Mines, Exports).',
     sourceLabel: 'pib.gov.in · President’s assent · Ministry releases',
     items: [
       {
@@ -1537,6 +1537,186 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
           'The number is now 68 (not 63), and the policy is NPRD 2021 — don’t confuse it with the National Health Mission or PM-JAY.',
         sourceLabel: 'PIB · 22 Dec 2026',
       },
+      {
+        id: 'pib-dec-consumer-day-2026',
+        date: '2026-12-24',
+        dateLabel: '24 Dec 2026',
+        title: 'National Consumer Day 2026: 40 yrs of CPA 1986, SAJAG Dashboard launched',
+        ministry: 'Department of Consumer Affairs',
+        category: 'Governance & Polity',
+        headline:
+          'National Consumer Day 2026 (24 December, Bharat Mandapam, New Delhi) marked 40 years of the Consumer Protection Act, 1986 under the theme “Technology-Enabled Consumer Protection: Safe Products and Smart Governance” and launched the SAJAG Dashboard.',
+        keyPoints: [
+          'SAJAG = “Statistical Alert & Objective Analysis of Grievances” Dashboard under the National Consumer Helpline (NCH) for tracking complaint trends and facilitated refunds.',
+          'e-Jagriti upgraded with automated screening and priority handling for vulnerable consumers; 3 new National Test House facilities inaugurated (Jaipur, Kolkata, Chennai).',
+          'Released 5 new consumer-centric BIS standards, voluntary registration for 13 AYUSH products, CCPA e-book “Six Years of Consumer Care” and 3 Legal Metrology e-books.',
+        ],
+        examAngle:
+          'Important Day + Acronym: 24 Dec National Consumer Day 2026 = 40 yrs CPA 1986; theme “Technology-Enabled Consumer Protection”; SAJAG Dashboard.',
+        trap:
+          'World Consumer Rights Day is 15 March — National Consumer Day in India is 24 December (commemorating CPA 1986 assent).',
+        sourceLabel: 'PIB · 24 Dec 2026',
+      },
+      {
+        id: 'pib-dec-online-safety-paper',
+        date: '2026-12-24',
+        dateLabel: '24 Dec 2026',
+        title: 'MeitY releases Citizen Online Safety Consultation Paper proposing 3-tier redressal',
+        ministry: 'Ministry of Electronics & Information Technology (MeitY)',
+        category: 'Science & Tech',
+        headline:
+          'MeitY released a Consultation Paper on the Online Safety of Citizens on 24 December 2026 (public comments open till 31 January 2027), proposing a three-tier grievance redressal mechanism and immediate takedown mandates for severe online harms.',
+        keyPoints: [
+          'Three-tier grievance mechanism: Platform level → State level → Independent National Body.',
+          'Immediate takedown proposals target deepfakes, cyber fraud, “digital arrest” scams and CSAM.',
+          'Focus on age-appropriate access and curbing targeted ad-tracking of children.',
+        ],
+        examAngle:
+          'Digital governance card: MeitY Online Safety paper (24 Dec 2026), 3-tier redressal, comments deadline 31 Jan 2027.',
+        trap:
+          'It is a consultation paper seeking public feedback till 31 Jan 2027 — NOT yet an enacted law or final notified rule.',
+        sourceLabel: 'PIB · 24 Dec 2026',
+      },
+      {
+        id: 'pib-dec-good-governance-week-2026',
+        date: '2026-12-25',
+        dateLabel: '18–25 Dec 2026',
+        title: 'Good Governance Week concludes on 102nd Vajpayee birth anniversary',
+        ministry: 'DARPG (Ministry of Personnel, Public Grievances & Pensions)',
+        category: 'Governance & Polity',
+        headline:
+          'Good Governance Week 2026 (Sushasan Saptah, 18–25 December) culminated on Good Governance Day (25 December), marking the 102nd birth anniversary of former PM Atal Bihari Vajpayee via the nationwide “Prashasan Gaon Ki Ore” campaign.',
+        keyPoints: [
+          'Inaugurated by Dr. Jitendra Singh on 18 December 2026 at CSOI, New Delhi.',
+          'Coordinated by DARPG across ~800 districts to bring grievance redressal and public service delivery to village/grassroots levels.',
+          '25 December marks the 102nd birth anniversary of former PM Atal Bihari Vajpayee (Good Governance Day / Sushasan Diwas).',
+        ],
+        examAngle:
+          'Day + Campaign: Good Governance Week (18–25 Dec 2026), DARPG, “Prashasan Gaon Ki Ore”, 102nd Vajpayee birth anniversary.',
+        trap:
+          'Sushasan Saptah ran 18–25 Dec 2026 (ending on Vajpayee’s birth anniversary, 25 Dec) — coordinated by DARPG, not Ministry of Rural Development.',
+        sourceLabel: 'PIB · 18–25 Dec 2026',
+      },
+      {
+        id: 'pib-dec-railways-yer-2026',
+        date: '2026-12-26',
+        dateLabel: '26 Dec 2026',
+        title: 'Railways Year-End Review 2026: ₹2.93L Cr capex, 7 consequential accidents',
+        ministry: 'Ministry of Railways',
+        category: 'Industry & Trade',
+        headline:
+          'Indian Railways’ Year-End Review 2026 highlighted record FY 2026–27 total capital expenditure of ₹2,93,030 crore (nearly ₹1.20 lakh crore for safety) and a drop in consequential train accidents to 7 up to November 2026.',
+        keyPoints: [
+          'Record FY 2026–27 total capex: ₹2,93,030 crore (including extra-budgetary resources; GBS ₹2,78,030 crore); ~₹1.20 lakh crore dedicated to safety.',
+          'Safety stack: Kavach 4.0 deployment across high-density corridors (Delhi–Mumbai / Delhi–Howrah), Universal Braking Algorithm (UBA), and AI monitoring platform “Suraksha”.',
+          'Consequential train accidents declined to 7 (FY 2026–27 up to November 2026), alongside expansion of Vande Bharat, Amrit Bharat and hydrogen train work.',
+        ],
+        examAngle:
+          'Infra & safety card: Railways FY27 capex ₹2,93,030 Cr · safety ~₹1.20L Cr · 7 accidents (to Nov 26) · Kavach 4.0 + “Suraksha” AI.',
+        trap:
+          'Total capex (₹2,93,030 Cr) includes extra-budgetary resources — distinguish from Gross Budgetary Support (₹2,78,030 Cr).',
+        sourceLabel: 'PIB · 26 Dec 2026',
+      },
+      {
+        id: 'pib-dec-pmrbp-veer-baal-2026',
+        date: '2026-12-26',
+        dateLabel: '26 Dec 2026',
+        title: 'PM Rashtriya Bal Puraskar 2026 conferred on 22 children on Veer Bal Diwas',
+        ministry: 'Ministry of Women & Child Development',
+        category: 'Sports & Awards',
+        headline:
+          'On Veer Bal Diwas (26 December 2026), President Droupadi Murmu conferred the Pradhan Mantri Rashtriya Bal Puraskar (PMRBP) 2026 at Vigyan Bhawan, New Delhi on 22 children from 16 States/UTs across six categories.',
+        keyPoints: [
+          '22 awardees (aged 5–18) from 16 States and Union Territories, including 3 posthumous awardees under Bravery.',
+          'Six categories: Bravery, Art & Culture, Environment, Science & Technology, Social Service, and Sports.',
+          'National Veer Bal Diwas observance honouring the four Sahibzadas was held at Bharat Mandapam, New Delhi.',
+        ],
+        examAngle:
+          'Award numbers: PMRBP 2026 = 22 children, 16 States/UTs, 6 categories, 3 posthumous Bravery awards, Vigyan Bhawan (26 Dec).',
+        trap:
+          'PMRBP was presented at Vigyan Bhawan (26 Dec, Veer Bal Diwas) — distinct from National Sports Awards (13 Nov 2026, Rashtrapati Bhavan).',
+        sourceLabel: 'PIB · 26 Dec 2026',
+      },
+      {
+        id: 'pib-dec-chief-secretaries-6th',
+        date: '2026-12-27',
+        dateLabel: '26–27 Dec 2026',
+        title: 'PM Modi chairs 6th National Conference of Chief Secretaries in New Delhi',
+        ministry: 'Prime Minister’s Office',
+        category: 'Governance & Polity',
+        headline:
+          'Prime Minister Narendra Modi chaired the 6th National Conference of Chief Secretaries in New Delhi on 26–27 December 2026, focusing on cooperative federalism and four core themes toward Viksit Bharat @2047.',
+        keyPoints: [
+          'Four core themes: Viksit Rajya for Viksit Bharat @2047; Mining for Economic Growth & Stronger State Finances; Technology in Governance; Accelerating Linear Infrastructure Projects.',
+          'Special sessions: leveraging FTAs at state level, PM SETU scheme, promoting Piped Natural Gas (PNG) & preventing fertilizer diversion.',
+          'Also covered Deregulation Phase-2, fair inter-state competition and indigenisation under Aatmanirbharta.',
+        ],
+        examAngle:
+          'Governance summit: 6th Chief Secretaries Conference = 26–27 Dec 2026, New Delhi, PM Modi chair, 4 themes + PM SETU/FTA/PNG.',
+        trap:
+          'It is the 6th edition (26–27 Dec 2026, New Delhi) — do not confuse with NITI Aayog Governing Council.',
+        sourceLabel: 'PIB · 26–27 Dec 2026',
+      },
+      {
+        id: 'pib-dec-mines-yer-2026',
+        date: '2026-12-27',
+        dateLabel: '27 Dec 2026',
+        title: 'Mines Year-End Review 2026: MMDR Amendment Act & Unified Mining Portal',
+        ministry: 'Ministry of Mines',
+        category: 'Economy & Finance',
+        headline:
+          'The Ministry of Mines’ Year-End Review 2026 spotlighted the Mines and Minerals (Development and Regulation) Amendment Act, 2026, accelerated critical mineral block auctions via GSI/NMEDT, and launch of the Unified Mining Portal.',
+        keyPoints: [
+          'MMDR Amendment Act, 2026 aimed to give fiscal certainty, streamline state levies and improve ease of doing business.',
+          'Critical mineral exploration expanded through the Geological Survey of India (GSI) and National Mineral Exploration and Development Trust (NMEDT).',
+          'Unified Mining Portal launched to integrate mineral-sector workflows under Aatmanirbhar Bharat & Viksit Bharat 2047.',
+        ],
+        examAngle:
+          'Reform link: MMDR Amendment Act 2026 + Unified Mining Portal + GSI/NMEDT critical minerals (links to NdFeB plant & Mining theme at 6th CS Conf).',
+        trap:
+          'Unified Mining Portal belongs to the Ministry of Mines — not Coal Ministry or DPIIT.',
+        sourceLabel: 'PIB · 27 Dec 2026',
+      },
+      {
+        id: 'pib-dec-exports-journey-2026',
+        date: '2026-12-27',
+        dateLabel: '27 Dec 2026',
+        title: 'India’s Export Journey 2026: $862.8B FY26 record, $645.07B in Apr–Nov FY27',
+        ministry: 'Ministry of Commerce & Industry',
+        category: 'Economy & Finance',
+        headline:
+          'PIB’s “India’s Export Journey 2026” review (27 Dec) recorded all-time-high total exports (merchandise + services) of US$ 862.8 billion in FY 2025–26 (5th consecutive record year) and US$ 645.07 billion in April–November FY 2026–27 (+15.26% YoY).',
+        keyPoints: [
+          'FY 2025–26 combined exports: US$ 862.8 billion — 5th straight record year (drivers: electronics, engineering goods, petroleum products).',
+          'April–November FY 2026–27 cumulative exports: US$ 645.07 billion (+15.26% YoY vs US$ 559.69 billion in Apr–Nov FY26).',
+          'Supported by ₹25,060-crore Export Promotion Mission (Cabinet-approved 12 Nov 2025; FY 2025–26 to FY 2030–31; Niryat Protsahan + Niryat Disha via DGFT).',
+        ],
+        examAngle:
+          'Trade numbers: FY26 $862.8B · Apr–Nov FY27 $645.07B (+15.26% YoY) · EPM ₹25,060 Cr (2 pillars: Niryat Protsahan & Niryat Disha).',
+        trap:
+          'US$ 862.8B / US$ 645.07B are COMBINED merchandise + services exports (not merchandise alone). In Mann Ki Baat Ep. 141 (27 Dec), PM cited ~$860B rounded.',
+        sourceLabel: 'PIB · 27 Dec 2026',
+      },
+      {
+        id: 'pib-dec-mann-ki-baat-141',
+        date: '2026-12-27',
+        dateLabel: '27 Dec 2026',
+        title: 'Mann Ki Baat Ep. 141: year-end 2026 economic & agri highlights',
+        ministry: 'Prime Minister’s Office',
+        category: 'Governance & Polity',
+        headline:
+          'In the 141st episode of Mann Ki Baat (27 December 2026, final broadcast of 2026), PM Narendra Modi highlighted ~8% economic growth, 4.5% decadal average agricultural growth, ~₹5 lakh crore agri/allied exports and ~50 crore people lifted out of poverty.',
+        keyPoints: [
+          'Highlighted ~8% growth amid global headwinds (matching Q2 FY27 7.9% print) and ~$860 billion FY26 total exports (exact PIB total: US$ 862.8 billion).',
+          'Cited 4.5% average agricultural growth over the decade and agri & allied exports approaching ₹5 lakh crore.',
+          'Flagged ~50 crore people lifted out of poverty over 10–12 years, legislative steps for women’s participation, and 2026 global summits (AI Impact & BRICS).',
+        ],
+        examAngle:
+          'Episode number & recap figures: Mann Ki Baat Ep. 141 (27 Dec 2026) — 4.5% decadal agri avg, ~₹5L Cr agri exports.',
+        trap:
+          'Broadcast remarks round FY26 exports to ~$860B — always quote the official Commerce/PIB figure of US$ 862.8 billion in data questions.',
+        sourceLabel: 'PIB · 27 Dec 2026',
+      },
     ],
   },
   {
@@ -1544,11 +1724,11 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
     month: 'Jan 2027',
     label: 'January 2027 (Pending)',
     shortLabel: 'Jan 2027',
-    windowLabel: '25 Dec 2026 – 18 Jan 2027 (exam window)',
+    windowLabel: '28 Dec 2026 – 18 Jan 2027 (exam window)',
     status: 'watchlist',
-    verifiedAsOf: 'Watchlist as of 25 Dec 2026 — not yet published',
+    verifiedAsOf: 'Watchlist as of 27 Dec 2026 — not yet published',
     summary:
-      'No January 2027 PIB release exists yet as of 25 December 2026. This is a watchlist of the release streams most likely to matter between Christmas and exam day (18 January 2027), plus a clear flag on post-exam events that must not be mixed into pre-exam facts.',
+      'No January 2027 PIB release exists yet as of 27 December 2026. This is a watchlist of the release streams most likely to matter over the remaining 22 days to exam day (18 January 2027), plus a clear flag on post-exam events that must not be mixed into pre-exam facts.',
     sourceLabel: 'Forward-looking watchlist · no facts asserted',
     items: [],
     watchlist: [
@@ -1571,7 +1751,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         whyItMatters:
           'RBI’s Financial Stability Report and statutory Trend & Progress report are classic sources for GNPA, CRAR, bank credit/deposit growth and financial-stability questions.',
         watchFor:
-          'SCB GNPA update from 1.8% (March 2026) and CRAR; NBFC health; PSB/RRB performance; credit-to-deposit growth; weekly forex reserves (latest: Dec 2026); any CRR/liquidity circulars.',
+          'SCB GNPA update from 1.8% (March 2026) and CRAR; NBFC health; PSB/RRB performance; credit-to-deposit growth; weekly forex reserves (latest: US$ 700.87 Bn, week ended 18 Dec 2026, rel. 25 Dec); any CRR/liquidity circulars.',
         examNote: 'If a report is not released by 18 Jan 2027, keep citing the latest verified June 2026 FSR / Dec 2026 RBI measures.',
       },
       {
