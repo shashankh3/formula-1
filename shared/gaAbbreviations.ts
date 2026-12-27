@@ -144,7 +144,7 @@ export const GA_ABBREVIATIONS: Record<string, string> = {
   PSS: 'Payment and Settlement Systems Act',
   NI: 'Negotiable Instruments Act',
   BBB: 'Banks Board Bureau — replaced by FSIB, 2022',
-  CVC: 'Central Vigilance Commissioner',
+  CVC: 'Central Vigilance Commission / Commissioner',
   CMD: 'Chairman and Managing Director',
   DMD: 'Deputy Managing Director',
   MD: 'Managing Director',
@@ -464,6 +464,59 @@ export const GA_ABBREVIATIONS: Record<string, string> = {
   ESI: 'Economic and Social Issues',
   GK: 'General Knowledge',
   CA: 'Current Affairs',
+
+  // H2 2026 PIB, Treaties, Energy, Health & Financial Market Additions
+  BBNJ: 'Biodiversity Beyond National Jurisdiction',
+  UNCLOS: 'United Nations Convention on the Law of the Sea',
+  'PM-VBRY': 'Pradhan Mantri Viksit Bharat Rojgar Yojana',
+  'PM-VGSY': 'Pradhan Mantri Viksit Gram Swaraj Yojana',
+  'PM-DevINE': 'Prime Minister’s Development Initiative for North East Region',
+  NESIDS: 'North East Special Infrastructure Development Scheme',
+  MDoNER: 'Ministry of Development of North Eastern Region',
+  NIPU: 'National Investment Policy for Urea',
+  CIE: 'Construction and Infrastructure Equipment',
+  NBS: 'Nutrient Based Subsidy',
+  ISP: 'Index of Services Production',
+  ICI: 'Index of Core Industries',
+  BESS: 'Battery Energy Storage System',
+  PSP: 'Pumped Storage Project',
+  VGF: 'Viability Gap Funding',
+  GEC: 'Green Energy Corridor',
+  'DDU-GKY': 'Deen Dayal Upadhyaya Grameen Kaushalya Yojana',
+  'PM-RKVY': 'Pradhan Mantri Rashtriya Krishi Vikas Yojana',
+  NPRD: 'National Policy for Rare Diseases',
+  DGHS: 'Directorate General of Health Services',
+  NPPA: 'National Pharmaceutical Pricing Authority',
+  DPCO: 'Drugs (Prices Control) Order',
+  NHA: 'National Health Accounts',
+  OOPE: 'Out-of-Pocket Expenditure',
+  DRI: 'Directorate of Revenue Intelligence',
+  IFFI: 'International Film Festival of India',
+  ISA: 'International Solar Alliance',
+  EAS: 'East Asia Summit',
+  UDAN: 'Ude Desh ka Aam Nagrik',
+  DIPAM: 'Department of Investment and Public Asset Management',
+  EPFO: 'Employees’ Provident Fund Organisation',
+  MSMED: 'Micro, Small and Medium Enterprises Development',
+  'PM-SSY': 'Pradhan Mantri Surya Sarovar Yojana',
+  BHAVYA: 'Bharat Audyogik Vikas Yojana',
+  'BHAVYA Rasayan': 'Bharat Audyogik Vikas Yojana Rasayan',
+  ORBIO: 'Office of the Reserve Bank of India Ombudsman',
+  ORBIOs: 'Offices of the Reserve Bank of India Ombudsman',
+  CMB: 'Cash Management Bill',
+  NOF: 'Net Owned Fund',
+  NAMASTE: 'National Action for Mechanised Sanitation Ecosystem',
+  'PM-DAKSH': 'Pradhan Mantri Dakshta Aur Kushalta Sampann Hitgrahi',
+  'PM-AJAY': 'Pradhan Mantri Anusuchit Jaati Abhyuday Yojana',
+  SMILE: 'Support for Marginalised Individuals for Livelihood and Enterprise',
+  AVYAY: 'Atal Vayo Abhyuday Yojana',
+  ESMA: 'European Securities and Markets Authority',
+  GFD: 'Gross Fiscal Deficit',
+  GBS: 'Gross Budgetary Support',
+  FIMMDA: 'Fixed Income Money Market and Derivatives Association of India',
+  FEDAI: 'Foreign Exchange Dealers’ Association of India',
+  OVD: 'Officially Valid Document',
+  AFA: 'Additional Factor of Authentication',
 };
 
 function escapeRegex(str: string): string {
@@ -509,10 +562,14 @@ function resolveContextualExpansion(
       return 'Director-General';
     }
   } else if (match === 'IFSC') {
-    if (/\b(?:GIFT|IFSCA|Gandhinagar|offshore|tax holiday|holiday|SEZ|hub|banking unit|IBU|authority|centre|center)\b/i.test(`${beforeCtx} ${afterCtx}`)) {
+    if (/^\s+code\b/i.test(afterCtx)) return baseFull;
+    if (/\b(?:GIFT|IFSCA|Gandhinagar|offshore|tax holiday|holiday|SEZ|hub|banking unit|IBU|authority|centre|center|regulator)\b/i.test(`${beforeCtx} ${afterCtx}`)) {
       return 'International Financial Services Centre';
     }
   } else if (match === 'CPI') {
+    if (/^\s+(?:inflation|basket|base|headline|core|print|prints|data|YoY|MoM)\b/i.test(afterCtx) || /\b(?:headline|core|retail)\s+$/i.test(beforeCtx)) {
+      return baseFull;
+    }
     if (/\b(?:Transparency|Corruption|91st|96th|182|score\s*39|TI)\b/i.test(`${beforeCtx} ${afterCtx}`)) {
       return 'Corruption Perceptions Index';
     }

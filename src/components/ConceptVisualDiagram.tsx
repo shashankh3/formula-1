@@ -292,10 +292,10 @@ function renderChapterScene(chapterId: string) {
       return (
         <Svg width="100%" height={88} viewBox="0 0 300 88">
           <Rect x={10} y={12} width={134} height={50} rx={9} fill="#ECFDF5" />
-          <SvgText x={77} y={32} fontSize={9} fontWeight="bold" fill="#065F46" textAnchor="middle">Simple (L+R &lt; T)</SvgText>
+          <SvgText x={77} y={32} fontSize={9} fontWeight="bold" fill="#065F46" textAnchor="middle">Simple (L+R ≤ T)</SvgText>
           <SvgText x={77} y={48} fontSize={8.5} fontWeight="bold" fill="#065F46" textAnchor="middle">Mid = T − (L + R)</SvgText>
           <Rect x={156} y={12} width={134} height={50} rx={9} fill="#FEF2F2" />
-          <SvgText x={223} y={32} fontSize={9} fontWeight="bold" fill="#991B1B" textAnchor="middle">Overlap (L+R &gt; T)</SvgText>
+          <SvgText x={223} y={32} fontSize={9} fontWeight="bold" fill="#991B1B" textAnchor="middle">Overlap (L+R &gt; T+1)</SvgText>
           <SvgText x={223} y={48} fontSize={8.5} fontWeight="bold" fill="#991B1B" textAnchor="middle">Mid = (L+R) − T − 2</SvgText>
           <SvgText x={150} y={77} fontSize={8.5} fontWeight="bold" fill={slate} textAnchor="middle">Single person: Total = L + R − 1 · Check twin anagrams</SvgText>
         </Svg>

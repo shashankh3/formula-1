@@ -82,7 +82,7 @@ export const ASHISH_ARORA_TIPS: Record<string, AshishAroraChapterTip> = {
   'q-number-series': {
     methodName: 'Slope First, Right-to-Left & 2-Link Rule',
     coreTrick:
-      'In Wrong Number Series, read from the BIG end (right to left) — large gaps expose multiplication instantly! A single wrong term ALWAYS breaks BOTH adjacent gaps, so verify both neighbors before clicking.',
+      'In Wrong Number Series, read from the BIG end (right to left) — large gaps expose multiplication instantly! A wrong middle term breaks BOTH adjacent gaps (1 gap if first/last), so verify neighbors before clicking.',
     speedHabits: [
       'Step 2 drops to half? Test ×0.5, ×1, ×1.5, ×2, ×2.5 immediately!',
       'Slow climb? Take gap, then double gap; check n²+1, n³−n, n³+n², and primes (SKIP 9!).',

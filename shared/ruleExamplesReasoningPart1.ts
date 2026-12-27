@@ -65,7 +65,7 @@ export const REASONING_RULE_EXAMPLES_PART_1: Record<string, RuleQuickExample> = 
       'Quick trap check: had the pair been "All A are C" + "No A is C", partial overlap would make both false at once (NOT Either–Or).',
     ],
     answer: 'Either I or II follows',
-    takeaway: 'Before marking Either–Or, confirm both fail alone, share identical elements, and form (Some + No), (Some + Some Not), or same-order (All + Some Not).',
+    takeaway: 'Before marking Either–Or in Banking keys, confirm both fail alone, share identical elements, and form (Some + No) or same-order (All + Some Not). Note: (Some + Some Not) is NOT accepted as Either–Or in IBPS/SBI/RBI keys.',
   },
   'r-syllogism:5': {
     title: 'No Negative From Positives',

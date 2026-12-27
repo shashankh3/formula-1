@@ -294,7 +294,7 @@ const TRAP_PLAIN_HOOK: Record<string, ConceptGuide> = {
   series_wrong_term_trap: {
     plain:
       'Check how fast the series grows: gentle climbs use differences/double-differences/squares/cubes; rapid jumps use multiplication (or a ×0.5 dip first).',
-    hook: 'For Wrong Number Series, the odd term breaks BOTH neighbor gaps.',
+    hook: 'For Wrong Number Series, a wrong middle term breaks both adjacent gaps (1 gap if first/last).',
   },
   quadratic_cnd_trap: {
     plain:

@@ -135,13 +135,13 @@ function getNativeGaDiagram(id: string): NativeGaDiag | null {
     case 'nbfc-sbr-regulators':
       return {
         title: 'NBFC SBR 4-Layer Pyramid',
-        caption: 'Top Layer empty unless extreme risk; Upper Layer holds 17 NBFCs (FY26–27).',
+        caption: 'Top Layer empty unless extreme risk; 17 NBFCs meet FY26–27 UL criteria (+2 lock-in = 19 under UL norms).',
         render: () => (
           <Svg width="100%" height={100} viewBox="0 0 320 100">
             <Polygon points="126,8 194,8 214,27 106,27" fill="#CF2A2A" />
             <SvgText x={160} y={21} fontSize={8} fontWeight="bold" fill="#FFF" textAnchor="middle">Top (Empty)</SvgText>
             <Polygon points="104,30 216,30 238,49 82,49" fill="#B45309" />
-            <SvgText x={160} y={43} fontSize={8.5} fontWeight="bold" fill="#FFF" textAnchor="middle">Upper (17 NBFCs)</SvgText>
+            <SvgText x={160} y={43} fontSize={8} fontWeight="bold" fill="#FFF" textAnchor="middle">Upper (17+2 lock-in)</SvgText>
             <Polygon points="80,52 240,52 264,71 56,71" fill="#2547FF" />
             <SvgText x={160} y={65} fontSize={8.5} fontWeight="bold" fill="#FFF" textAnchor="middle">Middle Layer</SvgText>
             <Polygon points="54,74 266,74 290,93 30,93" fill={Colors.navyDeep} />

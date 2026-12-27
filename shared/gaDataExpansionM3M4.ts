@@ -339,7 +339,7 @@ export const GA_M3M4_EXPANSION_CAPSULES: GaCapsule[] = [
     keyFacts: [
       'RBI Financial Stability Report (FSR) — December 2026 edition (still pending as of 27 Dec 2026; typically released around 30–31 Dec).',
       'RBI Report on Trend and Progress of Banking in India (TPBI) — 2025–26 edition (still pending as of 27 Dec 2026; annual late-December statutory release under BR Act s.36(2)).',
-      'Kotak Mahindra Bank MD & CEO handover: Anup Kumar Saha takes charge (1 Jan 2027) after Ashok Vaswani steps down (31 Dec 2026).',
+      'Kotak Mahindra Bank MD & CEO handover: Anup Kumar Saha takes charge (1 Jan 2027) after Ashok Vaswani steps down (31 Dec 2026). Also monitor EXIM Bank regular MD appointment (DMD Shri Tarun Sharma still holds Managing Director — Additional Charge as of late Dec 2026).',
       'December 2026 gross GST collections (released 1 Jan 2027) & December CPI/WPI/IIP prints, plus latest weekly RBI forex reserves (last verified: US$ 700.87 Bn, week ended 18 Dec 2026).',
       'CGST/IGST/UTGST (Amendment) Bills, 2026: passed by Lok Sabha on 24 Dec 2026, still awaiting Rajya Sabha and Presidential assent as of 27 Dec 2026 (proposed IGST eff. 1 Jan 2027; CGST/UTGST eff. 1 Apr 2027).',
       'Early January 2027 items to track: 19th Pravasi Bharatiya Divas (7–9 Jan, Kolkata), National Youth Day (12 Jan), WEF Global Risks Report 2027 (13 Jan), Army Day (15 Jan), National Startup Day (16 Jan). (Note: 2025-cycle National Sports Awards were already conferred 13 Nov 2026 — 17 Arjuna, no Khel Ratna; track only if a separate 2026 list is announced.)',
@@ -880,8 +880,7 @@ export const GA_EXTRA_ACRONYM_FACTS: GaAcronymFact[] = [
 ];
 
 export const GA_EXTRA_REPORT_MATRIX: GaReportMatrixRow[] = [
-  { id: 'rm-21', report: 'OBICUS (Quarterly Survey)', publisher: 'Reserve Bank of India', frequency: 'Quarterly', indiaStat: 'Mfg capacity utilisation tracker', benchmark: 'MPC demand input', year: '2026' },
-  { id: 'rm-22', report: 'Consumer Confidence Survey', publisher: 'Reserve Bank of India', frequency: 'Bi-monthly', indiaStat: 'CSI & FEI sentiment indices', benchmark: 'Household outlook', year: '2026' },
+  { id: 'rm-21', report: 'OBICUS (Quarterly Survey)', publisher: 'Reserve Bank of India', frequency: 'Quarterly', indiaStat: 'Q1 FY27: 74.6% (SA 76.3%)', benchmark: '74th round (7 Oct 26) vs 73rd 77.4% (SA 75.2%)', year: 'Q1 FY27' },
   { id: 'rm-23', report: 'Global Findex 2025', publisher: 'World Bank', frequency: 'Triennial / Periodic', indiaStat: 'India 89% adult a/c ownership (89.2% women, 89.9% rural)', benchmark: '~16% inactive · ~31.1% digitally enabled a/cs (48.5% digital payments)', year: '2025' },
   { id: 'rm-24', report: 'World Investment Report', publisher: 'UNCTAD', frequency: 'Annual', indiaStat: 'India 11th globally ($38.89B inflows, 2025 data); DPIIT FY26: Singapore #1 source', benchmark: 'Geneva', year: '2026' },
   { id: 'rm-25', report: 'Investment Friendliness Index', publisher: 'NITI Aayog', frequency: 'Inaugural', indiaStat: 'Top: GJ, MH, TN, GA, OD', benchmark: 'Released 17 Jul 2026', year: '2026' },

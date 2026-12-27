@@ -45,7 +45,7 @@ export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
       'RBI Financial Inclusion Index (FI-Index, released 16 Jul 2026, scale 0–100): Composite score rose to 70.0 for March 2026 (from 67.0 in March 2025). Growth across all three sub-indices, led primarily by Usage.',
       'RB-IOS Annual Report 2025–26: 24 Offices of the RBI Ombudsman (ORBIOs) received 3,67,855 complaints (+24.14% from 2,96,321 in FY25). Total workload = 3,91,242 (incl. 21,637 carried over from FY25 and reopened/other inflows).',
       'Disposals & Rate: 3,77,001 complaints disposed → disposal rate jumped to 96.36% (from 93.07%). A Jan–Feb 2026 special drive cleared 1.07 lakh aging complaints.',
-      'Nature of Disposals: 42.76% (~1.61L) were non-maintainable (e.g., skipping the 30-day bank escalation rule). Of 2,15,789 maintainable complaints: 48.23% (1,04,073) resolved in complainant’s favour, 45.25% (97,650) rejected, 6.49% (13,999) withdrawn, and only 67 cases (0.03%) ended in formal binding Awards.',
+      'Nature of Disposals: 42.76% (~1.61L) were non-maintainable (e.g., skipping the 30-day bank escalation rule). Of 2,15,789 maintainable complaints: 48.23% (1,04,073) resolved through mutual settlement, conciliation or mediation, 45.25% (97,650) rejected, 6.49% (13,999) withdrawn, and only 67 cases (0.03%) ended in formal binding Awards.',
     ],
     recallPairs: [
       { label: 'RBI-DPI (Mar 2026)', value: '536.85 (Sep 25: 516.76)' },
@@ -56,7 +56,7 @@ export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
     ],
     examTraps: [
       'RBI-DPI uses base March 2018 = 100 (5 parameters: Payment Performance 45%, Payment Enablers 25%, Supply-Side Infra 15%, Demand-Side Infra 10%, Consumer Centricity 5%). FI-Index has NO base year (0–100 scale, 3 parameters: Access 35%, Usage 45%, Quality 20%).',
-      'Don’t confuse RB-IOS 2025–26 Annual Report disposal rate (96.36%) with maintainable resolution in favour of complainant (48.23%).',
+      'Don’t confuse RB-IOS 2025–26 Annual Report disposal rate (96.36%) with maintainable complaints resolved via mutual settlement, conciliation or mediation (48.23%).',
     ],
     paper2Utility: {
       essayAngle: 'India’s transition from access-led financial inclusion (PMJDY) to usage-led deepening (FI-Index 70.0) and consumer-protection maturity.',
@@ -101,7 +101,7 @@ export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
     ],
     examTraps: [
       'TPBI bank frauds trap: Card/internet = highest VOLUME, Advances/loans = highest VALUE. Do NOT swap!',
-      'TPBI 2024–25 (CRAR 17.4%, GNPA 2.2%/2.1%) vs FSR June 2026 (CRAR 17.5%, GNPA 1.8% Mar 2026) — always cite the matching report!',
+      'TPBI 2024–25 (CRAR 17.4%, GNPA 2.2%/2.1%) vs FSR June 2026 (all-SCB CRAR 17.7%, 46-bank stress-test sample 17.5%, GNPA 1.8% Mar 2026) — always cite the matching report and sample!',
     ],
     memoryHook: 'TPBI 11.2/1.4/17.4 · RCF External · SEBI 1st IPO / 54 AMCs · NABARD 10.9L BS / 4.5L refi.',
   },
@@ -314,7 +314,7 @@ export const GA_MISSING_MATRIX_NUMBER_FACTS: GaNumberFact[] = [
   { id: 'nf-85', category: 'Counts', item: 'India Forex Reserves (18 Dec 2026 WSS)', value: 'US$ 700.87 Bn', note: '₹6,471,516 Cr (−$1.17B WoW) · rel. 25 Dec 2026', verifiedAsOf: '25 Dec 2026', priority: 'very-high' },
   { id: 'nf-86', category: 'Budget & Fiscal', item: 'Railways Total Capex FY 2026–27', value: '₹2,93,030 Cr', note: '~₹1.20L Cr safety; GBS ₹2,78,030 Cr · 7 accidents to Nov 26', verifiedAsOf: '26 Dec 2026', priority: 'very-high' },
   { id: 'nf-87', category: 'Budget & Fiscal', item: 'Total Exports (FY26 / Apr–Nov FY27)', value: '$862.8B / $645.07B', note: 'Apr–Nov FY27 +15.26% YoY (goods + services)', verifiedAsOf: '27 Dec 2026', priority: 'very-high' },
-  { id: 'nf-88', category: 'Counts', item: 'PMRBP 2026 Awardees (26 Dec)', value: '22 children', note: '16 States/UTs · 6 categories · 3 posthumous Bravery', verifiedAsOf: '26 Dec 2026', priority: 'high' },
+  { id: 'nf-88', category: 'Counts', item: 'PMRBP 2026 Awardees (26 Dec)', value: '22 children', note: '16 States/UTs · 5 of 6 eligible categories (0 Social Service) · 3 posthumous Bravery', verifiedAsOf: '26 Dec 2026', priority: 'high' },
 ];
 
 export const GA_MISSING_MATRIX_ACRONYM_FACTS: GaAcronymFact[] = [
@@ -344,7 +344,6 @@ export const GA_MISSING_MATRIX_REPORT_MATRIX: GaReportMatrixRow[] = [
   { id: 'rm-37', report: 'Export Preparedness Index (4th ed.)', publisher: 'NITI Aayog', frequency: 'Annual / Periodic', indiaStat: 'Maharashtra #1 (large) · Uttarakhand #1 (Small, NE & UTs)', benchmark: 'TN & GJ follow MH', year: 'Jan 2026' },
   { id: 'rm-38', report: 'India Innovation Index (3rd ed.)', publisher: 'NITI Aayog', frequency: 'Periodic', indiaStat: 'Karnataka #1 (18.01) · Manipur (NE) · Chandigarh (UT)', benchmark: '2021 ed. rel. Jul 2022 (latest published)', year: '2021 ed.' },
   { id: 'rm-39', report: 'World Development Report (WDR)', publisher: 'World Bank', frequency: 'Annual', indiaStat: '2026: Promise of AI (adopt, adapt, advance)', benchmark: '2025: Standards for Development', year: '2026' },
-  { id: 'rm-40', report: 'FSR SCB Macro Stress Tests', publisher: 'RBI (FSDC Sub-Comm.)', frequency: 'Half-yearly', indiaStat: 'Baseline 1.9% · Severe 3.8%–4.1% (Mar 28)', benchmark: '46 SCBs · CET1 >5.5%', year: 'Jun 2026' },
   { id: 'rm-43', report: 'India’s Export Journey 2026', publisher: 'MoCI / PIB', frequency: 'Year-End Review', indiaStat: 'FY26 $862.8B · Apr–Nov FY27 $645.07B (+15.26%)', benchmark: '5th straight record year (27 Dec 26)', year: '2026' },
 ];
 
@@ -385,7 +384,7 @@ export const GA_ONELINER_FACTS: GaOneLinerFact[] = [
   { id: 'ol-27', category: 'Banking & Markets', prompt: 'SFB vs Payments Bank min paid-up equity capital?', answer: 'SFB ₹300 Cr (was ₹200 Cr pre-Nov 25) · Payments Bank ₹100 Cr', monthTag: 'Static', priority: 'high' },
   { id: 'ol-28', category: 'Banking & Markets', prompt: 'SFB PSL target vs Domestic SCB PSL target?', answer: 'SFB 60% (revised) · Domestic SCB 40%', monthTag: 'Static', priority: 'very-high' },
   { id: 'ol-29', category: 'Banking & Markets', prompt: 'Digital Lending DLG (FLDG) cap?', answer: '5% of loan portfolio', monthTag: 'Static', priority: 'high' },
-  { id: 'ol-30', category: 'Banking & Markets', prompt: 'Foreign bank buying 60% of RBL Bank (Jun 2026)?', answer: 'Emirates NBD (voting capped at 26%, BR Act s.12(2))', monthTag: 'Jul 2026', priority: 'high' },
+  { id: 'ol-30', category: 'Banking & Markets', prompt: 'Foreign bank buying 60% of RBL Bank (Jun 2026)?', answer: 'Emirates NBD (voting capped 26%, BR Act s.12(2); India-branch amalgamation deferred to 1 Apr 2027)', monthTag: 'Jul 2026', priority: 'high' },
   { id: 'ol-31', category: 'Banking & Markets', prompt: 'IDBI Bank strategic buyer approved by CCEA (14 Oct 2026)?', answer: 'Fairfax unit (₹52,878 Cr)', monthTag: 'Oct 2026', priority: 'very-high' },
   { id: 'ol-32', category: 'Banking & Markets', prompt: 'First SFB with in-principle approval for Universal Bank?', answer: 'AU Small Finance Bank (Aug 2025)', monthTag: 'Static', priority: 'high' },
   { id: 'ol-33', category: 'Banking & Markets', prompt: 'High-Level Committee on Banking for Viksit Bharat Chair?', answer: 'Shri Suresh N. Patel (former CVC, Oct 2026)', monthTag: 'Oct 2026', priority: 'very-high' },
@@ -397,7 +396,7 @@ export const GA_ONELINER_FACTS: GaOneLinerFact[] = [
   { id: 'ol-37', category: 'Schemes & PIB', prompt: 'NSAP renamed & outlay (14 Oct 2026)?', answer: 'PM Samajik Sahayata Yojana · ₹53,428 Cr', monthTag: 'Oct 2026', priority: 'very-high' },
   { id: 'ol-38', category: 'Schemes & PIB', prompt: 'PM Viksit Gram Swaraj Yojana outlay (28 Oct 2026)?', answer: '₹7,395.55 Cr (Min. of Panchayati Raj)', monthTag: 'Oct 2026', priority: 'high' },
   { id: 'ol-39', category: 'Schemes & PIB', prompt: 'PM-KISAN 24th instalment (30 Oct 2026)?', answer: '₹18,690 Cr to 9.34 Cr farmers (5-yr ext. ₹3.15L Cr)', monthTag: 'Oct 2026', priority: 'high' },
-  { id: 'ol-40', category: 'Schemes & PIB', prompt: 'EPFO wage ceiling raised on 31 Oct 2026 to?', answer: '₹25,000/month (social protection 68.4%)', monthTag: 'Oct 2026', priority: 'very-high' },
+  { id: 'ol-40', category: 'Schemes & PIB', prompt: 'EPFO wage ceiling raised eff. 17 Sep 2026 (PIB update 31 Oct) to?', answer: '₹25,000/month (social protection 68.4%)', monthTag: 'Sep 2026', priority: 'very-high' },
   { id: 'ol-41', category: 'Schemes & PIB', prompt: 'Stand-Up India extension & corpus (11 Nov 2026)?', answer: 'Extended to 2031 · ₹4,111 Cr guarantee corpus', monthTag: 'Nov 2026', priority: 'very-high' },
   { id: 'ol-42', category: 'Schemes & PIB', prompt: 'Grid-scale storage VGF approved (4 Nov 2026)?', answer: '₹14,500 Cr for 92 GWh (Min. of Power)', monthTag: 'Nov 2026', priority: 'high' },
   { id: 'ol-43', category: 'Schemes & PIB', prompt: 'Critical mineral lithium/nickel processing capex (4 Nov 26)?', answer: '₹2,814 Cr (Min. of Mines)', monthTag: 'Nov 2026', priority: 'high' },
@@ -451,7 +450,7 @@ export const GA_ONELINER_FACTS: GaOneLinerFact[] = [
   { id: 'ol-85', category: 'CA & Intl', prompt: '18th BRICS Summit (New Delhi) & 21st G20 (Miami)?', answer: 'BRICS New Delhi Decl. · G20 Doral Decl. (Brazil refused to sign)', monthTag: 'Dec 2026', priority: 'high' },
   { id: 'ol-86', category: 'CA & Intl', prompt: 'Asian Games 2026 (Aichi–Nagoya) India medal tally?', answer: '4th · 85 medals (21G, 27S, 37B)', monthTag: 'Oct 2026', priority: 'very-high' },
   { id: 'ol-87', category: 'CA & Intl', prompt: '57th IFFI Golden Peacock & Best Actor (28 Nov 2026)?', answer: '“Aquí” · Rishab Shetty', monthTag: 'Nov 2026', priority: 'high' },
-  { id: 'ol-88', category: 'CA & Intl', prompt: 'BBNJ “High Seas Treaty” ratification approved?', answer: '10 Dec 2026 (Union Cabinet)', monthTag: 'Dec 2026', priority: 'high' },
+  { id: 'ol-88', category: 'CA & Intl', prompt: 'BBNJ “High Seas Treaty” key dates (global / India / PIB)?', answer: 'Global 17 Jan 26 · UN deposit 4 Dec (eff. 3 Jan 27) · PIB 10 Dec', monthTag: 'Dec 2026', priority: 'high' },
   { id: 'ol-89', category: 'CA & Intl', prompt: 'ADB Jul 2026 UCF loan & Dec 2026 AU SFB deal?', answer: '$1B Urban Challenge Fund · $200M solar/MSME', monthTag: 'Dec 2026', priority: 'high' },
   { id: 'ol-90', category: 'CA & Intl', prompt: 'India’s Climate Finance Taxonomy approach (17 Dec 2026)?', answer: '“Adaptation First” approach (DEA)', monthTag: 'Dec 2026', priority: 'high' },
 

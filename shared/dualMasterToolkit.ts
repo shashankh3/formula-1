@@ -357,7 +357,7 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
     masterLabel: 'Ashish Arora Style',
     category: 'Series & Quad',
     title: 'Wrong Series: R→L Scan & 2-Link Rule',
-    oneLineFormula: 'Large jump = × (scan right→left)  |  Wrong term breaks BOTH neighbors',
+    oneLineFormula: 'Large jump = × (scan right→left)  |  Wrong middle term breaks BOTH neighbors (1 if first/last)',
     useWhen: 'Wrong Number Series where early numbers disguise multiplication.',
     examplePrompt: 'Spot the wrong term: 4, 5, 12, 40, 160, 805',
     steps: [

@@ -42,7 +42,7 @@ export const REASONING_CONCEPTS_PART_1: ConceptLesson[] = [
       {
         heading: '5. Either–Or Complementary Pairs',
         detail:
-          'Two conclusions form an Either–Or pair when three checks all pass: (1) BOTH are individually false, (2) BOTH share the exact same two elements, and (3) they form a complementary positive + negative pair: (Some + No), (Some + Some Not), or (All + Some Not).\n\nEdge cases to watch in SBI/IBPS: "All + No" is NEVER Either–Or because partial overlap makes both false at once! For "Some + No" and "Some + Some Not", element order may flip, while for "All + Some Not", keep the SAME order ("All A are B" with "Some A are not B") so they cannot both turn false.',
+          'Two conclusions form an Either–Or pair in Banking exams (IBPS/SBI/RBI) when three checks all pass: (1) BOTH are individually false, (2) BOTH share the exact same two elements, and (3) they form a complementary positive + negative pair: (Some + No) or same-order (All + Some Not).\n\nEdge cases to watch in SBI/IBPS/RBI: "All + No" is NEVER Either–Or because partial overlap makes both false at once! "(Some + Some Not)" is REJECTED as Either–Or in Banking answer keys (mark Neither). For "Some + No", element order may flip, while for "All + Some Not", keep the SAME order ("All A are B" with "Some A are not B") so they cannot both turn false.',
       },
       {
         heading: '6. Same-Element Restatements',

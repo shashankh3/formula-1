@@ -204,7 +204,7 @@ export const CONCEPT_MASTERY_REASONING: Record<string, ConceptMasteryGuide> = {
       badge: 'Zero-Error Logic',
       methodName: 'Total vs Sum Overlap Check',
       coreTrick:
-        'Test overlap in 1 second: if (L + R) < Total, people stand normally apart (Between = Total − (L + R)). If (L + R) > Total + 1, they CROSS OVER (Between = (L + R) − Total − 2). Never guess Overlap vs Simple!',
+        'Test overlap in 1 second: if (L + R) ≤ Total, people stand normally apart (Between = Total − (L + R)). If (L + R) > Total + 1, they CROSS OVER (Between = (L + R) − Total − 2). Note: (L + R) = Total + 1 means the same person! Never guess Overlap vs Simple!',
       whenToUse:
         'Row/rank questions, minimum-total overlap traps, and Mains word-jumble/anagram checks.',
       quickSteps: [

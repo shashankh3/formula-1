@@ -190,7 +190,7 @@ function getDiagram(chapterId: string): DiagramMeta | null {
                 <text x={(a.x1 + a.x2) / 2} y="24" textAnchor="middle" fill={ink} fontSize="11.5" fontWeight="800">{a.lbl}</text>
               </g>
             ))}
-            <text x="280" y="102" textAnchor="middle" fill={muted} fontSize="11" fontWeight="700">Wrong Series: Scan Right→Left · Wrong term ALWAYS breaks 2 neighbor links · 40s skip cap</text>
+            <text x="280" y="102" textAnchor="middle" fill={muted} fontSize="11" fontWeight="700">Wrong Series: Scan Right→Left · Breaks both neighbor links (1 if first/last) · 40s skip cap</text>
           </svg>
         ),
       };

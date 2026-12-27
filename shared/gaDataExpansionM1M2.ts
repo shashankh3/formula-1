@@ -256,7 +256,7 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
       'IRDAI (Hyderabad, 1999/2000): Chair Ajay Seth. Insurance regulator; vision “Insurance for All by 2047”; 30-day free-look period.',
       'PFRDA (New Delhi, 2003/2013): Chair Sivasubramanian Ramann. Pension regulator (NPS, APY, NPS Vatsalya).',
       'IFSCA (GIFT City, Gandhinagar, 2020): Chair K. Rajaraman. Unified IFSC regulator.',
-      '5 AIFIs: NABARD (Mumbai, Chair Shaji K.V.), SIDBI (Lucknow, CMD Manoj Mittal), EXIM Bank (Mumbai, DMD Tarun Sharma given 3-month addl. charge as MD from 10 Sep 2026 after Harsha Bangari’s tenure ended 7 Sep 2026 — verify regular MD post-Dec 2026), NHB (New Delhi, MD Sanjay Shukla), NaBFID (Mumbai, MD Rajkiran Rai G., infra DFI).',
+      '5 AIFIs: NABARD (Mumbai, Chair Shaji K.V.), SIDBI (Lucknow, CMD Manoj Mittal), EXIM Bank (Mumbai, DMD Tarun Sharma continues as Managing Director — Additional Charge from 10 Sep 2026 after Harsha Bangari’s tenure ended 7 Sep 2026; verified as of late Dec 2026 — watch watchlist for regular MD appointment), NHB (New Delhi, MD Sanjay Shukla), NaBFID (Mumbai, MD Rajkiran Rai G., infra DFI).',
       'Key Market Instruments: TREPS (Tri-Party Repo, replaced CBLO, operated by CCIL), Commercial Paper (CP: corporates, 7d–1yr, min ₹5L), Certificate of Deposit (CD: SCBs/RRBs/SFBs, min ₹5L; AIFIs separate Umbrella Limit), Sovereign Green Bonds (SGrB), Corporate Bonds, Sovereign Gold Bonds (SGB — 8-yr tenor, 2.5% interest p.a.; fresh primary tranches discontinued after Feb 2024).',
     ],
     recallPairs: [
@@ -404,12 +404,12 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
       implementingAgency: 'SCBs, RRBs, SFBs, MFIs, NBFCs (refinance: MUDRA Ltd)',
     },
     keyFacts: [
-      'Stand-Up India (5 Apr 2016, MoF; extended to 31 Mar 2031): Bank loans ₹10 lakh to ₹1 crore to at least 1 SC/ST borrower AND 1 woman borrower per bank branch for GREENFIELD enterprises (trading, services, manufacturing, agri-allied).',
+      'Stand-Up India (5 Apr 2016, DFS/MoF nodal; Stand-Up Mitra portal via SIDBI; ₹4,111 Cr credit guarantee fund via NCGTC; extended to 31 Mar 2031): Bank loans above ₹10 lakh and up to ₹1 crore to at least 1 SC/ST borrower AND 1 woman borrower per bank branch for GREENFIELD enterprises (trading, services, manufacturing, agri-allied).',
       'Mahila Samman Savings Certificate (MSSC, 2023–25 window): 2-year deposit, max ₹2 lakh, 7.5% fixed interest (note: subscription window closed Mar 2025).',
     ],
     recallPairs: [
       { label: 'Mudra Tarun Plus Limit', value: '₹10L – ₹20L' },
-      { label: 'Stand-Up India Loan', value: '₹10L – ₹1 Cr (greenfield)' },
+      { label: 'Stand-Up India Loan', value: '>₹10L – ₹1 Cr (greenfield)' },
     ],
     memoryHook: 'Mudra 4 tiers: 50k → 5L → 10L → 20L (repaid Tarun required!).',
   },

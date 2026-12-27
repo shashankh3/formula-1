@@ -250,7 +250,7 @@ export const QUANT_CONCEPTS_PART_3: ConceptLesson[] = [
         steps: [
           'Square diagonal: L² + B² = (5√13)² = 25 × 13 = 325.',
           'Walking bound: L + B < 5 × 4 = 20 m.',
-          'Test 12: 325 − 144 = 181 (not a square). Test 20: 400 > 325 (impossible).',
+          'Test 12: B = √(325 − 144) = √181 ≈ 13.45 m > 12 m (not the larger side!) and 12 + 13.45 ≈ 25.45 m ≮ 20 m. Test 20: 400 > 325 (impossible).',
           'Test 18: 325 − 324 = 1 → B = 1 m, and 18 + 1 = 19 < 20 ✓!',
         ],
         answer: 'Only 18 m',

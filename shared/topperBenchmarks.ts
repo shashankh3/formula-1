@@ -36,7 +36,7 @@ export const TOPPER_BENCHMARKS: Record<ExamFocus, TrackTopperProfile> = {
     examFocus: 'rbi-grade-a',
     label: 'RBI Grade A Topper (99%ile Ref)',
     referenceNote:
-      'Paper 1 (−⅓ penalty, 50m/50 Qs Q & R): avgSec = rapid drill target; Target % = QuantFlow readiness bar.',
+      'Paper 1 (−⅓ penalty, 45m / 50 Qs / 50 marks each for Q & R): avgSec = rapid drill target; Target % = QuantFlow readiness bar.',
     overall: {
       accuracyPct: 90,
       avgResponseMs: 6500,
@@ -53,7 +53,7 @@ export const TOPPER_BENCHMARKS: Record<ExamFocus, TrackTopperProfile> = {
       di_ratios: { targetScore: 85, accuracyPct: 90, avgSec: 7.5, examWeightLabel: '30% Q', marksPerSection: 15 },
       mains_logic: { targetScore: 78, accuracyPct: 86, avgSec: 9.0, examWeightLabel: '14–16% Q/R', marksPerSection: 8 },
       arithmetic: { targetScore: 82, accuracyPct: 88, avgSec: 8.0, examWeightLabel: '24% Q', marksPerSection: 12 },
-      reasoning: { targetScore: 86, accuracyPct: 92, avgSec: 6.5, examWeightLabel: '50m / 50 Qs R', marksPerSection: 25 },
+      reasoning: { targetScore: 86, accuracyPct: 92, avgSec: 6.5, examWeightLabel: '45m / 50 Qs R', marksPerSection: 50 },
     },
   },
   'sbi-po-pre': {
@@ -77,14 +77,14 @@ export const TOPPER_BENCHMARKS: Record<ExamFocus, TrackTopperProfile> = {
       di_ratios: { targetScore: 88, accuracyPct: 92, avgSec: 6.8, examWeightLabel: '30–35% Q', marksPerSection: 10 },
       mains_logic: { targetScore: 75, accuracyPct: 85, avgSec: 8.5, examWeightLabel: '0–5% Q/R', marksPerSection: 1 },
       arithmetic: { targetScore: 84, accuracyPct: 89, avgSec: 7.5, examWeightLabel: '25–30% Q', marksPerSection: 8 },
-      reasoning: { targetScore: 90, accuracyPct: 94, avgSec: 5.5, examWeightLabel: '30 Qs / 30m R', marksPerSection: 30 },
+      reasoning: { targetScore: 90, accuracyPct: 94, avgSec: 5.5, examWeightLabel: '30 Qs / 20m R', marksPerSection: 30 },
     },
   },
   'sbi-po-mains': {
     examFocus: 'sbi-po-mains',
     label: 'SBI PO Mains Topper (99%ile Ref)',
     referenceNote:
-      'Data Analysis + Reasoning (−¼ penalty, high-selection accuracy): avgSec = rapid drill target; Target % = QuantFlow accuracy bar (actual UR Mains cutoffs: 87.5/250 in 2024, 75/250 in 2025).',
+      'Data Analysis + Reasoning (−¼ penalty, high-selection accuracy): avgSec = rapid drill target; Target % = QuantFlow accuracy bar (2026 Mains total 230 marks: Obj 200 + Desc 30; actual UR cutoffs were 87.5/250 in 2024, 75/250 in 2025).',
     overall: {
       accuracyPct: 86,
       avgResponseMs: 8200,

@@ -144,13 +144,13 @@ function getGaDiagram(id: string): GaDiag | null {
     case 'nbfc-sbr-regulators':
       return {
         title: 'RBI NBFC Scale-Based Regulation (SBR) — 4-Layer Pyramid',
-        caption: 'Top Layer stays empty unless extreme systemic risk arises; Upper Layer holds 17 NBFCs in FY26–27.',
+        caption: 'Top Layer stays empty unless extreme systemic risk arises; 17 NBFCs meet FY26–27 UL criteria (+ 2 lock-in entities = 19 under UL norms).',
         render: () => (
           <svg viewBox="0 0 560 124" className="ga-diag-svg" role="img" aria-label="NBFC SBR 4 layer pyramid">
             <polygon points="240,12 320,12 350,36 210,36" fill="#cf2a2a" />
             <text x="280" y="29" textAnchor="middle" fill="#fff" fontSize="10.5" fontWeight="800">Top Layer (Empty)</text>
             <polygon points="208,39 352,39 384,63 176,63" fill="#b45309" />
-            <text x="280" y="56" textAnchor="middle" fill="#fff" fontSize="11" fontWeight="800">Upper Layer (17 NBFCs)</text>
+            <text x="280" y="56" textAnchor="middle" fill="#fff" fontSize="10.5" fontWeight="800">Upper (17 + 2 lock-in)</text>
             <polygon points="174,66 386,66 420,90 140,90" fill="#2547ff" />
             <text x="280" y="83" textAnchor="middle" fill="#fff" fontSize="11.5" fontWeight="800">Middle Layer (ML)</text>
             <polygon points="138,93 422,93 456,117 104,117" fill="#0b2545" />

@@ -689,7 +689,7 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
           'Introduced under a Special Provision announced in the Union Budget 2026-27.',
         ],
         examAngle:
-          'Institutional chain: TReDS (four active RBI-authorised platforms) + CGTMSE (credit guarantee) + 75% cover of amount in default for MSE-to-MSE discounting.',
+          'Institutional chain: TReDS (four active RBI-authorised platforms as of Dec 2026; five were operational on 25 Sep 2026 before C2treds’s 30 Oct 2026 exit) + CGTMSE (credit guarantee) + 75% cover of amount in default for MSE-to-MSE discounting.',
         trap:
           'CGTMSE does not lend to MSEs; it guarantees credit, and the guarantee now additionally covers TReDS invoice discounting.',
         sourceLabel: 'PIB · 25 Sep 2026',
@@ -1625,14 +1625,14 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         ministry: 'Ministry of Women & Child Development',
         category: 'Sports & Awards',
         headline:
-          'On Veer Bal Diwas (26 December 2026), President Droupadi Murmu conferred the Pradhan Mantri Rashtriya Bal Puraskar (PMRBP) 2026 at Vigyan Bhawan, New Delhi on 22 children from 16 States/UTs across six categories.',
+          'On Veer Bal Diwas (26 December 2026), President Droupadi Murmu conferred the Pradhan Mantri Rashtriya Bal Puraskar (PMRBP) 2026 at Vigyan Bhawan, New Delhi on 22 children from 16 States/UTs across 5 of the 6 eligible categories (no recipient in Social Service in 2026).',
         keyPoints: [
-          '22 awardees (aged 5–18) from 16 States and Union Territories, including 3 posthumous awardees under Bravery.',
-          'Six categories: Bravery, Art & Culture, Environment, Science & Technology, Social Service, and Sports.',
+          '22 awardees (aged 5–18) from 16 States and Union Territories: Sports 7, Bravery 6 (incl. 3 posthumous), Art & Culture 6, Science & Tech 2, Environment 1.',
+          '6 eligible categories overall (Bravery, Art & Culture, Environment, Science & Technology, Social Service, Sports) — 0 recipients in Social Service in 2026.',
           'National Veer Bal Diwas observance honouring the four Sahibzadas was held at Bharat Mandapam, New Delhi.',
         ],
         examAngle:
-          'Award numbers: PMRBP 2026 = 22 children, 16 States/UTs, 6 categories, 3 posthumous Bravery awards, Vigyan Bhawan (26 Dec).',
+          'Award numbers: PMRBP 2026 = 22 children, 16 States/UTs, 5 of 6 eligible categories awarded (no Social Service recipient in 2026), 3 posthumous Bravery awards, Vigyan Bhawan (26 Dec).',
         trap:
           'PMRBP was presented at Vigyan Bhawan (26 Dec, Veer Bal Diwas) — distinct from National Sports Awards (13 Nov 2026, Rashtrapati Bhavan).',
         sourceLabel: 'PIB · 26 Dec 2026',

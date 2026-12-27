@@ -3534,7 +3534,7 @@ export const SBI_PO_2025_QUANT: Omit<QuestionSpec, 'selectionReason'>[] = [
     difficulty: 3,
     targetMs: 13000,
     sourceLabel: 'SBI PO Pre · 8 Mar 2025 S3',
-    prompt: 'A, B, C invest ₹4,500, ₹5,500, ₹6,000. A and B exit after y and (y+3) months; C stays 12 months. Profit ratio = 63:110:144 out of ₹79,250 after 20% charity. Find (A’s share ÷ y).',
+    prompt: 'A, B, C invest ₹4,500, ₹5,500, ₹6,000. A and B exit after y and (y+3) months; C stays 12 months. From a total profit of ₹79,250, 20% goes to charity and the remainder is split in ratio 63:110:144. Find (A’s share ÷ y).',
     options: ['₹1,800', '₹1,600', '₹2,000', '₹1,400'],
     correctOption: '₹1,800',
     explanation: '9y : 11(y+3) : 144 = 63:110:144 → y=7. Distributable = 0.8×79,250 = ₹63,400. Ratio sum = 317 → 1 part = ₹200 → A = 63×200 = ₹12,600 → ÷7 = ₹1,800.',

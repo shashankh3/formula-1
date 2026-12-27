@@ -154,7 +154,7 @@ export const STUDIFIED_PLAYBOOK_CARDS: DojoCardItem[] = [
     front: 'Wrong Number Series Golden Rule (30–40s Cap)',
     primary: 'Slow = Diff / Double-Diff / Primes • Fast = × / ×0.5 dip',
     secondary: 'Scan RIGHT-to-LEFT when large multipliers hide early',
-    detail: 'A wrong term ALWAYS breaks TWO consecutive gaps — verify both neighbors!',
+    detail: 'A wrong middle term breaks BOTH adjacent gaps (1st/last wrong terms break 1 gap) — verify neighbors!',
     trap: 'If logic doesn’t click in 30–40 seconds, SKIP immediately to protect the clock.',
   },
   {
@@ -418,10 +418,14 @@ export function getStudifiedTipForTopic(
         kind: 'ab_rule',
       };
     case 'mains-ds-qty':
-    case 'rbi-finance-quant':
       return {
         methodName: 'DS Uniqueness & Smart Plug-In',
         tip: 'Check each statement ALONE first (zero leakage). In Q1 vs Q2, test negative & fraction values before concluding.',
+      };
+    case 'rbi-finance-quant':
+      return {
+        methodName: 'Finance Quant Ratios',
+        tip: 'Money Multiplier = 1/CRR; Real rate ≈ i − π; Rule of 72 (doubling) vs 114 (tripling); Break-Even = Fixed Cost ÷ (SP − VC).',
       };
     case 'bank-reasoning':
       return {

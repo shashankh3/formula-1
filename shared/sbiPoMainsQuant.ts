@@ -1358,7 +1358,7 @@ export const SBI_PO_MAINS_QUANT: Omit<QuestionSpec, 'selectionReason'>[] = [
       steps: [
         'L² + B² = (5√13)² = 25 × 13 = 325.',
         'Max distance in 5 s at < 4 m/s is L + B < 20 m.',
-        'Check 12: 325 − 144 = 181 (not a perfect square).',
+        'Check 12: B = √(325 − 144) = √181 ≈ 13.45 m > 12 m (not the larger side!) AND L + B ≈ 25.45 m ≮ 20 m.',
         'Check 18: 325 − 324 = 1 → B = 1 m, and 18 + 1 = 19 < 20 ✓!',
         'Check 20: 20² = 400 > 325 (impossible!). Only 18 m works!',
       ],
@@ -1647,7 +1647,7 @@ export const SBI_PO_MAINS_QUANT: Omit<QuestionSpec, 'selectionReason'>[] = [
     prompt: 'Wrong series: 1, 9, 19, 32, 49, 72, 99. With a = 3, express the CORRECTED replacement term in terms of a.',
     options: ['a⁴ − 10', 'a⁴ − 8', 'a⁴ − 9', 'a⁴ − 6'],
     correctOption: 'a⁴ − 10',
-    explanation: '1st gaps: +8, +10, +13, +17, (+22!), +27 (2nd gaps: +2, +3, +4, +5, +6). So 49+22 = 71 (not 72). With a=3, a⁴ = 81 → 71 = a⁴ − 10!',
+    explanation: '1st gaps: +8, +10, +13, +17, (+22!), +28 (2nd gaps: +2, +3, +4, +5, +6). So 49+22 = 71 (not 72). With a=3, a⁴ = 81 → 71 = a⁴ − 10!',
     richExplanation: {
       simpleIdea:
         'Check differences twice (Double Difference) to fix 72 → 71, then compare 71 to 3⁴ = 81!',
@@ -2440,7 +2440,7 @@ export const SBI_PO_MAINS_QUANT: Omit<QuestionSpec, 'selectionReason'>[] = [
     difficulty: 2,
     targetMs: 11000,
     sourceLabel: 'SBI PO Mains · 20 Jul 2019',
-    prompt: 'DS: Total ticket sales = ₹75,000. Find price per ticket.  I. +₹50/ticket adds ₹6,250.   II. 25 fewer tickets reduces sales by ₹15,000 (PDF typo says "more").   III. Tickets : Price = 5 : 24.',
+    prompt: 'DS: Total ticket sales = ₹75,000. Find price per ticket.  I. +₹50/ticket adds ₹6,250.   II. 25 fewer tickets reduces sales by ₹15,000.   III. Tickets : Price = 5 : 24.',
     options: ['Any one alone', 'Any two together', 'I & III only', 'II & III only'],
     correctOption: 'Any one alone',
     explanation: 'I: 50n = 6,250 ⇒ n=125 ⇒ p=₹600! II: 25p = 15,000 ⇒ p=₹600! III: 120k² = 75,000 ⇒ k=25 ⇒ p=₹600! Every single statement works alone!',
