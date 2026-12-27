@@ -33,7 +33,12 @@ interface Props {
   onOpenDaily: () => void;
   onOpenGa: () => void;
   onOpenEnglish: () => void;
-  onStartDrill: (mode: 'weakness_drill' | 'topic_drill', topicId: string | null, count: number) => void;
+  onStartDrill: (
+    mode: 'weakness_drill' | 'topic_drill',
+    topicId: string | null,
+    count: number,
+    excludeSubtopics?: string[]
+  ) => void;
   onOpenDeck: (deckId: string) => void;
   onOpenLibrary: () => void;
   onOpenAnalytics: () => void;
@@ -235,15 +240,15 @@ export function OverviewView({
           <div className="di-set-list">
             {MULTI_Q_DI_SETS.map((set) => {
               const Icon =
-                set.kind === 'pie_chart'
+                set.kind === 'pie_chart' || set.kind === 'pie_table'
                   ? PieChart
                   : set.kind === 'table'
                   ? Table2
-                  : set.kind === 'caselet'
+                  : set.kind === 'caselet' || set.kind === 'venn_caselet'
                   ? FileText
-                  : set.kind === 'floor_puzzle'
+                  : set.kind === 'floor_puzzle' || set.kind === 'floor_flat' || set.kind === 'box_stack'
                   ? Building2
-                  : set.kind === 'linear_row'
+                  : set.kind === 'linear_row' || set.kind === 'parallel_row'
                   ? Rows3
                   : set.kind === 'input_output'
                   ? Terminal
@@ -298,7 +303,14 @@ export function OverviewView({
                 <button
                   type="button"
                   className="btn-xs-line"
-                  onClick={() => onStartDrill('topic_drill', pack.id, 5)}
+                  onClick={() =>
+                    onStartDrill(
+                      'topic_drill',
+                      pack.id,
+                      5,
+                      pack.id === 'mains-ds-qty' ? ['Mains Reas.'] : undefined
+                    )
+                  }
                 >
                   5-Q Drill →
                 </button>

@@ -26,6 +26,8 @@ import {
 } from 'lucide-react-native';
 import {
   countWords,
+  ENGLISH_PASSAGES,
+  OBJECTIVE_ENGLISH_CHAPTERS,
   OBJECTIVE_ENGLISH_QUESTIONS,
   OBJECTIVE_ENGLISH_RULES,
   PAPER2_BLUEPRINT,
@@ -34,12 +36,16 @@ import {
   PAPER2_META,
   PAPER2_MODEL_ESSAYS,
   PAPER2_MODEL_PRECIS,
+  PAPER2_PRACTICE_PROMPTS,
+  PAPER2_SELF_RUBRIC,
   PRECIS_GOLDEN_RULES,
 } from '../../../shared/englishData';
+import { seededShuffleItems, shuffleMcqOptions } from '../../../shared/optionShuffle';
 import { Colors, Radii } from '../../theme/colors';
 
 type TabId = 'blueprint' | 'essays' | 'precis' | 'practice';
 type PadMode = 'essay' | 'precis';
+type QuizMode = 'full' | 'mock20';
 
 interface PracticeTarget {
   mode: PadMode;
@@ -56,6 +62,7 @@ interface DraftStore {
 }
 
 const DRAFT_STORAGE_KEY = 'qf_paper2_drafts_v1';
+const RUBRIC_STORAGE_KEY = 'qf_paper2_rubric_v1';
 
 function formatClock(sec: number): string {
   const safe = Math.max(0, sec);
@@ -89,26 +96,45 @@ export default function EnglishPaper2Modal({ visible, onClose }: Props) {
     precisBody: '',
   });
   const [hydrated, setHydrated] = useState(false);
+  const [rubricChecks, setRubricChecks] = useState<Record<string, boolean>>({});
+  const [padDurationSec, setPadDurationSec] = useState(14 * 60);
   const [secondsLeft, setSecondsLeft] = useState(14 * 60);
   const [timerRunning, setTimerRunning] = useState(false);
   const [showRef, setShowRef] = useState(true);
   const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Paper I quiz
+  const [quizMode, setQuizMode] = useState<QuizMode>('full');
+  const [quizRound, setQuizRound] = useState(0);
   const [quizAnswers, setQuizAnswers] = useState<Record<string, string>>({});
+  const [quizSecLeft, setQuizSecLeft] = useState(15 * 60);
+  const [quizTimerRunning, setQuizTimerRunning] = useState(false);
 
   useEffect(() => {
     if (!visible || hydrated) return;
     let alive = true;
-    AsyncStorage.getItem(DRAFT_STORAGE_KEY)
-      .then((raw) => {
-        if (!alive || !raw) return;
-        const parsed = JSON.parse(raw) as Partial<DraftStore>;
-        setDrafts({
-          essay: typeof parsed.essay === 'string' ? parsed.essay : '',
-          precisTitle: typeof parsed.precisTitle === 'string' ? parsed.precisTitle : '',
-          precisBody: typeof parsed.precisBody === 'string' ? parsed.precisBody : '',
-        });
+    Promise.all([
+      AsyncStorage.getItem(DRAFT_STORAGE_KEY),
+      AsyncStorage.getItem(RUBRIC_STORAGE_KEY),
+    ])
+      .then(([raw, rubRaw]) => {
+        if (!alive) return;
+        if (raw) {
+          const parsed = JSON.parse(raw) as Partial<DraftStore>;
+          setDrafts({
+            essay: typeof parsed.essay === 'string' ? parsed.essay : '',
+            precisTitle: typeof parsed.precisTitle === 'string' ? parsed.precisTitle : '',
+            precisBody: typeof parsed.precisBody === 'string' ? parsed.precisBody : '',
+          });
+        }
+        if (rubRaw) {
+          const parsedR = JSON.parse(rubRaw) as Record<string, unknown>;
+          const cleanR: Record<string, boolean> = {};
+          for (const [k, v] of Object.entries(parsedR)) {
+            if (v === true) cleanR[k] = true;
+          }
+          setRubricChecks(cleanR);
+        }
       })
       .catch(() => {})
       .finally(() => {
@@ -118,6 +144,26 @@ export default function EnglishPaper2Modal({ visible, onClose }: Props) {
       alive = false;
     };
   }, [visible, hydrated]);
+
+  useEffect(() => {
+    if (!hydrated) return;
+    AsyncStorage.setItem(RUBRIC_STORAGE_KEY, JSON.stringify(rubricChecks)).catch(() => {});
+  }, [rubricChecks, hydrated]);
+
+  useEffect(() => {
+    if (!visible || !quizTimerRunning) return;
+    const id = setInterval(() => {
+      setQuizSecLeft((prev) => {
+        if (prev <= 1) {
+          setQuizTimerRunning(false);
+          Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => {});
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(id);
+  }, [visible, quizTimerRunning]);
 
   useEffect(() => {
     if (!hydrated) return;
@@ -146,7 +192,10 @@ export default function EnglishPaper2Modal({ visible, onClose }: Props) {
   }, [visible, timerRunning]);
 
   useEffect(() => {
-    if (!visible) setTimerRunning(false);
+    if (!visible) {
+      setTimerRunning(false);
+      setQuizTimerRunning(false);
+    }
   }, [visible]);
 
   const essayStats = useMemo(
@@ -187,16 +236,29 @@ export default function EnglishPaper2Modal({ visible, onClose }: Props) {
       ? 'over'
       : 'ok';
 
-  const quizCorrect = OBJECTIVE_ENGLISH_QUESTIONS.filter(
+  const activeQuizItems = useMemo(() => {
+    const base =
+      quizMode === 'mock20'
+        ? seededShuffleItems(OBJECTIVE_ENGLISH_QUESTIONS, `eng-mock20:r${quizRound}`).slice(0, 20)
+        : OBJECTIVE_ENGLISH_QUESTIONS;
+    return base.map((q) => ({
+      ...q,
+      shuffledOptions: shuffleMcqOptions(q.options, `eng-opts:${q.questionKey}:r${quizRound}`),
+    }));
+  }, [quizMode, quizRound]);
+
+  const quizCorrect = activeQuizItems.filter(
     (q) => quizAnswers[q.questionKey] === q.correctOption
   ).length;
-  const quizAnswered = Object.keys(quizAnswers).length;
+  const quizAnswered = activeQuizItems.filter((q) => Boolean(quizAnswers[q.questionKey])).length;
+  const rubricScore = PAPER2_SELF_RUBRIC.filter((r) => rubricChecks[r.id]).length;
 
-  const launchPractice = (target: PracticeTarget) => {
+  const launchPractice = (target: PracticeTarget, durationSec = 14 * 60) => {
     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
     setPadMode(target.mode);
     setPracticeTarget(target);
-    setSecondsLeft(14 * 60);
+    setPadDurationSec(durationSec);
+    setSecondsLeft(durationSec);
     setTimerRunning(false);
     setShowRef(true);
     setTab('practice');
@@ -212,7 +274,9 @@ export default function EnglishPaper2Modal({ visible, onClose }: Props) {
             <Text style={styles.title} numberOfLines={1}>
               RBI English &amp; Paper II
             </Text>
-            <Text style={styles.sub}>30 marks · 45 min · 3 Essays · 3 Précis · 10 MCQs</Text>
+            <Text style={styles.sub}>
+              30 marks · 45 min · {PAPER2_MODEL_ESSAYS.length} Essays · {PAPER2_MODEL_PRECIS.length} Précis · {OBJECTIVE_ENGLISH_QUESTIONS.length} MCQs
+            </Text>
           </View>
           <Pressable
             onPress={onClose}
@@ -363,6 +427,52 @@ export default function EnglishPaper2Modal({ visible, onClose }: Props) {
                     >
                       <Text style={styles.miniActionTxt}>Draft this essay (14m) →</Text>
                     </Pressable>
+                  </View>
+                ))}
+              </View>
+
+              <View style={styles.card}>
+                <View style={styles.chipRow}>
+                  <Text style={styles.sectionKicker}>TIMED DRILL BANK</Text>
+                  <Pressable
+                    onPress={() =>
+                      launchPractice(
+                        {
+                          mode: 'essay',
+                          label: 'Full Paper II Mock (2 Essays + 1 Précis)',
+                          minWords: 480,
+                          maxWords: 580,
+                        },
+                        45 * 60
+                      )
+                    }
+                    style={styles.miniDarkBtn}
+                  >
+                    <Clock size={12} color={Colors.reserveGoldBright} />
+                    <Text style={styles.miniDarkTxt}>45m Mock</Text>
+                  </Pressable>
+                </View>
+                <Text style={styles.cardTitle}>{PAPER2_PRACTICE_PROMPTS.length} Probable Paper II Prompts</Text>
+                {PAPER2_PRACTICE_PROMPTS.map((pp) => (
+                  <View key={pp.id} style={styles.bpCard}>
+                    <View style={styles.chipRow}>
+                      <Text style={styles.ruleIdx}>{String(pp.order).padStart(2, '0')}</Text>
+                      <Pressable
+                        onPress={() =>
+                          launchPractice({
+                            mode: 'essay',
+                            label: pp.title,
+                            minWords: 210,
+                            maxWords: 240,
+                          })
+                        }
+                        style={styles.miniGhostBtn}
+                      >
+                        <Text style={styles.miniGhostTxt}>Draft 14m →</Text>
+                      </Pressable>
+                    </View>
+                    <Text style={styles.bpTitle}>{pp.title}</Text>
+                    <Text style={styles.bpDiff}>Data cues: {pp.dataCues}</Text>
                   </View>
                 ))}
               </View>
@@ -590,12 +700,32 @@ export default function EnglishPaper2Modal({ visible, onClose }: Props) {
                     ) : (
                       <Play size={13} color={Colors.reserveGoldBright} fill={Colors.reserveGoldBright} />
                     )}
-                    <Text style={styles.miniDarkTxt}>{timerRunning ? 'Pause' : 'Start'}</Text>
+                    <Text style={styles.miniDarkTxt}>{timerRunning ? 'Pause' : `Start ${Math.round(padDurationSec / 60)}m`}</Text>
                   </Pressable>
                   <Pressable
                     onPress={() => {
                       setTimerRunning(false);
+                      setPadDurationSec(14 * 60);
                       setSecondsLeft(14 * 60);
+                    }}
+                    style={styles.miniGhostBtn}
+                  >
+                    <Text style={styles.miniGhostTxt}>14m</Text>
+                  </Pressable>
+                  <Pressable
+                    onPress={() => {
+                      setTimerRunning(false);
+                      setPadDurationSec(45 * 60);
+                      setSecondsLeft(45 * 60);
+                    }}
+                    style={styles.miniGhostBtn}
+                  >
+                    <Text style={styles.miniGhostTxt}>45m</Text>
+                  </Pressable>
+                  <Pressable
+                    onPress={() => {
+                      setTimerRunning(false);
+                      setSecondsLeft(padDurationSec);
                     }}
                     style={styles.miniGhostBtn}
                   >
@@ -687,11 +817,67 @@ export default function EnglishPaper2Modal({ visible, onClose }: Props) {
                 </View>
               </View>
 
-              {/* Paper I Grammar Rules */}
+              {/* 10-Point Self-Scoring Rubric */}
+              <View style={styles.card}>
+                <View style={styles.chipRow}>
+                  <Text style={styles.cardTitle}>10-Point Self-Scoring Rubric</Text>
+                  <Text style={styles.rubricScorePill}>{rubricScore} / 10</Text>
+                </View>
+                {PAPER2_SELF_RUBRIC.map((item) => {
+                  const checked = Boolean(rubricChecks[item.id]);
+                  return (
+                    <Pressable
+                      key={item.id}
+                      onPress={() => {
+                        Haptics.selectionAsync().catch(() => {});
+                        setRubricChecks((prev) => ({ ...prev, [item.id]: !prev[item.id] }));
+                      }}
+                      style={[styles.rubricRow, checked && styles.rubricRowChecked]}
+                    >
+                      <View style={[styles.rubricBox, checked && styles.rubricBoxChecked]}>
+                        {checked ? <Check size={12} color="#FFFFFF" strokeWidth={3} /> : null}
+                      </View>
+                      <Text style={styles.ruleDetail}>
+                        <Text style={styles.bold}>{item.order}. </Text>
+                        {item.criterion}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+                {rubricScore > 0 ? (
+                  <Pressable onPress={() => setRubricChecks({})} style={styles.miniGhostBtn}>
+                    <RotateCcw size={13} color={Colors.navyDeep} />
+                    <Text style={styles.miniGhostTxt}>Clear Rubric</Text>
+                  </Pressable>
+                ) : null}
+              </View>
+
+              {/* 4 Objective English Mastery Chapters */}
               <View style={styles.card}>
                 <View style={styles.cardHeadInline}>
                   <BookOpen size={16} color={Colors.navyDeep} />
-                  <Text style={styles.cardTitle}>10 Banking Grammar Rules (Paper I)</Text>
+                  <Text style={styles.cardTitle}>4 Mastery Chapters (15 Grammar Rules + RC/PJ/Cloze)</Text>
+                </View>
+                {OBJECTIVE_ENGLISH_CHAPTERS.map((ch) => (
+                  <View key={ch.id} style={styles.grammarBox}>
+                    <Text style={styles.sectionKicker}>
+                      CHAPTER {ch.order}/4 · {ch.tag}
+                    </Text>
+                    <Text style={styles.ruleTitle}>{ch.title}</Text>
+                    {ch.points.map((pt, pi) => (
+                      <Text key={pi} style={styles.ruleDetail}>
+                        • {pt}
+                      </Text>
+                    ))}
+                  </View>
+                ))}
+              </View>
+
+              {/* Paper I Classic Quick Grammar Rules */}
+              <View style={styles.card}>
+                <View style={styles.cardHeadInline}>
+                  <BookOpen size={16} color={Colors.navyDeep} />
+                  <Text style={styles.cardTitle}>10 Rapid Grammar &amp; Redundancy Killers</Text>
                 </View>
                 {OBJECTIVE_ENGLISH_RULES.map((r) => (
                   <View key={r.id} style={styles.grammarBox}>
@@ -705,32 +891,100 @@ export default function EnglishPaper2Modal({ visible, onClose }: Props) {
                 ))}
               </View>
 
-              {/* Paper I 10-Q Interactive Quiz */}
+              {/* Paper I 35-Q Bank / 20Q-15m Timed Mock (Shuffled Options) */}
               <View style={styles.card}>
                 <View style={styles.chipRow}>
-                  <Text style={styles.cardTitle}>10-Q Objective English Drill</Text>
+                  <Text style={styles.cardTitle}>
+                    {quizMode === 'mock20'
+                      ? '20Q / 15m English Mock'
+                      : `${OBJECTIVE_ENGLISH_QUESTIONS.length}-Q Objective English Bank`}
+                  </Text>
                   <Text style={styles.monoSmall}>
                     {quizCorrect}/{quizAnswered} right
                   </Text>
                 </View>
-                {quizAnswered > 0 ? (
-                  <Pressable onPress={() => setQuizAnswers({})} style={styles.miniGhostBtn}>
-                    <RotateCcw size={13} color={Colors.navyDeep} />
-                    <Text style={styles.miniGhostTxt}>Reset Quiz</Text>
+                <View style={styles.modeToggleRow}>
+                  <Pressable
+                    onPress={() => {
+                      setQuizMode('full');
+                      setQuizTimerRunning(false);
+                      setQuizAnswers({});
+                      setQuizRound((r) => r + 1);
+                    }}
+                    style={[styles.subPill, quizMode === 'full' && styles.subPillActive]}
+                  >
+                    <Text style={[styles.subPillTxt, quizMode === 'full' && styles.subPillTxtActive]}>
+                      All {OBJECTIVE_ENGLISH_QUESTIONS.length} Qs
+                    </Text>
                   </Pressable>
-                ) : null}
+                  <Pressable
+                    onPress={() => {
+                      setQuizMode('mock20');
+                      setQuizSecLeft(15 * 60);
+                      setQuizTimerRunning(true);
+                      setQuizAnswers({});
+                      setQuizRound((r) => r + 1);
+                    }}
+                    style={[styles.subPill, quizMode === 'mock20' && styles.subPillActive]}
+                  >
+                    <Text style={[styles.subPillTxt, quizMode === 'mock20' && styles.subPillTxtActive]}>
+                      20Q / 15m Mock
+                    </Text>
+                  </Pressable>
+                </View>
+                <View style={styles.chipRow}>
+                  {quizMode === 'mock20' ? (
+                    <View style={styles.timerBadge}>
+                      <Clock size={12} color={Colors.reserveGoldBright} />
+                      <Text style={styles.timerTxt}>{formatClock(quizSecLeft)}</Text>
+                    </View>
+                  ) : (
+                    <Text style={styles.monoSmall}>Shuffled options</Text>
+                  )}
+                  <Pressable
+                    onPress={() => {
+                      setQuizAnswers({});
+                      setQuizRound((r) => r + 1);
+                      if (quizMode === 'mock20') {
+                        setQuizSecLeft(15 * 60);
+                        setQuizTimerRunning(true);
+                      }
+                    }}
+                    style={styles.miniGhostBtn}
+                  >
+                    <RotateCcw size={13} color={Colors.navyDeep} />
+                    <Text style={styles.miniGhostTxt}>Reshuffle</Text>
+                  </Pressable>
+                </View>
 
-                {OBJECTIVE_ENGLISH_QUESTIONS.map((q, qi) => {
+                {quizMode === 'full'
+                  ? Object.values(ENGLISH_PASSAGES).map((psg) => (
+                      <View key={psg.id} style={styles.refBox}>
+                        <Text style={styles.ruleTitle}>{psg.title}</Text>
+                        <Text style={styles.ruleDetail}>{psg.text}</Text>
+                      </View>
+                    ))
+                  : null}
+
+                {activeQuizItems.map((q, qi) => {
                   const picked = quizAnswers[q.questionKey];
                   const isRight = picked === q.correctOption;
+                  const linkedPassage =
+                    q.passageId && quizMode === 'mock20' ? ENGLISH_PASSAGES[q.passageId] : null;
                   return (
                     <View key={q.questionKey} style={styles.quizBox}>
                       <Text style={styles.quizMeta}>
                         Q{qi + 1} · {q.subtopic}
                       </Text>
+                      {linkedPassage ? (
+                        <View style={styles.refBox}>
+                          <Text style={styles.ruleTitle}>{linkedPassage.title}</Text>
+                          <Text style={styles.ruleDetail}>{linkedPassage.text}</Text>
+                        </View>
+                      ) : null}
                       <Text style={styles.quizPrompt}>{q.prompt}</Text>
                       <View style={{ gap: 6 }}>
-                        {q.options.map((opt) => {
+                        {q.shuffledOptions.map((opt) => {
                           const chosen = picked === opt;
                           const rightOpt = opt === q.correctOption;
                           return (
@@ -1322,5 +1576,43 @@ const styles = StyleSheet.create({
   },
   expBad: {
     backgroundColor: Colors.crimsonLight,
+  },
+  rubricScorePill: {
+    color: Colors.emerald,
+    backgroundColor: Colors.emeraldLight,
+    fontSize: 12,
+    fontWeight: '900',
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+    borderRadius: Radii.pill,
+    overflow: 'hidden',
+  },
+  rubricRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 9,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: Colors.slateBorder,
+    borderRadius: 10,
+    padding: 9,
+  },
+  rubricRowChecked: {
+    backgroundColor: Colors.emeraldLight,
+    borderColor: Colors.emerald,
+  },
+  rubricBox: {
+    width: 18,
+    height: 18,
+    borderRadius: 5,
+    borderWidth: 1.5,
+    borderColor: Colors.slateDim,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 1,
+  },
+  rubricBoxChecked: {
+    backgroundColor: Colors.emerald,
+    borderColor: Colors.emerald,
   },
 });

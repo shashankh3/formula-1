@@ -8708,3 +8708,264 @@ a {
     margin-left: 0;
   }
 }
+
+/* ---------- Elite Master Pack Styles ---------- */
+.ga-cheatsheet-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--obsidian);
+  color: #ffffff;
+  border-radius: var(--r-lg);
+  padding: 20px 22px;
+}
+
+.ga-cheatsheet-hero h3 {
+  margin: 6px 0 4px;
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+}
+
+.ga-cheatsheet-hero p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.ga-cheatsheet-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ga-cheatsheet-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ga-cheatsheet-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: flex-start;
+}
+
+.ga-cheatsheet-head h4 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  color: var(--ink);
+}
+
+.ga-cheatsheet-card ul {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--ink);
+}
+
+.di-floor-flat-row {
+  display: grid;
+  grid-template-columns: 44px 1fr 1fr;
+  gap: 8px;
+}
+
+.eng-prompts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.eng-prompt-card {
+  background: var(--chalk);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.eng-prompt-card h3 {
+  margin: 0;
+  font-size: 0.94rem;
+  line-height: 1.38;
+}
+
+.eng-prompt-cues {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.42;
+  color: var(--muted);
+}
+
+.eng-rubric-box {
+  margin-top: 14px;
+  background: var(--chalk);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eng-rubric-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.eng-rubric-head h3 {
+  margin: 4px 0 0;
+  font-size: 1rem;
+}
+
+.eng-rubric-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.eng-rubric-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 9px 11px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--r-sm);
+  font-size: 0.83rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.eng-rubric-item.is-checked {
+  background: var(--emerald-bg);
+  border-color: rgba(10, 143, 91, 0.35);
+}
+
+.eng-rubric-item input {
+  margin-top: 2px;
+  accent-color: var(--emerald);
+}
+
+.eng-chapters-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.eng-chapter-card {
+  background: var(--chalk);
+  border: 1px solid var(--line);
+  border-radius: var(--r-md);
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.eng-chapter-card h3 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+.eng-chapter-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 0.84rem;
+  line-height: 1.46;
+  color: var(--ink);
+}
+
+.eng-passages-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.eng-passage-box {
+  background: var(--chalk);
+  border: 1px solid var(--line-strong);
+  border-radius: var(--r-md);
+  padding: 12px 15px;
+}
+
+.eng-passage-box.is-inline {
+  background: var(--white);
+}
+
+.eng-passage-box summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: var(--cobalt);
+}
+
+.eng-passage-box p {
+  margin: 8px 0 0;
+  font-size: 0.89rem;
+  line-height: 1.62;
+  color: var(--ink);
+}
+
+@media (max-width: 1100px) {
+  .eng-prompts-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 960px) {
+  .ga-cheatsheet-hero {
+    flex-direction: column;
+  }
+
+  .ga-cheatsheet-grid,
+  .eng-prompts-grid,
+  .eng-rubric-grid,
+  .eng-chapters-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media print {
+  .sidebar,
+  .topbar,
+  .ga-tabs-row,
+  .ga-sheet-toolbar,
+  .ga-cheatsheet-hero button {
+    display: none !important;
+  }
+
+  body,
+  .app-shell,
+  .main-col,
+  .content-scroll {
+    overflow: visible !important;
+    height: auto !important;
+    background: #ffffff !important;
+  }
+
+  .ga-cheatsheet-card {
+    break-inside: avoid;
+    border-color: #cbd5e1;
+  }
+}

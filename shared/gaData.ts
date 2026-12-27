@@ -1,5 +1,6 @@
 import { GA_BANKING_CAPSULES, GA_BANKING_QUESTIONS } from './gaDataBanking';
 import { GA_ECONOMY_CAPSULES, GA_ECONOMY_QUESTIONS } from './gaDataEconomySchemes';
+import { GA_ELITE_CHEAT_SHEET, GA_ELITE_QUESTIONS } from './gaDataEliteRbi';
 import {
   GA_M1M2_EXPANSION_CAPSULES,
   GA_M1M2_EXPANSION_QUESTIONS,
@@ -158,6 +159,7 @@ const RAW_GA_QUESTIONS: GaQuestion[] = [
   ...GA_GAPFILL_QUESTIONS,
   ...GA_RBI_OFFICIAL_H2_QUESTIONS,
   ...GA_MISSING_MATRIX_QUESTIONS,
+  ...GA_ELITE_QUESTIONS,
 ];
 
 const CAPSULE_UNIT_BY_ID: Record<string, GaUnitId> = {};
@@ -205,6 +207,7 @@ export const GA_REPORT_MATRIX = [
   ...GA_MISSING_MATRIX_REPORT_MATRIX,
 ];
 export const GA_ONELINER_FACTS = BASE_GA_ONELINER_FACTS;
+export { GA_ELITE_CHEAT_SHEET };
 
 export const GA_CAPSULE_BY_ID: Record<string, GaCapsule> = ALL_GA_CAPSULES.reduce(
   (acc, item) => {

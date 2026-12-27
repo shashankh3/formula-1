@@ -5,6 +5,8 @@ import { REASONING_CONCEPTS } from '../../shared/conceptsReasoning';
 import { MULTI_Q_DI_SETS, TRIAGE_ITEMS } from '../../shared/diSetsData';
 import { DUAL_MASTER_TOOLKIT } from '../../shared/dualMasterToolkit';
 import {
+  ENGLISH_PASSAGES,
+  OBJECTIVE_ENGLISH_CHAPTERS,
   OBJECTIVE_ENGLISH_QUESTIONS,
   OBJECTIVE_ENGLISH_RULES,
   PAPER2_BLUEPRINT,
@@ -12,6 +14,8 @@ import {
   PAPER2_EXAM_DAY_RULES,
   PAPER2_MODEL_ESSAYS,
   PAPER2_MODEL_PRECIS,
+  PAPER2_PRACTICE_PROMPTS,
+  PAPER2_SELF_RUBRIC,
   PRECIS_GOLDEN_RULES,
 } from '../../shared/englishData';
 import { EXAM_TRACKS, SKILL_PILLARS } from '../../shared/examCatalog';
@@ -20,6 +24,7 @@ import { GA_CAPSULE_OVERVIEWS } from '../../shared/gaCapsuleOverviews';
 import {
   ALL_GA_CAPSULES,
   GA_ACRONYM_FACTS,
+  GA_ELITE_CHEAT_SHEET,
   GA_NUMBER_FACTS,
   GA_PIB_MONTHS,
   GA_QUESTION_BY_ID,
@@ -166,6 +171,19 @@ function buildIndex(): { docs: KnowledgeDoc[]; idf: Map<string, number> } {
     snippet: `[GA · Live Policy] ${LIVE_MPC_SNAPSHOT.meeting} (${LIVE_MPC_SNAPSHOT.date}): ${mpcMetrics}. Stance: ${LIVE_MPC_SNAPSHOT.stance}. Governor: ${LIVE_MPC_SNAPSHOT.governor}. Next MPC: ${LIVE_MPC_SNAPSHOT.nextMeeting}.`,
     priorityBoost: 4,
   });
+
+  // 1b. 1-Page Master Rapid Cheat Sheet (Verified as of 27 Dec 2026)
+  for (const sec of GA_ELITE_CHEAT_SHEET.sections) {
+    addDoc(docs, {
+      id: `ga-cheat:${sec.id}`,
+      groupKey: 'ga:cheatsheet',
+      section: 'ga',
+      title: `GA Cheat Sheet: ${sec.title}`,
+      rawSearch: `rbi grade a rapid cheat sheet 1-page master ${sec.tag} ${sec.title} ${sec.bullets.join(' ')}`,
+      snippet: `[GA 1-Page Cheat Sheet · ${sec.tag}, verified ${GA_ELITE_CHEAT_SHEET.verifiedAsOf}] ${sec.title}: ${sec.bullets.join(' ')}`.slice(0, 1200),
+      priorityBoost: 3,
+    });
+  }
 
   // 2. All GA Capsules + Plain-English Overviews + Facts + Numbers + Traps
   for (const cap of ALL_GA_CAPSULES) {
@@ -404,6 +422,27 @@ function buildIndex(): { docs: KnowledgeDoc[]; idf: Map<string, number> } {
     snippet: `[Paper II Descriptive English · 30 Marks / 45 Min] Timing: ${PAPER2_BLUEPRINT.map((b) => `${b.window} ${b.task} (${b.marks})`).join(' | ')}. Précis Rules: ${PRECIS_GOLDEN_RULES.map((r) => r.title).join(', ')}. Exam-Day Rules: ${PAPER2_EXAM_DAY_RULES.map((r) => r.title).join('; ')}.`.slice(0, 1200),
     priorityBoost: 2,
   });
+  for (const ch of OBJECTIVE_ENGLISH_CHAPTERS) {
+    addDoc(docs, {
+      id: `english:chapter:${ch.id}`,
+      groupKey: 'english:chapters',
+      section: 'english',
+      title: `Objective English Chapter ${ch.order}: ${ch.title}`,
+      rawSearch: `objective english chapter ${ch.tag} ${ch.title} ${ch.points.join(' ')}`,
+      snippet: `[Paper I English Chapter ${ch.order} · ${ch.tag}] ${ch.title}: ${ch.points.join(' ')}`.slice(0, 1400),
+      priorityBoost: 2,
+    });
+  }
+  for (const psg of Object.values(ENGLISH_PASSAGES)) {
+    addDoc(docs, {
+      id: `english:passage:${psg.id}`,
+      groupKey: 'english:passages',
+      section: 'english',
+      title: psg.title,
+      rawSearch: `english passage ${psg.kind} ${psg.title} ${psg.text}`,
+      snippet: `[Paper I English ${psg.kind.toUpperCase()}] ${psg.title}: ${psg.text}`.slice(0, 1400),
+    });
+  }
   for (const r of OBJECTIVE_ENGLISH_RULES) {
     addDoc(docs, {
       id: `english:rule:${r.id}`,
@@ -456,6 +495,14 @@ function buildIndex(): { docs: KnowledgeDoc[]; idf: Map<string, number> } {
       snippet: `[Paper II Essay Blueprint · ${bp.themeTag}] ${bp.title}. Data anchors: ${bp.dataAnchors.join(' | ')}. Structure: ${bp.structure.join(' → ')}.`.slice(0, 1100),
     });
   }
+  addDoc(docs, {
+    id: 'english:paper2-rubric-prompts',
+    groupKey: 'english:rubric',
+    section: 'english',
+    title: 'Paper II 10-Point Self-Scoring Rubric & 12 Timed Practice Prompts',
+    rawSearch: `paper 2 rubric self scoring checklist 12 practice prompts ${PAPER2_SELF_RUBRIC.map((r) => r.criterion).join(' ')} ${PAPER2_PRACTICE_PROMPTS.map((p) => `${p.title} ${p.dataCues}`).join(' ')}`,
+    snippet: `[Paper II Rubric] ${PAPER2_SELF_RUBRIC.map((r) => `${r.order}. ${r.criterion}`).join(' | ')} | [12 Prompts] ${PAPER2_PRACTICE_PROMPTS.map((p) => `${p.order}. ${p.title} (${p.dataCues})`).join(' | ')}`.slice(0, 1500),
+  });
 
   // 11. Complete QuantFlow App & Website Guide
   addDoc(docs, {
@@ -464,7 +511,7 @@ function buildIndex(): { docs: KnowledgeDoc[]; idf: Map<string, number> } {
     section: 'app',
     title: 'QuantFlow App & Website Feature Guide',
     rawSearch: 'how to use quantflow app website tabs overview library decks match madness general awareness ga pib english paper 2 essay precis analytics black ledger sync code recall mode topper methods interactive lab',
-    snippet: `[QuantFlow Guide] Website (quantflow-reserve.vercel.app/app) & Mobile App share 2-way Sync Code progress: • Overview / Today: exam switch (RBI Grade A −⅓, SBI Pre/Mains −¼), daily streak, readiness, 8 split-screen DI/Puzzle sets (Pie, Credit Table, Missing Branch Table, UPI Caselet, Circular Seating, 6-Floor Puzzle, 7-Analyst Row, Machine I/O) & quick drills. • Daily Test / Quest: timed MCQs + Weakness Drills + Topic Drills + Explain with Sensei. • Decks & Match Madness: spaced speed-math flashcards (incl. RBI Finance Quant, fractions, squares 10–50, cubes 1–30, primes, alphabet mirror 27, Studified Playbook) + timed matching game. • Concepts / Library (36 Chapters): 24 Quant + 12 Reasoning with 10s analogies, Slow vs Topper comparisons, Ashish Arora & Kaushik Mohanty / Zero-Error Logic cards, 14 live interactive labs on web (9 native labs on mobile), Recall Mode, Star ☆ formulas, inline 3-Q Chapter Check, personal notes, and 20-method Topper Methods Toolkit. • English & Paper II: Paper I grammar rules + 10 MCQs; Paper II Descriptive (30 marks / 45 min) 45-min blueprint, 3 complete model short essays, 3 model précis, 5 high-probability 2026–27 essay blueprints, timed writing pad with live word counter & saved drafts. • General Awareness (GA): RBI/Banking/Economy/Reports/Static capsules, monthly PIB releases, Rapid Sheets, Smart SRS revision, full GA mocks. • Analytics & Black Ledger: readiness, NPA recovery, trap patterns, wrong/skipped review vault, Sync Code linking across phone & browser.`,
+    snippet: `[QuantFlow Guide] Website (quantflow-reserve.vercel.app/app) & Mobile App share 2-way Sync Code progress: • Overview / Today: exam switch (RBI Grade A −⅓, SBI Pre/Mains −¼), daily streak, readiness, ${MULTI_Q_DI_SETS.length} split-screen DI/Puzzle/I-O sets (Pie, Pie+Table, Missing-Data Tables, Venn & UPI Caselets, Circular Seating incl. Mixed Facing, Floor & Floor×Flat, Linear & Dual Parallel Rows, 7-Box+Files, 2 Machine I/O sets) with option shuffling. • Daily Test / Quest: timed MCQs + Pure-Quant DS & Q1/Q2 drill + Weakness Drills + Explain with Sensei. • Decks & Match Madness: spaced speed-math flashcards (incl. 8-card RBI Finance & Banking Quant pack, fractions, squares, cubes, primes, Studified Playbook) + timed matching game. • Concepts / Library (36 Chapters): 24 Quant + 12 Reasoning + 20-method Topper Toolkit. • English & Paper II: 4 Objective English Mastery Chapters (15 Golden Grammar Rules, RC, PJ, Cloze), ${OBJECTIVE_ENGLISH_QUESTIONS.length} shuffled MCQs + timed 20Q/15m mock; Paper II Descriptive (30 marks / 45 min) blueprint, 10-pt rubric, ${PAPER2_MODEL_ESSAYS.length} model essays, ${PAPER2_MODEL_PRECIS.length} model précis, ${PAPER2_PRACTICE_PROMPTS.length} timed prompts, 14m/45m writing pad. • General Awareness (GA): ${ALL_GA_QUESTIONS.length} MCQs, 1-Page Master Cheat Sheet, capsules, monthly PIB, Rapid Sheets, Smart SRS revision & full mocks. • Analytics & Black Ledger: readiness, NPA recovery, trap patterns, wrong/skipped vault & Sync Code.`,
     priorityBoost: 2,
   });
 

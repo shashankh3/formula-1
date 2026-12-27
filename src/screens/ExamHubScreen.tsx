@@ -357,7 +357,7 @@ function ExamHubScreen() {
                 <View style={{ flex: 1 }}>
                   <Text style={styles.senseiStripTitle}>English &amp; Paper II (Descriptive)</Text>
                   <Text style={styles.senseiStripSub}>
-                    3 Model Essays · 3 Précis · 5 Blueprints · Timed Pad · 10 MCQs
+                    5 Model Essays · 4 Précis · 12 Prompts · 14m/45m Pad · 35 MCQs
                   </Text>
                 </View>
                 <ArrowRight size={15} color={Colors.navyDeep} strokeWidth={2.4} />
@@ -444,15 +444,15 @@ function ExamHubScreen() {
                   >
                     <View style={styles.diSetTopRow}>
                       <View style={styles.diKindIcon}>
-                        {setItem.kind === 'pie_chart' ? (
+                        {setItem.kind === 'pie_chart' || setItem.kind === 'pie_table' ? (
                           <PieChart size={14} color={Colors.navyDeep} strokeWidth={2.4} />
                         ) : setItem.kind === 'table' ? (
                           <Table2 size={14} color={Colors.navyDeep} strokeWidth={2.4} />
-                        ) : setItem.kind === 'caselet' ? (
+                        ) : setItem.kind === 'caselet' || setItem.kind === 'venn_caselet' ? (
                           <FileText size={14} color={Colors.navyDeep} strokeWidth={2.4} />
-                        ) : setItem.kind === 'floor_puzzle' ? (
+                        ) : setItem.kind === 'floor_puzzle' || setItem.kind === 'floor_flat' || setItem.kind === 'box_stack' ? (
                           <Building2 size={14} color={Colors.navyDeep} strokeWidth={2.4} />
-                        ) : setItem.kind === 'linear_row' ? (
+                        ) : setItem.kind === 'linear_row' || setItem.kind === 'parallel_row' ? (
                           <Rows3 size={14} color={Colors.navyDeep} strokeWidth={2.4} />
                         ) : setItem.kind === 'input_output' ? (
                           <Terminal size={14} color={Colors.navyDeep} strokeWidth={2.4} />
@@ -579,7 +579,14 @@ function ExamHubScreen() {
                 <Text style={styles.packDesc}>{activePack.description}</Text>
               </View>
               <Pressable
-                onPress={() => startDrill('topic_drill', activePack.id, 5)}
+                onPress={() =>
+                  startDrill(
+                    'topic_drill',
+                    activePack.id,
+                    5,
+                    activePack.id === 'mains-ds-qty' ? ['Mains Reas.'] : undefined
+                  )
+                }
                 style={styles.drillBtn}
               >
                 <Zap size={13} color={Colors.navyDeep} fill={Colors.navyDeep} />

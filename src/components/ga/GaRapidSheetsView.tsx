@@ -2,11 +2,17 @@ import React, { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import * as Haptics from 'expo-haptics';
 import { Eye, EyeOff, Search, X } from 'lucide-react-native';
-import { GA_ACRONYM_FACTS, GA_NUMBER_FACTS, GA_ONELINER_FACTS, GA_REPORT_MATRIX } from '../../../shared/gaData';
+import {
+  GA_ACRONYM_FACTS,
+  GA_ELITE_CHEAT_SHEET,
+  GA_NUMBER_FACTS,
+  GA_ONELINER_FACTS,
+  GA_REPORT_MATRIX,
+} from '../../../shared/gaData';
 import { expandGaAbbreviations } from '../../../shared/gaAbbreviations';
 import { Colors, Radii } from '../../theme/colors';
 
-type SheetTab = 'numbers' | 'acronyms' | 'reports' | 'oneliners';
+type SheetTab = 'master' | 'numbers' | 'acronyms' | 'reports' | 'oneliners';
 
 export default function GaRapidSheetsView() {
   const [sheet, setSheet] = useState<SheetTab>('numbers');
@@ -91,10 +97,11 @@ export default function GaRapidSheetsView() {
       <View style={styles.switcherRow}>
         {(
           [
-            { id: 'numbers', label: `Numbers (${GA_NUMBER_FACTS.length})` },
-            { id: 'acronyms', label: `Acronyms (${GA_ACRONYM_FACTS.length})` },
-            { id: 'reports', label: `Reports (${GA_REPORT_MATRIX.length})` },
-            { id: 'oneliners', label: `1-Liners (${GA_ONELINER_FACTS.length})` },
+            { id: 'master', label: '1-Page' },
+            { id: 'numbers', label: `Nums (${GA_NUMBER_FACTS.length})` },
+            { id: 'acronyms', label: `Acros (${GA_ACRONYM_FACTS.length})` },
+            { id: 'reports', label: `Rpts (${GA_REPORT_MATRIX.length})` },
+            { id: 'oneliners', label: `1-Line (${GA_ONELINER_FACTS.length})` },
           ] as const
         ).map((t) => {
           const active = sheet === t.id;
@@ -285,6 +292,39 @@ export default function GaRapidSheetsView() {
               </Pressable>
             );
           })}
+        </View>
+      ) : null}
+
+      {sheet === 'master' ? (
+        <View style={styles.list}>
+          <View style={styles.cheatHero}>
+            <Text style={styles.cheatKicker}>
+              VERIFIED {GA_ELITE_CHEAT_SHEET.verifiedAsOf.toUpperCase()} · {GA_ELITE_CHEAT_SHEET.examTarget.toUpperCase()}
+            </Text>
+            <Text style={styles.cheatTitle}>{GA_ELITE_CHEAT_SHEET.title}</Text>
+          </View>
+          {GA_ELITE_CHEAT_SHEET.sections
+            .filter((sec) => {
+              const q = query.trim().toLowerCase();
+              if (!q) return true;
+              return (
+                sec.title.toLowerCase().includes(q) ||
+                sec.bullets.some((b) => b.toLowerCase().includes(q))
+              );
+            })
+            .map((sec) => (
+              <View key={sec.id} style={styles.cheatCard}>
+                <View style={styles.cheatHeadRow}>
+                  <Text style={styles.cheatTag}>{sec.tag}</Text>
+                  <Text style={styles.cheatSecTitle}>{sec.title}</Text>
+                </View>
+                {sec.bullets.map((b, bi) => (
+                  <Text key={bi} style={styles.cheatBullet}>
+                    • {b}
+                  </Text>
+                ))}
+              </View>
+            ))}
         </View>
       ) : null}
 
@@ -508,6 +548,56 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     color: Colors.navyDeep,
     lineHeight: 17,
+  },
+  cheatHero: {
+    backgroundColor: Colors.navyDeep,
+    borderRadius: 14,
+    padding: 13,
+    gap: 4,
+  },
+  cheatKicker: {
+    fontSize: 9.5,
+    fontWeight: '900',
+    letterSpacing: 0.7,
+    color: Colors.reserveGoldBright,
+  },
+  cheatTitle: {
+    fontSize: 14.5,
+    fontWeight: '900',
+    color: '#FFFFFF',
+  },
+  cheatCard: {
+    backgroundColor: Colors.slateSurface,
+    borderWidth: 1,
+    borderColor: Colors.slateBorder,
+    borderRadius: 14,
+    padding: 12,
+    gap: 6,
+  },
+  cheatHeadRow: {
+    gap: 4,
+  },
+  cheatTag: {
+    alignSelf: 'flex-start',
+    fontSize: 9,
+    fontWeight: '900',
+    letterSpacing: 0.6,
+    color: Colors.navyDeep,
+    backgroundColor: Colors.reserveGoldLight,
+    paddingHorizontal: 7,
+    paddingVertical: 2,
+    borderRadius: Radii.pill,
+    overflow: 'hidden',
+  },
+  cheatSecTitle: {
+    fontSize: 13,
+    fontWeight: '900',
+    color: Colors.navyDeep,
+  },
+  cheatBullet: {
+    fontSize: 11.5,
+    lineHeight: 17,
+    color: Colors.slateText,
   },
   acrCard: {
     backgroundColor: Colors.slateSurface,

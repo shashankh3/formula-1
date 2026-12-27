@@ -456,7 +456,7 @@ function ConceptsScreen() {
                 English, Model Essays &amp; Précis Studio
               </Text>
               <Text style={{ color: PAPER_MUTED, fontSize: 11.5, fontWeight: '600' }} numberOfLines={1}>
-                3 Essays · 3 Précis · 5 Blueprints · Timed 14m Pad · 10 Rules + MCQs
+                5 Essays · 4 Précis · 12 Prompts · 14m/45m Pad · 35 MCQs
               </Text>
             </View>
             <View style={styles.continueArrow}>

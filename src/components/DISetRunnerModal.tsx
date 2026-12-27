@@ -21,6 +21,7 @@ import {
   XCircle,
 } from 'lucide-react-native';
 import { MultiQuestionDISet } from '../../shared/diSetsData';
+import { shuffleMcqOptions } from '../../shared/optionShuffle';
 import { AiQuestionContext } from '../../shared/types';
 import { useGameActions } from '../context/GameContext';
 import { useHabitActions } from '../context/HabitContext';
@@ -95,41 +96,61 @@ const StickyDataContent = React.memo(function StickyDataContent({
 }) {
   return (
     <View style={styles.stickyBody}>
-      {diSet.kind === 'pie_chart' && diSet.pieSlices ? (
-        <View style={styles.pieWrap}>
-          <Svg width={126} height={126}>
-            {(() => {
-              let cursor = 0;
-              return diSet.pieSlices!.map((sl) => {
-                const start = cursor;
-                const end = cursor + sl.angle;
-                cursor = end;
-                return (
-                  <Path
-                    key={sl.label}
-                    d={describeArcSlice(63, 63, 56, start, end)}
-                    fill={sl.color}
-                    stroke="#FFFFFF"
-                    strokeWidth={1.6}
-                  />
-                );
-              });
-            })()}
-            <Circle cx={63} cy={63} r={24} fill="#FFFFFF" />
-            <SvgText x={63} y={66} fontSize="10" fontWeight="bold" fill={Colors.navyDeep} textAnchor="middle">
-              360°
-            </SvgText>
-          </Svg>
-          <View style={styles.pieLegend}>
-            {diSet.pieSlices.map((sl) => (
-              <View key={sl.label} style={styles.pieLegRow}>
-                <View style={[styles.swatch, { backgroundColor: sl.color }]} />
-                <Text style={styles.pieLegTxt}>
-                  {sl.label}: {sl.angle}° ({sl.pct}%)
-                </Text>
-              </View>
-            ))}
+      {(diSet.kind === 'pie_chart' || diSet.kind === 'pie_table') && diSet.pieSlices ? (
+        <View style={{ gap: 8 }}>
+          <View style={styles.pieWrap}>
+            <Svg width={126} height={126}>
+              {(() => {
+                let cursor = 0;
+                return diSet.pieSlices!.map((sl) => {
+                  const start = cursor;
+                  const end = cursor + sl.angle;
+                  cursor = end;
+                  return (
+                    <Path
+                      key={sl.label}
+                      d={describeArcSlice(63, 63, 56, start, end)}
+                      fill={sl.color}
+                      stroke="#FFFFFF"
+                      strokeWidth={1.6}
+                    />
+                  );
+                });
+              })()}
+              <Circle cx={63} cy={63} r={24} fill="#FFFFFF" />
+              <SvgText x={63} y={66} fontSize="10" fontWeight="bold" fill={Colors.navyDeep} textAnchor="middle">
+                360°
+              </SvgText>
+            </Svg>
+            <View style={styles.pieLegend}>
+              {diSet.pieSlices.map((sl) => (
+                <View key={sl.label} style={styles.pieLegRow}>
+                  <View style={[styles.swatch, { backgroundColor: sl.color }]} />
+                  <Text style={styles.pieLegTxt}>
+                    {sl.label}: {sl.angle}° ({sl.pct}%)
+                  </Text>
+                </View>
+              ))}
+            </View>
           </View>
+          {diSet.kind === 'pie_table' && diSet.pieTableHeaders && diSet.pieTableRows ? (
+            <View style={{ gap: 3 }}>
+              <View style={[styles.tRow, styles.tHead]}>
+                {diSet.pieTableHeaders.map((h) => (
+                  <Text key={h} style={styles.tHeadTxt}>{h}</Text>
+                ))}
+              </View>
+              {diSet.pieTableRows.map((row) => (
+                <View key={row[0]} style={styles.tRow}>
+                  {row.map((cell, ci) => (
+                    <Text key={ci} style={[styles.tCellTxt, ci === 0 && { fontWeight: '900', color: Colors.navyDeep }]}>
+                      {cell}
+                    </Text>
+                  ))}
+                </View>
+              ))}
+            </View>
+          ) : null}
         </View>
       ) : null}
 
@@ -180,10 +201,115 @@ const StickyDataContent = React.memo(function StickyDataContent({
         </View>
       ) : null}
 
-      {diSet.kind === 'caselet' && diSet.caseletPassage ? (
+      {diSet.kind === 'circular_mixed' ? (
+        <View style={{ gap: 8 }}>
+          <View style={styles.pieWrap}>
+            <Svg width={128} height={128}>
+              <Circle cx={64} cy={64} r={44} fill="#F1F5F9" stroke={Colors.navyBorder} strokeWidth={1.6} strokeDasharray="4 3" />
+              <SvgText x={64} y={62} fontSize="7.5" fontWeight="bold" fill={Colors.navyDeep} textAnchor="middle">
+                4 IN · 4 OUT
+              </SvgText>
+              <SvgText x={64} y={73} fontSize="6.5" fontWeight="bold" fill={Colors.slateDim} textAnchor="middle">
+                BLANK RING
+              </SvgText>
+              {Array.from({ length: diSet.seatCount ?? 8 }, (_, idx) => {
+                const pos = polarToCartesian(64, 64, 48, (idx * 360) / (diSet.seatCount ?? 8));
+                return (
+                  <React.Fragment key={idx}>
+                    <Circle cx={pos.x} cy={pos.y} r={9.5} fill="#FFFFFF" stroke={Colors.navyDeep} strokeWidth={1.4} />
+                    <SvgText x={pos.x} y={pos.y + 3} fontSize="8.5" fontWeight="bold" fill={Colors.navyDeep} textAnchor="middle">
+                      {idx + 1}
+                    </SvgText>
+                  </React.Fragment>
+                );
+              })}
+            </Svg>
+            <View style={[styles.pieLegend, { gap: 3 }]}>
+              <Text style={styles.puzzleKicker}>IN: L=CW · OUT: L=ACW</Text>
+              {diSet.puzzleClues?.map((cl, ci) => (
+                <Text key={ci} style={styles.clueTxt}>• {cl}</Text>
+              ))}
+            </View>
+          </View>
+        </View>
+      ) : null}
+
+      {(diSet.kind === 'caselet' || diSet.kind === 'venn_caselet') && diSet.caseletPassage ? (
         <View style={styles.caseletBox}>
-          <Text style={styles.puzzleKicker}>READ &amp; EXTRACT MATRIX</Text>
+          <Text style={styles.puzzleKicker}>
+            {diSet.kind === 'venn_caselet' ? '3-CIRCLE VENN CASELET' : 'READ & EXTRACT MATRIX'}
+          </Text>
+          {diSet.kind === 'venn_caselet' && diSet.vennLabels ? (
+            <Svg width={210} height={116} style={{ alignSelf: 'center' }}>
+              <Circle cx={82} cy={46} r={32} fill="rgba(37,71,255,0.08)" stroke="#2547FF" strokeWidth={1.5} />
+              <Circle cx={128} cy={46} r={32} fill="rgba(14,159,110,0.08)" stroke="#0E9F6E" strokeWidth={1.5} />
+              <Circle cx={105} cy={78} r={32} fill="rgba(212,148,0,0.10)" stroke="#B45309" strokeWidth={1.5} />
+              <SvgText x={52} y={18} fontSize="8.5" fontWeight="bold" fill="#1E3A8A" textAnchor="middle">{diSet.vennLabels[0]}</SvgText>
+              <SvgText x={158} y={18} fontSize="8.5" fontWeight="bold" fill="#065F46" textAnchor="middle">{diSet.vennLabels[1]}</SvgText>
+              <SvgText x={105} y={114} fontSize="8.5" fontWeight="bold" fill="#92400E" textAnchor="middle">{diSet.vennLabels[2]}</SvgText>
+              <SvgText x={105} y={59} fontSize="7.5" fontWeight="bold" fill={Colors.navyDeep} textAnchor="middle">All 3</SvgText>
+            </Svg>
+          ) : null}
           <Text style={styles.caseletTxt}>{diSet.caseletPassage}</Text>
+        </View>
+      ) : null}
+
+      {diSet.kind === 'floor_flat' ? (
+        <View style={{ gap: 6 }}>
+          <Text style={styles.puzzleKicker}>BLANK 4-FLOOR × 2-FLAT GRID (WEST | EAST)</Text>
+          <View style={styles.floorStackWide}>
+            {Array.from({ length: diSet.floorCount ?? 4 }, (_, i) => (diSet.floorCount ?? 4) - i).map((fl) => (
+              <View key={fl} style={styles.floorSlot}>
+                <Text style={styles.floorNum}>F{fl}</Text>
+                <Text style={styles.floorHint}>W: ?  |  E: ?</Text>
+              </View>
+            ))}
+          </View>
+          {diSet.puzzleClues?.map((cl, idx) => (
+            <Text key={idx} style={styles.clueTxt}>• {cl}</Text>
+          ))}
+        </View>
+      ) : null}
+
+      {diSet.kind === 'parallel_row' ? (
+        <View style={{ gap: 6 }}>
+          <Text style={styles.puzzleKicker}>R1 ↓ SOUTH  ·  R2 ↑ NORTH  (SOUTH LEFT = PAGE RIGHT)</Text>
+          <View style={styles.linearStrip}>
+            {Array.from({ length: diSet.rowLength ?? 5 }, (_, i) => i + 1).map((pos) => (
+              <View key={`r1-${pos}`} style={styles.linearSlot}>
+                <Text style={styles.linearArrow}>↓</Text>
+                <Text style={styles.linearPos}>R1-{pos}</Text>
+              </View>
+            ))}
+          </View>
+          <View style={styles.linearStrip}>
+            {Array.from({ length: diSet.rowLength ?? 5 }, (_, i) => i + 1).map((pos) => (
+              <View key={`r2-${pos}`} style={styles.linearSlot}>
+                <Text style={styles.linearArrow}>↑</Text>
+                <Text style={styles.linearPos}>R2-{pos}</Text>
+              </View>
+            ))}
+          </View>
+          {diSet.puzzleClues?.map((cl, idx) => (
+            <Text key={idx} style={styles.clueTxt}>• {cl}</Text>
+          ))}
+        </View>
+      ) : null}
+
+      {diSet.kind === 'box_stack' ? (
+        <View style={{ gap: 6 }}>
+          <Text style={styles.puzzleKicker}>VERTICAL STACK: POS 7 (TOP) → POS 1 (BOTTOM)</Text>
+          <View style={styles.floorStackWide}>
+            {Array.from({ length: diSet.boxCount ?? 7 }, (_, i) => (diSet.boxCount ?? 7) - i).map((pos) => (
+              <View key={pos} style={styles.floorSlot}>
+                <Text style={styles.floorNum}>P{pos}</Text>
+                <Text style={styles.floorHint}>Box ? · File ?</Text>
+              </View>
+            ))}
+          </View>
+          {diSet.puzzleClues?.map((cl, idx) => (
+            <Text key={idx} style={styles.clueTxt}>• {cl}</Text>
+          ))}
         </View>
       ) : null}
 
@@ -296,6 +422,7 @@ function DISetRunnerModal({ diSet, onClose }: Props) {
   if (!diSet) return null;
 
   const q = diSet.questions[qIndex];
+  const displayOptions = shuffleMcqOptions(q.options, `${diSet.id}:${q.id}`);
   const chosen = answers[q.id];
   const isAnswered = chosen !== undefined;
   const isCorrect = isAnswered && chosen === q.correctOption;
@@ -355,10 +482,20 @@ function DISetRunnerModal({ diSet, onClose }: Props) {
             style={styles.stickyHeaderBtn}
           >
             <Text style={styles.stickyHeaderTitle}>
-              {diSet.kind === 'pie_chart'
-                ? diSet.pieTotalLabel
+              {diSet.kind === 'pie_chart' || diSet.kind === 'pie_table'
+                ? diSet.pieTotalLabel ?? 'Pinned Pie Chart'
                 : diSet.kind === 'table'
                 ? 'Pinned Data Table'
+                : diSet.kind === 'caselet' || diSet.kind === 'venn_caselet'
+                ? 'Pinned Caselet Passage'
+                : diSet.kind === 'input_output'
+                ? 'Pinned Machine Input–Output'
+                : diSet.kind === 'floor_puzzle' || diSet.kind === 'floor_flat'
+                ? 'Pinned Floor Puzzle'
+                : diSet.kind === 'box_stack'
+                ? 'Pinned Box Stack Puzzle'
+                : diSet.kind === 'linear_row' || diSet.kind === 'parallel_row'
+                ? 'Pinned Row Arrangement'
                 : 'Pinned Circular Arrangement'}
             </Text>
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
@@ -371,7 +508,11 @@ function DISetRunnerModal({ diSet, onClose }: Props) {
             </View>
           </Pressable>
 
-          {headerOpen ? <StickyDataContent diSet={diSet} /> : null}
+          {headerOpen ? (
+            <ScrollView style={{ maxHeight: 240 }} nestedScrollEnabled>
+              <StickyDataContent diSet={diSet} />
+            </ScrollView>
+          ) : null}
         </View>
 
         <ScrollView
@@ -431,12 +572,38 @@ function DISetRunnerModal({ diSet, onClose }: Props) {
               <ExamQuestionSheet
                 questionNumber={qIndex + 1}
                 prompt={q.prompt}
-                topicLabel={diSet.kind === 'seating' ? 'Reasoning' : 'DI Set'}
+                topicLabel={
+                  diSet.kind === 'pie_chart' ||
+                  diSet.kind === 'pie_table' ||
+                  diSet.kind === 'table' ||
+                  diSet.kind === 'caselet' ||
+                  diSet.kind === 'venn_caselet'
+                    ? 'DI Set'
+                    : 'Reasoning'
+                }
                 subtopic={
-                  diSet.kind === 'seating'
+                  diSet.kind === 'seating' || diSet.kind === 'circular_mixed'
                     ? 'Circular Seating'
                     : diSet.kind === 'table'
                     ? 'Table DI'
+                    : diSet.kind === 'pie_table'
+                    ? 'Pie + Table'
+                    : diSet.kind === 'venn_caselet'
+                    ? 'Venn Caselet'
+                    : diSet.kind === 'caselet'
+                    ? 'Caselet DI'
+                    : diSet.kind === 'floor_flat'
+                    ? 'Floor × Flat'
+                    : diSet.kind === 'floor_puzzle'
+                    ? 'Floor Puzzle'
+                    : diSet.kind === 'parallel_row'
+                    ? 'Parallel Row'
+                    : diSet.kind === 'linear_row'
+                    ? 'Linear Row'
+                    : diSet.kind === 'box_stack'
+                    ? 'Box + File'
+                    : diSet.kind === 'input_output'
+                    ? 'Input–Output'
                     : 'Pie Chart'
                 }
                 sourceLabel={diSet.examTag}
@@ -444,7 +611,7 @@ function DISetRunnerModal({ diSet, onClose }: Props) {
               />
 
               <View style={{ gap: 9 }}>
-                {q.options.map((opt, idx) => {
+                {displayOptions.map((opt, idx) => {
                   const picked = chosen === opt;
                   const rightOpt = isAnswered && opt === q.correctOption;
                   const wrongOpt = picked && !isCorrect && opt !== '__SKIPPED__';
@@ -1078,5 +1245,13 @@ const styles = StyleSheet.create({
     fontSize: 12.5,
     fontWeight: '800',
     textAlign: 'center',
+  },
+  floorStackWide: {
+    gap: 3,
+    borderWidth: 1,
+    borderColor: Colors.navyBorder,
+    borderRadius: 10,
+    padding: 6,
+    backgroundColor: '#F8FAFC',
   },
 });

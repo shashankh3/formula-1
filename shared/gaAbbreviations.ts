@@ -563,14 +563,14 @@ function resolveContextualExpansion(
     }
   } else if (match === 'IFSC') {
     if (/^\s+code\b/i.test(afterCtx)) return baseFull;
-    if (/\b(?:GIFT|IFSCA|Gandhinagar|offshore|tax holiday|holiday|SEZ|hub|banking unit|IBU|authority|centre|center|regulator)\b/i.test(`${beforeCtx} ${afterCtx}`)) {
+    if (/\b(?:GIFT|IFSCA|Gandhinagar|offshore|tax\s*holiday|holiday|SEZ|hub|banking unit|IBU|authority|centre|center|regulator|IFSCs?)\b/i.test(`${beforeCtx} ${afterCtx}`)) {
       return 'International Financial Services Centre';
     }
   } else if (match === 'CPI') {
     if (/^\s+(?:inflation|basket|base|headline|core|print|prints|data|YoY|MoM)\b/i.test(afterCtx) || /\b(?:headline|core|retail)\s+$/i.test(beforeCtx)) {
       return baseFull;
     }
-    if (/\b(?:Transparency|Corruption|91st|96th|182|score\s*39|TI)\b/i.test(`${beforeCtx} ${afterCtx}`)) {
+    if (/\b(?:Transparency|Corruption|91st|96th|182|score\s*39|39\/100|CPI\s*2025|TI)\b/i.test(`${beforeCtx} ${afterCtx}`)) {
       return 'Corruption Perceptions Index';
     }
   } else if (match === 'RE') {

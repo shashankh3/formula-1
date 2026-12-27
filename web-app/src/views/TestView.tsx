@@ -29,7 +29,12 @@ interface Props {
   loading: boolean;
   error: string | null;
   onRefreshDaily: () => void;
-  onStartDrill: (mode: 'weakness_drill' | 'topic_drill', topicId: string | null, count: number) => void;
+  onStartDrill: (
+    mode: 'weakness_drill' | 'topic_drill',
+    topicId: string | null,
+    count: number,
+    excludeSubtopics?: string[]
+  ) => void;
   onSubmitAnswer: (
     session: QuestSessionDTO,
     questionKey: string,
@@ -439,6 +444,14 @@ export function TestView({
             >
               <Zap size={14} /> 5-Q Weakness Rescue
             </button>
+            <button
+              type="button"
+              className="btn-ghost-full"
+              onClick={() => onStartDrill('topic_drill', 'mains-ds-qty', 5, ['Mains Reas.'])}
+              title="Excludes Mains Reasoning questions (coded blood, input-output, critical reasoning)"
+            >
+              Pure-Quant DS &amp; Q1/Q2 (no Reas.)
+            </button>
             <div className="topic-drill-row">
               <select
                 value={topicPicker}
@@ -454,7 +467,14 @@ export function TestView({
               <button
                 type="button"
                 className="btn-xs-dark"
-                onClick={() => onStartDrill('topic_drill', topicPicker, 5)}
+                onClick={() =>
+                  onStartDrill(
+                    'topic_drill',
+                    topicPicker,
+                    5,
+                    topicPicker === 'mains-ds-qty' ? ['Mains Reas.'] : undefined
+                  )
+                }
               >
                 Go
               </button>

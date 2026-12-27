@@ -300,6 +300,7 @@ export function fetchDailyQuest(
 export function createDrillSession(params: {
   mode: Extract<QuestMode, 'weakness_drill' | 'topic_drill'>;
   targetTopicId?: string | null;
+  excludeSubtopics?: string[];
   count?: number;
 }): Promise<{ session: QuestSessionDTO }> {
   return authorized('/api/drills', {
@@ -308,6 +309,7 @@ export function createDrillSession(params: {
       date: getLocalCalendarDate(),
       mode: params.mode,
       targetTopicId: params.targetTopicId ?? null,
+      excludeSubtopics: params.excludeSubtopics,
       count: params.count ?? 5,
     }),
   });

@@ -32,6 +32,7 @@ import {
   ALL_GA_CAPSULES,
   ALL_GA_QUESTIONS,
   GA_ACRONYM_FACTS,
+  GA_ELITE_CHEAT_SHEET,
   GA_NUMBER_FACTS,
   GA_ONELINER_FACTS,
   GA_PIB_BY_ID,
@@ -88,7 +89,7 @@ const LS_KEY = 'quantflow_web_rbi_ga_v1';
 const OPTION_LETTERS = ['A', 'B', 'C', 'D', 'E'] as const;
 
 type GaMode = 'command' | 'capsules' | 'sheets' | 'pib' | 'revision';
-type SheetTab = 'numbers' | 'acronyms' | 'reports' | 'oneliners';
+type SheetTab = 'master' | 'numbers' | 'acronyms' | 'reports' | 'oneliners';
 
 const MONTH_ORDER: GaMonthBucket[] = [
   'Jan 2027 (Pending)',
@@ -1045,7 +1046,7 @@ export function GaView({
                 [
                   { id: 'command', label: 'Command' },
                   { id: 'capsules', label: `Capsules (${ALL_GA_CAPSULES.length})` },
-                  { id: 'sheets', label: `Sheets (${GA_NUMBER_FACTS.length + GA_ACRONYM_FACTS.length + GA_REPORT_MATRIX.length + GA_ONELINER_FACTS.length})` },
+                  { id: 'sheets', label: `Sheets (1P+${GA_NUMBER_FACTS.length + GA_ACRONYM_FACTS.length + GA_REPORT_MATRIX.length + GA_ONELINER_FACTS.length})` },
                   { id: 'pib', label: `PIB (${GA_PIB_TOTAL_VERIFIED_ITEMS}+${GA_PIB_TOTAL_WATCH_ITEMS})` },
                   { id: 'revision', label: `Revise (${readiness.dueSrsCount})` },
                 ] as const
@@ -1601,6 +1602,9 @@ export function GaView({
         <div className="ga-stack">
           <div className="ga-sheet-toolbar">
             <div className="ga-sheet-switch">
+              <button type="button" className={sheet === 'master' ? 'active' : ''} onClick={() => { setSheet('master'); setSheetQuery(''); setSheetRevealed(new Set()); }}>
+                1-Page Sheet
+              </button>
               <button type="button" className={sheet === 'numbers' ? 'active' : ''} onClick={() => { setSheet('numbers'); setSheetQuery(''); setSheetCat('All'); setSheetRevealed(new Set()); }}>
                 Numbers ({GA_NUMBER_FACTS.length})
               </button>
@@ -1643,6 +1647,42 @@ export function GaView({
               {sheetMask ? 'Masked' : 'Self-Test Mode'}
             </button>
           </div>
+
+          {sheet === 'master' ? (
+            <div className="ga-stack">
+              <div className="ga-cheatsheet-hero">
+                <div>
+                  <span className="ga-mock-tag">
+                    VERIFIED {GA_ELITE_CHEAT_SHEET.verifiedAsOf.toUpperCase()} · TARGET {GA_ELITE_CHEAT_SHEET.examTarget.toUpperCase()}
+                  </span>
+                  <h3>{GA_ELITE_CHEAT_SHEET.title}</h3>
+                  <p>Last-mile rapid revision sheet covering MPC, core statutes, RBI 2026 numbers, Budget FY27, FTAs &amp; global indices.</p>
+                </div>
+                <button type="button" className="btn btn-ghost btn-sm" onClick={() => window.print()}>
+                  Print / Save PDF
+                </button>
+              </div>
+              <div className="ga-cheatsheet-grid">
+                {GA_ELITE_CHEAT_SHEET.sections.filter((sec) => {
+                  const q = sheetQuery.trim().toLowerCase();
+                  if (!q) return true;
+                  return sec.title.toLowerCase().includes(q) || sec.bullets.some((b) => b.toLowerCase().includes(q));
+                }).map((sec) => (
+                  <article key={sec.id} className="ga-cheatsheet-card">
+                    <div className="ga-cheatsheet-head">
+                      <span className="ga-badge gold">{sec.tag}</span>
+                      <h4>{sec.title}</h4>
+                    </div>
+                    <ul>
+                      {sec.bullets.map((b, bi) => (
+                        <li key={bi}>{b}</li>
+                      ))}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ) : null}
 
           {sheet === 'numbers' ? (
             <>

@@ -356,13 +356,18 @@ export function App() {
   }, [dailySession]);
 
   const handleStartDrill = useCallback(
-    async (mode: 'weakness_drill' | 'topic_drill', topicId: string | null, count: number) => {
+    async (
+      mode: 'weakness_drill' | 'topic_drill',
+      topicId: string | null,
+      count: number,
+      excludeSubtopics?: string[]
+    ) => {
       setRoute('test');
       setMobileNavOpen(false);
       setLoadingSession(true);
       setSessionError(null);
       try {
-        const res = await createDrillSession({ mode, targetTopicId: topicId, count });
+        const res = await createDrillSession({ mode, targetTopicId: topicId, excludeSubtopics, count });
         setActiveSession(res.session);
       } catch (e: unknown) {
         setSessionError(e instanceof Error ? e.message : 'Could not create drill.');

@@ -13,6 +13,8 @@ import {
 } from 'lucide-react';
 import {
   countWords,
+  ENGLISH_PASSAGES,
+  OBJECTIVE_ENGLISH_CHAPTERS,
   OBJECTIVE_ENGLISH_QUESTIONS,
   OBJECTIVE_ENGLISH_RULES,
   PAPER2_BLUEPRINT,
@@ -21,11 +23,15 @@ import {
   PAPER2_META,
   PAPER2_MODEL_ESSAYS,
   PAPER2_MODEL_PRECIS,
+  PAPER2_PRACTICE_PROMPTS,
+  PAPER2_SELF_RUBRIC,
   PRECIS_GOLDEN_RULES,
 } from '../../../shared/englishData';
+import { hasEmbeddedSegmentTag, seededShuffleItems, shuffleMcqOptions } from '../../../shared/optionShuffle';
 
 type EnglishTab = 'blueprint' | 'essays' | 'precis' | 'practice';
 type PadMode = 'essay' | 'precis';
+type QuizMode = 'full' | 'mock20';
 
 interface PracticeTarget {
   mode: PadMode;
@@ -36,11 +42,27 @@ interface PracticeTarget {
 }
 
 const DRAFT_STORAGE_KEY = 'qf_paper2_drafts_v1';
+const RUBRIC_STORAGE_KEY = 'qf_paper2_rubric_v1';
 
 interface DraftStore {
   essay: string;
   precisTitle: string;
   precisBody: string;
+}
+
+function loadRubric(): Record<string, boolean> {
+  try {
+    const raw = window.localStorage.getItem(RUBRIC_STORAGE_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw) as Record<string, unknown>;
+    const out: Record<string, boolean> = {};
+    for (const [k, v] of Object.entries(parsed)) {
+      if (v === true) out[k] = true;
+    }
+    return out;
+  } catch {
+    return {};
+  }
 }
 
 function loadDrafts(): DraftStore {
@@ -79,13 +101,41 @@ export function EnglishView() {
     maxWords: 240,
   });
   const [drafts, setDrafts] = useState<DraftStore>(() => loadDrafts());
+  const [rubricChecks, setRubricChecks] = useState<Record<string, boolean>>(() => loadRubric());
+  const [padDurationSec, setPadDurationSec] = useState(14 * 60);
   const [secondsLeft, setSecondsLeft] = useState(14 * 60);
   const [timerRunning, setTimerRunning] = useState(false);
   const [showRefPassage, setShowRefPassage] = useState(true);
   const saveTimerRef = useRef<number | null>(null);
 
   // Paper I Objective English Quiz state
+  const [quizMode, setQuizMode] = useState<QuizMode>('full');
+  const [quizRound, setQuizRound] = useState(0);
   const [quizAnswers, setQuizAnswers] = useState<Record<string, string>>({});
+  const [quizSecLeft, setQuizSecLeft] = useState(15 * 60);
+  const [quizTimerRunning, setQuizTimerRunning] = useState(false);
+
+  useEffect(() => {
+    try {
+      window.localStorage.setItem(RUBRIC_STORAGE_KEY, JSON.stringify(rubricChecks));
+    } catch {
+      // ignore quota errors
+    }
+  }, [rubricChecks]);
+
+  useEffect(() => {
+    if (!quizTimerRunning) return;
+    const id = window.setInterval(() => {
+      setQuizSecLeft((prev) => {
+        if (prev <= 1) {
+          setQuizTimerRunning(false);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [quizTimerRunning]);
 
   useEffect(() => {
     if (!timerRunning) return;
@@ -153,15 +203,28 @@ export function EnglishView() {
       ? 'over'
       : 'ok';
 
-  const quizCorrectCount = OBJECTIVE_ENGLISH_QUESTIONS.filter(
+  const activeQuizItems = useMemo(() => {
+    const base =
+      quizMode === 'mock20'
+        ? seededShuffleItems(OBJECTIVE_ENGLISH_QUESTIONS, `eng-mock20:r${quizRound}`).slice(0, 20)
+        : OBJECTIVE_ENGLISH_QUESTIONS;
+    return base.map((q) => ({
+      ...q,
+      shuffledOptions: shuffleMcqOptions(q.options, `eng-opts:${q.questionKey}:r${quizRound}`),
+    }));
+  }, [quizMode, quizRound]);
+
+  const quizCorrectCount = activeQuizItems.filter(
     (q) => quizAnswers[q.questionKey] === q.correctOption
   ).length;
-  const quizAnsweredCount = Object.keys(quizAnswers).length;
+  const quizAnsweredCount = activeQuizItems.filter((q) => Boolean(quizAnswers[q.questionKey])).length;
+  const rubricScore = PAPER2_SELF_RUBRIC.filter((r) => rubricChecks[r.id]).length;
 
-  const launchPractice = (target: PracticeTarget) => {
+  const launchPractice = (target: PracticeTarget, durationSec = 14 * 60) => {
     setPadMode(target.mode);
     setPracticeTarget(target);
-    setSecondsLeft(14 * 60);
+    setPadDurationSec(durationSec);
+    setSecondsLeft(durationSec);
     setTimerRunning(false);
     setShowRefPassage(true);
     setTab('practice');
@@ -189,12 +252,12 @@ export function EnglishView() {
             <span>Total Time</span>
           </div>
           <div className="eng-stat-box">
-            <strong className="tabular">3 + 3</strong>
+            <strong className="tabular">{PAPER2_MODEL_ESSAYS.length} + {PAPER2_MODEL_PRECIS.length}</strong>
             <span>Essays + Précis</span>
           </div>
           <div className="eng-stat-box">
-            <strong className="tabular">10 + 10</strong>
-            <span>Rules + MCQs</span>
+            <strong className="tabular">{OBJECTIVE_ENGLISH_CHAPTERS.length} + {OBJECTIVE_ENGLISH_QUESTIONS.length}</strong>
+            <span>Chaps + MCQs</span>
           </div>
         </div>
       </section>
@@ -359,6 +422,60 @@ export function EnglishView() {
                   >
                     Draft this essay (14m) →
                   </button>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          <section className="surface-card">
+            <div className="card-head">
+              <div>
+                <span className="tag-pill tag-chalk">TIMED DRILL BANK</span>
+                <h2>{PAPER2_PRACTICE_PROMPTS.length} High-Probability RBI Grade A Paper II Prompts</h2>
+                <p className="card-sub">Every prompt ships with verified data cues through 27 Dec 2026.</p>
+              </div>
+              <button
+                type="button"
+                className="btn-xs-dark"
+                onClick={() =>
+                  launchPractice(
+                    {
+                      mode: 'essay',
+                      label: 'Full Paper II Mock (2 Essays + 1 Précis)',
+                      minWords: 480,
+                      maxWords: 580,
+                    },
+                    45 * 60
+                  )
+                }
+              >
+                <Clock size={13} /> Launch 45m Full Mock
+              </button>
+            </div>
+            <div className="eng-prompts-grid">
+              {PAPER2_PRACTICE_PROMPTS.map((pp) => (
+                <article key={pp.id} className="eng-prompt-card">
+                  <div className="eng-bp-head">
+                    <span className="ord-idx tabular">{String(pp.order).padStart(2, '0')}</span>
+                    <button
+                      type="button"
+                      className="btn-xs-line"
+                      onClick={() =>
+                        launchPractice({
+                          mode: 'essay',
+                          label: pp.title,
+                          minWords: 210,
+                          maxWords: 240,
+                        })
+                      }
+                    >
+                      Draft 14m →
+                    </button>
+                  </div>
+                  <h3>{pp.title}</h3>
+                  <p className="eng-prompt-cues">
+                    <strong>Data Cues:</strong> {pp.dataCues}
+                  </p>
                 </article>
               ))}
             </div>
@@ -601,14 +718,36 @@ export function EnglishView() {
                   onClick={() => setTimerRunning((v) => !v)}
                 >
                   {timerRunning ? <Pause size={13} /> : <Play size={13} fill="currentColor" />}
-                  {timerRunning ? 'Pause' : 'Start 14m'}
+                  {timerRunning ? 'Pause' : `Start ${Math.round(padDurationSec / 60)}m`}
                 </button>
                 <button
                   type="button"
                   className="btn-xs-line"
                   onClick={() => {
                     setTimerRunning(false);
+                    setPadDurationSec(14 * 60);
                     setSecondsLeft(14 * 60);
+                  }}
+                >
+                  14m Task
+                </button>
+                <button
+                  type="button"
+                  className="btn-xs-line"
+                  onClick={() => {
+                    setTimerRunning(false);
+                    setPadDurationSec(45 * 60);
+                    setSecondsLeft(45 * 60);
+                  }}
+                >
+                  45m Full Paper II
+                </button>
+                <button
+                  type="button"
+                  className="btn-xs-line"
+                  onClick={() => {
+                    setTimerRunning(false);
+                    setSecondsLeft(padDurationSec);
                   }}
                 >
                   <RotateCcw size={13} /> Reset
@@ -692,16 +831,83 @@ export function EnglishView() {
                 <RotateCcw size={14} /> Clear Draft
               </button>
             </div>
+
+            {/* 10-Point Self-Scoring Rubric */}
+            <div className="eng-rubric-box">
+              <div className="eng-rubric-head">
+                <div>
+                  <span className="tag-pill tag-chalk">EXAMINER SELF-CHECK</span>
+                  <h3>10-Point Self-Scoring Rubric</h3>
+                </div>
+                <div className="eng-quiz-head-right">
+                  <span className="mono-chip eng-chip-ok tabular">{rubricScore} / 10</span>
+                  {rubricScore > 0 ? (
+                    <button
+                      type="button"
+                      className="btn-xs-line"
+                      onClick={() => setRubricChecks({})}
+                    >
+                      Clear
+                    </button>
+                  ) : null}
+                </div>
+              </div>
+              <div className="eng-rubric-grid">
+                {PAPER2_SELF_RUBRIC.map((item) => {
+                  const checked = Boolean(rubricChecks[item.id]);
+                  return (
+                    <label key={item.id} className={`eng-rubric-item ${checked ? 'is-checked' : ''}`}>
+                      <input
+                        type="checkbox"
+                        checked={checked}
+                        onChange={() =>
+                          setRubricChecks((prev) => ({ ...prev, [item.id]: !prev[item.id] }))
+                        }
+                      />
+                      <span>
+                        <strong>{item.order}.</strong> {item.criterion}
+                      </span>
+                    </label>
+                  );
+                })}
+              </div>
+            </div>
           </section>
 
-          {/* Paper I Grammar Rules */}
+          {/* Paper I 4 Mastery Chapters (15 Golden Grammar Rules + RC/PJ/Cloze) */}
           <section className="surface-card">
             <div className="card-head">
               <div>
-                <span className="tag-pill tag-chalk">PAPER I · OBJECTIVE ENGLISH</span>
-                <h2>10 High-Yield Banking Grammar Rules</h2>
+                <span className="tag-pill tag-cobalt">PAPER I · MASTERY PLAYBOOK</span>
+                <h2>4 Objective English Mastery Chapters (15 Grammar Rules + RC / PJ / Cloze)</h2>
               </div>
               <BookOpen size={18} className="muted-icon" />
+            </div>
+            <div className="eng-chapters-grid">
+              {OBJECTIVE_ENGLISH_CHAPTERS.map((ch) => (
+                <article key={ch.id} className="eng-chapter-card">
+                  <div className="eng-bp-head">
+                    <span className="tag-pill tag-chalk">{ch.tag}</span>
+                    <span className="mono-chip tabular">Chapter {ch.order}/4</span>
+                  </div>
+                  <h3>{ch.title}</h3>
+                  <ul className="eng-chapter-list">
+                    {ch.points.map((pt, pi) => (
+                      <li key={pi}>{pt}</li>
+                    ))}
+                  </ul>
+                </article>
+              ))}
+            </div>
+          </section>
+
+          {/* Paper I Classic 10 High-Yield Quick Cards */}
+          <section className="surface-card">
+            <div className="card-head">
+              <div>
+                <span className="tag-pill tag-chalk">QUICK TRAP FLASHCARDS</span>
+                <h2>10 Rapid Grammar &amp; Redundancy Killers</h2>
+              </div>
             </div>
             <div className="eng-rules-grid">
               {OBJECTIVE_ENGLISH_RULES.map((r) => (
@@ -722,43 +928,105 @@ export function EnglishView() {
             </div>
           </section>
 
-          {/* Paper I 10-Q Interactive Quiz */}
+          {/* Paper I Interactive Drill (35 Full Bank / 20Q-15m Timed Mock with Option Shuffling) */}
           <section className="surface-card">
             <div className="card-head">
               <div>
-                <span className="tag-pill tag-cobalt">INTERACTIVE CHECK</span>
-                <h2>10-Question Objective English Drill</h2>
+                <span className="tag-pill tag-cobalt">SHUFFLED OPTIONS · RC + CLOZE + PJ + GRAMMAR</span>
+                <h2>
+                  {quizMode === 'mock20'
+                    ? 'Timed 20Q / 15-Min Objective English Mock'
+                    : `Full ${OBJECTIVE_ENGLISH_QUESTIONS.length}-Question Objective English Bank`}
+                </h2>
               </div>
               <div className="eng-quiz-head-right">
-                <span className="mono-chip tabular">
-                  Score: {quizCorrectCount} / {quizAnsweredCount} answered
-                </span>
-                {quizAnsweredCount > 0 ? (
-                  <button
-                    type="button"
-                    className="btn-xs-line"
-                    onClick={() => setQuizAnswers({})}
-                  >
-                    <RotateCcw size={13} /> Reset Quiz
-                  </button>
+                <button
+                  type="button"
+                  className={`eng-sub-pill ${quizMode === 'full' ? 'is-active' : ''}`}
+                  onClick={() => {
+                    setQuizMode('full');
+                    setQuizTimerRunning(false);
+                    setQuizAnswers({});
+                    setQuizRound((r) => r + 1);
+                  }}
+                >
+                  All {OBJECTIVE_ENGLISH_QUESTIONS.length} Qs
+                </button>
+                <button
+                  type="button"
+                  className={`eng-sub-pill ${quizMode === 'mock20' ? 'is-active' : ''}`}
+                  onClick={() => {
+                    setQuizMode('mock20');
+                    setQuizSecLeft(15 * 60);
+                    setQuizTimerRunning(true);
+                    setQuizAnswers({});
+                    setQuizRound((r) => r + 1);
+                  }}
+                >
+                  20Q / 15m Mock
+                </button>
+                {quizMode === 'mock20' ? (
+                  <span className="mono-chip eng-chip-ok tabular">
+                    <Clock size={12} /> {formatClock(quizSecLeft)}
+                  </span>
                 ) : null}
+                <span className="mono-chip tabular">
+                  Score: {quizCorrectCount} / {quizAnsweredCount}
+                </span>
+                <button
+                  type="button"
+                  className="btn-xs-line"
+                  onClick={() => {
+                    setQuizAnswers({});
+                    setQuizRound((r) => r + 1);
+                    if (quizMode === 'mock20') {
+                      setQuizSecLeft(15 * 60);
+                      setQuizTimerRunning(true);
+                    }
+                  }}
+                >
+                  <RotateCcw size={13} /> Reshuffle
+                </button>
               </div>
             </div>
 
+            {quizMode === 'full' ? (
+              <div className="eng-passages-stack">
+                {Object.values(ENGLISH_PASSAGES).map((psg) => (
+                  <details key={psg.id} open className="eng-passage-box">
+                    <summary>{psg.title}</summary>
+                    {psg.text.split(/\n+/).map((para, pi) => (
+                      <p key={pi}>{para}</p>
+                    ))}
+                  </details>
+                ))}
+              </div>
+            ) : null}
+
             <div className="eng-quiz-list">
-              {OBJECTIVE_ENGLISH_QUESTIONS.map((q, qIdx) => {
+              {activeQuizItems.map((q, qIdx) => {
                 const picked = quizAnswers[q.questionKey];
                 const isRight = picked === q.correctOption;
+                const linkedPassage = q.passageId && quizMode === 'mock20' ? ENGLISH_PASSAGES[q.passageId] : null;
                 return (
                   <article key={q.questionKey} className="eng-quiz-item">
                     <div className="eng-quiz-meta">
                       <span className="ord-idx tabular">Q{qIdx + 1}</span>
                       <span className="tag-pill tag-chalk">{q.subtopic}</span>
                     </div>
+                    {linkedPassage ? (
+                      <details className="eng-passage-box is-inline">
+                        <summary>View Passage: {linkedPassage.title}</summary>
+                        {linkedPassage.text.split(/\n+/).map((para, pi) => (
+                          <p key={pi}>{para}</p>
+                        ))}
+                      </details>
+                    ) : null}
                     <p className="eng-quiz-prompt">{q.prompt}</p>
                     <div className="eng-quiz-opts">
-                      {q.options.map((opt, oi) => {
-                        const letter = ['A', 'B', 'C', 'D'][oi] ?? '•';
+                      {q.shuffledOptions.map((opt, oi) => {
+                        const segTagged = hasEmbeddedSegmentTag(opt);
+                        const letter = segTagged ? '•' : (['A', 'B', 'C', 'D'][oi] ?? '•');
                         const active = picked === opt;
                         const rightOpt = opt === q.correctOption;
                         const cls = picked

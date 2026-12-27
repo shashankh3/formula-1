@@ -32,7 +32,7 @@ export function CommandPalette({ open, onClose, onNavigate, onOpenChapter, onOpe
     const pages = [
       { kind: 'page' as const, id: 'overview', label: 'Overview Command Center', sub: 'Workspace', icon: Home },
       { kind: 'page' as const, id: 'ga', label: 'General Awareness (RBI Grade A)', sub: '50Q Mocks · MPC · Schemes', icon: Newspaper },
-      { kind: 'page' as const, id: 'english', label: 'English & Paper II (Descriptive)', sub: 'Essays · Précis · Grammar · 10 MCQs', icon: PenLine },
+      { kind: 'page' as const, id: 'english', label: 'English & Paper II (Descriptive)', sub: '5 Essays · 4 Précis · 12 Prompts · 35 MCQs', icon: PenLine },
       { kind: 'page' as const, id: 'test', label: 'Daily Test & CBT Drills', sub: 'Practice', icon: Target },
       { kind: 'page' as const, id: 'decks', label: 'Decks & Match Madness', sub: 'Flashcards', icon: Layers },
       { kind: 'page' as const, id: 'library', label: 'Concepts Library (36 Chapters)', sub: 'Reading Studio', icon: BookOpen },

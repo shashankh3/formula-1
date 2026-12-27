@@ -16,10 +16,39 @@ export interface EnglishGrammarRule {
 export interface EnglishMcq {
   questionKey: string;
   subtopic: string;
+  passageId?: string;
   prompt: string;
   options: string[];
   correctOption: string;
   explanation: string;
+}
+
+export interface EnglishMasteryChapter {
+  id: string;
+  order: number;
+  title: string;
+  tag: string;
+  points: string[];
+}
+
+export interface EnglishPassage {
+  id: string;
+  kind: 'rc' | 'cloze';
+  title: string;
+  text: string;
+}
+
+export interface Paper2RubricItem {
+  id: string;
+  order: number;
+  criterion: string;
+}
+
+export interface Paper2PracticePrompt {
+  id: string;
+  order: number;
+  title: string;
+  dataCues: string;
 }
 
 export interface Paper2BlueprintRow {
@@ -254,7 +283,383 @@ export const OBJECTIVE_ENGLISH_QUESTIONS: EnglishMcq[] = [
     correctOption: 'Q-R-P-S',
     explanation: 'Q introduces digital growth → R contrasts ("However", scams) → P gives response ("Consequently", AI) → S concludes ("Together").',
   },
+  // ── ELITE PACK: 25 VERIFIED OBJECTIVE ENGLISH MCQs (RC, Cloze, PJ, Error, Vocab) ──
+  {
+    questionKey: 'eng:rc:1',
+    subtopic: 'Reading Comp',
+    passageId: 'passage-rc-eblr',
+    prompt: 'What is the primary central idea of the passage?',
+    options: [
+      'Faster monetary transmission via EBLR improves policy speed but creates deposit-pricing and margin trade-offs that require strong bank balance sheets.',
+      'Central banks should abolish EBLR and return to slow internal lending benchmarks.',
+      'Household mutual funds have completely replaced commercial bank deposits in India.',
+      'Net Interest Margins always expand permanently whenever policy rates are raised.',
+    ],
+    correctOption:
+      'Faster monetary transmission via EBLR improves policy speed but creates deposit-pricing and margin trade-offs that require strong bank balance sheets.',
+    explanation:
+      'The passage balances EBLR’s faster transmission (Para 1) against deposit competition and margin compression (Para 2), concluding that resilient liquidity and asset quality are essential.',
+  },
+  {
+    questionKey: 'eng:rc:2',
+    subtopic: 'Reading Comp',
+    passageId: 'passage-rc-eblr',
+    prompt: 'According to the passage, why did monetary transmission historically lag in India?',
+    options: [
+      'Lenders priced loans on internal cost-of-funds benchmarks that adjusted slowly to policy changes.',
+      'The RBI forbade banks from resetting floating loan rates more than once a decade.',
+      'Commercial banks refused to accept household retail deposits.',
+      'Small-savings rates were linked daily to the policy repo rate.',
+    ],
+    correctOption:
+      'Lenders priced loans on internal cost-of-funds benchmarks that adjusted slowly to policy changes.',
+    explanation: 'Explicitly stated in sentence 2 of paragraph 1.',
+  },
+  {
+    questionKey: 'eng:rc:3',
+    subtopic: 'Reading Comp',
+    passageId: 'passage-rc-eblr',
+    prompt: 'What risk arises if banks delay raising deposit rates during a tightening cycle, as stated in the passage?',
+    options: [
+      'Slower deposit mobilisation, which can constrain future credit growth.',
+      'Immediate abolition of quarterly EBLR loan resets.',
+      'A sharp decline in equity and mutual fund inflows.',
+      'Zero credit risk premia across all retail borrowers.',
+    ],
+    correctOption: 'Slower deposit mobilisation, which can constrain future credit growth.',
+    explanation:
+      'Directly stated in paragraph 2: “Conversely, delaying deposit repricing risks slower deposit mobilisation, constraining future credit growth.”',
+  },
+  {
+    questionKey: 'eng:rc:4',
+    subtopic: 'Reading Comp',
+    passageId: 'passage-rc-eblr',
+    prompt: 'Which word is MOST SIMILAR in meaning to “markedly” as used in paragraph 1?',
+    options: ['Noticeably', 'Secretly', 'Barely', 'Randomly'],
+    correctOption: 'Noticeably',
+    explanation: '“Markedly” means noticeably, clearly, or significantly.',
+  },
+  {
+    questionKey: 'eng:rc:5',
+    subtopic: 'Reading Comp',
+    passageId: 'passage-rc-eblr',
+    prompt: 'Which word is MOST OPPOSITE in meaning to “contained” as used in the final sentence (“keeps credit risk premia contained”)?',
+    options: ['Unrestrained', 'Measured', 'Limited', 'Controlled'],
+    correctOption: 'Unrestrained',
+    explanation: 'Here “contained” means kept under control or bounded; its antonym is “unrestrained”.',
+  },
+  {
+    questionKey: 'eng:rc:6',
+    subtopic: 'Reading Comp',
+    passageId: 'passage-rc-eblr',
+    prompt: 'What is the overall tone of the passage?',
+    options: [
+      'Analytical and balanced',
+      'Sarcastic and dismissive',
+      'Alarmist and sensational',
+      'Nostalgic and emotional',
+    ],
+    correctOption: 'Analytical and balanced',
+    explanation: 'The author weighs benefits, asymmetries, and policy trade-offs calmly in objective institutional prose.',
+  },
+  {
+    questionKey: 'eng:clz:1',
+    subtopic: 'Cloze Test',
+    passageId: 'passage-clz-dpi',
+    prompt: 'Cloze Blank (1): “…has simultaneously ____(1)____ the attack surface for cybercriminals.”',
+    options: ['widened', 'shrunk', 'abolished', 'ignored'],
+    correctOption: 'widened',
+    explanation: 'Rapid transaction growth expands (“widens”) the potential attack surface.',
+  },
+  {
+    questionKey: 'eng:clz:2',
+    subtopic: 'Cloze Test',
+    passageId: 'passage-clz-dpi',
+    prompt: 'Cloze Blank (2): “…making recovery nearly ____(2)____ once cash is fragmented across banks.”',
+    options: ['impossible', 'effortless', 'mandatory', 'profitable'],
+    correctOption: 'impossible',
+    explanation: 'Layering and fragmenting stolen money across mule accounts makes fund recovery nearly impossible.',
+  },
+  {
+    questionKey: 'eng:clz:3',
+    subtopic: 'Cloze Test',
+    passageId: 'passage-clz-dpi',
+    prompt: 'Cloze Blank (3): “…without penalising innocent account holders through ____(3)____ freezes…”',
+    options: ['indefinite', 'transparent', 'beneficial', 'brief'],
+    correctOption: 'indefinite',
+    explanation: 'Contrasts directly with “time-bound review procedures” in the same sentence.',
+  },
+  {
+    questionKey: 'eng:clz:4',
+    subtopic: 'Cloze Test',
+    passageId: 'passage-clz-dpi',
+    prompt: 'Cloze Blank (4): “…unless law-enforcement directives ____(4)____ continuation.”',
+    options: ['warrant', 'prohibit', 'forget', 'mock'],
+    correctOption: 'warrant',
+    explanation: '“Warrant” means legally justify or necessitate.',
+  },
+  {
+    questionKey: 'eng:clz:5',
+    subtopic: 'Cloze Test',
+    passageId: 'passage-clz-dpi',
+    prompt: 'Cloze Blank (5): “…speed and consumer protection are ____(5)____ rather than competing goals.”',
+    options: ['complementary', 'contradictory', 'obsolete', 'trivial'],
+    correctOption: 'complementary',
+    explanation: '“Rather than competing goals” requires “complementary” (mutually reinforcing).',
+  },
+  {
+    questionKey: 'eng:pj:e1',
+    subtopic: 'Para Jumble',
+    prompt:
+      'Arrange the 5 sentences into a coherent paragraph:\n(A) Consequently, banks must evaluate borrowers’ actual cash flows rather than relying solely on physical collateral.\n(B) Traditional collateral-heavy lending often excludes young, asset-light micro-enterprises despite healthy sales.\n(C) Platforms such as the Unified Lending Interface address this gap by aggregating verified GST, account, and land records with user consent.\n(D) This consent-based data architecture cuts turnaround times from weeks to minutes.\n(E) Ultimately, faster and fairer underwriting deepens formal financial inclusion across underserved districts.',
+    options: ['B–A–C–D–E', 'A–B–C–D–E', 'B–C–A–D–E', 'C–B–A–E–D'],
+    correctOption: 'B–A–C–D–E',
+    explanation:
+      'B introduces the problem; A follows via “Consequently”; C gives the ULI solution; D links via “This consent-based data architecture”; E closes via “Ultimately”.',
+  },
+  {
+    questionKey: 'eng:pj:e2',
+    subtopic: 'Para Jumble',
+    prompt:
+      'Arrange the 5 sentences into a coherent paragraph:\n(A) However, headline tariff cuts alone cannot guarantee sustained export growth.\n(B) Over the past year, India accelerated bilateral trade diplomacy with major advanced economies.\n(C) To convert preferential access into market share, domestic firms must meet strict quality standards and cut logistics bottlenecks.\n(D) These agreements lower customs duties on labour-intensive goods ranging from textiles to engineering products.\n(E) Non-tariff barriers and carbon-compliance disclosures increasingly shape buyers’ sourcing decisions in Western markets.',
+    options: ['B–D–A–E–C', 'B–A–D–E–C', 'D–B–A–C–E', 'B–D–E–A–C'],
+    correctOption: 'B–D–A–E–C',
+    explanation:
+      'B opens the topic; D refers back via “These agreements”; A pivots via “However”; E explains the barrier; C gives the closing prescription.',
+  },
+  {
+    questionKey: 'eng:err:e1',
+    subtopic: 'Error Spotting',
+    prompt:
+      'Find the grammatically INCORRECT segment:\n(A) Neither the senior managers / (B) nor the branch director / (C) have approved / (D) the revised credit policy yet.',
+    options: [
+      '(C) have approved',
+      '(A) Neither the senior managers',
+      '(B) nor the branch director',
+      '(D) the revised credit policy yet',
+    ],
+    correctOption: '(C) have approved',
+    explanation:
+      'Rule of Proximity: with “Neither…nor”, the verb agrees with the NEAREST subject (“the branch director” — singular) → “has approved”.',
+  },
+  {
+    questionKey: 'eng:err:e2',
+    subtopic: 'Error Spotting',
+    prompt:
+      'Find the grammatically INCORRECT segment:\n(A) No sooner had the MPC / (B) announced the rate hike / (C) when sovereign bond yields / (D) surged sharply across tenors.',
+    options: [
+      '(C) when sovereign bond yields',
+      '(A) No sooner had the MPC',
+      '(B) announced the rate hike',
+      '(D) surged sharply across tenors',
+    ],
+    correctOption: '(C) when sovereign bond yields',
+    explanation: '“No sooner” ALWAYS pairs with “than” (never “when”).',
+  },
+  {
+    questionKey: 'eng:err:e3',
+    subtopic: 'Error Spotting',
+    prompt:
+      'Find the grammatically INCORRECT segment:\n(A) One of the major challenges / (B) facing Indian exporters / (C) are compliance with / (D) tightening environmental standards.',
+    options: [
+      '(C) are compliance with',
+      '(A) One of the major challenges',
+      '(B) facing Indian exporters',
+      '(D) tightening environmental standards',
+    ],
+    correctOption: '(C) are compliance with',
+    explanation: '“One of the + plural noun” takes a SINGULAR verb matching “One” → “is compliance with”.',
+  },
+  {
+    questionKey: 'eng:err:e4',
+    subtopic: 'Error Spotting',
+    prompt:
+      'Find the grammatically INCORRECT segment:\n(A) Despite of repeated warnings / (B) from the central bank, / (C) several unregulated apps continued / (D) charging hidden processing fees.',
+    options: [
+      '(A) Despite of repeated warnings',
+      '(B) from the central bank,',
+      '(C) several unregulated apps continued',
+      '(D) charging hidden processing fees.',
+    ],
+    correctOption: '(A) Despite of repeated warnings',
+    explanation: 'Never write “Despite of”—use either “Despite repeated warnings” or “In spite of repeated warnings”.',
+  },
+  {
+    questionKey: 'eng:err:e5',
+    subtopic: 'Error Spotting',
+    prompt:
+      'Find the grammatically INCORRECT segment:\n(A) The committee recommended / (B) that every regulated lender / (C) ensures strict independence / (D) for its internal audit head.',
+    options: [
+      '(C) ensures strict independence',
+      '(A) The committee recommended',
+      '(B) that every regulated lender',
+      '(D) for its internal audit head.',
+    ],
+    correctOption: '(C) ensures strict independence',
+    explanation: 'Mandative Subjunctive after “recommended that” requires the bare base verb → “ensure”.',
+  },
+  {
+    questionKey: 'eng:err:e6',
+    subtopic: 'Sentence Improvement',
+    prompt:
+      'Choose the best replacement for the bracketed phrase:\n“Scarcely [the central bank had released] the circular than market liquidity tightened.”',
+    options: [
+      'had the central bank released … when',
+      'the central bank released … than',
+      'did the central bank released … when',
+      'has the central bank released … than',
+    ],
+    correctOption: 'had the central bank released … when',
+    explanation: 'Negative adverb inversion requires “Scarcely + had + subject + V3” and pairs strictly with “when”.',
+  },
+  {
+    questionKey: 'eng:voc:e1',
+    subtopic: 'Word Swap',
+    prompt:
+      'Which pair of bolded words must be SWAPPED?\n“To (A)curb inflation without (B)stifling growth, policymakers must (C)vulnerable credit flows to (D)protect MSMEs.”',
+    options: ['C and D', 'A and B', 'B and C', 'A and D'],
+    correctOption: 'C and D',
+    explanation: 'Swapping C and D produces: “…must PROTECT credit flows to VULNERABLE MSMEs.”',
+  },
+  {
+    questionKey: 'eng:voc:e2',
+    subtopic: 'Word Swap',
+    prompt:
+      'Which pair of bolded words must be SWAPPED?\n“A (A)credible climate taxonomy helps (B)greenwashing private capital while preventing (C)mobilise across (D)hard-to-abate sectors.”',
+    options: ['B and C', 'A and B', 'C and D', 'A and D'],
+    correctOption: 'B and C',
+    explanation:
+      'Swapping B and C gives: “…helps MOBILISE private capital while preventing GREENWASHING across hard-to-abate sectors.”',
+  },
+  {
+    questionKey: 'eng:voc:e3',
+    subtopic: 'Double Filler',
+    prompt:
+      'Choose the best pair of words:\n“Although headline GDP growth remained ______, persistent food-price shocks forced the committee to adopt a more ______ monetary stance.”',
+    options: [
+      'resilient … hawkish',
+      'fragile … dovish',
+      'stagnant … reckless',
+      'volatile … indifferent',
+    ],
+    correctOption: 'resilient … hawkish',
+    explanation: '“Although” contrasts strong (“resilient”) growth with inflation shocks requiring a tighter (“hawkish”) stance.',
+  },
+  {
+    questionKey: 'eng:voc:e4',
+    subtopic: 'Double Filler',
+    prompt:
+      'Choose the best pair of words:\n“Decoupling risk-officers’ pay from quarterly profit targets is essential to ______ conflicts of interest and strengthen institutional ______.”',
+    options: [
+      'mitigate … oversight',
+      'encourage … complacency',
+      'amplify … arbitrage',
+      'ignore … opacity',
+    ],
+    correctOption: 'mitigate … oversight',
+    explanation: 'Decoupling pay reduces (“mitigates”) conflicts of interest and strengthens internal “oversight”.',
+  },
+  {
+    questionKey: 'eng:voc:e5',
+    subtopic: 'Connector',
+    prompt:
+      'Select the connector that BEST joins the two sentences:\nSentence 1: Public capital expenditure has anchored infrastructure momentum.\nSentence 2: Crowding in private investment remains vital to sustain long-term fiscal discipline.',
+    options: ['Nevertheless', 'Therefore', 'Because', 'Similarly'],
+    correctOption: 'Nevertheless',
+    explanation: 'Sentence 2 qualifies Sentence 1—“Nevertheless” cleanly marks that contrast.',
+  },
+  {
+    questionKey: 'eng:voc:e6',
+    subtopic: 'Vocab in Context',
+    prompt: 'In regulatory writing, “prudential norms” for banks MOST closely refer to rules designed to:',
+    options: [
+      'Ensure financial soundness, adequate capital buffers, and disciplined risk management',
+      'Mandate uniform branch architecture and marketing colours',
+      'Guarantee zero interest rates on all sovereign bonds',
+      'Replace statutory audits with voluntary customer polls',
+    ],
+    correctOption: 'Ensure financial soundness, adequate capital buffers, and disciplined risk management',
+    explanation: '“Prudential” means exercising careful foresight to safeguard solvency, liquidity, and systemic stability.',
+  },
 ];
+
+export const OBJECTIVE_ENGLISH_CHAPTERS: EnglishMasteryChapter[] = [
+  {
+    id: 'e-grammar-errors',
+    order: 1,
+    title: '15 Golden Grammar Rules (Error Spotting & Improvement)',
+    tag: 'GRAMMAR',
+    points: [
+      '1. Neither…nor / Either…or / Not only…but also → Verb agrees with the NEAREST subject (Proximity Rule).',
+      '2. As well as / Along with / Together with / In addition to → Verb agrees with the FIRST subject only.',
+      '3. One of the + PLURAL Noun + SINGULAR Verb (“One of the major challenges IS…”).',
+      '4. A number of + Plural Noun + PLURAL Verb vs The number of + Plural Noun + SINGULAR Verb.',
+      '5. No sooner + Auxiliary + Subject + … + THAN (never “when” or “then”).',
+      '6. Hardly / Scarcely + had + Subject + V3 + … + WHEN (never “than”).',
+      '7. Negative Adverb Inversion: Seldom / Never / Rarely / Not only at sentence start → invert verb before subject (“Seldom have banks seen…”).',
+      '8. Despite (NO “of”) vs In spite of (WITH “of”). Never write “Despite of” or “Comprise of” (active voice).',
+      '9. Mandative Subjunctive: recommend/insist/mandate/suggest + that + Subject + BASE VERB (“recommended that every bank ENSURE…”).',
+      '10. Conditionals: Type 1 (If present → will+V1), Type 2 (If past/were → would+V1), Type 3 (If had+V3 → would have+V3).',
+      '11. Between (2 items, takes “and” — never “to”) vs Among (3+ items).',
+      '12. Fewer (countable nouns: fewer branches) vs Less (uncountable nouns: less liquidity).',
+      '13. Parallelism: Items joined by and/or/both…and/not only…but also must share identical grammatical form.',
+      '14. Dangling Modifiers: Opening participial phrase (“Reviewing the balance sheet, …”) must immediately name the DOER as subject.',
+      '15. Uncountable Traps: information, advice, equipment, furniture, luggage, scenery take singular verbs and NO plural “-s”.',
+    ],
+  },
+  {
+    id: 'e-rc-inference',
+    order: 2,
+    title: 'Reading Comprehension (RBI Finance & Policy Passages)',
+    tag: 'RC STRATEGY',
+    points: [
+      '15-Minute Pacing: Spend 3–4 min skimming structure (Para 1 Thesis → Para 2 Contrast/Evidence → Final Para Solution).',
+      'Order of Attack: Vocab / Synonym-Antonym first (30s) → Fact/Detail Qs → Main Idea → Inference & Tone last.',
+      'Extreme-Word Elimination: Cross out options containing “always”, “never”, “completely”, “solely”, “all”, or “abolish”.',
+      'True Tone Bank: RBI / Mint / Economist passages are almost always “Analytical”, “Cautiously optimistic”, “Balanced”, or “Pragmatic”.',
+    ],
+  },
+  {
+    id: 'e-parajumbles-connectors',
+    order: 3,
+    title: 'Para Jumbles & Sentence Connectors',
+    tag: 'COHERENCE',
+    points: [
+      'Step 1 (Find the Opener): Independent general statement — NO dangling pronouns (it, they, this, these, such) or contrast openers (However, Consequently, Therefore).',
+      'Step 2 (Lock Mandatory Pairs): Noun → Pronoun (“bilateral trade pacts” → “These agreements”), Full Form → Acronym, Cause → Effect.',
+      'Step 3 (Verify Closing): Summarising cues (“Ultimately”, “Going forward”, “Therefore”).',
+      'Connectors Map: Contrast (However, Nevertheless, Albeit, Whereas) | Cause-Effect (Consequently, Hence, Therefore) | Addition (Furthermore, Moreover).',
+    ],
+  },
+  {
+    id: 'e-cloze-vocab',
+    order: 4,
+    title: 'Cloze Test, Word Swap & Double Fillers',
+    tag: 'VOCAB & POS',
+    points: [
+      'Step 1 (Polarity Check): Determine whether the blank needs POSITIVE (+), NEGATIVE (−), or NEUTRAL using pivots (“yet”, “although”, “without”, “rather than”).',
+      'Step 2 (Part-of-Speech Filter): Check surrounding grammar (“a/an” → noun/adj; “to” → base verb/noun; “has + ___” → V3 past participle).',
+      'Step 3 (Word Swap Fast Scan): Spot obvious POS clashes first (e.g., adjective in verb slot: “must vulnerable” → instant swap cue).',
+    ],
+  },
+];
+
+export const ENGLISH_PASSAGES: Record<string, EnglishPassage> = {
+  'passage-rc-eblr': {
+    id: 'passage-rc-eblr',
+    kind: 'rc',
+    title: 'Reading Comprehension Passage — Monetary Transmission & EBLR (Q1–Q6)',
+    text:
+      'Central banks rarely struggle to change policy interest rates; their harder task is ensuring that those changes transmit smoothly into lending and deposit rates across the real economy. In bank-dominated economies like India, monetary transmission historically lagged because lenders priced loans against internal cost-of-funds benchmarks that adjusted slowly to policy shifts. The introduction of the External Benchmark Lending Rate (EBLR) framework changed this dynamic markedly for floating-rate retail and micro-enterprise loans, linking resets directly to the Reserve Bank of India’s policy repo rate every quarter.\n\nYet faster lending-rate transmission introduces a subtler asymmetry on bank balance sheets. When the central bank tightens policy swiftly amid stubborn inflation, loan yields reprice almost immediately, whereas deposit rates must compete against mutual funds, equities, and small-savings instruments to retain household liquidity. If banks bid aggressively for bulk term deposits to bridge credit-deposit gaps, funding costs rise and Net Interest Margins compress. Conversely, delaying deposit repricing risks slower deposit mobilisation, constraining future credit growth. Effective monetary management therefore depends not only on calibrated rate decisions, but also on resilient bank liquidity buffers, transparent deposit pricing, and steady asset quality that keeps credit risk premia contained.',
+  },
+  'passage-clz-dpi': {
+    id: 'passage-clz-dpi',
+    kind: 'cloze',
+    title: 'Cloze Test Passage — Digital Payments & Money Mules (Blanks 1–5)',
+    text:
+      'India’s digital payments ecosystem has achieved extraordinary scale, yet rapid transaction growth has simultaneously ____(1)____ the attack surface for cybercriminals. Fraudsters routinely exploit unsuspecting citizens by routing stolen funds through layered ‘money mule’ accounts, making recovery nearly ____(2)____ once cash is fragmented across banks. To counter this threat without penalising innocent account holders through ____(3)____ freezes, regulators have combined network-level fraud intelligence with clear, time-bound review procedures. Banks must promptly notify customers of temporary debit holds and lift restrictions within statutory ceilings unless law-enforcement directives ____(4)____ continuation. Ultimately, public trust in digital finance rests on proving that speed and consumer protection are ____(5)____ rather than competing goals.',
+  },
+};
 
 // ============================================================================
 // PAPER II — DESCRIPTIVE ENGLISH (30 Marks · 45 Min · Part of 240-Mark Merit)
@@ -445,6 +850,54 @@ export const PAPER2_MODEL_ESSAYS: Paper2ModelEssay[] = [
     ],
     dataAnchors: ['300+ GW non-fossil (Jul 2026)', 'Climate Finance Taxonomy (Dec 2026)', 'FY27 Fiscal Deficit: 4.3%', 'GEC-III & 92 GWh VGF'],
   },
+  {
+    id: 'essay-ai-financial-stability',
+    order: 4,
+    title: 'Artificial Intelligence, Financial Stability, and Workforce Readiness in India',
+    themeTag: 'AI & Financial Stability',
+    targetWordRange: '210–240 words',
+    paragraphs: [
+      'Artificial intelligence is rapidly reshaping global finance, offering sharper credit underwriting, real-time fraud detection, and automated regulatory compliance across banks and financial markets. For developing economies like India, the World Bank’s World Development Report 2026 advocates an “adopt, adapt, and advance” strategy—prioritising affordable, domain-specific AI models tailored to local languages, agricultural advisories, and public service delivery rather than chasing costly frontier compute alone.',
+      'However, rapid AI deployment introduces distinct systemic and consumer risks. The IMF’s October 2026 Global Financial Stability Report warns that AI-driven market valuation corrections, algorithmic herding, and sophisticated cyberattacks could amplify financial volatility—especially when paired with elevated non-bank leverage. Within India’s banking sector, opaque black-box credit models also raise concerns over embedded bias, weak explainability, and operational concentration among a few third-party cloud providers.',
+      'Equally pressing is labour-market adjustment. Routine back-office, coding, and customer-support roles face rapid task transformation, making continuous reskilling indispensable for India’s young workforce. Regulatory policy must therefore balance innovation with accountability: expanding RBI’s AI regulatory sandboxes under Utkarsh 2029, enforcing rigorous model-risk audits and human-in-the-loop governance, and strengthening digital-safety frameworks against deepfakes and automated financial scams.',
+      'Handled thoughtfully, AI need not destabilise financial markets or displace workers. Transparent risk guardrails, indigenous public datasets, and widespread vocational upskilling can convert technological disruption into broad-based productivity gains across India’s economy.',
+    ],
+    whyItScoresHigh: [
+      {
+        label: 'Global Benchmarks',
+        text: 'Anchors both opportunity and risk in authoritative 2026 institutions (World Bank WDR 2026 “adopt, adapt, and advance” + IMF GFSR Oct 2026).',
+      },
+      {
+        label: 'Tri-Angle Coverage',
+        text: 'Cleanly links innovation, systemic banking stability (cloud concentration, model bias), and workforce reskilling with actionable RBI guardrails.',
+      },
+    ],
+    dataAnchors: ['WDR 2026: Adopt-Adapt-Advance', 'IMF GFSR Oct 2026', 'Utkarsh 2029 AI Sandboxes'],
+  },
+  {
+    id: 'essay-msme-exports',
+    order: 5,
+    title: 'Strengthening MSME Credit Deepening and Global Export Competitiveness',
+    themeTag: 'MSME & Exports',
+    targetWordRange: '210–240 words',
+    paragraphs: [
+      'Micro, small, and medium enterprises (MSMEs) form the employment backbone of India’s economy, yet persistent working-capital delays and collateral constraints have historically capped their scale. Strengthening formal credit delivery and integrating smaller producers into global supply chains are therefore central to sustaining high, broad-based, and inclusive national growth.',
+      'Recent policy reforms directly target these structural bottlenecks. Mandatory onboarding of operating Central Public Sector Enterprises onto RBI-authorised TReDS platforms accelerates invoice discounting, while CGTMSE credit-guarantee cover up to ₹10 crore—alongside its September 2026 75 percent guarantee rollout on MSE-to-MSE TReDS transactions—reduces lender risk aversion. Concurrently, India’s active bilateral trade strategy in 2026, spanning operational pacts with Oman, the United Kingdom, and New Zealand alongside the signed India–EU FTA, opens preferential tariff access for labour-intensive Indian exports.',
+      'Yet credit liquidity and lower tariffs alone cannot guarantee global market share. Smaller exporters frequently confront stringent sustainability disclosures, non-tariff quality barriers, and elevated domestic logistics costs. Meanwhile, delayed buyer payments and thin equity cushions still push viable small units into financial stress during monetary tightening cycles.',
+      'Unlocking MSME competitiveness requires combining digital cash-flow lending via ULI and Account Aggregators with accredited testing infrastructure, simplified compliance, and multimodal transport under PM Gati Shakti. When domestic efficiency matches trade diplomacy, Indian MSMEs can scale sustainably and compete globally.',
+    ],
+    whyItScoresHigh: [
+      {
+        label: 'Policy Precision',
+        text: 'Distinguishes operationalised FTAs (Oman, UK, NZ) from signed (India–EU) and accurately states CGTMSE’s 75% cover strictly for MSE-to-MSE TReDS.',
+      },
+      {
+        label: 'Balanced Close',
+        text: 'Bridges credit access (TReDS, ULI, Account Aggregator) with non-tariff compliance and logistics under PM Gati Shakti.',
+      },
+    ],
+    dataAnchors: ['CGTMSE ₹10 Cr · 75% MSE TReDS', 'Oman / UK / NZ / EU FTA', 'ULI & PM Gati Shakti'],
+  },
 ];
 
 export const PAPER2_MODEL_PRECIS: Paper2ModelPrecis[] = [
@@ -481,8 +934,24 @@ export const PAPER2_MODEL_PRECIS: Paper2ModelPrecis[] = [
       'Crisp 7-word title; single paragraph; third-person neutral prose; zero outside facts; exact ~⅓ compression.',
   },
   {
-    id: 'precis-upi-trust',
+    id: 'precis-governance-controls',
     order: 3,
+    label: 'Model Précis 3 · Governance & Controls',
+    originalPassage:
+      'Strong capital ratios alone cannot safeguard a banking system if internal oversight remains weak. Past financial stress episodes across both banks and non-banking financial companies demonstrated that aggressive credit expansion, concentration risks, and compliance lapses often go unchallenged when risk and audit teams lack institutional autonomy. Recognising that governance is the first line of systemic stability, the Reserve Bank of India has progressively shifted from fragmented entity-level circulars toward harmonised, risk-based supervision. Under Scale-Based Regulation for NBFCs, larger systemically important lenders face tighter prudential and disclosure norms comparable to commercial banks. Complementing this architecture, the RBI’s December 2026 governance amendment directions establish uniform independence safeguards for Chief Risk Officers, Chief Compliance Officers, and Heads of Internal Audit across regulated entities. These control heads must sit within two reporting levels of the chief executive, hold minimum three-year tenures protected by Board oversight against premature removal, and meet Board committees quarterly without senior management present. Crucially, core control functions cannot be outsourced, and their remuneration must be decoupled from profit or business-line revenue targets to prevent conflicts of interest. By insulating internal watchdogs from commercial pressure, regulators aim to detect vulnerabilities early rather than relying solely on post-crisis intervention.',
+    precisTitle: 'Strengthening Internal Governance Across Indian Financial Institutions',
+    precisBody:
+      'Capital buffers alone cannot protect financial stability without strong internal oversight, as weak autonomy allowed risky lending and compliance lapses to escalate. Alongside Scale-Based Regulation for large NBFCs, RBI’s December 2026 governance directions enforce uniform independence for risk, compliance, and audit heads—mandating senior reporting, three-year Board-protected tenures, private committee meetings, zero outsourcing of core controls, and pay decoupled from profits for early vulnerability detection.',
+    whatWasCut:
+      'Verbose framing phrases (“Past financial stress episodes”, “fragmented entity-level circulars”, “two reporting levels of the chief executive”, “business-line revenue targets”, “post-crisis intervention”).',
+    whatWasPreserved:
+      'Why capital alone fails → SBR for large NBFCs → all 5 independence safeguards in Dec 2026 directions → early vulnerability detection.',
+    rulesObeyed:
+      'Crisp 7-word title; single paragraph; third-person neutral prose; zero outside facts; exact ~⅓ compression (64/197 = 32.5%).',
+  },
+  {
+    id: 'precis-upi-trust',
+    order: 4,
     label: 'Quick Drill Model · UPI Trust (Compact)',
     originalPassage:
       'India’s retail payment landscape has undergone a historic transformation over the past decade, led by the Unified Payments Interface. Today, digital transactions have moved far beyond metropolitan centres into small towns and rural markets, enabling street vendors and small merchants to accept instant payments at zero merchant cost. However, this unprecedented scale has also attracted organised cybercriminals who exploit mule accounts, phishing links, and social-engineering scams such as “digital arrest” frauds to siphon household savings. In response, the Reserve Bank of India and commercial banks are shifting their focus from pure volume expansion to systemic resilience. Initiatives such as real-time fraud intelligence networks, stricter KYC monitoring of suspicious accounts, and rapid grievance redressal are essential. Ultimately, sustaining public trust requires combining technological innovation with vigilant regulation and continuous consumer awareness across every segment of society.',
@@ -588,5 +1057,93 @@ export const PAPER2_ESSAY_BLUEPRINTS: Paper2EssayBlueprint[] = [
       'Domestic manufacturing depth & standards compliance',
       'Conclusion: state-level FTA execution (6th Chief Secretaries Conf.)',
     ],
+  },
+];
+
+export const PAPER2_SELF_RUBRIC: Paper2RubricItem[] = [
+  { id: 'rb-1', order: 1, criterion: 'Direct thesis in sentence 1 (no generic “Since time immemorial” filler)' },
+  { id: 'rb-2', order: 2, criterion: 'Strictly answers EVERY angle of the prompt' },
+  { id: 'rb-3', order: 3, criterion: 'Clean 4-paragraph prose for essays / 1-paragraph + Title for précis (ZERO bullets or headings)' },
+  { id: 'rb-4', order: 4, criterion: 'Word count strictly within ±10% of essay limit and ±5 words of ⅓ précis target' },
+  { id: 'rb-5', order: 5, criterion: 'Formal third-person voice (no “I think”, “In my view”, “We must”)' },
+  { id: 'rb-6', order: 6, criterion: '2–3 verified facts/numbers in essays (ZERO fabricated data; ZERO outside facts in précis)' },
+  { id: 'rb-7', order: 7, criterion: 'Balanced perspective (acknowledges constraints/risks alongside achievements)' },
+  { id: 'rb-8', order: 8, criterion: 'Crisp paragraph transitions (“Yet”, “Accordingly”, “Even so”, “Ultimately”)' },
+  { id: 'rb-9', order: 9, criterion: 'Clean grammar & spelling (<2 minor slips after 3-minute proofread)' },
+  { id: 'rb-10', order: 10, criterion: 'Actionable, RBI-grade closing sentence without repeating earlier paragraphs' },
+];
+
+export const PAPER2_PRACTICE_PROMPTS: Paper2PracticePrompt[] = [
+  {
+    id: 'pp-01',
+    order: 1,
+    title: 'Monetary-Fiscal Coordination During External Supply Shocks',
+    dataCues: 'Repo 6.00% (Dec 2026), Oct–Nov CPI >6%, Q2 FY27 GDP 7.9%, Centre FD 4.3% BE.',
+  },
+  {
+    id: 'pp-02',
+    order: 2,
+    title: 'Regulating Digital Lending Without Stifling MSME Financial Inclusion',
+    dataCues: 'KFS with APR, 5% DLG cap, direct disbursal, RBI CIMS DLA directory, ULI.',
+  },
+  {
+    id: 'pp-03',
+    order: 3,
+    title: 'Combatting Money Mule Accounts and Cyber-Enabled Payment Fraud',
+    dataCues: 'IDPIC/DPIP (A.P. Hota panel), 27 Nov 2026 KYC SOP (7d/7d/30d, lift Day 31), DPSS 483–485.',
+  },
+  {
+    id: 'pp-04',
+    order: 4,
+    title: 'From Account Access to Financial Usage: Evaluating India’s Inclusion Journey',
+    dataCues: 'PMJDY 59.09 Cr accounts, Global Findex 89% (16% inactive), RBI FI-Index 70.0 (Usage-led).',
+  },
+  {
+    id: 'pp-05',
+    order: 5,
+    title: 'Strengthening Corporate Governance and Risk Independence in Indian NBFCs',
+    dataCues: 'NBFC SBR 4-layer pyramid (17+2 lock-in UL), 22 Dec 2026 CRO/CCO/HIA rules (≥3y, decoupled pay).',
+  },
+  {
+    id: 'pp-06',
+    order: 6,
+    title: 'India’s Climate Finance Taxonomy and Mobilising Private Green Capital',
+    dataCues: '300+ GW non-fossil (Jul 2026), Adaptation First taxonomy (Dec 2026), hard-to-abate steel/cement, NaBFID/MIGA.',
+  },
+  {
+    id: 'pp-07',
+    order: 7,
+    title: 'Bilateral Free Trade Agreements and India’s Global Value-Chain Integration',
+    dataCues: '2026 FTAs (Oman, UK CETA, NZ, EU signed 16 Dec, Canada concluded), FY26 exports $862.8B, logistics/quality gaps.',
+  },
+  {
+    id: 'pp-08',
+    order: 8,
+    title: 'Artificial Intelligence in Banking: Opportunities, Systemic Risks, and Guardrails',
+    dataCues: 'WDR 2026 adopt-adapt-advance, IMF GFSR Oct 2026 AI correction/cyber risks, Utkarsh 2029 AI sandboxes.',
+  },
+  {
+    id: 'pp-09',
+    order: 9,
+    title: 'Urban Co-operative Banks: Governance Reform, Capacity Building, and Systemic Trust',
+    dataCues: 'Mission SAKSHAM (1.4L UCB staff), IDPIC equity circular (2 Sep 2026), tiered CRAR (9% / 12%).',
+  },
+  {
+    id: 'pp-10',
+    order: 10,
+    title: 'The 16th Finance Commission Roadmap: Balancing Equity, Efficiency, and State Fiscal Prudence',
+    dataCues: '41% vertical devolution, new 10% GDP-contribution criterion, ₹9.47L Cr grants, Union 3.5% FD / States 3% GSDP by FY31.',
+  },
+  {
+    id: 'pp-11',
+    order: 11,
+    title: 'Transforming India’s Logistics and Infrastructure for Viksit Bharat @2047',
+    dataCues: 'Capex ₹12.2L Cr BE FY27, Dankuni–Surat DFC, 20 new National Waterways (NW-5), Railways ₹2.93L Cr & Kavach 4.0.',
+  },
+  {
+    id: 'pp-12',
+    order: 12,
+    title: 'Consumer Protection and Grievance Redressal in a Cashless Economy',
+    dataCues: 'RB-IOS 2026 (₹30L/₹3L/90d), 96.36% FY26 disposal (21.6% digital payments #1), SAJAG dashboard, MeitY 3-tier Online Safety paper.',
   },
 ];

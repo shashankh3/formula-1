@@ -1,4 +1,5 @@
 import { DojoCardItem } from '../src/data/dojoLevelsData';
+import { RBI_ELITE_DI_AND_PUZZLE_SETS } from './rbiSetsElite';
 
 export interface DISetQuestion {
   id: string;
@@ -10,22 +11,44 @@ export interface DISetQuestion {
   trapNote?: string;
 }
 
+export type DISetKind =
+  | 'pie_chart'
+  | 'pie_table'
+  | 'table'
+  | 'seating'
+  | 'circular_mixed'
+  | 'caselet'
+  | 'venn_caselet'
+  | 'floor_puzzle'
+  | 'floor_flat'
+  | 'linear_row'
+  | 'parallel_row'
+  | 'box_stack'
+  | 'input_output';
+
 export interface MultiQuestionDISet {
   id: string;
   title: string;
   examTag: string;
-  kind: 'pie_chart' | 'table' | 'seating' | 'caselet' | 'floor_puzzle' | 'linear_row' | 'input_output';
+  kind: DISetKind;
   description: string;
   targetTotalSec: number;
   negativePenalty: number; // e.g. 0.333 for RBI, 0.25 for SBI PO
   // Visual payload for sticky collapsible header
   pieSlices?: { label: string; angle: number; pct: number; color: string }[];
   pieTotalLabel?: string;
+  pieTableHeaders?: string[];
+  pieTableRows?: string[][];
   tableHeaders?: string[];
   tableRows?: string[][];
   tableNote?: string;
   seatingLabels?: string[]; // 6 or 8 seats clockwise starting top
   seatingClues?: string[];
+  seatCount?: number;
+  vennLabels?: [string, string, string];
+  floorCount?: number;
+  rowLength?: number;
+  boxCount?: number;
   caseletPassage?: string;
   puzzleClues?: string[];
   ioIllustration?: { label: string; text: string }[];
@@ -504,6 +527,7 @@ export const MULTI_Q_DI_SETS: MultiQuestionDISet[] = [
       },
     ],
   },
+  ...RBI_ELITE_DI_AND_PUZZLE_SETS,
 ];
 
 export type TriageDecision = 'attempt_now' | 'round_2' | 'hard_skip';

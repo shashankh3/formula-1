@@ -84,7 +84,8 @@ interface DailyCoachContextValue {
   startDrill: (
     mode: Extract<QuestMode, 'weakness_drill' | 'topic_drill'>,
     targetTopicId?: string | null,
-    count?: number
+    count?: number,
+    excludeSubtopics?: string[]
   ) => Promise<void>;
   submitAnswer: (params: {
     questionKey: string;
@@ -135,7 +136,8 @@ function buildOfflineFallbackSession(
   targetTopicId: string | null = null,
   count = 10,
   examFocus: ExamFocus = 'rbi-grade-a',
-  recentQuestionKeys: string[] = []
+  recentQuestionKeys: string[] = [],
+  excludeSubtopics?: string[]
 ): QuestSessionDTO {
   const date = getLocalCalendarDate();
   const nonce = mode === 'daily' ? '' : `:${Date.now()}:${Math.floor(Math.random() * 10000)}`;
@@ -144,6 +146,7 @@ function buildOfflineFallbackSession(
     seed: `offline:${date}:${mode}:${targetTopicId ?? 'mix'}:${examFocus}${nonce}`,
     examFocus,
     targetTopicId,
+    excludeSubtopics,
     topicMastery: {},
     cardMastery: {},
     pinnedCardIds,
@@ -674,7 +677,8 @@ export function DailyCoachProvider({ children }: { children: React.ReactNode }) 
     async (
       mode: Extract<QuestMode, 'weakness_drill' | 'topic_drill'>,
       targetTopicId: string | null = null,
-      count = 5
+      count = 5,
+      excludeSubtopics?: string[]
     ) => {
       setActiveTab('daily');
       setLoading(true);
@@ -683,6 +687,7 @@ export function DailyCoachProvider({ children }: { children: React.ReactNode }) 
           date: getLocalCalendarDate(),
           mode,
           targetTopicId,
+          excludeSubtopics,
           count,
         });
         activeSessionRef.current = res.session;
@@ -699,7 +704,8 @@ export function DailyCoachProvider({ children }: { children: React.ReactNode }) 
           targetTopicId,
           count,
           examFocusRef.current,
-          recentOffline
+          recentOffline,
+          excludeSubtopics
         );
         saveRecentOfflineKeys(fallback.questions.map((x) => x.questionKey)).catch(() => {});
         activeSessionRef.current = fallback;
