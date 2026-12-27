@@ -90,7 +90,7 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
   },
   'q-pct-fractions': {
     intuitiveHook:
-      'A percentage is just a nickname for a fraction out of 100 — 16⅔% (16.67%) is literally one slice of a 6-slice pizza. And whenever a percentage looks awkward, you can legally swap A% of B into B% of A!',
+      'A percentage is just a nickname for a fraction out of 100 — 16.67% is literally one slice of a 6-slice pizza. And whenever a percentage looks awkward, you can legally swap A% of B into B% of A!',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Ratio Scaling From Fraction Families',
@@ -105,7 +105,7 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
       ],
     },
     comparison: {
-      samplePrompt: 'A’s income is 14²/₇% (14.29%) more than B’s. If A earns ₹3,200, find B’s income.',
+      samplePrompt: 'A’s income is 14.29% more than B’s. If A earns ₹3,200, find B’s income.',
       normalSec: '~48s',
       normalWay: [
         'Lets B = x and sets x + (14.29/100)x = 3,200.',
@@ -114,12 +114,12 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
       ],
       smartSec: '~6s',
       smartWay: [
-        '14²/₇% = 1/7 → B is 7 parts, A is 7 + 1 = 8 parts (B : A = 7 : 8).',
+        '14.29% ≈ 1/7 → B is 7 parts, A is 7 + 1 = 8 parts (B : A = 7 : 8).',
         'Given A = 3,200 (8 parts) → 1 part = 3,200 ÷ 8 = ₹400.',
         'B = 7 × ₹400 = ₹2,800.',
       ],
       answer: '₹2,800',
-      whyFaster: 'Converting 14²/₇% to 1/7 collapses ugly decimal division into 32 ÷ 8 × 7.',
+      whyFaster: 'Converting 14.29% to 1/7 collapses ugly decimal division into 32 ÷ 8 × 7.',
     },
     mentalBlueprint: [
       { label: 'Spot the Base', hint: 'Word right after "of" or "than" = bottom' },

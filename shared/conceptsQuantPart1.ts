@@ -211,22 +211,22 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
       {
         heading: '1. Complete Reciprocal Table (1/2 to 1/25)',
         detail:
-          'Every fraction 1/n converts to (100 ÷ n)% — memorizing 1/2 to 1/25 turns ugly decimal multiplications into single-digit divisions across DI, Profit & Loss, and SI/CI.\n\n1/2 = 50% | 1/3 = 33⅓% (33.33%) | 1/4 = 25% | 1/5 = 20% | 1/6 = 16⅔% (16.67%) | 1/7 = 14²/₇% (14.29%, often printed 14.28%) | 1/8 = 12.5% | 1/9 = 11¹/₉% (11.11%) | 1/10 = 10% | 1/11 = 9¹/₁₁% (9.09%) | 1/12 = 8⅓% (8.33%) | 1/13 = 7⁹/₁₃% (7.69%) | 1/14 = 7¹/₇% (7.14%) | 1/15 = 6⅔% (6.67%) | 1/16 = 6.25% | 1/17 = 5¹⁵/₁₇% (5.88%) | 1/18 = 5⁵/₉% (5.56%) | 1/19 = 5⁵/₁₉% (5.26%) | 1/20 = 5% | 1/21 = 4¹⁶/₂₁% (4.76%) | 1/22 = 4⁶/₁₁% (4.55%) | 1/23 = 4⁸/₂₃% (4.35%) | 1/24 = 4⅙% (4.1667%) | 1/25 = 4%.\n\nExam tip: notice the neat mirror pair 1/9 = 11.11% vs 1/11 = 9.09% — they swap digits! And 1/14 is simply half of 1/7, while 1/24 is half of 1/12.',
+          'Every fraction 1/n converts to (100 ÷ n)% — memorizing 1/2 to 1/25 turns ugly decimal multiplications into single-digit divisions across DI, Profit & Loss, and SI/CI.\n\n1/2 = 50% | 1/3 = 33.33% | 1/4 = 25% | 1/5 = 20% | 1/6 = 16.67% | 1/7 = 14.29% (often printed 14.28%) | 1/8 = 12.5% | 1/9 = 11.11% | 1/10 = 10% | 1/11 = 9.09% | 1/12 = 8.33% | 1/13 = 7.69% | 1/14 = 7.14% | 1/15 = 6.67% | 1/16 = 6.25% | 1/17 = 5.88% | 1/18 = 5.56% | 1/19 = 5.26% | 1/20 = 5% | 1/21 = 4.76% | 1/22 = 4.55% | 1/23 = 4.35% | 1/24 = 4.17% (4.1667%) | 1/25 = 4%.\n\nExam tip: notice the neat mirror pair 1/9 = 11.11% vs 1/11 = 9.09% — they swap digits! And 1/14 is simply half of 1/7, while 1/24 is half of 1/12.',
       },
       {
         heading: '2. Sibling Multiples of 1/7 & 1/8',
         detail:
-          'Once you know the base unit fraction, multiply the numerator to catch every disguise exams throw at you. For the 1/7 family (exact × 14.2857%, often printed using 14.28 multiples): 1/7 = 14.29% (14.28), 2/7 = 28.57% (28.56), 3/7 = 42.86% (42.84), 4/7 = 57.14% (57.12), 5/7 = 71.43% (71.40), 6/7 = 85.71% (85.68).\n\n1/8 family (exact .5 decimals): 1/8 = 12.5%, 3/8 = 37.5%, 5/8 = 62.5%, 7/8 = 87.5%. 1/6 family: 1/6 = 16⅔%, 5/6 = 83⅓%. Recognizing 57.12% = 4/7 saves 30 seconds in a single pie chart step.',
+          'Once you know the base unit fraction, multiply the numerator to catch every disguise exams throw at you. For the 1/7 family (exact × 14.2857%, often printed using 14.28 multiples): 1/7 = 14.29% (14.28), 2/7 = 28.57% (28.56), 3/7 = 42.86% (42.84), 4/7 = 57.14% (57.12), 5/7 = 71.43% (71.40), 6/7 = 85.71% (85.68).\n\n1/8 family (exact .5 decimals): 1/8 = 12.5%, 3/8 = 37.5%, 5/8 = 62.5%, 7/8 = 87.5%. 1/6 family: 1/6 = 16.67%, 5/6 = 83.33%. Recognizing 57.12% = 4/7 saves 30 seconds in a single pie chart step.',
       },
       {
         heading: '3. Splitting > 100% Improper Fractions',
         detail:
-          'Any percentage above 100% just represents more than 1 whole. Instead of multiplying by 1.375 or 2.6667, split off the whole hundreds first: 100% = 1, 200% = 2, 300% = 3, then snap the remaining tail to its famous fraction.\n\nExamples: 137.5% = 100% + 37.5% = 1 + 3/8 = 11/8. 116⅔% = 1 + 1/6 = 7/6. 144⁴/₉% = 1 + 4/9 = 13/9. 266⅔% = 2 + 2/3 = 8/3. Watch for percentage-increase traps: "increased BY 137.5%" means multiply by 1 + 11/8 = 19/8, whereas "became 137.5% OF" means multiply by 11/8!',
+          'Any percentage above 100% just represents more than 1 whole. Instead of multiplying by 1.375 or 2.6667, split off the whole hundreds first: 100% = 1, 200% = 2, 300% = 3, then snap the remaining tail to its famous fraction.\n\nExamples: 137.5% = 100% + 37.5% = 1 + 3/8 = 11/8. 116.67% = 1 + 1/6 = 7/6. 144.44% = 1 + 4/9 = 13/9. 266.67% = 2 + 2/3 = 8/3. Watch for percentage-increase traps: "increased BY 137.5%" means multiply by 1 + 11/8 = 19/8, whereas "became 137.5% OF" means multiply by 11/8!',
       },
       {
         heading: '4. The 1/24 = 4.166% Mains Signature',
         detail:
-          'Since 1/12 = 8⅓% (8.3333%), dividing by 2 gives 1/24 = 4⅙% (exact 4.1667%, rounded 4.17%, often truncated as 4.166% in Indian banking papers). SBI PO Mains and RBI Grade A love planting this figure in salary, markup, and income-ratio caselets to spook students who only memorized up to 1/16.\n\nShortcut multipliers: "4.1667% more" = ×(25/24), and "4.1667% less" = ×(23/24). Whenever you see decimals ending in ".166%" / ".167%" or ".833%" (since 5/6 = 83.33% and 1/12 = 8.33%), test multiples of 1/24 or 1/12 immediately!',
+          'Since 1/12 = 8.33% (8.3333%), dividing by 2 gives 1/24 = 4.17% (exact 4.1667%, often truncated as 4.166% in Indian banking papers). SBI PO Mains and RBI Grade A love planting this figure in salary, markup, and income-ratio caselets to spook students who only memorized up to 1/16.\n\nShortcut multipliers: "4.1667% more" = ×(25/24), and "4.1667% less" = ×(23/24). Whenever you see decimals ending in ".166%" / ".167%" or ".833%" (since 5/6 = 83.33% and 1/12 = 8.33%), test multiples of 1/24 or 1/12 immediately!',
       },
       {
         heading: '5. Base Splitting (Friendly Blocks)',

@@ -210,7 +210,7 @@ export const QUANT_RULE_EXAMPLES_PART_1: Record<string, RuleQuickExample> = {
     title: 'Sibling Multiples (1/7, 1/8, 1/6)',
     prompt: 'Find: 42.84% of 490 + 62.5% of 320 + 83.33% of 180',
     steps: [
-      'Recognize family multiples: 42.84% = 3 × 14.28% = 3/7; 62.5% = 5 × 12.5% = 5/8; 83.33% = 5 × 16⅔% = 5/6.',
+      'Recognize family multiples: 42.84% (≈ 42.86%) = 3 × 14.29% = 3/7; 62.5% = 5 × 12.5% = 5/8; 83.33% = 5 × 16.67% = 5/6.',
       'Term 1: (3/7) × 490 = 3 × 70 = 210.',
       'Term 2: (5/8) × 320 = 5 × 40 = 200.',
       'Term 3: (5/6) × 180 = 5 × 30 = 150.',
@@ -221,10 +221,10 @@ export const QUANT_RULE_EXAMPLES_PART_1: Record<string, RuleQuickExample> = {
   },
   'q-pct-fractions:2': {
     title: 'Improper Fractions Above 100%',
-    prompt: 'Evaluate: 116⅔% of 420 + 266⅔% of 90',
+    prompt: 'Evaluate: 116.67% of 420 + 266.67% of 90',
     steps: [
-      'Split off the whole hundreds: 116⅔% = 100% + 16⅔% = 1 + 1/6 = 7/6.',
-      'Split the second: 266⅔% = 200% + 66⅔% = 2 + 2/3 = 8/3.',
+      'Split off the whole hundreds: 116.67% = 100% + 16.67% = 1 + 1/6 = 7/6.',
+      'Split the second: 266.67% = 200% + 66.67% = 2 + 2/3 = 8/3.',
       'Compute term 1: (7/6) × 420 = 7 × 70 = 490.',
       'Compute term 2: (8/3) × 90 = 8 × 30 = 240. Sum = 490 + 240 = 730.',
     ],

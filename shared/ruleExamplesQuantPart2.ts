@@ -209,7 +209,7 @@ export const QUANT_RULE_EXAMPLES_PART_2: Record<string, RuleQuickExample> = {
       'Count free shirts given away: Y = 1 shirt.',
       'Apply Discount % = Free ÷ Total × 100 = (1 ÷ 4) × 100 = 25%.',
     ],
-    answer: '25% discount (NOT 33⅓%!)',
+    answer: '25% discount (NOT 33.33%!)',
     takeaway: 'Always divide free items by TOTAL items taken home (X + Y), never by paid items alone (X).',
   },
   'q-profit-loss:4': {
@@ -358,13 +358,13 @@ export const QUANT_RULE_EXAMPLES_PART_2: Record<string, RuleQuickExample> = {
   },
   'q-ab-successive:1': {
     title: 'Benchmark Fraction Pair Swap',
-    prompt: 'If sugar price jumps by 16⅔% (≈ 16.67%), by what exact % must consumption fall to keep spending identical?',
+    prompt: 'If sugar price jumps by 16.67%, by what exact % must consumption fall to keep spending identical?',
     steps: [
-      'Recognize the standard benchmark fraction: +16⅔% = +1/6.',
+      'Recognize the standard benchmark fraction: +16.67% ≈ +1/6.',
       'Recall its immediate AB partner: +1/6 swaps straight to −1/7.',
-      'Convert −1/7 accurately: −14²/₇% (≈ −14.29%, slightly above 14.28%).',
+      'Convert −1/7 to decimal: −14.29% (often printed 14.28%).',
     ],
-    answer: '14²/₇% reduction (≈ 14.29%; check: 7/6 × 6/7 = 1)',
+    answer: '14.29% reduction (check: 7/6 × 6/7 = 1)',
     takeaway: 'Memorizing the chain 1/2 ↔ 1/3 ↔ 1/4 ↔ 1/5 ↔ 1/6 ↔ 1/7 solves constant-product problems on sight.',
   },
   'q-ab-successive:2': {

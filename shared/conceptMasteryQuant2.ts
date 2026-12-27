@@ -55,7 +55,7 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
       coreTrick:
         'Kill the bulky (1 + R/100)³ formula forever! Take R% of P to get a, R% of a to get b, and R% of b to get c. Multiply by 2:1 (for 2Y) or 3:3:1 (for 3Y). Even better: the FIRST term is always SI, and everything after it is directly (CI − SI)!',
       whenToUse:
-        'Exact 2Y/3Y CI totals, (CI − SI) differences, and awkward rates like 12.5% or 16⅔%.',
+        'Exact 2Y/3Y CI totals, (CI − SI) differences, and awkward rates like 12.5% or 16.67%.',
       quickSteps: [
         'For 3Y: compute a = R% of P → b = R% of a → c = R% of b.',
         'CI = 3a + 3b + c  |  SI = 3a  |  (CI − SI) = 3b + c.',
@@ -93,7 +93,7 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Ratio Table Before → After',
       coreTrick:
-        'For 2 or more successive percentage steps (especially fractional ones like +12.5%, +16⅔%, −20%), stack tiny Initial → Final integer columns and multiply vertically (cancelling cross-wise between the two columns!).',
+        'For 2 or more successive percentage steps (especially fractional ones like +12.5%, +16.67%, −20%), stack tiny Initial → Final integer columns and multiply vertically (cancelling cross-wise between the two columns!).',
       whenToUse:
         '2-step constant-product flips (use AB rule), or 3+ successive steps (use Initial:Final columns).',
       quickSteps: [

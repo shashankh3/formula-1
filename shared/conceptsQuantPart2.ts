@@ -180,17 +180,17 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
       {
         heading: '2. Markup + Discount Net Profit %',
         detail:
-          'Marking an item up by M% raises the tag from CP to MP, and then giving D% discount cuts the tag from MP down to SP. Because D% acts on the larger Marked Price (not the original CP), you cannot just subtract M − D.\n\nFormula: Net Profit % = M − D − (M × D) ÷ 100 (positive = profit, negative = loss, 0 = no profit/no loss). Equivalently, multiply factors: SP/CP = (1 + M/100) × (1 − D/100), which works faster for ugly fractions like +16⅔% markup or two discounts in a row.',
+          'Marking an item up by M% raises the tag from CP to MP, and then giving D% discount cuts the tag from MP down to SP. Because D% acts on the larger Marked Price (not the original CP), you cannot just subtract M − D.\n\nFormula: Net Profit % = M − D − (M × D) ÷ 100 (positive = profit, negative = loss, 0 = no profit/no loss). Equivalently, multiply factors: SP/CP = (1 + M/100) × (1 − D/100), which works faster for ugly fractions like +16.67% markup or two discounts in a row.',
       },
       {
         heading: '3. Successive Discounts',
         detail:
-          'Discounts apply one after another on the reduced price, never both on the original MRP. That is why 20% off followed by 10% off leaves 0.80 × 0.90 = 0.72 of the price — a 28% discount, not 30%.\n\nFormula: Single equivalent discount = D₁ + D₂ − (D₁ × D₂) ÷ 100. Order does not matter (10% then 20% also equals 28%). For 3+ discounts or fraction discounts like 12½%, multiply remaining-price fractions (e.g., 7/8 × 4/5) and subtract from 1. Trap: shoppers and students often add D₁ + D₂ blindly and lose easy Prelims marks.',
+          'Discounts apply one after another on the reduced price, never both on the original MRP. That is why 20% off followed by 10% off leaves 0.80 × 0.90 = 0.72 of the price — a 28% discount, not 30%.\n\nFormula: Single equivalent discount = D₁ + D₂ − (D₁ × D₂) ÷ 100. Order does not matter (10% then 20% also equals 28%). For 3+ discounts or fraction discounts like 12.5%, multiply remaining-price fractions (e.g., 7/8 × 4/5) and subtract from 1. Trap: shoppers and students often add D₁ + D₂ blindly and lose easy Prelims marks.',
       },
       {
         heading: '4. Buy X Get Y Free (Denominator Trap!)',
         detail:
-          'Discount always measures what you got free divided by the total marked price of everything you carried out the door — both paid and free items. In "Buy 3 Get 1 Free," you pay for 3 items while taking home 4 identical items.\n\nFormula: Discount % = Free ÷ Total × 100 = Y ÷ (X + Y) × 100. If a store adds an extra cash discount d% on top of "Buy X Get Y Free," convert the freebie to a multiplier X ÷ (X + Y) and multiply by (1 − d/100). Trap: dividing Y by X (getting 33⅓% for Buy 3 Get 1) is the #1 exam trap in this topic.',
+          'Discount always measures what you got free divided by the total marked price of everything you carried out the door — both paid and free items. In "Buy 3 Get 1 Free," you pay for 3 items while taking home 4 identical items.\n\nFormula: Discount % = Free ÷ Total × 100 = Y ÷ (X + Y) × 100. If a store adds an extra cash discount d% on top of "Buy X Get Y Free," convert the freebie to a multiplier X ÷ (X + Y) and multiply by (1 − d/100). Trap: dividing Y by X (getting 33.33% for Buy 3 Get 1) is the #1 exam trap in this topic.',
       },
       {
         heading: '5. Faulty Weight (Cheater Shopkeeper)',
@@ -221,9 +221,9 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
         'Discount −20% multiplier = 0.8 = 4/5.',
         'Faulty weight (charges for 1000g, hands over 900g) multiplier = 1000/900 = 10/9.',
         'Multiply ALL three: (3/2) × (4/5) × (10/9) = 120 ÷ 90 = 4/3.',
-        '4/3 means SP is 1/3 above CP → +33⅓% net profit!',
+        '4/3 means SP is 1/3 above CP → +33.33% net profit!',
       ],
-      answer: '33⅓% profit',
+      answer: '33.33% profit',
     },
     extraExamples: [
       {
@@ -243,13 +243,13 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
         steps: [
           'Profit measured on SP of K = 11 out of N = 33 sold.',
           'Actual CP = 33 − 11 = 22 meters’ SP.',
-          'Profit % = 11 ÷ 22 × 100 = 50% (NOT 11 ÷ 33 = 33⅓%!).',
+          'Profit % = 11 ÷ 22 × 100 = 50% (NOT 11 ÷ 33 = 33.33%!).',
         ],
         answer: '50%',
       },
     ],
     shortcut: 'Always compute 1 − d% factors with the Golden Multiplier (SP/CP) — skips finding intermediate ₹ SP entirely!',
-    commonTrap: 'Dividing Buy 3 Get 1 Free by 3 (33⅓%) instead of 4 (25%), or dividing faulty weight gain by 1000g instead of actual grams given.',
+    commonTrap: 'Dividing Buy 3 Get 1 Free by 3 (33.33%) instead of 4 (25%), or dividing faulty weight gain by 1000g instead of actual grams given.',
     whenToSkip: 'Single-step P&L takes <20s. Multi-tier dealer→wholesaler→retailer chains can take 45s — tackle on Round 2 if busy.',
     remember: 'Free = Y/(X+Y).  Faulty wt = (C−A)/A.  Equal SP ±x% = ALWAYS (x²/100)% loss.',
   },
@@ -365,12 +365,12 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
       {
         heading: '2. Quick Benchmark Pairs',
         detail:
-          'Memorizing these adjacent unit-fraction swaps solves Prelims expenditure, area, and salary comparison questions in under two seconds without any division.\n\n+50% (+1/2) ↔ −33⅓% (−1/3) | +33⅓% (+1/3) ↔ −25% (−1/4) | +25% (+1/4) ↔ −20% (−1/5) | +20% (+1/5) ↔ −16⅔% (−1/6) | +16⅔% (+1/6) ↔ −14²/₇% (−1/7).\n\nNotice the exact reciprocal pattern: rising from n to n + 1 always pairs with dropping from n + 1 back to n. Trap: 1/7 rounds to 14.29% (never write 14.28% when options sit tight!).',
+          'Memorizing these adjacent unit-fraction swaps solves Prelims expenditure, area, and salary comparison questions in under two seconds without any division.\n\n+50% (+1/2) ↔ −33.33% (−1/3) | +33.33% (+1/3) ↔ −25% (−1/4) | +25% (+1/4) ↔ −20% (−1/5) | +20% (+1/5) ↔ −16.67% (−1/6) | +16.67% (+1/6) ↔ −14.29% (−1/7).\n\nNotice the exact reciprocal pattern: rising from n to n + 1 always pairs with dropping from n + 1 back to n. Trap: 1/7 rounds to 14.29% (sometimes printed 14.28%).',
       },
       {
         heading: '3. Successive % Change Formula',
         detail:
-          'When two percentage changes happen one after the other on the SAME quantity (or multiply together as in Area = L × B, Revenue = Price × Sales), the second change acts on the updated value, not the original 100.\n\nFormula: Net % = a + b + (a × b) ÷ 100. Plug increases as (+) and decreases as (−), and watch the sign of a × b carefully (two negatives make a positive term!). Use when values are clean integers; switch to fraction multipliers when rates are messy like 14²/₇% or 37.5%.',
+          'When two percentage changes happen one after the other on the SAME quantity (or multiply together as in Area = L × B, Revenue = Price × Sales), the second change acts on the updated value, not the original 100.\n\nFormula: Net % = a + b + (a × b) ÷ 100. Plug increases as (+) and decreases as (−), and watch the sign of a × b carefully (two negatives make a positive term!). Use when values are clean integers; switch to fraction multipliers when rates are messy like 14.29% or 37.5%.',
       },
       {
         heading: '4. Equal Rise & Fall (+x% then −x%)',
