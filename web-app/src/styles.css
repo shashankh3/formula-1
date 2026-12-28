@@ -7080,7 +7080,7 @@ a {
   font-weight: 600;
 }
 
-.nv-bd-ex span {
+.nv-bd-ex > .nv-bd-ex-lbl {
   font-weight: 800;
   color: #0e7490;
   text-transform: uppercase;
@@ -7093,8 +7093,16 @@ a {
   background: rgba(255, 255, 255, 0.06);
 }
 
-.reader-sheet.theme-obsidian .nv-bd-ex span {
+.reader-sheet.theme-obsidian .nv-bd-ex > .nv-bd-ex-lbl {
   color: #67e8f9;
+}
+
+.math-overline {
+  display: inline-block;
+  border-top: 1.5px solid currentColor;
+  padding-top: 0.5px;
+  line-height: 1.05;
+  margin-top: 1px;
 }
 
 .nv-bd-steps {

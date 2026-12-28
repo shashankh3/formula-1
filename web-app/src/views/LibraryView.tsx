@@ -737,7 +737,7 @@ export function LibraryView({
                                 </span>
                               </div>
                               <div className="nv-bd-ex">
-                                <span>Example:</span>{' '}
+                                <span className="nv-bd-ex-lbl">Example:</span>{' '}
                                 <MathText text={normalizeReadableText(bd.example)} />
                               </div>
                               <ol className="nv-bd-steps">
