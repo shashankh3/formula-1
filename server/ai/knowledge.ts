@@ -396,7 +396,7 @@ function buildIndex(): { docs: KnowledgeDoc[]; idf: Map<string, number> } {
       });
     }
 
-    // 7B-2. Dedicated Speed Tricks doc so zero tricks truncate
+    // 7B-2. Dedicated Speed Tricks doc + individual "Why it works" breakdown docs so zero tricks truncate
     const nvTip = NAVNEET_TIWARI_TIPS[ch.id];
     if (nvTip) {
       addDoc(docs, {
@@ -407,6 +407,17 @@ function buildIndex(): { docs: KnowledgeDoc[]; idf: Map<string, number> } {
         rawSearch: `${ch.title} speed tricks mental math shortcut ${nvTip.methodName} ${nvTip.coreTrick} ${nvTip.speedHabits.join(' ')} ${nvTip.dailyDrill}`,
         snippet: `[${subjLabel} · Speed Tricks · ${ch.title}] ${nvTip.methodName}: ${nvTip.coreTrick} Tricks: ${nvTip.speedHabits.join('; ')}. Drill: ${nvTip.dailyDrill}`.slice(0, 1550),
         priorityBoost: 2,
+      });
+      nvTip.breakdowns?.forEach((bd, idx) => {
+        addDoc(docs, {
+          id: `ch-navneet-why:${ch.id}:${idx}`,
+          groupKey: `ch:${ch.id}`,
+          section,
+          title: `${ch.title} — Why it works: ${bd.title}`,
+          rawSearch: `${ch.title} speed trick why ${bd.title} ${bd.example} ${bd.steps.join(' ')} ${bd.why} ${bd.result} ${bd.watchOut ?? ''}`,
+          snippet: `[${subjLabel} · Speed Tricks Why · ${ch.title}] ${bd.title} | Example: ${bd.example} | Steps: ${bd.steps.join(' → ')} | Why: ${bd.why} | Result: ${bd.result}${bd.watchOut ? ` | Watch out: ${bd.watchOut}` : ''}`.slice(0, 1550),
+          priorityBoost: 2,
+        });
       });
     }
 

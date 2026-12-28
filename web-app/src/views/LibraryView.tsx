@@ -722,6 +722,46 @@ export function LibraryView({
                         </li>
                       ))}
                     </ul>
+                    {activeNavneetTip.breakdowns?.length ? (
+                      <div className="nv-bd-section">
+                        <div className="nv-bd-kicker">Why it works · Step-by-step</div>
+                        <div className="nv-bd-list">
+                          {activeNavneetTip.breakdowns.map((bd, i) => (
+                            <div key={i} className="nv-bd-card">
+                              <div className="nv-bd-head">
+                                <strong>
+                                  <MathText text={normalizeReadableText(bd.title)} />
+                                </strong>
+                                <span className="nv-bd-result">
+                                  <MathText text={normalizeReadableText(bd.result)} />
+                                </span>
+                              </div>
+                              <div className="nv-bd-ex">
+                                <span>Example:</span>{' '}
+                                <MathText text={normalizeReadableText(bd.example)} />
+                              </div>
+                              <ol className="nv-bd-steps">
+                                {bd.steps.map((st, sIdx) => (
+                                  <li key={sIdx}>
+                                    <MathText text={normalizeReadableText(st)} />
+                                  </li>
+                                ))}
+                              </ol>
+                              <div className="nv-bd-why">
+                                <strong>Why:</strong>{' '}
+                                <MathText text={normalizeReadableText(bd.why)} />
+                              </div>
+                              {bd.watchOut ? (
+                                <div className="nv-bd-watch">
+                                  <strong>Watch out:</strong>{' '}
+                                  <MathText text={normalizeReadableText(bd.watchOut)} />
+                                </div>
+                              ) : null}
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    ) : null}
                     <div className="dual-foot">
                       <strong>Speed drill:</strong>{' '}
                       {normalizeReadableText(activeNavneetTip.dailyDrill)}

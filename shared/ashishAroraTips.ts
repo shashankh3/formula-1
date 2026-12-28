@@ -51,7 +51,7 @@ export const ASHISH_ARORA_TIPS: Record<string, AshishAroraChapterTip> = {
     coreTrick:
       'Speed Math foundation beats blind mock spamming! Pair Base-50 squares (first part = 25 ± d, last 2 digits = d²) with the 2-second cube-root flip (only 2↔8 and 3↔7 swap; every other ending digit stays itself).',
     speedHabits: [
-      'Always keep 2 digits on the right in Base-50: 47² → left 25−3 = 22, right 3² = 09 → 2,209. Carry extra digit left when d ≥ 10: 62² → left 25+12 = 37, right 12² = 144 → carry 1 → 38 & 44 = 3,844.',
+      'Always keep 2 digits on the right in Base-50 — because (50 ± d)² = 100(25 ± d) + d²: 47² → 25−3 = 22 | 09 = 2,209. Carry extra digit left when d ≥ 10: 62² → 37 | 144 → 3,844.',
       'Spot 256, 512, 1024, 4096 immediately as powers of 2 (and 0.8⁴ = 0.4096!).',
       'Remember the exam favourite: x² = 16 gives ±4, while √16 gives +4 ONLY.',
     ],
@@ -151,8 +151,8 @@ export const ASHISH_ARORA_TIPS: Record<string, AshishAroraChapterTip> = {
       'Never write "let CP = x"! Use CP/MP = (100 − D%) / (100 + P%) directly, and chain markups + discounts + faulty weights as ONE single fraction product (SP/CP)!',
     speedHabits: [
       'Same unit CP & SP across two shops? Multiply profit-per-unit directly without computing SP!',
-      'Buy X Get Y Free divides by TOTAL (X + Y). Faulty weight divides by ACTUAL grams given.',
-      'Equal CP (±x%) = 0%.  Equal SP (±x%) = ALWAYS (x²/100)% loss.',
+      'Buy X Get Y Free: discount = Y free ÷ TOTAL (X + Y) items taken home. Faulty weight divides profit by ACTUAL grams given (your true cost!).',
+      'Equal CP (±x%) = 0% (same ₹ base cancels!).  Equal SP (±x%) = ALWAYS (x²/100)% loss (because the losing item had the BIGGER CP!).',
     ],
     dailyDrill: 'Review all 3 base traps (Free Items, Faulty Weight, Profit on SP) weekly until automatic.',
   },
@@ -203,7 +203,7 @@ export const ASHISH_ARORA_TIPS: Record<string, AshishAroraChapterTip> = {
   'q-boats-streams': {
     methodName: '2B vs 2S + 1-Second d = ab Check',
     coreTrick:
-      'Always check if round-trip time T equals (Down + Up)! If d/15 + d/12 = 27, distance d = 15 × 12 = 180 km immediately with ZERO algebra!',
+      'Always check if round-trip time T equals (Down + Up)! Because d/15 + d/12 = d(12+15)/(15×12) = 27, canceling 27 gives d = 15 × 12 = 180 km!',
     speedHabits: [
       'Round-trip Total T → 2B underneath.  Time Gap ΔT → 2S underneath.',
       'Use U = D − 2S to jump between two rivers fast.',

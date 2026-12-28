@@ -868,6 +868,163 @@ function ConceptReaderModal({
                         </View>
                       ))}
                     </View>
+                    {navneetTip.breakdowns?.length ? (
+                      <View
+                        style={[
+                          styles.nvBdSection,
+                          {
+                            borderTopColor: theme.isDark
+                              ? 'rgba(103,232,249,0.28)'
+                              : 'rgba(14,116,144,0.26)',
+                          },
+                        ]}
+                      >
+                        <Text
+                          style={[
+                            styles.nvBdKicker,
+                            { color: theme.isDark ? '#67E8F9' : '#0E7490' },
+                          ]}
+                        >
+                          WHY IT WORKS · STEP-BY-STEP
+                        </Text>
+                        {navneetTip.breakdowns.map((bd, i) => (
+                          <View
+                            key={i}
+                            style={[
+                              styles.nvBdCard,
+                              {
+                                backgroundColor: theme.isDark
+                                  ? 'rgba(8,47,73,0.46)'
+                                  : 'rgba(255,255,255,0.88)',
+                                borderColor: theme.isDark
+                                  ? 'rgba(103,232,249,0.24)'
+                                  : 'rgba(14,116,144,0.22)',
+                              },
+                            ]}
+                          >
+                            <View style={styles.nvBdHead}>
+                              <Text
+                                style={[
+                                  styles.nvBdTitle,
+                                  { color: theme.isDark ? '#ECFEFF' : '#0F3A4A' },
+                                ]}
+                              >
+                                {bd.title}
+                              </Text>
+                              <View
+                                style={[
+                                  styles.nvBdResultPill,
+                                  {
+                                    backgroundColor: theme.isDark
+                                      ? 'rgba(103,232,249,0.18)'
+                                      : 'rgba(14,116,144,0.13)',
+                                  },
+                                ]}
+                              >
+                                <Text
+                                  style={[
+                                    styles.nvBdResultTxt,
+                                    { color: theme.isDark ? '#A5F3FC' : '#0C5D73' },
+                                  ]}
+                                >
+                                  {bd.result}
+                                </Text>
+                              </View>
+                            </View>
+                            <View
+                              style={[
+                                styles.nvBdExBox,
+                                {
+                                  backgroundColor: theme.isDark
+                                    ? 'rgba(255,255,255,0.06)'
+                                    : 'rgba(14,116,144,0.08)',
+                                },
+                              ]}
+                            >
+                              <Text
+                                style={[
+                                  styles.nvBdExTxt,
+                                  { color: theme.isDark ? '#E0F7FA' : '#0F3A4A' },
+                                ]}
+                              >
+                                <Text
+                                  style={{
+                                    fontWeight: '900',
+                                    color: theme.isDark ? '#67E8F9' : '#0E7490',
+                                  }}
+                                >
+                                  EXAMPLE:{' '}
+                                </Text>
+                                {bd.example}
+                              </Text>
+                            </View>
+                            <View style={{ gap: 4 }}>
+                              {bd.steps.map((st, sIdx) => (
+                                <Text
+                                  key={sIdx}
+                                  style={[
+                                    styles.nvBdStepTxt,
+                                    {
+                                      color: theme.isDark ? '#CFFAFE' : '#164E63',
+                                      fontSize: fs.body - 1,
+                                      lineHeight: fs.line - 2,
+                                    },
+                                  ]}
+                                >
+                                  {sIdx + 1}. {st}
+                                </Text>
+                              ))}
+                            </View>
+                            <View
+                              style={[
+                                styles.nvBdWhyBox,
+                                {
+                                  borderLeftColor: theme.isDark ? '#22D3EE' : '#0E7490',
+                                  backgroundColor: theme.isDark
+                                    ? 'rgba(6,182,212,0.16)'
+                                    : '#ECFEFF',
+                                },
+                              ]}
+                            >
+                              <Text
+                                style={[
+                                  styles.nvBdWhyTxt,
+                                  { color: theme.isDark ? '#ECFEFF' : '#0F3A4A' },
+                                ]}
+                              >
+                                <Text style={{ fontWeight: '900' }}>Why: </Text>
+                                {bd.why}
+                              </Text>
+                            </View>
+                            {bd.watchOut ? (
+                              <View
+                                style={[
+                                  styles.nvBdWatchBox,
+                                  {
+                                    backgroundColor: theme.isDark
+                                      ? 'rgba(245,158,11,0.14)'
+                                      : '#FFFBEB',
+                                    borderColor: theme.isDark
+                                      ? 'rgba(251,191,36,0.32)'
+                                      : '#FDE68A',
+                                  },
+                                ]}
+                              >
+                                <Text
+                                  style={[
+                                    styles.nvBdWatchTxt,
+                                    { color: theme.isDark ? '#FEF3C7' : '#78350F' },
+                                  ]}
+                                >
+                                  <Text style={{ fontWeight: '900' }}>Watch out: </Text>
+                                  {bd.watchOut}
+                                </Text>
+                              </View>
+                            ) : null}
+                          </View>
+                        ))}
+                      </View>
+                    ) : null}
                     <View
                       style={[
                         styles.ashishDrillStrip,
@@ -1996,6 +2153,80 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     lineHeight: 19.5,
+  },
+  nvBdSection: {
+    marginTop: 4,
+    paddingTop: 12,
+    borderTopWidth: 1,
+    gap: 10,
+  },
+  nvBdKicker: {
+    fontSize: 11,
+    fontWeight: '900',
+    letterSpacing: 0.7,
+  },
+  nvBdCard: {
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 12,
+    gap: 8,
+  },
+  nvBdHead: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'flex-start',
+    justifyContent: 'space-between',
+    gap: 6,
+  },
+  nvBdTitle: {
+    flexShrink: 1,
+    fontSize: 14.5,
+    fontWeight: '800',
+    lineHeight: 20,
+  },
+  nvBdResultPill: {
+    borderRadius: 999,
+    paddingHorizontal: 9,
+    paddingVertical: 3,
+  },
+  nvBdResultTxt: {
+    fontSize: 11.5,
+    fontWeight: '800',
+  },
+  nvBdExBox: {
+    borderRadius: 8,
+    paddingHorizontal: 9,
+    paddingVertical: 6,
+  },
+  nvBdExTxt: {
+    fontSize: 13,
+    fontWeight: '600',
+    lineHeight: 18.5,
+  },
+  nvBdStepTxt: {
+    fontWeight: '500',
+  },
+  nvBdWhyBox: {
+    borderLeftWidth: 3,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 7,
+  },
+  nvBdWhyTxt: {
+    fontSize: 13,
+    fontWeight: '600',
+    lineHeight: 18.5,
+  },
+  nvBdWatchBox: {
+    borderWidth: 1,
+    borderRadius: 8,
+    paddingHorizontal: 10,
+    paddingVertical: 6.5,
+  },
+  nvBdWatchTxt: {
+    fontSize: 12.5,
+    fontWeight: '600',
+    lineHeight: 18,
   },
   labSub: {
     fontSize: 14,
