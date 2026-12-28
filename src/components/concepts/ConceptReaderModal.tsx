@@ -41,6 +41,7 @@ import {
 import { ASHISH_ARORA_TIPS } from '../../../shared/ashishAroraTips';
 import { CONCEPT_MASTERY_GUIDES } from '../../../shared/conceptMasteryGuide';
 import { ConceptLesson } from '../../../shared/conceptsTypes';
+import { NAVNEET_TIWARI_TIPS } from '../../../shared/navneetTiwariTips';
 import { QUANT_RULE_EXAMPLES } from '../../../shared/ruleExamplesQuant';
 import { REASONING_RULE_EXAMPLES } from '../../../shared/ruleExamplesReasoning';
 import { RuleQuickExample } from '../../../shared/ruleExamplesTypes';
@@ -67,9 +68,9 @@ const ALL_RULE_EXAMPLES: Record<string, RuleQuickExample> = {
 };
 
 const FONT_STEPS = [
-  { label: 'S', body: 14.5, line: 24 },
-  { label: 'M', body: 16, line: 26.5 },
-  { label: 'L', body: 18, line: 29.5 },
+  { label: 'S', body: 15, line: 24.5 },
+  { label: 'M', body: 16.5, line: 27 },
+  { label: 'L', body: 18.5, line: 30 },
 ] as const;
 
 type SectionId = 'idea' | 'compare' | 'tricks' | 'visual' | 'lab' | 'rules' | 'examples' | 'traps' | 'quiz' | 'notes';
@@ -191,7 +192,7 @@ function ConceptReaderModal({
 
   const [scrollPct, setScrollPct] = useState(0);
   const [revealedSteps, setRevealedSteps] = useState<Record<number, number>>({});
-  const [methodTab, setMethodTab] = useState<'ashish' | 'companion'>('ashish');
+  const [methodTab, setMethodTab] = useState<'ashish' | 'companion' | 'navneet'>('ashish');
   const [draftNote, setDraftNote] = useState(noteText);
   const [noteSavedFlash, setNoteSavedFlash] = useState(false);
 
@@ -219,6 +220,7 @@ function ConceptReaderModal({
   }, [lesson?.id]);
 
   const tip = lesson ? ASHISH_ARORA_TIPS[lesson.id] : undefined;
+  const navneetTip = lesson ? NAVNEET_TIWARI_TIPS[lesson.id] : undefined;
   const guide = lesson ? CONCEPT_MASTERY_GUIDES[lesson.id] : undefined;
   const labConfig = lesson ? CHAPTER_LAB_MAP[lesson.id] : undefined;
   const diagramProps = useMemo(
@@ -230,7 +232,7 @@ function ConceptReaderModal({
     if (!lesson) return [];
     const list: { id: SectionId; label: string }[] = [{ id: 'idea', label: 'Idea' }];
     if (guide) list.push({ id: 'compare', label: 'Compare' });
-    if (tip || guide) list.push({ id: 'tricks', label: 'Tricks' });
+    if (tip || guide || navneetTip) list.push({ id: 'tricks', label: 'Tricks' });
     list.push({ id: 'visual', label: 'Visual' });
     if (labConfig) list.push({ id: 'lab', label: 'Lab' });
     list.push({ id: 'rules', label: 'Rules' });
@@ -239,7 +241,7 @@ function ConceptReaderModal({
     list.push({ id: 'quiz', label: 'Quiz' });
     list.push({ id: 'notes', label: 'Notes' });
     return list;
-  }, [lesson, tip, guide, labConfig]);
+  }, [lesson, tip, navneetTip, guide, labConfig]);
 
   const recordSectionY = useCallback((id: SectionId, y: number) => {
     sectionYRef.current[id] = y;
@@ -649,7 +651,7 @@ function ConceptReaderModal({
                 <Text
                   style={[
                     styles.cmpPrompt,
-                    { color: theme.ink, backgroundColor: theme.surfaceAlt, fontSize: fs.body - 0.8 },
+                    { color: theme.ink, backgroundColor: theme.surfaceAlt, fontSize: fs.body - 0.2 },
                   ]}
                 >
                   {guide.comparison.samplePrompt}
@@ -674,7 +676,7 @@ function ConceptReaderModal({
                       key={i}
                       style={[
                         styles.prose,
-                        { color: theme.roseInk, fontSize: fs.body - 1.3, lineHeight: fs.line - 3.5 },
+                        { color: theme.roseInk, fontSize: fs.body - 0.5, lineHeight: fs.line - 1.5 },
                       ]}
                     >
                       {i + 1}. {st}
@@ -701,7 +703,7 @@ function ConceptReaderModal({
                       key={i}
                       style={[
                         styles.prose,
-                        { color: theme.sageInk, fontSize: fs.body - 1.2, lineHeight: fs.line - 3.2 },
+                        { color: theme.sageInk, fontSize: fs.body - 0.5, lineHeight: fs.line - 1.5 },
                       ]}
                     >
                       {i + 1}. {st}
@@ -719,8 +721,8 @@ function ConceptReaderModal({
               </View>
             ) : null}
 
-            {/* 2. Dual Master Spotlight: Ashish Arora & Kaushik Mohanty (or Reasoning Zero-Error Logic) */}
-            {tip || guide ? (
+            {/* 2. Tri-Master Spotlight: Ashish Arora, Kaushik Mohanty & Navneet Tiwari (or Reasoning Zero-Error Logic) */}
+            {tip || guide || navneetTip ? (
               <View
                 onLayout={(e) => recordSectionY('tricks', e.nativeEvent.layout.y)}
                 style={{ gap: 12 }}
@@ -748,6 +750,7 @@ function ConceptReaderModal({
                         fill={methodTab === 'ashish' ? (theme.isDark ? Colors.navyDeep : '#FFFFFF') : 'transparent'}
                       />
                       <Text
+                        numberOfLines={1}
                         style={[
                           styles.dualToggleTxt,
                           {
@@ -760,7 +763,7 @@ function ConceptReaderModal({
                           },
                         ]}
                       >
-                        Ashish Arora
+                        {navneetTip ? 'Ashish' : 'Ashish Arora'}
                       </Text>
                     </Pressable>
                     <Pressable
@@ -778,18 +781,122 @@ function ConceptReaderModal({
                         color={methodTab === 'companion' ? '#FFFFFF' : theme.muted}
                       />
                       <Text
+                        numberOfLines={1}
                         style={[
                           styles.dualToggleTxt,
                           { color: methodTab === 'companion' ? '#FFFFFF' : theme.muted },
                         ]}
                       >
-                        {lesson.subject === 'quant' ? 'Kaushik Mohanty' : 'Zero-Error Logic'}
+                        {lesson.subject === 'quant' ? (navneetTip ? 'Kaushik' : 'Kaushik Mohanty') : 'Zero-Error Logic'}
                       </Text>
                     </Pressable>
+                    {navneetTip ? (
+                      <Pressable
+                        onPress={() => {
+                          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => {});
+                          setMethodTab('navneet');
+                        }}
+                        style={[
+                          styles.dualToggleBtn,
+                          methodTab === 'navneet' && { backgroundColor: '#0E7490' },
+                        ]}
+                      >
+                        <Sparkles
+                          size={12}
+                          color={methodTab === 'navneet' ? '#FFFFFF' : theme.muted}
+                        />
+                        <Text
+                          numberOfLines={1}
+                          style={[
+                            styles.dualToggleTxt,
+                            { color: methodTab === 'navneet' ? '#FFFFFF' : theme.muted },
+                          ]}
+                        >
+                          Navneet
+                        </Text>
+                      </Pressable>
+                    ) : null}
                   </View>
                 ) : null}
 
-                {methodTab === 'companion' && guide ? (
+                {methodTab === 'navneet' && navneetTip ? (
+                  <View
+                    style={[
+                      styles.ashishCard,
+                      {
+                        backgroundColor: theme.isDark ? 'rgba(6,182,212,0.14)' : '#ECFEFF',
+                        borderColor: theme.isDark ? 'rgba(103,232,249,0.32)' : '#A5F3FC',
+                        borderLeftColor: '#0E7490',
+                      },
+                    ]}
+                  >
+                    <View style={styles.ashishTopRow}>
+                      <View style={[styles.ashishBadge, { backgroundColor: '#0E7490' }]}>
+                        <Sparkles size={11} color="#FFFFFF" />
+                        <Text style={styles.ashishBadgeTxt}>
+                          NAVNEET TIWARI · VIRAL MATHS
+                        </Text>
+                      </View>
+                      <Text
+                        style={{
+                          fontSize: 11.5,
+                          fontWeight: '800',
+                          color: theme.isDark ? '#A5F3FC' : '#0C5D73',
+                          marginLeft: 'auto',
+                        }}
+                      >
+                        {navneetTip.sourceChannel}
+                      </Text>
+                    </View>
+                    <Text style={[styles.ashishMethod, { color: theme.ink }]}>
+                      {navneetTip.methodName}
+                    </Text>
+                    <Text
+                      style={[
+                        styles.prose,
+                        { color: theme.ink, fontSize: fs.body - 0.3, lineHeight: fs.line - 0.5 },
+                      ]}
+                    >
+                      {navneetTip.coreTrick}
+                    </Text>
+                    <View style={styles.ashishBullets}>
+                      {navneetTip.speedHabits.map((h, i) => (
+                        <View key={i} style={styles.ashishBulletRow}>
+                          <View style={[styles.ashishDot, { backgroundColor: '#0E7490' }]} />
+                          <Text
+                            style={[
+                              styles.ashishBulletTxt,
+                              {
+                                color: theme.isDark ? '#CFFAFE' : '#164E63',
+                                fontSize: fs.body - 0.5,
+                                lineHeight: fs.line - 1.5,
+                              },
+                            ]}
+                          >
+                            {h}
+                          </Text>
+                        </View>
+                      ))}
+                    </View>
+                    <View
+                      style={[
+                        styles.ashishDrillStrip,
+                        {
+                          backgroundColor: theme.isDark
+                            ? 'rgba(255,255,255,0.06)'
+                            : 'rgba(255,255,255,0.78)',
+                        },
+                      ]}
+                    >
+                      <Text style={[styles.ashishDrillLbl, { color: theme.isDark ? '#67E8F9' : '#0E7490' }]}>
+                        VIRAL MATHS DRILL
+                      </Text>
+                      <Text style={[styles.ashishDrillTxt, { color: theme.ink }]}>
+                        {navneetTip.dailyDrill}
+                      </Text>
+                    </View>
+                  </View>
+                ) : methodTab === 'companion' && guide ? (
                   <View
                     style={[
                       styles.ashishCard,
@@ -1071,7 +1178,7 @@ function ConceptReaderModal({
                                     <Text
                                       style={[
                                         styles.formulaChipTxt,
-                                        { color: theme.ink, fontSize: Math.max(13, fs.body - 1.5) },
+                                        { color: theme.ink, fontSize: Math.max(14, fs.body - 0.8) },
                                       ]}
                                     >
                                       {part}
@@ -1185,8 +1292,8 @@ function ConceptReaderModal({
                                       {
                                         color: theme.ink,
                                         flex: 1,
-                                        fontSize: fs.body - 1,
-                                        lineHeight: fs.line - 2.5,
+                                        fontSize: fs.body - 0.3,
+                                        lineHeight: fs.line - 1.2,
                                       },
                                     ]}
                                   >
@@ -1207,7 +1314,7 @@ function ConceptReaderModal({
                             <Text
                               style={[
                                 styles.ruleExAnsTxt,
-                                { color: theme.sageInk, fontSize: fs.body - 0.9 },
+                                { color: theme.sageInk, fontSize: fs.body - 0.3 },
                               ]}
                             >
                               Answer: {quickEx.answer}
@@ -1220,8 +1327,8 @@ function ConceptReaderModal({
                                 styles.ruleExTakeaway,
                                 {
                                   color: theme.muted,
-                                  fontSize: Math.max(12.5, fs.body - 1.8),
-                                  lineHeight: Math.max(18, fs.line - 4.5),
+                                  fontSize: Math.max(13.5, fs.body - 1),
+                                  lineHeight: Math.max(20, fs.line - 2.5),
                                 },
                               ]}
                             >
@@ -1681,7 +1788,7 @@ const styles = StyleSheet.create({
     fontWeight: '700',
   },
   readerBarPct: {
-    fontSize: 10.5,
+    fontSize: 11.5,
     fontWeight: '600',
     fontVariant: ['tabular-nums'],
   },
@@ -1732,7 +1839,7 @@ const styles = StyleSheet.create({
     paddingVertical: 4.5,
   },
   jumpChipTxt: {
-    fontSize: 11.5,
+    fontSize: 12.5,
     fontWeight: '700',
   },
   modalScroll: {
@@ -1775,7 +1882,7 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
   },
   statusBadgeTxt: {
-    fontSize: 10.5,
+    fontSize: 11.5,
     fontWeight: '800',
   },
   examTagsInline: {
@@ -1789,7 +1896,7 @@ const styles = StyleSheet.create({
     borderRadius: 6,
   },
   heroTagTxt: {
-    fontSize: 10.5,
+    fontSize: 11.5,
     fontWeight: '700',
   },
   chapterTitle: {
@@ -1844,6 +1951,8 @@ const styles = StyleSheet.create({
   ashishTopRow: {
     flexDirection: 'row',
     alignItems: 'center',
+    flexWrap: 'wrap',
+    gap: 6,
   },
   ashishBadge: {
     flexDirection: 'row',
@@ -1855,7 +1964,7 @@ const styles = StyleSheet.create({
   },
   ashishBadgeTxt: {
     color: '#FFFFFF',
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '900',
     letterSpacing: 0.6,
   },
@@ -1889,17 +1998,17 @@ const styles = StyleSheet.create({
     gap: 2,
   },
   ashishDrillLbl: {
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '900',
     letterSpacing: 0.6,
   },
   ashishDrillTxt: {
-    fontSize: 13.5,
+    fontSize: 14,
     fontWeight: '600',
     lineHeight: 19.5,
   },
   labSub: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '500',
     lineHeight: 18,
     marginTop: -4,
@@ -1915,7 +2024,7 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   starHint: {
-    fontSize: 11.5,
+    fontSize: 12,
     fontWeight: '600',
   },
   rulesList: {
@@ -1950,12 +2059,12 @@ const styles = StyleSheet.create({
     paddingVertical: 2,
   },
   ruleExPillTxt: {
-    fontSize: 9.5,
+    fontSize: 11,
     fontWeight: '800',
     letterSpacing: 0.7,
   },
   ruleExTitle: {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '700',
     flexShrink: 1,
   },
@@ -1981,7 +2090,7 @@ const styles = StyleSheet.create({
     marginTop: 1,
   },
   ruleExStepNumTxt: {
-    fontSize: 10.5,
+    fontSize: 11.5,
     fontWeight: '800',
   },
   ruleExAnsRow: {
@@ -2180,7 +2289,7 @@ const styles = StyleSheet.create({
     borderRadius: 10,
     paddingHorizontal: 12,
     paddingVertical: 10,
-    fontSize: 13.5,
+    fontSize: 14.5,
     fontWeight: '500',
     lineHeight: 20,
   },
@@ -2212,11 +2321,11 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   pnKicker: {
-    fontSize: 10.5,
+    fontSize: 11.5,
     fontWeight: '700',
   },
   pnTitle: {
-    fontSize: 12.5,
+    fontSize: 13.5,
     fontWeight: '700',
   },
   modalFooter: {
@@ -2307,13 +2416,13 @@ const styles = StyleSheet.create({
     fontVariant: ['tabular-nums'],
   },
   cmpAns: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '800',
     marginTop: 2,
   },
   cmpWhy: {
-    fontSize: 12.5,
-    lineHeight: 18,
+    fontSize: 13.5,
+    lineHeight: 19.5,
   },
   dualToggle: {
     flexDirection: 'row',
@@ -2364,12 +2473,12 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   bpLabel: {
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '800',
   },
   bpHint: {
-    fontSize: 11,
-    lineHeight: 15.5,
+    fontSize: 12,
+    lineHeight: 17.5,
     marginTop: 1,
   },
 });

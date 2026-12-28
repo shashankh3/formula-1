@@ -164,17 +164,21 @@ function ConceptChapterCheck({ lesson, theme, alreadyMastered, onMastered }: Pro
                         styles.optBtn,
                         {
                           backgroundColor: rightOpt
-                            ? '#ECFDF5'
+                            ? theme.sageBg
                             : wrongOpt
-                            ? '#FEF2F2'
+                            ? theme.roseBg
                             : theme.surface,
                           borderColor: rightOpt
-                            ? Colors.emerald
+                            ? theme.isDark
+                              ? theme.sageInk
+                              : Colors.emerald
                             : wrongOpt
-                            ? Colors.crimson
+                            ? theme.isDark
+                              ? theme.roseInk
+                              : Colors.crimson
                             : theme.border,
                         },
-                        answered && !rightOpt && !wrongOpt && { opacity: 0.55 },
+                        answered && !rightOpt && !wrongOpt && { opacity: 0.78 },
                       ]}
                     >
                       <View
@@ -204,9 +208,9 @@ function ConceptChapterCheck({ lesson, theme, alreadyMastered, onMastered }: Pro
                           styles.optTxt,
                           {
                             color: rightOpt
-                              ? '#065F46'
+                              ? theme.sageInk
                               : wrongOpt
-                              ? '#991B1B'
+                              ? theme.roseInk
                               : theme.ink,
                           },
                         ]}
@@ -266,9 +270,9 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   sub: {
-    fontSize: 12.5,
+    fontSize: 13.5,
     fontWeight: '500',
-    lineHeight: 17,
+    lineHeight: 19,
   },
   shuffleBtn: {
     flexDirection: 'row',
@@ -276,23 +280,23 @@ const styles = StyleSheet.create({
     gap: 5,
     borderWidth: 1,
     borderRadius: Radii.pill,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
+    paddingHorizontal: 11,
+    paddingVertical: 6.5,
   },
   shuffleTxt: {
-    fontSize: 11.5,
+    fontSize: 12.5,
     fontWeight: '800',
   },
   scoreBanner: {
     borderWidth: 1,
     borderRadius: 10,
     paddingHorizontal: 12,
-    paddingVertical: 9,
+    paddingVertical: 10,
   },
   scoreBannerTxt: {
-    fontSize: 13,
+    fontSize: 13.5,
     fontWeight: '700',
-    lineHeight: 18,
+    lineHeight: 19,
   },
   qList: {
     gap: 12,
@@ -300,23 +304,23 @@ const styles = StyleSheet.create({
   qCard: {
     borderWidth: 1,
     borderRadius: 13,
-    padding: 13,
+    padding: 14,
     gap: 10,
   },
   qMeta: {
-    fontSize: 11,
+    fontSize: 11.5,
     fontWeight: '700',
     textTransform: 'uppercase',
     letterSpacing: 0.4,
   },
   qPrompt: {
-    fontSize: 14.5,
+    fontSize: 15,
     fontWeight: '700',
-    lineHeight: 21,
+    lineHeight: 22,
     fontVariant: ['tabular-nums'],
   },
   opts: {
-    gap: 7,
+    gap: 8,
   },
   optBtn: {
     flexDirection: 'row',
@@ -324,25 +328,25 @@ const styles = StyleSheet.create({
     gap: 10,
     borderWidth: 1.2,
     borderRadius: 10,
-    paddingHorizontal: 11,
-    paddingVertical: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 11,
   },
   badge: {
-    width: 22,
-    height: 22,
+    width: 24,
+    height: 24,
     borderRadius: 99,
     alignItems: 'center',
     justifyContent: 'center',
   },
   badgeTxt: {
-    fontSize: 11,
+    fontSize: 11.5,
     fontWeight: '800',
   },
   optTxt: {
     flex: 1,
-    fontSize: 13.5,
+    fontSize: 14.5,
     fontWeight: '600',
-    lineHeight: 19,
+    lineHeight: 20.5,
     fontVariant: ['tabular-nums'],
   },
 });

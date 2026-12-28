@@ -31,6 +31,7 @@ import {
   TOOLKIT_CATEGORIES,
   type ToolkitCategory,
 } from '../../../shared/dualMasterToolkit';
+import { NAVNEET_TIWARI_TIPS } from '../../../shared/navneetTiwariTips';
 import { QUANT_RULE_EXAMPLES } from '../../../shared/ruleExamplesQuant';
 import { REASONING_RULE_EXAMPLES } from '../../../shared/ruleExamplesReasoning';
 import type { RuleQuickExample } from '../../../shared/ruleExamplesTypes';
@@ -128,7 +129,7 @@ export function LibraryView({
   const [mode, setMode] = useState<'chapters' | 'toolkit' | 'cheatsheet'>('chapters');
   const [cheatTab, setCheatTab] = useState<'methods' | 'starred'>('methods');
   const [toolkitCat, setToolkitCat] = useState<'All' | ToolkitCategory>('All');
-  const [toolkitMaster, setToolkitMaster] = useState<'all' | 'ashish' | 'kaushik' | 'logic'>('all');
+  const [toolkitMaster, setToolkitMaster] = useState<'all' | 'ashish' | 'kaushik' | 'navneet' | 'logic'>('all');
   const [subject, setSubject] = useState<'all' | 'quant' | 'reasoning'>('all');
   const [unitFilter, setUnitFilter] = useState<string>('all');
   const [statusFilter, setStatusFilter] = useState<'all' | 'saved' | 'unread' | 'done' | 'lab' | 'weak'>('all');
@@ -217,6 +218,7 @@ export function LibraryView({
       if (!q) return true;
       const g = CONCEPT_MASTERY_GUIDES[c.id];
       const tip = ASHISH_ARORA_TIPS[c.id];
+      const nvTip = NAVNEET_TIWARI_TIPS[c.id];
       const note = conceptSync.notes[c.id] ?? '';
       return (
         c.title.toLowerCase().includes(q) ||
@@ -227,6 +229,8 @@ export function LibraryView({
         (g?.intuitiveHook.toLowerCase().includes(q) ?? false) ||
         (g?.companionMethod.methodName.toLowerCase().includes(q) ?? false) ||
         (tip?.methodName.toLowerCase().includes(q) ?? false) ||
+        (nvTip?.methodName.toLowerCase().includes(q) ?? false) ||
+        (nvTip?.coreTrick.toLowerCase().includes(q) ?? false) ||
         c.rules.some(
           (r) => r.heading.toLowerCase().includes(q) || r.detail.toLowerCase().includes(q)
         )
@@ -241,6 +245,7 @@ export function LibraryView({
 
   const activeGuide = active ? CONCEPT_MASTERY_GUIDES[active.id] : undefined;
   const activeTip = active ? ASHISH_ARORA_TIPS[active.id] : undefined;
+  const activeNavneetTip = active ? NAVNEET_TIWARI_TIPS[active.id] : undefined;
 
   useEffect(() => {
     if (!active) return;
@@ -358,10 +363,13 @@ export function LibraryView({
       if (subject !== 'all' && ch && ch.subject !== subject) return false;
       if (!q) return true;
       const g = CONCEPT_MASTERY_GUIDES[chapterId];
+      const nv = NAVNEET_TIWARI_TIPS[chapterId];
       return (
         tip.methodName.toLowerCase().includes(q) ||
         tip.coreTrick.toLowerCase().includes(q) ||
         (g?.companionMethod.methodName.toLowerCase().includes(q) ?? false) ||
+        (nv?.methodName.toLowerCase().includes(q) ?? false) ||
+        (nv?.coreTrick.toLowerCase().includes(q) ?? false) ||
         (ch?.title.toLowerCase().includes(q) ?? false) ||
         (ch?.unit.toLowerCase().includes(q) ?? false)
       );
@@ -410,6 +418,7 @@ export function LibraryView({
       if (toolkitCat !== 'All' && t.category !== toolkitCat) return false;
       if (toolkitMaster === 'ashish' && t.master !== 'ashish' && t.master !== 'both') return false;
       if (toolkitMaster === 'kaushik' && t.master !== 'kaushik' && t.master !== 'both') return false;
+      if (toolkitMaster === 'navneet' && t.master !== 'navneet') return false;
       if (toolkitMaster === 'logic' && t.master !== 'logic') return false;
       if (!q) return true;
       return (
@@ -442,7 +451,7 @@ export function LibraryView({
         questionKey: `concept:${active.id}`,
         topicId: active.practiceTopicId,
         subtopic: active.unit,
-        prompt: `Chapter: ${active.title}. ${active.tagline}. Explain this super simply and help solve exam doubts using Ashish Arora / Kaushik Mohanty style shortcuts.`,
+        prompt: `Chapter: ${active.title}. ${active.tagline}. Explain this super simply and help solve exam doubts using Ashish Arora, Kaushik Mohanty & Navneet Tiwari (Viral Maths) style shortcuts.`,
         options: [],
         correctOption: active.remember,
         baseExplanation: `${active.shortcut} | Common trap: ${active.commonTrap} | Key rules: ${topRules}`.slice(
@@ -455,7 +464,7 @@ export function LibraryView({
     const jumpItems: { id: string; label: string }[] = [
       { id: 'sec-idea', label: 'Simple Idea' },
       ...(activeGuide ? [{ id: 'sec-compare', label: 'Slow vs Fast' }] : []),
-      ...(activeTip || activeGuide ? [{ id: 'sec-methods', label: 'Topper Methods' }] : []),
+      ...(activeTip || activeGuide || activeNavneetTip ? [{ id: 'sec-methods', label: 'Topper Methods' }] : []),
       { id: 'sec-visual', label: 'Diagram' },
       ...(hasLab ? [{ id: 'sec-lab', label: 'Live Lab' }] : []),
       { id: 'sec-rules', label: 'Concepts' },
@@ -636,13 +645,13 @@ export function LibraryView({
             </section>
           ) : null}
 
-          {/* 3. Dual Master Spotlight: Ashish Arora + Kaushik Mohanty (or Reasoning Zero-Error Logic) */}
-          {activeTip || activeGuide ? (
+          {/* 3. Tri-Master Spotlight: Ashish Arora + Kaushik Mohanty + Navneet Tiwari (or Reasoning Zero-Error Logic) */}
+          {activeTip || activeGuide || activeNavneetTip ? (
             <section id="sec-methods" className="reader-sec">
               <div className="reader-sec-head">
                 <h2>
                   {active.subject === 'quant'
-                    ? 'Ashish Arora & Kaushik Mohanty Methods'
+                    ? 'Ashish Arora, Kaushik Mohanty & Navneet Tiwari Methods'
                     : 'Speed Trick & Zero-Error Logic'}
                 </h2>
                 <span>Exam-tested habits</span>
@@ -692,6 +701,31 @@ export function LibraryView({
                     <div className="dual-foot">
                       <strong>Best when:</strong>{' '}
                       <MathText text={normalizeReadableText(activeGuide.companionMethod.whenToUse)} />
+                    </div>
+                  </div>
+                ) : null}
+
+                {activeNavneetTip ? (
+                  <div className="dual-card is-navneet">
+                    <div className="dual-head">
+                      <Sparkles size={15} />
+                      <span>Navneet Tiwari · Viral Maths</span>
+                      <span className="dual-source-tag">{activeNavneetTip.sourceChannel}</span>
+                    </div>
+                    <h3>{activeNavneetTip.methodName}</h3>
+                    <p>
+                      <MathText text={normalizeReadableText(activeNavneetTip.coreTrick)} />
+                    </p>
+                    <ul>
+                      {activeNavneetTip.speedHabits.map((h, i) => (
+                        <li key={i}>
+                          <MathText text={normalizeReadableText(h)} />
+                        </li>
+                      ))}
+                    </ul>
+                    <div className="dual-foot">
+                      <strong>Viral Maths drill:</strong>{' '}
+                      {normalizeReadableText(activeNavneetTip.dailyDrill)}
                     </div>
                   </div>
                 ) : null}
@@ -1119,7 +1153,7 @@ export function LibraryView({
               mode === 'chapters'
                 ? 'Search chapters, analogies, shortcuts, formulas, or your notes…'
                 : mode === 'toolkit'
-                ? 'Search JSM, 3:3:1, AB Rule, Cross-Mult, Thread…'
+                ? 'Search JSM, Behrupiya, 37, Dal Badlu, Highway, Zoom, AB Rule…'
                 : 'Search speed shortcuts or starred rules…'
             }
             value={search}
@@ -1161,6 +1195,7 @@ export function LibraryView({
                 { id: 'all', label: 'All' },
                 { id: 'ashish', label: 'Ashish' },
                 { id: 'kaushik', label: 'Kaushik' },
+                { id: 'navneet', label: 'Navneet' },
                 { id: 'logic', label: 'Logic' },
               ] as const
             ).map((m) => (
@@ -1308,7 +1343,7 @@ export function LibraryView({
             <div>
               <h1>Topper Shortcut Toolkit</h1>
               <p className="card-sub">
-                20 high-ROI speed weapons inspired by Ashish Arora (Studified), Kaushik Mohanty (Career Definer), and zero-error Reasoning logic.
+                {DUAL_MASTER_TOOLKIT.length} high-ROI speed weapons inspired by Ashish Arora (Studified), Kaushik Mohanty (Career Definer), Navneet Tiwari (Adda247 &amp; Viral Maths), and zero-error Reasoning logic.
               </p>
             </div>
             <Zap size={20} className="dim-ico" />
@@ -1377,7 +1412,7 @@ export function LibraryView({
             <div>
               <h1>Speed Maths Cheat Sheet &amp; Starred Rules</h1>
               <p className="card-sub">
-                Switch between all 36 dual-master summaries and the rules you starred across web &amp; mobile.
+                Switch between all 36 tri-master summaries (Ashish Arora, Kaushik Mohanty &amp; Navneet Tiwari Viral Maths) and the rules you starred across web &amp; mobile.
               </p>
             </div>
             <div className="ga-status-switch" role="group" aria-label="Cheat sheet view">
@@ -1403,6 +1438,7 @@ export function LibraryView({
               {cheatTips.map(([chapterId, tip]) => {
                 const ch = ALL_CHAPTERS.find((c) => c.id === chapterId);
                 const g = CONCEPT_MASTERY_GUIDES[chapterId];
+                const nv = NAVNEET_TIWARI_TIPS[chapterId];
                 return (
                   <div key={chapterId} className="cheat-card">
                     <span className="cheat-cat">{ch?.title ?? ch?.unit ?? 'Method'}</span>
@@ -1411,6 +1447,11 @@ export function LibraryView({
                     {g ? (
                       <div className="cheat-companion">
                         <strong>{g.companionMethod.badge}:</strong> {g.companionMethod.methodName}
+                      </div>
+                    ) : null}
+                    {nv ? (
+                      <div className="cheat-navneet">
+                        <strong>Navneet Tiwari · Viral Maths:</strong> {nv.methodName}
                       </div>
                     ) : null}
                     <ul className="cheat-habits">

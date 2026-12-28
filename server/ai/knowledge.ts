@@ -1,4 +1,5 @@
 import { ASHISH_ARORA_TIPS } from '../../shared/ashishAroraTips';
+import { NAVNEET_TIWARI_TIPS } from '../../shared/navneetTiwariTips';
 import { CONCEPT_MASTERY_GUIDES } from '../../shared/conceptMasteryGuide';
 import { QUANT_CONCEPTS } from '../../shared/conceptsQuant';
 import { REASONING_CONCEPTS } from '../../shared/conceptsReasoning';
@@ -103,6 +104,17 @@ const QUERY_SYNONYMS: Record<string, string[]> = {
   mohanty: ['kaushik', 'career', 'definer'],
   ashish: ['arora', 'studified', 'checklist'],
   arora: ['ashish', 'studified', 'checklist'],
+  navneet: ['tiwari', 'viral', 'adda247', 'behrupiya', 'ulta', 'zoom', 'sabka', 'dal', 'badlu', 'highway', 'slab', 'newton', 'third', 'branch'],
+  tiwari: ['navneet', 'viral', 'adda247'],
+  viral: ['navneet', 'tiwari', 'adda247', 'behrupiya', 'luka', 'mahabharat', 'magic', '37', 'dal', 'highway', 'slab', 'newton', 'third', 'perimeter'],
+  behrupiya: ['navneet', 'viral', 'ratio', 'imposter', 'karan'],
+  sabka: ['maalik', 'navneet', 'viral', 'di', 'ratio'],
+  dal: ['badlu', 'navneet', 'viral', 'percentage', 'swap'],
+  badlu: ['dal', 'navneet', 'viral', 'percentage', 'swap'],
+  highway: ['navneet', 'viral', 'average', 'leader', 'group'],
+  slab: ['navneet', 'viral', 'ci', 'si', 'compound', 'interest'],
+  newton: ['navneet', 'viral', 'quadratic', 'roots', 'plus', 'minus'],
+  third: ['eye', 'navneet', 'adda247', 'seesaw', 'balance', 'average', 'alligation'],
   dmt: ['domestic', 'money', 'transfer', 'remitter', 'cash'],
   mule: ['money', 'mule', 'sop', '7', '30'],
   mpc: ['repo', 'sdf', 'msf', 'crr', 'slr', 'policy', 'rate', 'rbi'],
@@ -349,7 +361,7 @@ function buildIndex(): { docs: KnowledgeDoc[]; idf: Map<string, number> } {
     });
   }
 
-  // 7. All 36 Quant & Reasoning Concept Chapters (overview + Dual Master methods + comparison + individual rules!)
+  // 7. All 36 Quant & Reasoning Concept Chapters (overview + Tri-Master methods + comparison + individual rules!)
   for (const ch of [...QUANT_CONCEPTS, ...REASONING_CONCEPTS]) {
     const guide = CONCEPT_MASTERY_GUIDES[ch.id];
     const tip = ASHISH_ARORA_TIPS[ch.id];
@@ -387,6 +399,20 @@ function buildIndex(): { docs: KnowledgeDoc[]; idf: Map<string, number> } {
       });
     }
 
+    // 7B-2. Navneet Tiwari (Adda247 & Viral Maths) dedicated doc so zero tricks truncate
+    const nvTip = NAVNEET_TIWARI_TIPS[ch.id];
+    if (nvTip) {
+      addDoc(docs, {
+        id: `ch-navneet:${ch.id}`,
+        groupKey: `ch:${ch.id}`,
+        section,
+        title: `${ch.title}: Navneet Tiwari · Viral Maths (${nvTip.methodName})`,
+        rawSearch: `${ch.title} navneet tiwari adda247 viral maths ${nvTip.sourceChannel} ${nvTip.methodName} ${nvTip.coreTrick} ${nvTip.speedHabits.join(' ')} ${nvTip.dailyDrill}`,
+        snippet: `[${subjLabel} · Navneet Tiwari · Viral Maths (${nvTip.sourceChannel}) · ${ch.title}] ${nvTip.methodName}: ${nvTip.coreTrick} Tricks: ${nvTip.speedHabits.join('; ')}. Drill: ${nvTip.dailyDrill}`.slice(0, 1550),
+        priorityBoost: 2,
+      });
+    }
+
     // 7C. Every Single Rule (all 235!) + Its Dedicated Worked Example (ZERO truncation!)
     ch.rules.forEach((rule, idx) => {
       const ex = ALL_RULE_EXAMPLES[`${ch.id}:${idx}`];
@@ -417,14 +443,14 @@ function buildIndex(): { docs: KnowledgeDoc[]; idf: Map<string, number> } {
     });
   }
 
-  // 8. All 20 Supreme Shortcuts (Dual-Master Toolkit: Ashish Arora + Kaushik Mohanty + Logic)
+  // 8. All 38 Supreme Shortcuts (Tri-Master Toolkit: Ashish Arora + Kaushik Mohanty + Navneet Tiwari + Logic)
   for (const t of DUAL_MASTER_TOOLKIT) {
     addDoc(docs, {
       id: `tk:${t.id}`,
       groupKey: `tk:${t.id}`,
       section: 'toolkit',
       title: `${t.title} (${t.masterLabel})`,
-      rawSearch: `${t.masterLabel} ${t.category} ${t.title} ${t.oneLineFormula} ${t.useWhen} ${t.examplePrompt} ${t.steps.join(' ')} ${t.answer} ${t.avoidTrap} ashish arora kaushik mohanty shortcut`,
+      rawSearch: `${t.masterLabel} ${t.category} ${t.title} ${t.oneLineFormula} ${t.useWhen} ${t.examplePrompt} ${t.steps.join(' ')} ${t.answer} ${t.avoidTrap} ashish arora kaushik mohanty navneet tiwari viral maths adda247 shortcut`,
       snippet: `[Topper Method · ${t.masterLabel} · ${t.timeSaved}] ${t.title}: Formula: ${t.oneLineFormula}. Use when: ${t.useWhen} Example: ${t.examplePrompt} → ${t.steps.join(' → ')} | Answer: ${t.answer} | Trap: ${t.avoidTrap}`.slice(0, 1050),
       priorityBoost: 3,
     });
@@ -671,8 +697,8 @@ function buildIndex(): { docs: KnowledgeDoc[]; idf: Map<string, number> } {
     groupKey: 'app:guide',
     section: 'app',
     title: 'QuantFlow App & Website Feature Guide',
-    rawSearch: 'how to use quantflow app website tabs overview library decks match madness general awareness ga pib english paper 2 essay precis analytics black ledger sync code recall mode topper methods interactive lab',
-    snippet: `[QuantFlow Guide] Website (quantflow-reserve.vercel.app/app) & Mobile App share 2-way Sync Code progress: • Overview / Today: exam switch (RBI Grade A −⅓, SBI Pre/Mains −¼), daily streak, readiness, ${MULTI_Q_DI_SETS.length} split-screen DI/Puzzle/I-O sets (Pie, Pie+Table, Missing-Data Tables, Venn & UPI Caselets, Circular Seating incl. Mixed Facing, Floor & Floor×Flat, Linear & Dual Parallel Rows, 7-Box+Files, 2 Machine I/O sets) with option shuffling. • Daily Test / Quest: timed MCQs + Pure-Quant DS & Q1/Q2 drill + Weakness Drills + Explain with Sensei. • Decks & Match Madness: spaced speed-math flashcards (incl. 8-card RBI Finance & Banking Quant pack, fractions, squares, cubes, primes, Studified Playbook) + timed matching game. • Concepts / Library (36 Chapters): 24 Quant + 12 Reasoning + 20-method Topper Toolkit. • English & Paper II: 4 Objective English Mastery Chapters (15 Golden Grammar Rules, RC, PJ, Cloze), ${OBJECTIVE_ENGLISH_QUESTIONS.length} shuffled MCQs + timed 20Q/15m mock; Paper II Descriptive (30 marks / 45 min) blueprint, 10-pt rubric, ${PAPER2_MODEL_ESSAYS.length} model essays, ${PAPER2_MODEL_PRECIS.length} model précis, ${PAPER2_PRACTICE_PROMPTS.length} timed prompts, 14m/45m writing pad. • General Awareness (GA): ${ALL_GA_QUESTIONS.length} MCQs, 1-Page Master Cheat Sheet, capsules, monthly PIB, Rapid Sheets, Smart SRS revision & full mocks. • Analytics & Black Ledger: readiness, NPA recovery, trap patterns, wrong/skipped vault & Sync Code.`,
+    rawSearch: 'how to use quantflow app website tabs overview library decks match madness general awareness ga pib english paper 2 essay precis analytics black ledger sync code recall mode topper methods topper toolkit 38 methods interactive lab',
+    snippet: `[QuantFlow Guide] Website (quantflow-reserve.vercel.app/app) & Mobile App share 2-way Sync Code progress: • Overview / Today: exam switch (RBI Grade A −⅓, SBI Pre/Mains −¼), daily streak, readiness, ${MULTI_Q_DI_SETS.length} split-screen DI/Puzzle/I-O sets (Pie, Pie+Table, Missing-Data Tables, Venn & UPI Caselets, Circular Seating incl. Mixed Facing, Floor & Floor×Flat, Linear & Dual Parallel Rows, 7-Box+Files, 2 Machine I/O sets) with option shuffling. • Daily Test / Quest: timed MCQs + Pure-Quant DS & Q1/Q2 drill + Weakness Drills + Explain with Sensei. • Decks & Match Madness: spaced speed-math flashcards (incl. 8-card RBI Finance & Banking Quant pack, fractions, squares, cubes, primes, Studified Playbook) + timed matching game. • Concepts / Library (36 Chapters): 24 Quant + 12 Reasoning + ${DUAL_MASTER_TOOLKIT.length}-method Topper Toolkit (Ashish Arora, Kaushik Mohanty, Navneet Tiwari Viral Maths & Reasoning Logic). • English & Paper II: 4 Objective English Mastery Chapters (15 Golden Grammar Rules, RC, PJ, Cloze), ${OBJECTIVE_ENGLISH_QUESTIONS.length} shuffled MCQs + timed 20Q/15m mock; Paper II Descriptive (30 marks / 45 min) blueprint, 10-pt rubric, ${PAPER2_MODEL_ESSAYS.length} model essays, ${PAPER2_MODEL_PRECIS.length} model précis, ${PAPER2_PRACTICE_PROMPTS.length} timed prompts, 14m/45m writing pad. • General Awareness (GA): ${ALL_GA_QUESTIONS.length} MCQs, 1-Page Master Cheat Sheet, capsules, monthly PIB, Rapid Sheets, Smart SRS revision & full mocks. • Analytics & Black Ledger: readiness, NPA recovery, trap patterns, wrong/skipped vault & Sync Code.`,
     priorityBoost: 2,
   });
 
@@ -705,7 +731,8 @@ export function retrieveKnowledgeContext(query: string, maxItems = 7): string[] 
   const wantsRateOrMpc = /\b(repo|sdf|msf|crr|slr|mpc|bank rate|inflation|cpi|policy rate|monetary policy|sanjay malhotra)\b/.test(qLower);
   const wantsKaushik = /\b(kaushik|mohanty|career definer|jsm|junior satisfaction|pascal|3:3:1|unitary|stoppage|constant substance)\b/.test(qLower);
   const wantsAshish = /\b(ashish|arora|studified|checklist|base split|digital sum|ab rule|cross mult)\b/.test(qLower);
-  const wantsAppGuide = /\b(sync code|black ledger|match madness|how to use|where is|in the app|on the website|library|topper methods|recall mode|pure[- ]quant|cheat sheet|1[- ]page)\b/.test(qLower);
+  const wantsNavneet = /\b(navneet|tiwari|viral maths|adda247|behrupiya|karan arjun|ulta n|luka[- ]?chhupi|zameen kabza|mahabharat|sabka maalik|zoom approach|panda approach|just[- ]?double|dal[- ]?badlu|highway method|leader of a group|branch method|perimeter pitfall|slab approach|newton'?s? experiment|third eye|magic (?:number )?37|cube ratio|non[- ]?perfect|recurring bar)\b/.test(qLower);
+  const wantsAppGuide = /\b(sync code|black ledger|match madness|how to use|where is|in the app|on the website|library|topper methods|topper toolkit|recall mode|pure[- ]quant|cheat sheet|1[- ]page)\b/.test(qLower);
   const wantsFinQuant = /\b(money multiplier|fisher|real rate|nominal|ear|effective annual|rule of 72|rule of 114|break[- ]?even|bep|quick ratio|acid[- ]test|nim|net interest margin|bond price|zero[- ]coupon|ytm)\b/.test(qLower);
   const wantsEnglish = /\b(grammar|error spotting|cloze|parajumble|para jumble|rc|reading comprehension|precis|précis|essay|paper ii|paper 2|rubric|subjunctive|inversion|word swap|connector|double filler)\b/.test(qLower);
 
@@ -747,6 +774,12 @@ export function retrieveKnowledgeContext(query: string, maxItems = 7): string[] 
       doc.searchText.includes('ashish')
     ) {
       score += 5;
+    }
+    if (
+      wantsNavneet &&
+      (doc.id.startsWith('tk:tk-nv-') || doc.id.startsWith('ch-navneet:'))
+    ) {
+      score += 6;
     }
     if (wantsAppGuide && (doc.section === 'app' || doc.id.startsWith('ga-cheat:'))) score += 10;
     if (wantsFinQuant && doc.groupKey.startsWith('deck:rbi-finance-quant')) score += 12;

@@ -31,14 +31,14 @@ const GA_STARTERS = [
 
 const CONCEPT_STARTERS = [
   'Give me a 10-second analogy & slow vs topper comparison',
-  'Compare Ashish Arora & Kaushik Mohanty tricks for this chapter',
+  'Compare Ashish, Kaushik & Navneet (Viral Maths) tricks here',
   'Make 3 practice questions (easy → Mains level)',
   'Compress this entire chapter into 4 must-remember lines',
 ];
 
 const QUESTION_STARTERS = [
   'Explain this step-by-step like I am a complete beginner',
-  'Show the fastest Ashish Arora / Kaushik Mohanty shortcut',
+  'Show the fastest Ashish / Kaushik / Navneet shortcut',
   'Why is the tempting wrong option wrong?',
   'Give me a 1-line memory hook so I never miss this again',
 ];
@@ -190,7 +190,7 @@ export function AiTutorDrawer({ open, onClose, questionContext, onClearContext }
           ) : messages.length === 0 ? (
             <div className="ai-empty-start">
               <p>
-                Trained across the <strong>entire app &amp; website</strong>: all <strong>36 Quant &amp; Reasoning chapters</strong>, <strong>235 worked rules</strong>, <strong>Ashish Arora &amp; Kaushik Mohanty shortcuts</strong>, <strong>all GA capsules, PIB, MCQs &amp; abbreviations</strong>, plus your live stats &amp; weak areas.
+                Trained across the <strong>entire app &amp; website</strong>: all <strong>36 Quant &amp; Reasoning chapters</strong>, <strong>235 worked rules</strong>, <strong>Ashish Arora, Kaushik Mohanty &amp; Navneet Tiwari (Viral Maths) shortcuts</strong>, <strong>all GA capsules, PIB, MCQs &amp; abbreviations</strong>, plus your live stats &amp; weak areas.
               </p>
               <div className="ai-starters">
                 {starters.map((s) => (

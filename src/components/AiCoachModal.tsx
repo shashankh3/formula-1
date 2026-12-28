@@ -46,14 +46,14 @@ const GA_STARTERS = [
 
 const CONCEPT_STARTERS = [
   'Give me a 10s analogy & slow vs topper comparison',
-  'Compare Ashish Arora & Kaushik Mohanty tricks here',
+  'Compare Ashish, Kaushik & Navneet (Viral Maths) tricks',
   'Give me 3 practice questions (easy → Mains level)',
   'Compress this chapter into a 4-line cheat sheet',
 ];
 
 const QUESTION_STARTERS = [
   'Explain this like I am a complete beginner',
-  'Show the fastest Ashish Arora / Kaushik shortcut',
+  'Show the fastest Ashish / Kaushik / Navneet shortcut',
   'Why is the tempting wrong option wrong?',
   'Give me a 1-line memory hook for this',
 ];
@@ -252,7 +252,7 @@ function AiCoachModal({ visible, onClose, questionContext }: Props) {
                   : 'Your Simple GA, Quant & Reasoning Tutor'}
               </Text>
               <Text style={styles.emptySub}>
-                Trained on all 36 Quant &amp; Reasoning chapters, 235 rules, Ashish Arora &amp; Kaushik Mohanty shortcuts, GA capsules, PIB, MCQs, abbreviations &amp; your live progress.
+                Trained on all 36 Quant &amp; Reasoning chapters, 235 rules, Ashish Arora, Kaushik Mohanty &amp; Navneet Tiwari (Viral Maths) shortcuts, GA capsules, PIB, MCQs, abbreviations &amp; your live progress.
               </Text>
               <View style={styles.chipsWrap}>
                 {starters.map((prompt) => (

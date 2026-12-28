@@ -8,10 +8,10 @@ export const READER_SCALE_META: Record<
   ReaderScale,
   { pct: string; zoom: number; rem: string; lh: string; label: string }
 > = {
-  sm: { pct: '92%', zoom: 0.92, rem: '0.94rem', lh: '1.64', label: 'Small' },
-  md: { pct: '100%', zoom: 1, rem: '1.02rem', lh: '1.74', label: 'Default' },
-  lg: { pct: '112%', zoom: 1.12, rem: '1.14rem', lh: '1.78', label: 'Large' },
-  xl: { pct: '125%', zoom: 1.25, rem: '1.28rem', lh: '1.80', label: 'Extra Large' },
+  sm: { pct: '92%', zoom: 0.94, rem: '0.96rem', lh: '1.68', label: 'Small' },
+  md: { pct: '100%', zoom: 1.02, rem: '1.06rem', lh: '1.74', label: 'Default' },
+  lg: { pct: '112%', zoom: 1.14, rem: '1.18rem', lh: '1.78', label: 'Large' },
+  xl: { pct: '125%', zoom: 1.26, rem: '1.32rem', lh: '1.82', label: 'Extra Large' },
 };
 
 const SCALE_KEY = 'quantflow_reader_scale_v1';

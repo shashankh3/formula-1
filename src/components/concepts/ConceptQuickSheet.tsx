@@ -5,6 +5,7 @@ import { AlertTriangle, ArrowRight, Search, Star, X, Zap } from 'lucide-react-na
 import { ASHISH_ARORA_TIPS } from '../../../shared/ashishAroraTips';
 import { ConceptLesson, ConceptSubject } from '../../../shared/conceptsTypes';
 import { DUAL_MASTER_TOOLKIT, DualMasterTool } from '../../../shared/dualMasterToolkit';
+import { NAVNEET_TIWARI_TIPS } from '../../../shared/navneetTiwariTips';
 import { QUANT_RULE_EXAMPLES } from '../../../shared/ruleExamplesQuant';
 import { REASONING_RULE_EXAMPLES } from '../../../shared/ruleExamplesReasoning';
 import { RuleQuickExample } from '../../../shared/ruleExamplesTypes';
@@ -90,6 +91,7 @@ function ConceptQuickSheet({
 
     for (const lesson of scoped) {
       const tip = ASHISH_ARORA_TIPS[lesson.id];
+      const nvTip = NAVNEET_TIWARI_TIPS[lesson.id];
       if (mode === 'traps') {
         const match =
           !q ||
@@ -97,7 +99,9 @@ function ConceptQuickSheet({
           lesson.shortcut.toLowerCase().includes(q) ||
           lesson.commonTrap.toLowerCase().includes(q) ||
           lesson.remember.toLowerCase().includes(q) ||
-          (tip?.coreTrick.toLowerCase().includes(q) ?? false);
+          (tip?.coreTrick.toLowerCase().includes(q) ?? false) ||
+          (nvTip?.methodName.toLowerCase().includes(q) ?? false) ||
+          (nvTip?.coreTrick.toLowerCase().includes(q) ?? false);
         if (match) {
           out.push({
             key: `trap:${lesson.id}`,
@@ -148,7 +152,7 @@ function ConceptQuickSheet({
             value={query}
             onChangeText={setQuery}
             placeholder="Search any formula, shortcut, or trap…"
-            placeholderTextColor="#94A3B8"
+            placeholderTextColor="#64748B"
             style={styles.searchInput}
           />
           {query.length > 0 ? (
@@ -220,6 +224,8 @@ function ConceptQuickSheet({
                 ? '#FEF3C7'
                 : t.master === 'kaushik'
                 ? '#E0E7FF'
+                : t.master === 'navneet'
+                ? '#CFFAFE'
                 : t.master === 'logic'
                 ? '#EDE9FE'
                 : '#DCFCE7';
@@ -228,6 +234,8 @@ function ConceptQuickSheet({
                 ? '#92400E'
                 : t.master === 'kaushik'
                 ? '#3730A3'
+                : t.master === 'navneet'
+                ? '#155E75'
                 : t.master === 'logic'
                 ? '#5B21B6'
                 : '#166534';
@@ -428,31 +436,31 @@ const styles = StyleSheet.create({
   toolBadge: {
     borderRadius: Radii.pill,
     paddingHorizontal: 9,
-    paddingVertical: 3,
+    paddingVertical: 3.5,
   },
   toolBadgeTxt: {
-    fontSize: 10.5,
+    fontSize: 11.5,
     fontWeight: '800',
   },
   toolSavedTxt: {
     color: '#14532D',
-    fontSize: 11,
+    fontSize: 12,
     fontWeight: '800',
     fontVariant: ['tabular-nums'],
   },
   toolFormulaBox: {
     backgroundColor: '#FAF7F2',
     borderWidth: 1,
-    borderColor: '#E8E1D6',
+    borderColor: '#E2D8C8',
     borderRadius: 9,
-    paddingHorizontal: 10,
-    paddingVertical: 7,
+    paddingHorizontal: 11,
+    paddingVertical: 8,
   },
   toolFormulaTxt: {
     color: Colors.navyDeep,
-    fontSize: 12.5,
+    fontSize: 13.5,
     fontWeight: '700',
-    lineHeight: 18,
+    lineHeight: 20,
     fontVariant: ['tabular-nums'],
   },
   openChBtn: {
@@ -460,14 +468,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 6,
-    paddingTop: 6,
+    paddingTop: 7,
     borderTopWidth: 1,
     borderTopColor: '#EFE9DE',
   },
   openChTxt: {
     flex: 1,
     color: Colors.navyMid,
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: '800',
   },
   modePill: {
@@ -476,15 +484,15 @@ const styles = StyleSheet.create({
     borderColor: '#E8E1D6',
     borderRadius: Radii.pill,
     paddingHorizontal: 12,
-    paddingVertical: 6,
+    paddingVertical: 6.5,
   },
   modePillActive: {
     backgroundColor: Colors.navyDeep,
     borderColor: Colors.navyDeep,
   },
   modeTxt: {
-    color: '#5A6472',
-    fontSize: 12,
+    color: '#424C5A',
+    fontSize: 12.5,
     fontWeight: '700',
   },
   modeTxtActive: {
@@ -498,8 +506,8 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#E8E1D6',
     borderRadius: 14,
-    padding: 14,
-    gap: 8,
+    padding: 15,
+    gap: 9,
   },
   ruleTopRow: {
     flexDirection: 'row',
@@ -513,24 +521,24 @@ const styles = StyleSheet.create({
     backgroundColor: '#F3EFE8',
     borderRadius: 6,
     paddingHorizontal: 8,
-    paddingVertical: 3,
+    paddingVertical: 3.5,
   },
   chapterPillTxt: {
-    color: '#475569',
-    fontSize: 11,
+    color: '#334155',
+    fontSize: 11.5,
     fontWeight: '700',
   },
   ruleHeading: {
     color: Colors.navyDeep,
-    fontSize: 14.5,
+    fontSize: 15.5,
     fontWeight: '800',
-    lineHeight: 20,
+    lineHeight: 21.5,
   },
   ruleDetail: {
-    color: '#1F242B',
-    fontSize: 13.5,
+    color: '#1A1F26',
+    fontSize: 14.5,
     fontWeight: '400',
-    lineHeight: 20.5,
+    lineHeight: 22,
     fontVariant: ['tabular-nums'],
   },
   chipWrap: {
@@ -541,14 +549,14 @@ const styles = StyleSheet.create({
   chip: {
     backgroundColor: '#FAF7F2',
     borderWidth: 1,
-    borderColor: '#E8E1D6',
+    borderColor: '#E2D8C8',
     borderRadius: 7,
-    paddingHorizontal: 8,
-    paddingVertical: 4,
+    paddingHorizontal: 9,
+    paddingVertical: 4.5,
   },
   chipTxt: {
-    color: '#1F242B',
-    fontSize: 12.5,
+    color: '#1A1F26',
+    fontSize: 13.5,
     fontWeight: '600',
     fontVariant: ['tabular-nums'],
   },
@@ -557,19 +565,19 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 8,
-    paddingBottom: 6,
+    paddingBottom: 7,
     borderBottomWidth: 1,
     borderBottomColor: '#EFE9DE',
   },
   chapterChipTxt: {
     flex: 1,
     color: Colors.navyDeep,
-    fontSize: 13,
+    fontSize: 13.5,
     fontWeight: '800',
   },
   methodKicker: {
-    color: '#B45309',
-    fontSize: 11.5,
+    color: '#9A3412',
+    fontSize: 12,
     fontWeight: '700',
   },
   shortcutBand: {
@@ -578,14 +586,14 @@ const styles = StyleSheet.create({
     gap: 7,
     backgroundColor: '#F1F9F5',
     borderRadius: 9,
-    padding: 9,
+    padding: 10,
   },
   shortcutTxt: {
     flex: 1,
     color: '#14532D',
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '500',
-    lineHeight: 19,
+    lineHeight: 20.5,
   },
   trapBand: {
     flexDirection: 'row',
@@ -593,20 +601,20 @@ const styles = StyleSheet.create({
     gap: 7,
     backgroundColor: '#FDF3F2',
     borderRadius: 9,
-    padding: 9,
+    padding: 10,
   },
   trapTxt: {
     flex: 1,
     color: '#7F1D1D',
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '500',
-    lineHeight: 19,
+    lineHeight: 20.5,
   },
   rememberTxt: {
-    color: '#475569',
-    fontSize: 12.5,
+    color: '#334155',
+    fontSize: 13.5,
     fontWeight: '700',
-    lineHeight: 18,
+    lineHeight: 19.5,
   },
   emptyBox: {
     marginTop: 28,
@@ -619,16 +627,16 @@ const styles = StyleSheet.create({
     gap: 6,
   },
   emptyTitle: {
-    color: '#1F242B',
-    fontSize: 15,
+    color: '#1A1F26',
+    fontSize: 15.5,
     fontWeight: '800',
   },
   emptySub: {
-    color: '#5A6472',
-    fontSize: 13,
+    color: '#424C5A',
+    fontSize: 13.5,
     fontWeight: '500',
     textAlign: 'center',
-    lineHeight: 19,
+    lineHeight: 20,
   },
   quickExBox: {
     marginTop: 4,
@@ -636,37 +644,37 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     borderColor: '#CBE8DA',
     borderRadius: 10,
-    padding: 11,
-    gap: 5,
+    padding: 12,
+    gap: 6,
   },
   quickExKicker: {
     color: '#14532D',
-    fontSize: 9.5,
+    fontSize: 11,
     fontWeight: '800',
     letterSpacing: 0.6,
   },
   quickExPrompt: {
-    color: '#1F242B',
-    fontSize: 13,
+    color: '#1A1F26',
+    fontSize: 14,
     fontWeight: '700',
-    lineHeight: 18.5,
+    lineHeight: 20.5,
   },
   quickExStep: {
-    color: '#334155',
-    fontSize: 12.5,
+    color: '#1F2937',
+    fontSize: 13.5,
     fontWeight: '500',
-    lineHeight: 18,
+    lineHeight: 19.5,
   },
   quickExAns: {
     color: '#14532D',
-    fontSize: 12.5,
+    fontSize: 13.5,
     fontWeight: '800',
     marginTop: 2,
   },
   quickExTakeaway: {
-    color: '#475569',
-    fontSize: 11.8,
+    color: '#334155',
+    fontSize: 13,
     fontWeight: '500',
-    lineHeight: 17,
+    lineHeight: 18.5,
   },
 });

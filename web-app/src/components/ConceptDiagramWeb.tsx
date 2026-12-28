@@ -21,6 +21,11 @@ function getDiagram(chapterId: string): DiagramMeta | null {
   const amber = '#b45309';
   const crimson = '#cf2a2a';
   const violet = '#6d28d9';
+  const cobaltFg = 'var(--d-blue-fg, #1d4ed8)';
+  const emeraldFg = 'var(--d-green-fg, #047857)';
+  const amberFg = 'var(--d-amber-fg, #9a3412)';
+  const crimsonFg = 'var(--d-red-fg, #b91c1c)';
+  const violetFg = 'var(--d-violet-fg, #6d28d9)';
 
   switch (chapterId) {
     case 'q-vbodmas-digitalsum':
@@ -53,16 +58,16 @@ function getDiagram(chapterId: string): DiagramMeta | null {
         render: () => (
           <svg viewBox="0 0 560 112" className="cdw-svg" role="img" aria-label="Rounding balance rules">
             <rect x="16" y="14" width="256" height="72" rx="12" fill="rgba(37,71,255,0.08)" stroke={cobalt} strokeWidth="1.5" />
-            <text x="144" y="37" textAnchor="middle" fill={cobalt} fontSize="12.5" fontWeight="800">MULTIPLY (A × B): Opposite</text>
+            <text x="144" y="37" textAnchor="middle" fill={cobaltFg} fontSize="12.5" fontWeight="800">MULTIPLY (A × B): Opposite</text>
             <text x="144" y="59" textAnchor="middle" fill={ink} fontSize="12.5" fontWeight="700">19.6 ↑ 20   ×   14.3 ↓ 14  =  280</text>
             <text x="144" y="76" textAnchor="middle" fill={muted} fontSize="10.5" fontWeight="600">Exact: 280.28 (tiny 0.1% error!)</text>
 
             <rect x="288" y="14" width="256" height="72" rx="12" fill="rgba(10,143,91,0.09)" stroke={emerald} strokeWidth="1.5" />
-            <text x="416" y="37" textAnchor="middle" fill={emerald} fontSize="12.5" fontWeight="800">DIVIDE (A ÷ B): Same Direction</text>
+            <text x="416" y="37" textAnchor="middle" fill={emeraldFg} fontSize="12.5" fontWeight="800">DIVIDE (A ÷ B): Same Direction</text>
             <text x="416" y="59" textAnchor="middle" fill={ink} fontSize="12.5" fontWeight="700">398 ↑ 400   ÷   19.8 ↑ 20  =  20</text>
             <text x="416" y="76" textAnchor="middle" fill={muted} fontSize="10.5" fontWeight="600">Exact: 20.10 (ratio preserved!)</text>
 
-            <text x="280" y="104" textAnchor="middle" fill={crimson} fontSize="11" fontWeight="800">NEVER use Digital Sum in Approximation · Snap 12.48%→1/8, 16.65%→1/6, 14.27%→1/7</text>
+            <text x="280" y="104" textAnchor="middle" fill={crimsonFg} fontSize="11" fontWeight="800">NEVER use Digital Sum in Approximation · Snap 12.48%→1/8, 16.65%→1/6, 14.27%→1/7</text>
           </svg>
         ),
       };
@@ -106,16 +111,16 @@ function getDiagram(chapterId: string): DiagramMeta | null {
             <text x="117" y="93" textAnchor="middle" fill="#fff" fontSize="12" fontWeight="800">b²</text>
 
             <rect x="166" y="14" width="176" height="90" rx="12" fill={surface} stroke={line} strokeWidth="1.5" />
-            <text x="254" y="38" textAnchor="middle" fill={cobalt} fontSize="12" fontWeight="800">Base-50 &amp; Base-100</text>
+            <text x="254" y="38" textAnchor="middle" fill={cobaltFg} fontSize="12" fontWeight="800">Base-50 &amp; Base-100</text>
             <text x="254" y="59" textAnchor="middle" fill={ink} fontSize="11.2" fontWeight="700">(50±d)² → L: 25±d · R: d²</text>
             <text x="254" y="78" textAnchor="middle" fill={ink} fontSize="11.2" fontWeight="700">(100±d)² → L: n±d · R: d²</text>
             <text x="254" y="96" textAnchor="middle" fill={muted} fontSize="10" fontWeight="600">2 digits on R (47²: 22 &amp; 09 → 2,209)</text>
 
             <rect x="362" y="14" width="176" height="90" rx="12" fill="rgba(10,143,91,0.08)" stroke={emerald} strokeWidth="1.5" />
-            <text x="450" y="38" textAnchor="middle" fill={emerald} fontSize="12" fontWeight="800">Cube-Root Ending Flip</text>
+            <text x="450" y="38" textAnchor="middle" fill={emeraldFg} fontSize="12" fontWeight="800">Cube-Root Ending Flip</text>
             <text x="450" y="61" textAnchor="middle" fill={ink} fontSize="13.5" fontWeight="800">2 ↔ 8    ·    3 ↔ 7</text>
             <text x="450" y="81" textAnchor="middle" fill={muted} fontSize="11" fontWeight="700">Others stay: 1, 4, 5, 6, 9, 0</text>
-            <text x="450" y="97" textAnchor="middle" fill={crimson} fontSize="10" fontWeight="700">x²=16 → ±4  |  √16 → +4 only</text>
+            <text x="450" y="97" textAnchor="middle" fill={crimsonFg} fontSize="10" fontWeight="700">x²=16 → ±4  |  √16 → +4 only</text>
           </svg>
         ),
       };
@@ -134,7 +139,7 @@ function getDiagram(chapterId: string): DiagramMeta | null {
             <rect x="184" y="50" width="160" height="36" rx="9" fill="rgba(10,143,91,0.1)" stroke={emerald} />
             <text x="264" y="72" textAnchor="middle" fill={ink} fontSize="12" fontWeight="800">÷ 9 → Sum of digits</text>
             <rect x="368" y="14" width="170" height="68" rx="10" fill={surface} stroke={line} />
-            <text x="453" y="36" textAnchor="middle" fill={amber} fontSize="11.5" fontWeight="800">Quick Divisibility Map</text>
+            <text x="453" y="36" textAnchor="middle" fill={amberFg} fontSize="11.5" fontWeight="800">Quick Divisibility Map</text>
             <text x="453" y="54" textAnchor="middle" fill={ink} fontSize="11" fontWeight="700">÷11: |Odd pos − Even pos|</text>
             <text x="453" y="71" textAnchor="middle" fill={muted} fontSize="10.5" fontWeight="600">88→8×11 · 99→9×11 · 36→4×9</text>
             <text x="280" y="104" textAnchor="middle" fill={muted} fontSize="11" fontWeight="700">2 = only even prime · 1 = neither · 91 = 7×13 (NOT prime!) · Watch “distinct” &amp; “&lt; vs ≤”</text>
@@ -148,12 +153,12 @@ function getDiagram(chapterId: string): DiagramMeta | null {
         render: () => (
           <svg viewBox="0 0 560 112" className="cdw-svg" role="img" aria-label="HCF and LCM number bar">
             <rect x="20" y="18" width="246" height="62" rx="12" fill="rgba(37,71,255,0.08)" stroke={cobalt} />
-            <text x="143" y="39" textAnchor="middle" fill={cobalt} fontSize="12.5" fontWeight="800">HCF (Highest Factor)</text>
+            <text x="143" y="39" textAnchor="middle" fill={cobaltFg} fontSize="12.5" fontWeight="800">HCF (Highest Factor)</text>
             <text x="143" y="59" textAnchor="middle" fill={ink} fontSize="11.5" fontWeight="700">HCF ≤ Smallest  ·  Divides |A − B|</text>
             <text x="143" y="73" textAnchor="middle" fill={muted} fontSize="10" fontWeight="600">Fractions: HCF(top) ÷ LCM(bottom)</text>
 
             <rect x="294" y="18" width="246" height="62" rx="12" fill="rgba(10,143,91,0.09)" stroke={emerald} />
-            <text x="417" y="39" textAnchor="middle" fill={emerald} fontSize="12.5" fontWeight="800">LCM (First Shared Jump)</text>
+            <text x="417" y="39" textAnchor="middle" fill={emeraldFg} fontSize="12.5" fontWeight="800">LCM (First Shared Jump)</text>
             <text x="417" y="59" textAnchor="middle" fill={ink} fontSize="11.5" fontWeight="700">LCM ≥ Largest  ·  HCF × a × b</text>
             <text x="417" y="73" textAnchor="middle" fill={muted} fontSize="10" fontWeight="600">Fractions: LCM(top) ÷ HCF(bottom)</text>
 
@@ -281,8 +286,8 @@ function getDiagram(chapterId: string): DiagramMeta | null {
             <rect x="148" y="60" width="60" height="30" rx="8" fill={cobalt} />
             <text x="178" y="80" textAnchor="middle" fill="#fff" fontSize="13" fontWeight="800">D (Mid)</text>
             <text x="386" y="36" textAnchor="middle" fill={ink} fontSize="13" fontWeight="800">|AD − BC| units  =  |CS₂ − DS₁|</text>
-            <text x="386" y="58" textAnchor="middle" fill={emerald} fontSize="12" fontWeight="700">Same change signs → SUBTRACT</text>
-            <text x="386" y="77" textAnchor="middle" fill={amber} fontSize="12" fontWeight="700">Opposite change signs → ADD</text>
+            <text x="386" y="58" textAnchor="middle" fill={emeraldFg} fontSize="12" fontWeight="700">Same change signs → SUBTRACT</text>
+            <text x="386" y="77" textAnchor="middle" fill={amberFg} fontSize="12" fontWeight="700">Opposite change signs → ADD</text>
             <text x="386" y="99" textAnchor="middle" fill={muted} fontSize="10.8" fontWeight="600">Unitary: (Given ÷ Its Ratio) × Required Ratio</text>
           </svg>
         ),
@@ -294,7 +299,7 @@ function getDiagram(chapterId: string): DiagramMeta | null {
         render: () => (
           <svg viewBox="0 0 560 112" className="cdw-svg" role="img" aria-label="Deviation average balance line">
             <line x1="30" y1="58" x2="530" y2="58" stroke={amber} strokeWidth="2.5" strokeDasharray="6 4" />
-            <text x="526" y="51" textAnchor="end" fill={amber} fontSize="10.5" fontWeight="800">BASE 70</text>
+            <text x="526" y="51" textAnchor="end" fill={amberFg} fontSize="10.5" fontWeight="800">BASE 70</text>
             {[
               { x: 80, h: -16, lbl: '−2', c: crimson },
               { x: 170, h: 16, lbl: '+2', c: emerald },
@@ -324,11 +329,11 @@ function getDiagram(chapterId: string): DiagramMeta | null {
             <rect x="420" y="34" width="110" height="44" rx="12" fill={emerald} />
             <text x="475" y="61" textAnchor="middle" fill="#fff" fontSize="15" fontWeight="800">SP (Cash)</text>
             <path d="M 140 46 L 222 30" stroke={cobalt} strokeWidth="2.5" />
-            <text x="176" y="26" textAnchor="middle" fill={cobalt} fontSize="11.5" fontWeight="800">+M% Markup</text>
+            <text x="176" y="26" textAnchor="middle" fill={cobaltFg} fontSize="11.5" fontWeight="800">+M% Markup</text>
             <path d="M 338 30 L 418 46" stroke={crimson} strokeWidth="2.5" />
-            <text x="382" y="26" textAnchor="middle" fill={crimson} fontSize="11.5" fontWeight="800">−D% Disc</text>
+            <text x="382" y="26" textAnchor="middle" fill={crimsonFg} fontSize="11.5" fontWeight="800">−D% Disc</text>
             <path d="M 140 72 Q 280 108 420 72" fill="none" stroke={emerald} strokeWidth="2.2" strokeDasharray="5 4" />
-            <text x="280" y="102" textAnchor="middle" fill={emerald} fontSize="11.5" fontWeight="800">CP/MP = (100−D)/(100+P)  ·  Buy X Get Y Free = Y/(X+Y)</text>
+            <text x="280" y="102" textAnchor="middle" fill={emeraldFg} fontSize="11.5" fontWeight="800">CP/MP = (100−D)/(100+P)  ·  Buy X Get Y Free = Y/(X+Y)</text>
           </svg>
         ),
       };
@@ -349,7 +354,7 @@ function getDiagram(chapterId: string): DiagramMeta | null {
             <rect x="172" y="40" width="28" height="44" rx="4" fill={emerald} />
             <rect x="254" y="16" width="28" height="68" rx="4" fill={amber} />
             <rect x="336" y="16" width="204" height="78" rx="12" fill="rgba(99,102,241,0.09)" stroke={cobalt} />
-            <text x="438" y="39" textAnchor="middle" fill={cobalt} fontSize="12.5" fontWeight="800">Kaushik Pascal Method</text>
+            <text x="438" y="39" textAnchor="middle" fill={cobaltFg} fontSize="12.5" fontWeight="800">Kaushik Pascal Method</text>
             <text x="438" y="59" textAnchor="middle" fill={ink} fontSize="12" fontWeight="700">2Y CI = 2a + b</text>
             <text x="438" y="77" textAnchor="middle" fill={ink} fontSize="12" fontWeight="700">3Y CI = 3a + 3b + c</text>
             <text x="438" y="90" textAnchor="middle" fill={muted} fontSize="9.8" fontWeight="600">CI−SI = b (2Y) · 3b+c (3Y)</text>
@@ -363,10 +368,10 @@ function getDiagram(chapterId: string): DiagramMeta | null {
         render: () => (
           <svg viewBox="0 0 560 108" className="cdw-svg" role="img" aria-label="AB constant product rule">
             <rect x="24" y="16" width="230" height="62" rx="12" fill="rgba(10,143,91,0.09)" stroke={emerald} />
-            <text x="139" y="40" textAnchor="middle" fill={emerald} fontSize="13" fontWeight="800">A rises +x / y</text>
+            <text x="139" y="40" textAnchor="middle" fill={emeraldFg} fontSize="13" fontWeight="800">A rises +x / y</text>
             <text x="139" y="62" textAnchor="middle" fill={ink} fontSize="12.5" fontWeight="700">B drops −x / (y + x)</text>
             <rect x="306" y="16" width="230" height="62" rx="12" fill="rgba(180,83,9,0.09)" stroke={amber} />
-            <text x="421" y="40" textAnchor="middle" fill={amber} fontSize="13" fontWeight="800">A drops −x / y</text>
+            <text x="421" y="40" textAnchor="middle" fill={amberFg} fontSize="13" fontWeight="800">A drops −x / y</text>
             <text x="421" y="62" textAnchor="middle" fill={ink} fontSize="12.5" fontWeight="700">B rises +x / (y − x)</text>
             <text x="280" y="98" textAnchor="middle" fill={muted} fontSize="11.2" fontWeight="700">+x% then −x% always nets −(x² ÷ 100)% loss · Chain 3+ steps as fractions</text>
           </svg>
@@ -398,9 +403,9 @@ function getDiagram(chapterId: string): DiagramMeta | null {
             <rect x="400" y="20" width="136" height="44" rx="10" fill={emerald} />
             <text x="468" y="47" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="800">m / s</text>
             <line x1="166" y1="33" x2="392" y2="33" stroke={emerald} strokeWidth="2.5" />
-            <text x="280" y="24" textAnchor="middle" fill={emerald} fontSize="12" fontWeight="800">× 5 / 18 →</text>
+            <text x="280" y="24" textAnchor="middle" fill={emeraldFg} fontSize="12" fontWeight="800">× 5 / 18 →</text>
             <line x1="392" y1="53" x2="166" y2="53" stroke={amber} strokeWidth="2.5" />
-            <text x="280" y="70" textAnchor="middle" fill={amber} fontSize="12" fontWeight="800">← × 18 / 5</text>
+            <text x="280" y="70" textAnchor="middle" fill={amberFg} fontSize="12" fontWeight="800">← × 18 / 5</text>
             <text x="280" y="96" textAnchor="middle" fill={muted} fontSize="11" fontWeight="700">Stop min/hr = [(S_fast − S_avg) ÷ S_fast] × 60 · Train crossing adds L₁ + L₂</text>
           </svg>
         ),
@@ -412,10 +417,10 @@ function getDiagram(chapterId: string): DiagramMeta | null {
         render: () => (
           <svg viewBox="0 0 560 110" className="cdw-svg" role="img" aria-label="Downstream and upstream velocity arrows">
             <rect x="20" y="12" width="520" height="36" rx="10" fill="rgba(10,143,91,0.1)" stroke={emerald} />
-            <text x="40" y="35" fill={emerald} fontSize="12.5" fontWeight="800">DOWNSTREAM →  With river</text>
+            <text x="40" y="35" fill={emeraldFg} fontSize="12.5" fontWeight="800">DOWNSTREAM →  With river</text>
             <text x="516" y="35" textAnchor="end" fill={ink} fontSize="14" fontWeight="800">D = B + S</text>
             <rect x="20" y="56" width="520" height="36" rx="10" fill="rgba(180,83,9,0.1)" stroke={amber} />
-            <text x="40" y="79" fill={amber} fontSize="12.5" fontWeight="800">← UPSTREAM  Against river</text>
+            <text x="40" y="79" fill={amberFg} fontSize="12.5" fontWeight="800">← UPSTREAM  Against river</text>
             <text x="516" y="79" textAnchor="end" fill={ink} fontSize="14" fontWeight="800">U = B − S</text>
             <text x="280" y="106" textAnchor="middle" fill={muted} fontSize="10.8" fontWeight="700">If round-trip T = D + U ⇒ distance d = D × U!  ·  Total T → 2B  ·  Gap ΔT → 2S</text>
           </svg>
@@ -428,11 +433,11 @@ function getDiagram(chapterId: string): DiagramMeta | null {
         render: () => (
           <svg viewBox="0 0 560 108" className="cdw-svg" role="img" aria-label="Frozen age gap and partnership">
             <rect x="20" y="14" width="252" height="72" rx="12" fill="rgba(37,71,255,0.08)" stroke={cobalt} />
-            <text x="146" y="37" textAnchor="middle" fill={cobalt} fontSize="12.5" fontWeight="800">AGES: Frozen Gap (A − B)</text>
+            <text x="146" y="37" textAnchor="middle" fill={cobaltFg} fontSize="12.5" fontWeight="800">AGES: Frozen Gap (A − B)</text>
             <line x1="60" y1="54" x2="232" y2="54" stroke={ink} strokeWidth="2.5" />
             <text x="146" y="74" textAnchor="middle" fill={muted} fontSize="11" fontWeight="700">Past = Present = Future gap</text>
             <rect x="288" y="14" width="252" height="72" rx="12" fill="rgba(10,143,91,0.09)" stroke={emerald} />
-            <text x="414" y="37" textAnchor="middle" fill={emerald} fontSize="12.5" fontWeight="800">PARTNERSHIP SHARE</text>
+            <text x="414" y="37" textAnchor="middle" fill={emeraldFg} fontSize="12.5" fontWeight="800">PARTNERSHIP SHARE</text>
             <text x="414" y="59" textAnchor="middle" fill={ink} fontSize="12.5" fontWeight="800">Capital × Months STAYED</text>
             <text x="414" y="76" textAnchor="middle" fill={muted} fontSize="10.5" fontWeight="600">Slash common 0s &amp; GCD(months) 1st</text>
           </svg>
@@ -452,9 +457,9 @@ function getDiagram(chapterId: string): DiagramMeta | null {
             <line x1="396" y1="27" x2="164" y2="78" stroke={amber} strokeWidth="2.4" />
             <circle cx="280" cy="52" r="22" fill="#fef3c7" stroke={amber} strokeWidth="2" />
             <text x="280" y="56" textAnchor="middle" fill="#451a03" fontSize="11.5" fontWeight="800">Mean</text>
-            <text x="104" y="92" textAnchor="middle" fill={amber} fontSize="12.5" fontWeight="800">H − Mean</text>
+            <text x="104" y="92" textAnchor="middle" fill={amberFg} fontSize="12.5" fontWeight="800">H − Mean</text>
             <text x="280" y="92" textAnchor="middle" fill={ink} fontSize="13" fontWeight="800">:</text>
-            <text x="456" y="92" textAnchor="middle" fill={emerald} fontSize="12.5" fontWeight="800">Mean − L</text>
+            <text x="456" y="92" textAnchor="middle" fill={emeraldFg} fontSize="12.5" fontWeight="800">Mean − L</text>
             <text x="280" y="109" textAnchor="middle" fill={muted} fontSize="10.2" fontWeight="700">Replacement: Pure = V(1−x/V)ⁿ  ·  “3 more times” ⇒ n = 4</text>
           </svg>
         ),
@@ -485,9 +490,9 @@ function getDiagram(chapterId: string): DiagramMeta | null {
             <path d="M 134 56 A 38 38 0 0 1 96 94" fill="none" stroke={emerald} strokeWidth="14" />
             <path d="M 96 94 A 38 38 0 0 1 58 56" fill="none" stroke={amber} strokeWidth="14" />
             <text x="96" y="60" textAnchor="middle" fill={ink} fontSize="12" fontWeight="800">360°</text>
-            <text x="348" y="34" textAnchor="middle" fill={cobalt} fontSize="13.5" fontWeight="800">1% = 3.6°   ·   % = ° ÷ 3.6</text>
+            <text x="348" y="34" textAnchor="middle" fill={cobaltFg} fontSize="13.5" fontWeight="800">1% = 3.6°   ·   % = ° ÷ 3.6</text>
             <text x="348" y="57" textAnchor="middle" fill={ink} fontSize="12.2" fontWeight="700">18°=5%  ·  36°=10%  ·  54°=15%  ·  72°=20%  ·  90°=25%</text>
-            <text x="348" y="80" textAnchor="middle" fill={emerald} fontSize="11.5" fontWeight="700">CD = Adv ÷ Dep   ·   GNPA ₹ = GNPA% × Advances</text>
+            <text x="348" y="80" textAnchor="middle" fill={emeraldFg} fontSize="11.5" fontWeight="700">CD = Adv ÷ Dep   ·   GNPA ₹ = GNPA% × Advances</text>
             <text x="348" y="98" textAnchor="middle" fill={muted} fontSize="10.5" fontWeight="600">Sold − Unsold = 2 × Sold − Total</text>
           </svg>
         ),
@@ -523,11 +528,11 @@ function getDiagram(chapterId: string): DiagramMeta | null {
             <polygon points="40,86 150,86 150,20" fill="rgba(37,71,255,0.12)" stroke={cobalt} strokeWidth="2.4" />
             <rect x="138" y="74" width="12" height="12" fill="none" stroke={cobalt} strokeWidth="1.5" />
             <text x="95" y="102" textAnchor="middle" fill={ink} fontSize="10.5" fontWeight="800">Base (1 or √3)</text>
-            <text x="160" y="56" fill={emerald} fontSize="10.5" fontWeight="800">H</text>
-            <text x="80" y="48" fill={amber} fontSize="10.5" fontWeight="800">Hyp</text>
-            <text x="368" y="34" textAnchor="middle" fill={cobalt} fontSize="12.5" fontWeight="800">tan 30°=1/√3  ·  45°=1  ·  60°=√3</text>
+            <text x="160" y="56" fill={emeraldFg} fontSize="10.5" fontWeight="800">H</text>
+            <text x="80" y="48" fill={amberFg} fontSize="10.5" fontWeight="800">Hyp</text>
+            <text x="368" y="34" textAnchor="middle" fill={cobaltFg} fontSize="12.5" fontWeight="800">tan 30°=1/√3  ·  45°=1  ·  60°=√3</text>
             <text x="368" y="57" textAnchor="middle" fill={ink} fontSize="12" fontWeight="700">Triplets: 3-4-5 · 5-12-13 · 7-24-25 · 8-15-17</text>
-            <text x="368" y="80" textAnchor="middle" fill={emerald} fontSize="11.8" fontWeight="700">AP: a + (n−1)d   ·   GP: a · r^(n−1)</text>
+            <text x="368" y="80" textAnchor="middle" fill={emeraldFg} fontSize="11.8" fontWeight="700">AP: a + (n−1)d   ·   GP: a · r^(n−1)</text>
             <text x="368" y="99" textAnchor="middle" fill={muted} fontSize="10.5" fontWeight="600">Factor &amp; cancel primes before raising powers</text>
           </svg>
         ),
@@ -543,16 +548,16 @@ function getDiagram(chapterId: string): DiagramMeta | null {
             <circle cx="122" cy="54" r="28" fill="rgba(10,143,91,0.14)" stroke={emerald} strokeWidth="2.2" />
             <circle cx="72" cy="54" r="4.5" fill={crimson} />
             <text x="206" y="42" textAnchor="middle" fill={ink} fontSize="11.5" fontWeight="800">Only a few A are B</text>
-            <text x="206" y="60" textAnchor="middle" fill={emerald} fontSize="10.5" fontWeight="700">✓ Some A are B</text>
-            <text x="206" y="76" textAnchor="middle" fill={crimson} fontSize="10.5" fontWeight="700">✕ All A can be B</text>
+            <text x="206" y="60" textAnchor="middle" fill={emeraldFg} fontSize="10.5" fontWeight="700">✓ Some A are B</text>
+            <text x="206" y="76" textAnchor="middle" fill={crimsonFg} fontSize="10.5" fontWeight="700">✕ All A can be B</text>
 
             <rect x="288" y="10" width="258" height="90" rx="12" fill={surface} stroke={line} />
             <circle cx="364" cy="54" r="32" fill="rgba(37,71,255,0.12)" stroke={cobalt} strokeWidth="2.2" />
             <circle cx="364" cy="57" r="16" fill="rgba(207,42,42,0.14)" stroke={crimson} strokeWidth="2.4" strokeDasharray="4 2" />
-            <text x="364" y="61" textAnchor="middle" fill={crimson} fontSize="10.5" fontWeight="800">B*</text>
+            <text x="364" y="61" textAnchor="middle" fill={crimsonFg} fontSize="10.5" fontWeight="800">B*</text>
             <text x="468" y="42" textAnchor="middle" fill={ink} fontSize="11.5" fontWeight="800">Only A are B</text>
-            <text x="468" y="60" textAnchor="middle" fill={cobalt} fontSize="10.5" fontWeight="700">= All B are A</text>
-            <text x="468" y="76" textAnchor="middle" fill={crimson} fontSize="10.5" fontWeight="700">No C can touch B!</text>
+            <text x="468" y="60" textAnchor="middle" fill={cobaltFg} fontSize="10.5" fontWeight="700">= All B are A</text>
+            <text x="468" y="76" textAnchor="middle" fill={crimsonFg} fontSize="10.5" fontWeight="700">No C can touch B!</text>
           </svg>
         ),
       };
@@ -573,7 +578,7 @@ function getDiagram(chapterId: string): DiagramMeta | null {
                 <text x={b.x + 76} y="59" textAnchor="middle" fill={b.fg} opacity="0.9" fontSize="10.5" fontWeight="600">{b.sub}</text>
               </g>
             ))}
-            <text x="280" y="94" textAnchor="middle" fill={crimson} fontSize="11.2" fontWeight="700">Opposite gates = Broken road · Always check “;” shortcut bridges before calling No Relation!</text>
+            <text x="280" y="94" textAnchor="middle" fill={crimsonFg} fontSize="11.2" fontWeight="700">Opposite gates = Broken road · Always check “;” shortcut bridges before calling No Relation!</text>
           </svg>
         ),
       };
@@ -597,9 +602,9 @@ function getDiagram(chapterId: string): DiagramMeta | null {
               </g>
             ))}
             <rect x="330" y="20" width="210" height="72" rx="12" fill={surface} stroke={line} />
-            <text x="435" y="42" textAnchor="middle" fill={cobalt} fontSize="12" fontWeight="800">Hidden Spouse Check</text>
+            <text x="435" y="42" textAnchor="middle" fill={cobaltFg} fontSize="12" fontWeight="800">Hidden Spouse Check</text>
             <text x="435" y="61" textAnchor="middle" fill={ink} fontSize="11" fontWeight="700">S(+) father of T + T child of V</text>
-            <text x="435" y="79" textAnchor="middle" fill={crimson} fontSize="11" fontWeight="800">⇒ V MUST be mother (−)!</text>
+            <text x="435" y="79" textAnchor="middle" fill={crimsonFg} fontSize="11" fontWeight="800">⇒ V MUST be mother (−)!</text>
           </svg>
         ),
       };
@@ -611,15 +616,15 @@ function getDiagram(chapterId: string): DiagramMeta | null {
           <svg viewBox="0 0 560 116" className="cdw-svg" role="img" aria-label="NESW compass grid">
             <line x1="100" y1="16" x2="100" y2="100" stroke={ink} strokeWidth="2" />
             <line x1="56" y1="58" x2="144" y2="58" stroke={ink} strokeWidth="2" />
-            <text x="100" y="13" textAnchor="middle" fill={cobalt} fontSize="11" fontWeight="800">N (+y)</text>
-            <text x="100" y="112" textAnchor="middle" fill={amber} fontSize="11" fontWeight="800">S (−y)</text>
-            <text x="150" y="62" fill={emerald} fontSize="11" fontWeight="800">E (+x)</text>
-            <text x="50" y="62" textAnchor="end" fill={crimson} fontSize="11" fontWeight="800">W (−x)</text>
+            <text x="100" y="13" textAnchor="middle" fill={cobaltFg} fontSize="11" fontWeight="800">N (+y)</text>
+            <text x="100" y="112" textAnchor="middle" fill={amberFg} fontSize="11" fontWeight="800">S (−y)</text>
+            <text x="150" y="62" fill={emeraldFg} fontSize="11" fontWeight="800">E (+x)</text>
+            <text x="50" y="62" textAnchor="end" fill={crimsonFg} fontSize="11" fontWeight="800">W (−x)</text>
             <line x1="100" y1="58" x2="132" y2="26" stroke={cobalt} strokeWidth="2.8" />
             <circle cx="132" cy="26" r="4.5" fill={cobalt} />
             <text x="368" y="34" textAnchor="middle" fill={ink} fontSize="12.5" fontWeight="800">Δx = E − W   ·   Δy = N − S</text>
-            <text x="368" y="57" textAnchor="middle" fill={emerald} fontSize="12" fontWeight="700">Triplets: (3,4)→5 · (6,8)→10 · (5,12)→13</text>
-            <text x="368" y="79" textAnchor="middle" fill={amber} fontSize="11.5" fontWeight="700">Facing South? Left = EAST · Right = WEST</text>
+            <text x="368" y="57" textAnchor="middle" fill={emeraldFg} fontSize="12" fontWeight="700">Triplets: (3,4)→5 · (6,8)→10 · (5,12)→13</text>
+            <text x="368" y="79" textAnchor="middle" fill={amberFg} fontSize="11.5" fontWeight="700">Facing South? Left = EAST · Right = WEST</text>
             <text x="368" y="99" textAnchor="middle" fill={muted} fontSize="10.5" fontWeight="600">Morning sun = E (shadow W) · Evening = W (shadow E)</text>
           </svg>
         ),
@@ -641,10 +646,10 @@ function getDiagram(chapterId: string): DiagramMeta | null {
               <g key={p.l}>
                 <circle cx={p.x} cy="38" r="18" fill="#0f172a" />
                 <text x={p.x} y="43" textAnchor="middle" fill="#fde68a" fontSize="13.5" fontWeight="800">{p.l}</text>
-                <text x={p.x} y="71" textAnchor="middle" fill={cobalt} fontSize="12" fontWeight="800">{p.n}</text>
+                <text x={p.x} y="71" textAnchor="middle" fill={cobaltFg} fontSize="12" fontWeight="800">{p.n}</text>
               </g>
             ))}
-            <text x="280" y="96" textAnchor="middle" fill={emerald} fontSize="11.5" fontWeight="800">Mirror Pair = 27  (A↔Z · C↔X · D↔W · L↔O · M↔N)  ·  Pair letters BOTH directions!</text>
+            <text x="280" y="96" textAnchor="middle" fill={emeraldFg} fontSize="11.5" fontWeight="800">Mirror Pair = 27  (A↔Z · C↔X · D↔W · L↔O · M↔N)  ·  Pair letters BOTH directions!</text>
           </svg>
         ),
       };
@@ -655,10 +660,10 @@ function getDiagram(chapterId: string): DiagramMeta | null {
         render: () => (
           <svg viewBox="0 0 560 108" className="cdw-svg" role="img" aria-label="Ranking overlap formula">
             <rect x="24" y="16" width="246" height="62" rx="12" fill="rgba(10,143,91,0.09)" stroke={emerald} />
-            <text x="147" y="39" textAnchor="middle" fill={emerald} fontSize="12.5" fontWeight="800">Simple (L + R ≤ Total)</text>
+            <text x="147" y="39" textAnchor="middle" fill={emeraldFg} fontSize="12.5" fontWeight="800">Simple (L + R ≤ Total)</text>
             <text x="147" y="61" textAnchor="middle" fill={ink} fontSize="12.5" fontWeight="700">Between = Total − (L + R)</text>
             <rect x="290" y="16" width="246" height="62" rx="12" fill="rgba(207,42,42,0.09)" stroke={crimson} />
-            <text x="413" y="39" textAnchor="middle" fill={crimson} fontSize="12.5" fontWeight="800">Overlap (L + R &gt; Total + 1)</text>
+            <text x="413" y="39" textAnchor="middle" fill={crimsonFg} fontSize="12.5" fontWeight="800">Overlap (L + R &gt; Total + 1)</text>
             <text x="413" y="61" textAnchor="middle" fill={ink} fontSize="12.5" fontWeight="700">Between = (L + R) − Total − 2</text>
             <text x="280" y="98" textAnchor="middle" fill={muted} fontSize="10.8" fontWeight="700">Same person: L + R = Total + 1   ·   Total = L + R − 1   ·   Words: number letters 1..N &amp; check anagrams</text>
           </svg>
@@ -673,14 +678,14 @@ function getDiagram(chapterId: string): DiagramMeta | null {
             <circle cx="84" cy="54" r="34" fill="none" stroke={cobalt} strokeWidth="2.4" strokeDasharray="5 3" />
             <text x="84" y="50" textAnchor="middle" fill={ink} fontSize="10.5" fontWeight="800">Center</text>
             <text x="84" y="64" textAnchor="middle" fill={muted} fontSize="9.5" fontWeight="700">L=CW R=ACW</text>
-            <text x="150" y="59" textAnchor="middle" fill={cobalt} fontSize="20" fontWeight="800">⇒</text>
+            <text x="150" y="59" textAnchor="middle" fill={cobaltFg} fontSize="20" fontWeight="800">⇒</text>
             {[1, 2, 3, 4, 5, 6, 7, 8].map((n, i) => (
               <g key={n}>
                 <rect x={182 + i * 44} y="34" width="38" height="36" rx="8" fill={i === 0 ? '#0f172a' : i === 4 ? crimson : surface} stroke={line} />
                 <text x={201 + i * 44} y="57" textAnchor="middle" fill={i === 0 || i === 4 ? '#fff' : ink} fontSize="13" fontWeight="800">{n}</text>
               </g>
             ))}
-            <text x="358" y="24" textAnchor="middle" fill={emerald} fontSize="11" fontWeight="800">“Left → +1 CW”   ·   “Right ← −1 ACW”   ·   Opposite = +4 seats</text>
+            <text x="358" y="24" textAnchor="middle" fill={emeraldFg} fontSize="11" fontWeight="800">“Left → +1 CW”   ·   “Right ← −1 ACW”   ·   Opposite = +4 seats</text>
             <text x="358" y="96" textAnchor="middle" fill={muted} fontSize="11" fontWeight="700">“Who / which” = NEAREST person (B)   ·   “And / but / while” = FIRST person (A)</text>
           </svg>
         ),
@@ -735,10 +740,10 @@ function getDiagram(chapterId: string): DiagramMeta | null {
         render: () => (
           <svg viewBox="0 0 560 108" className="cdw-svg" role="img" aria-label="Alphanumeric opposite add same subtract">
             <rect x="24" y="16" width="246" height="58" rx="12" fill="rgba(10,143,91,0.09)" stroke={emerald} />
-            <text x="147" y="40" textAnchor="middle" fill={emerald} fontSize="13" fontWeight="800">L + R  or  R + L  →  ADD</text>
+            <text x="147" y="40" textAnchor="middle" fill={emeraldFg} fontSize="13" fontWeight="800">L + R  or  R + L  →  ADD</text>
             <text x="147" y="60" textAnchor="middle" fill={ink} fontSize="11.2" fontWeight="700">5th left of 9th right = 14th from R</text>
             <rect x="290" y="16" width="246" height="58" rx="12" fill="rgba(37,71,255,0.08)" stroke={cobalt} />
-            <text x="413" y="40" textAnchor="middle" fill={cobalt} fontSize="13" fontWeight="800">L + L  or  R + R  →  SUBTRACT</text>
+            <text x="413" y="40" textAnchor="middle" fill={cobaltFg} fontSize="13" fontWeight="800">L + L  or  R + R  →  SUBTRACT</text>
             <text x="413" y="60" textAnchor="middle" fill={ink} fontSize="11.2" fontWeight="700">4th left of 9th left = 5th from L</text>
             <text x="280" y="96" textAnchor="middle" fill={muted} fontSize="11" fontWeight="700">Blanks: 12→3×4 · 16→4×4 · 20→4×5  ·  Non-primes trap: 51, 57, 87, 91, 119</text>
           </svg>
@@ -751,15 +756,15 @@ function getDiagram(chapterId: string): DiagramMeta | null {
         render: () => (
           <svg viewBox="0 0 560 112" className="cdw-svg" role="img" aria-label="Clock angle and calendar mod 7">
             <rect x="18" y="14" width="256" height="76" rx="12" fill="rgba(37,71,255,0.08)" stroke={cobalt} />
-            <text x="146" y="38" textAnchor="middle" fill={cobalt} fontSize="13" fontWeight="800">CLOCK: |30H − 5.5M|</text>
+            <text x="146" y="38" textAnchor="middle" fill={cobaltFg} fontSize="13" fontWeight="800">CLOCK: |30H − 5.5M|</text>
             <text x="146" y="59" textAnchor="middle" fill={ink} fontSize="11.5" fontWeight="700">5.5M = 5M + M/2 · &gt;180° → 360°−θ</text>
             <text x="146" y="77" textAnchor="middle" fill={muted} fontSize="10.8" fontWeight="600">Mirror: 11:60 − H:M (23:60 for 12:XX)</text>
 
             <rect x="286" y="14" width="256" height="76" rx="12" fill="rgba(180,83,9,0.09)" stroke={amber} />
-            <text x="414" y="38" textAnchor="middle" fill={amber} fontSize="13" fontWeight="800">CALENDAR: Odd Days (mod 7)</text>
+            <text x="414" y="38" textAnchor="middle" fill={amberFg} fontSize="13" fontWeight="800">CALENDAR: Odd Days (mod 7)</text>
             <text x="414" y="59" textAnchor="middle" fill={ink} fontSize="11.5" fontWeight="700">31d=+3 · 30d=+2 · Feb=0 (leap +1)</text>
             <text x="414" y="77" textAnchor="middle" fill={muted} fontSize="10.8" fontWeight="600">100y=5 · 200y=3 · 300y=1 · 400y=0</text>
-            <text x="280" y="106" textAnchor="middle" fill={crimson} fontSize="10.8" fontWeight="700">Century leap ÷400 only (1900 ✗ · 2000 ✓) · 0° &amp; 180° happen 11× in 12h (not 12!)</text>
+            <text x="280" y="106" textAnchor="middle" fill={crimsonFg} fontSize="10.8" fontWeight="700">Century leap ÷400 only (1900 ✗ · 2000 ✓) · 0° &amp; 180° happen 11× in 12h (not 12!)</text>
           </svg>
         ),
       };

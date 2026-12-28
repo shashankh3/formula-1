@@ -23,6 +23,7 @@ import {
   X,
 } from 'lucide-react-native';
 import { ASHISH_ARORA_TIPS } from '../../shared/ashishAroraTips';
+import { NAVNEET_TIWARI_TIPS } from '../../shared/navneetTiwariTips';
 import { CONCEPT_MASTERY_GUIDES } from '../../shared/conceptMasteryGuide';
 import { QUANT_CONCEPTS } from '../../shared/conceptsQuant';
 import { REASONING_CONCEPTS } from '../../shared/conceptsReasoning';
@@ -187,6 +188,7 @@ function ConceptsScreen() {
       }
       if (!q) return true;
       const tip = ASHISH_ARORA_TIPS[l.id];
+      const nvTip = NAVNEET_TIWARI_TIPS[l.id];
       const guide = CONCEPT_MASTERY_GUIDES[l.id];
       const note = study.notes[l.id] ?? '';
       return (
@@ -202,6 +204,8 @@ function ConceptsScreen() {
         (guide?.companionMethod.coreTrick.toLowerCase().includes(q) ?? false) ||
         (tip?.methodName.toLowerCase().includes(q) ?? false) ||
         (tip?.coreTrick.toLowerCase().includes(q) ?? false) ||
+        (nvTip?.methodName.toLowerCase().includes(q) ?? false) ||
+        (nvTip?.coreTrick.toLowerCase().includes(q) ?? false) ||
         l.rules.some(
           (r) => r.heading.toLowerCase().includes(q) || r.detail.toLowerCase().includes(q)
         )
@@ -455,7 +459,7 @@ function ConceptsScreen() {
               <Text style={styles.continueTitle} numberOfLines={1}>
                 English, Model Essays &amp; Précis Studio
               </Text>
-              <Text style={{ color: PAPER_MUTED, fontSize: 11.5, fontWeight: '600' }} numberOfLines={1}>
+              <Text style={{ color: 'rgba(255,255,255,0.84)', fontSize: 12.5, fontWeight: '600' }} numberOfLines={1}>
                 5 Essays · 4 Précis · 12 Prompts · 14m/45m Pad · 35 MCQs
               </Text>
             </View>
@@ -500,7 +504,7 @@ function ConceptsScreen() {
             value={search}
             onChangeText={setSearch}
             placeholder="Search chapters, formulas, tricks, or your notes…"
-            placeholderTextColor="#94A3B8"
+            placeholderTextColor="#64748B"
             style={styles.searchInput}
           />
           {search.length > 0 ? (
@@ -1038,7 +1042,7 @@ const styles = StyleSheet.create({
   },
   continueKicker: {
     color: Colors.reserveGoldBright,
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '800',
     letterSpacing: 0.6,
   },
@@ -1156,13 +1160,13 @@ const styles = StyleSheet.create({
   },
   groupTitle: {
     color: PAPER_MUTED,
-    fontSize: 12.5,
+    fontSize: 13,
     fontWeight: '800',
     letterSpacing: 0.3,
   },
   groupCount: {
-    color: '#94A3B8',
-    fontSize: 11.5,
+    color: '#525B6B',
+    fontSize: 12,
     fontWeight: '700',
     fontVariant: ['tabular-nums'],
   },
@@ -1184,7 +1188,7 @@ const styles = StyleSheet.create({
     alignItems: 'flex-start',
     gap: 12,
     paddingHorizontal: 14,
-    paddingVertical: 13,
+    paddingVertical: 14,
   },
   orderNum: {
     width: 32,
@@ -1213,33 +1217,33 @@ const styles = StyleSheet.create({
   lessonTitle: {
     flex: 1,
     color: PAPER_INK,
-    fontSize: 15,
+    fontSize: 15.5,
     fontWeight: '700',
-    lineHeight: 20.5,
+    lineHeight: 21.5,
   },
   lessonTagline: {
-    color: PAPER_MUTED,
-    fontSize: 12.5,
+    color: '#424C5A',
+    fontSize: 13.5,
     fontWeight: '400',
-    lineHeight: 18,
+    lineHeight: 19.5,
   },
   metaRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
     gap: 8,
-    marginTop: 3,
+    marginTop: 4,
   },
   metaChips: {
     flexDirection: 'row',
     alignItems: 'center',
     flexWrap: 'wrap',
-    gap: 5,
+    gap: 6,
     flex: 1,
   },
   depthHint: {
-    color: '#7A8390',
-    fontSize: 11.5,
+    color: '#525B6B',
+    fontSize: 12,
     fontWeight: '600',
   },
   labTag: {
@@ -1248,12 +1252,12 @@ const styles = StyleSheet.create({
     gap: 3,
     backgroundColor: '#EBF3FC',
     borderRadius: 5,
-    paddingHorizontal: 5.5,
-    paddingVertical: 1.5,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
   },
   labTagTxt: {
     color: '#1D4F8A',
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '800',
   },
   masterTag: {
@@ -1262,12 +1266,12 @@ const styles = StyleSheet.create({
     gap: 3,
     backgroundColor: '#ECFDF5',
     borderRadius: 5,
-    paddingHorizontal: 5.5,
-    paddingVertical: 1.5,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
   },
   masterTagTxt: {
     color: '#14532D',
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '800',
   },
   noteTag: {
@@ -1276,21 +1280,21 @@ const styles = StyleSheet.create({
     gap: 2.5,
     backgroundColor: '#FEF3C7',
     borderRadius: 5,
-    paddingHorizontal: 5.5,
-    paddingVertical: 1.5,
+    paddingHorizontal: 6,
+    paddingVertical: 2,
   },
   noteTagTxt: {
     color: '#78350F',
-    fontSize: 10,
+    fontSize: 11,
     fontWeight: '800',
   },
   statusPill: {
-    paddingHorizontal: 7.5,
-    paddingVertical: 2,
+    paddingHorizontal: 8,
+    paddingVertical: 2.5,
     borderRadius: 6,
   },
   statusPillTxt: {
-    fontSize: 10.5,
+    fontSize: 11.5,
     fontWeight: '800',
     fontVariant: ['tabular-nums'],
   },
