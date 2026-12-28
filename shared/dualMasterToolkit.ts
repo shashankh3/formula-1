@@ -34,8 +34,8 @@ export const TOOLKIT_CATEGORIES: readonly ('All' | ToolkitCategory)[] = [
 
 /**
  * 38 high-impact reusable shortcut weapons combining the best study methods
- * inspired by Ashish Arora (Studified), Kaushik Mohanty (Career Definer), and
- * Navneet Tiwari (Adda247 & Viral Maths), plus zero-confusion Reasoning logic frameworks.
+ * inspired by Ashish Arora (Studified) and Kaushik Mohanty (Career Definer),
+ * plus dedicated Speed Tricks and zero-confusion Reasoning logic frameworks.
  */
 export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
   {
@@ -430,7 +430,7 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
   {
     id: 'tk-nv-just-double',
     master: 'navneet',
-    masterLabel: 'Navneet Tiwari · Viral Maths',
+    masterLabel: 'Speed Tricks',
     category: 'Speed Math',
     title: 'Just-Double Product (n × 2n = 2n²)',
     oneLineFormula: 'n × 2n = 2 × n²  (square the smaller number, then double)',
@@ -448,7 +448,7 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
   {
     id: 'tk-nv-base-mixed',
     master: 'navneet',
-    masterLabel: 'Navneet Tiwari · Viral Maths',
+    masterLabel: 'Speed Tricks',
     category: 'Speed Math',
     title: 'Base Method (One Above, One Below)',
     oneLineFormula: 'Cross-sum × Base − (d₁ × d₂)  when one is +d₁ and the other is −d₂',
@@ -468,7 +468,7 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
   {
     id: 'tk-nv-999-complement',
     master: 'navneet',
-    masterLabel: 'Navneet Tiwari · Viral Maths',
+    masterLabel: 'Speed Tricks',
     category: 'Speed Math',
     title: '×99 / ×999 Complement & ×11 Slide',
     oneLineFormula: 'n × 999 = (n − 1) | 9’s complement of each digit of (n − 1)',
@@ -487,7 +487,7 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
   {
     id: 'tk-nv-frac-mult',
     master: 'navneet',
-    masterLabel: 'Navneet Tiwari · Viral Maths',
+    masterLabel: 'Speed Tricks',
     category: 'Speed Math',
     title: '×5/15/25/75/125/625 & ÷5/25/125',
     oneLineFormula: '×25 = ÷4×100 | ×75 = ×300÷4 | ×125 = ÷8×1000 | ÷125 = ×8÷1000',
@@ -505,7 +505,7 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
   {
     id: 'tk-nv-same-tens',
     master: 'navneet',
-    masterLabel: 'Navneet Tiwari · Viral Maths',
+    masterLabel: 'Speed Tricks',
     category: 'Speed Math',
     title: 'Same Tens, Units Sum to 10',
     oneLineFormula: '[t × (t + 1)] | [u₁ × u₂]  (always keep 2 digits on right!)',
@@ -523,7 +523,7 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
   {
     id: 'tk-nv-magic-37',
     master: 'navneet',
-    masterLabel: 'Navneet Tiwari · Viral Maths',
+    masterLabel: 'Speed Tricks',
     category: 'Speed Math',
     title: 'Magic Number 37 & 1–100 Table Split',
     oneLineFormula: '37 × 3 = 111  ⇒  kkk ÷ 37 = 3k  |  Split tables left→right: 96×2 = 180+12',
@@ -542,7 +542,7 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
   {
     id: 'tk-nv-cube-row',
     master: 'navneet',
-    masterLabel: 'Navneet Tiwari · Viral Maths',
+    masterLabel: 'Speed Tricks',
     category: 'Speed Math',
     title: '4-Slot Cube Ratio Row (11³–19³)',
     oneLineFormula: 'For (1b)³: write [1 | b | b² | b³], double middle pair, carry right→left',
@@ -562,7 +562,7 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
   {
     id: 'tk-nv-nonperf-sqrt',
     master: 'navneet',
-    masterLabel: 'Navneet Tiwari · Viral Maths',
+    masterLabel: 'Speed Tricks',
     category: 'Speed Math',
     title: 'Non-Perfect Square Root (5-Sec Trick)',
     oneLineFormula: '√x ≈ √n + (x − n) ÷ (2√n)  where n is the nearest perfect square',
@@ -582,7 +582,7 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
   {
     id: 'tk-nv-div-19-29',
     master: 'navneet',
-    masterLabel: 'Navneet Tiwari · Viral Maths',
+    masterLabel: 'Speed Tricks',
     category: 'Speed Math',
     title: '÷19 & ÷29 Mental Decimal Chain',
     oneLineFormula: 'x/19: repeatedly ÷2, pass (r × 10 + q) | x/29: repeatedly ÷3, pass (r × 10 + q)',
@@ -601,7 +601,7 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
   {
     id: 'tk-nv-recurring-bar',
     master: 'navneet',
-    masterLabel: 'Navneet Tiwari · Viral Maths',
+    masterLabel: 'Speed Tricks',
     category: 'Speed Math',
     title: 'Recurring Decimal Bar → Exact Fraction',
     oneLineFormula: '(Full Digits − Non-Repeating Digits) ÷ [9s for bar digits, 0s for non-bar]',
@@ -620,7 +620,7 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
   {
     id: 'tk-nv-comp-pct',
     master: 'navneet',
-    masterLabel: 'Navneet Tiwari · Viral Maths',
+    masterLabel: 'Speed Tricks',
     category: 'Arithmetic',
     title: 'Complementary % Hack (Sum = 100%)',
     oneLineFormula: 'a% of Small + (100−a)% of Big = Small + (100−a)% of (Big − Small)',
@@ -640,7 +640,7 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
   {
     id: 'tk-nv-zoom-pct',
     master: 'navneet',
-    masterLabel: 'Navneet Tiwari · Viral Maths',
+    masterLabel: 'Speed Tricks',
     category: 'Arithmetic',
     title: 'Zoom Approach (Direct Fraction Change)',
     oneLineFormula: 'Change ±a/b ⇒ multiply original straight by (b ± a)/b',
@@ -658,9 +658,9 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
   {
     id: 'tk-nv-ratio-five',
     master: 'navneet',
-    masterLabel: 'Navneet Tiwari · Viral Maths',
+    masterLabel: 'Speed Tricks',
     category: 'Arithmetic',
-    title: 'Viral Maths 5-Weapon Ratio Suite',
+    title: '5-Weapon Ratio Suite',
     oneLineFormula: 'Behrupiya (match B) | Ulta N | Luka-Chhupi (hide coeff) | Zameen Kabza | Mahabharat (A:D)',
     useWhen: 'Combining A:B, B:C, C:D ratios or decoding equations like 2A = 3B = 4C instantly.',
     examplePrompt: 'Decode (a) 2A = 3B = 4C and (b) A:D if A:B = 1:5, B:C = 2:3, C:D = 4:7.',
@@ -676,7 +676,7 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
   {
     id: 'tk-nv-pnl-swap',
     master: 'navneet',
-    masterLabel: 'Navneet Tiwari · Viral Maths',
+    masterLabel: 'Speed Tricks',
     category: 'Arithmetic',
     title: 'Gap Method, Article-Swap Flip & Price-Drop',
     oneLineFormula: 'x·CP = y·SP ⇒ CP:SP = y:x  |  Reduced price/kg = (drop% of ₹T) ÷ extra kg',
@@ -694,7 +694,7 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
   {
     id: 'tk-nv-boat-ratio',
     master: 'navneet',
-    masterLabel: 'Navneet Tiwari · Viral Maths',
+    masterLabel: 'Speed Tricks',
     category: 'Arithmetic',
     title: 'Standard Boat Speed-Ratio Shortcut (B : S)',
     oneLineFormula: 'If Downstream speed = n × Upstream speed  ⇒  B : S = (n + 1) : (n − 1)',
@@ -712,7 +712,7 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
   {
     id: 'tk-nv-gauss-powers',
     master: 'navneet',
-    masterLabel: 'Navneet Tiwari · Viral Maths',
+    masterLabel: 'Speed Tricks',
     category: 'Series & Quad',
     title: 'Power-Compare HCF & Gauss Sum',
     oneLineFormula: 'Shrink giant exponents by HCF  |  1 + 2 + … + n = n(n+1)/2',
@@ -730,11 +730,11 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
   {
     id: 'tk-nv-quad-abc',
     master: 'navneet',
-    masterLabel: 'Navneet Tiwari · Viral Maths',
+    masterLabel: 'Speed Tricks',
     category: 'Series & Quad',
     title: '4-Step Sign Flip & Special a + b + c = 0',
     oneLineFormula: 'Newton: x²=49 ⇒ ±7 | Cross-scale integer coeffs | Bonus: a+b+c = 0 ⇒ 1, c/a',
-    useWhen: 'Fast quadratic comparisons (Navneet’s 4-step sign-flip method) plus the general a+b+c=0 identity.',
+    useWhen: 'Fast quadratic comparisons (4-step sign-flip method) plus the general a+b+c=0 identity.',
     examplePrompt: 'Find both roots of 3x² − 11x + 8 = 0 without splitting the middle term.',
     steps: [
       'First verify sign flip rule (−,+) → (+,+) so both roots are positive.',
@@ -748,7 +748,7 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
   {
     id: 'tk-nv-sabka-maalik',
     master: 'navneet',
-    masterLabel: 'Navneet Tiwari · Viral Maths',
+    masterLabel: 'Speed Tricks',
     category: 'DI & Mains',
     title: 'Sabka Maalik Ek, Ratio-% & Pie 5/18',
     oneLineFormula: 'Same base ⇒ ignore total | Reduce ratio before % | °→% ×5/18, %→° ×18/5',

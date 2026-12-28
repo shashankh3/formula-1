@@ -721,7 +721,7 @@ function ConceptReaderModal({
               </View>
             ) : null}
 
-            {/* 2. Tri-Master Spotlight: Ashish Arora, Kaushik Mohanty & Navneet Tiwari (or Reasoning Zero-Error Logic) */}
+            {/* 2. Topper Spotlight: Ashish Arora, Kaushik Mohanty & Speed Tricks (or Reasoning Zero-Error Logic) */}
             {tip || guide || navneetTip ? (
               <View
                 onLayout={(e) => recordSectionY('tricks', e.nativeEvent.layout.y)}
@@ -812,7 +812,7 @@ function ConceptReaderModal({
                             { color: methodTab === 'navneet' ? '#FFFFFF' : theme.muted },
                           ]}
                         >
-                          Navneet
+                          Tricks
                         </Text>
                       </Pressable>
                     ) : null}
@@ -834,19 +834,9 @@ function ConceptReaderModal({
                       <View style={[styles.ashishBadge, { backgroundColor: '#0E7490' }]}>
                         <Sparkles size={11} color="#FFFFFF" />
                         <Text style={styles.ashishBadgeTxt}>
-                          NAVNEET TIWARI · VIRAL MATHS
+                          SPEED TRICKS
                         </Text>
                       </View>
-                      <Text
-                        style={{
-                          fontSize: 11.5,
-                          fontWeight: '800',
-                          color: theme.isDark ? '#A5F3FC' : '#0C5D73',
-                          marginLeft: 'auto',
-                        }}
-                      >
-                        {navneetTip.sourceChannel}
-                      </Text>
                     </View>
                     <Text style={[styles.ashishMethod, { color: theme.ink }]}>
                       {navneetTip.methodName}
@@ -889,7 +879,7 @@ function ConceptReaderModal({
                       ]}
                     >
                       <Text style={[styles.ashishDrillLbl, { color: theme.isDark ? '#67E8F9' : '#0E7490' }]}>
-                        VIRAL MATHS DRILL
+                        SPEED DRILL
                       </Text>
                       <Text style={[styles.ashishDrillTxt, { color: theme.ink }]}>
                         {navneetTip.dailyDrill}

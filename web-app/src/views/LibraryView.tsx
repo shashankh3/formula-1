@@ -451,7 +451,7 @@ export function LibraryView({
         questionKey: `concept:${active.id}`,
         topicId: active.practiceTopicId,
         subtopic: active.unit,
-        prompt: `Chapter: ${active.title}. ${active.tagline}. Explain this super simply and help solve exam doubts using Ashish Arora, Kaushik Mohanty & Navneet Tiwari (Viral Maths) style shortcuts.`,
+        prompt: `Chapter: ${active.title}. ${active.tagline}. Explain this super simply and help solve exam doubts using Ashish Arora, Kaushik Mohanty & Speed Tricks shortcuts.`,
         options: [],
         correctOption: active.remember,
         baseExplanation: `${active.shortcut} | Common trap: ${active.commonTrap} | Key rules: ${topRules}`.slice(
@@ -645,13 +645,13 @@ export function LibraryView({
             </section>
           ) : null}
 
-          {/* 3. Tri-Master Spotlight: Ashish Arora + Kaushik Mohanty + Navneet Tiwari (or Reasoning Zero-Error Logic) */}
+          {/* 3. Topper Spotlight: Ashish Arora + Kaushik Mohanty + Speed Tricks (or Reasoning Zero-Error Logic) */}
           {activeTip || activeGuide || activeNavneetTip ? (
             <section id="sec-methods" className="reader-sec">
               <div className="reader-sec-head">
                 <h2>
                   {active.subject === 'quant'
-                    ? 'Ashish Arora, Kaushik Mohanty & Navneet Tiwari Methods'
+                    ? 'Ashish Arora, Kaushik Mohanty & Speed Tricks'
                     : 'Speed Trick & Zero-Error Logic'}
                 </h2>
                 <span>Exam-tested habits</span>
@@ -709,8 +709,7 @@ export function LibraryView({
                   <div className="dual-card is-navneet">
                     <div className="dual-head">
                       <Sparkles size={15} />
-                      <span>Navneet Tiwari · Viral Maths</span>
-                      <span className="dual-source-tag">{activeNavneetTip.sourceChannel}</span>
+                      <span>Speed Tricks</span>
                     </div>
                     <h3>{activeNavneetTip.methodName}</h3>
                     <p>
@@ -724,7 +723,7 @@ export function LibraryView({
                       ))}
                     </ul>
                     <div className="dual-foot">
-                      <strong>Viral Maths drill:</strong>{' '}
+                      <strong>Speed drill:</strong>{' '}
                       {normalizeReadableText(activeNavneetTip.dailyDrill)}
                     </div>
                   </div>
@@ -1195,7 +1194,7 @@ export function LibraryView({
                 { id: 'all', label: 'All' },
                 { id: 'ashish', label: 'Ashish' },
                 { id: 'kaushik', label: 'Kaushik' },
-                { id: 'navneet', label: 'Navneet' },
+                { id: 'navneet', label: 'Tricks' },
                 { id: 'logic', label: 'Logic' },
               ] as const
             ).map((m) => (
@@ -1343,7 +1342,7 @@ export function LibraryView({
             <div>
               <h1>Topper Shortcut Toolkit</h1>
               <p className="card-sub">
-                {DUAL_MASTER_TOOLKIT.length} high-ROI speed weapons inspired by Ashish Arora (Studified), Kaushik Mohanty (Career Definer), Navneet Tiwari (Adda247 &amp; Viral Maths), and zero-error Reasoning logic.
+                {DUAL_MASTER_TOOLKIT.length} high-ROI speed weapons inspired by Ashish Arora (Studified), Kaushik Mohanty (Career Definer), Speed Tricks, and zero-error Reasoning logic.
               </p>
             </div>
             <Zap size={20} className="dim-ico" />
@@ -1412,7 +1411,7 @@ export function LibraryView({
             <div>
               <h1>Speed Maths Cheat Sheet &amp; Starred Rules</h1>
               <p className="card-sub">
-                Switch between all 36 tri-master summaries (Ashish Arora, Kaushik Mohanty &amp; Navneet Tiwari Viral Maths) and the rules you starred across web &amp; mobile.
+                Switch between all 36 chapter summaries (Ashish Arora, Kaushik Mohanty &amp; Speed Tricks) and the rules you starred across web &amp; mobile.
               </p>
             </div>
             <div className="ga-status-switch" role="group" aria-label="Cheat sheet view">
@@ -1451,7 +1450,7 @@ export function LibraryView({
                     ) : null}
                     {nv ? (
                       <div className="cheat-navneet">
-                        <strong>Navneet Tiwari · Viral Maths:</strong> {nv.methodName}
+                        <strong>Speed Tricks:</strong> {nv.methodName}
                       </div>
                     ) : null}
                     <ul className="cheat-habits">

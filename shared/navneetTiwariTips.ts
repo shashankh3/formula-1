@@ -1,11 +1,9 @@
 /**
- * Navneet Tiwari Sir (Adda247 "Viral Maths" & personal "Viral Maths" YouTube channel)
- * signature shortcut tricks, named mental-math approaches, and exam drills for all
+ * Signature shortcut tricks, named mental-math approaches, and exam drills for all
  * 24 Quant chapters. Verified for mathematical accuracy and formatted for fast revision.
  */
 export interface NavneetTiwariChapterTip {
   methodName: string;
-  sourceChannel: 'Adda247 · Viral Maths' | 'Viral Maths Personal' | 'Both Channels';
   coreTrick: string;
   speedHabits: string[];
   dailyDrill: string;
@@ -14,23 +12,21 @@ export interface NavneetTiwariChapterTip {
 export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   'q-vbodmas-digitalsum': {
     methodName: 'One-Line Mental Calc & Multiplication Hacks',
-    sourceChannel: 'Both Channels',
     coreTrick:
-      'Replace column arithmetic with pattern hacks taught daily in the 6 AM Viral Maths show: Split-and-Merge left-to-right addition, Base Method (including one-above/one-below), Just-Double (n × 2n = 2n²), and ×5/15/25/75/125/625 fraction conversions.',
+      'Replace column arithmetic with fast pattern hacks: Split-and-Merge left-to-right addition, Base Method (including one-above/one-below), Just-Double (n × 2n = 2n²), and ×5/15/25/75/125/625 fraction conversions.',
     speedHabits: [
       'Just-Double product: n × 2n = 2n² → 14 × 28 = 2 × 196 = 392; 32 × 64 = 2 × 1,024 = 2,048.',
       'Fraction multipliers: ×5 = ÷2×10 | ×15 = (n + n/2)×10 (works for any n: 24×15 = 360, 25×15 = 375) | ×25 = ÷4×100 | ×75 = ×300÷4 | ×125 = ÷8×1000 | ×625 = ÷16×10000.',
       'Decimal combo: 32 × 5.75 = (32 × 5) + (32 × 3/4) = 160 + 24 = 184.',
       'Multiply by 99 / 999 (only when digits(n) ≤ count of 9s): write (n − 1), then 9’s complement of each digit → 564 × 999 = 563,436 (pad leading zeros if shorter; if n has more digits, use n × 1,000 − n).',
-      'Multiply by 11 or 111: slide and add digits → 12 × 11 = 1 | (1+2) | 2 = 132; same tens & units sum 10: 32 × 38 = (3×4)|(2×8) = 1,216.',
+      'Multiply by 11 or 111: slide and add adjacent digits → 12 × 11 = 1 | (1+2) | 2 = 132 (carry 1 left when a sum ≥ 10, e.g. 58 × 11 = 638); same tens & units sum 10: 32 × 38 = (3×4)|(2×8) = 1,216.',
       'Base Method (mixed signs): 212 × 198 (Base 200: +12, −2) → 210 × 200 = 42,000; subtract 12 × 2 = 24 → 41,976.',
       'Repeated 9s subtraction & one-line addition: round 999 up to 1,000, subtract, then add 1 back.',
     ],
-    dailyDrill: 'Viral Maths 6 AM warm-up: solve 20 mixed mental calc drills (×15, ×25, ×99, n×2n, Base Method) with zero pen.',
+    dailyDrill: 'Warm-up drill: solve 20 mixed mental calc prompts (×15, ×25, ×99, n×2n, Base Method) with zero pen.',
   },
   'q-approximation': {
     methodName: 'Recurring-Bar Snap & Partition Rounding',
-    sourceChannel: 'Both Channels',
     coreTrick:
       'Partition expressions into clean chunks (wholes vs decimals) and snap ugly decimals immediately to known fraction families or division powers (÷2, ÷4, ÷8) before multiplying.',
     speedHabits: [
@@ -43,9 +39,8 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   },
   'q-pct-fractions': {
     methodName: 'Dal Badlu, Complementary %, Zoom & Branch Method',
-    sourceChannel: 'Both Channels',
     coreTrick:
-      'Combine four signature Viral Maths marathon tools: "Dal Badlu" (symbol shift a% of b = b% of a), Complementary % Hack (when two % weights sum to 100%), Zoom Approach (jump straight to the fraction multiplier), and the Branch Method for remaining-balance salary/savings.',
+      'Combine four high-speed percentage tools: "Dal Badlu" (symbol shift a% of b = b% of a), Complementary % Hack (when two % weights sum to 100%), Zoom Approach (jump straight to the fraction multiplier), and the Branch Method for remaining-balance salary/savings.',
     speedHabits: [
       'Complementary % Hack (a% + (100−a)% = 100%): 25% of 73 + 75% of 85 = 73 + 75% of (85 − 73) = 73 + 9 = 82 (use the % attached to the BIGGER number!).',
       'Zoom Approach (% change → direct fraction): −20% = −1/5 → multiply straight by 4/5 (360 × 4/5 = 288); +16.66% = +1/6 → ×7/6.',
@@ -58,7 +53,6 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   },
   'q-squares-cubes-roots': {
     methodName: 'Cube Ratio Row & Non-Perfect √ Trick',
-    sourceChannel: 'Both Channels',
     coreTrick:
       'Build 2-digit cubes (especially 11³–19³) in one horizontal 4-slot ratio row, estimate non-perfect square roots in 5 seconds, and lock 1–1,000 square patterns via Base 50/100 and Partitioning.',
     speedHabits: [
@@ -71,7 +65,6 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   },
   'q-number-system': {
     methodName: 'Origin-of-Numbers & Consecutive-Sum Hacks',
-    sourceChannel: 'Both Channels',
     coreTrick:
       'Combine Gauss’s 1-second consecutive sum formula with instant base/place-value checks and repeated-factor elimination — zero brute force on Bank/SSC Mains number puzzles.',
     speedHabits: [
@@ -84,9 +77,8 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   },
   'q-hcf-lcm-primes': {
     methodName: 'Magic Number 37 & 1–100 Table Partition',
-    sourceChannel: 'Both Channels',
     coreTrick:
-      '37 is a favorite Viral Maths speed anchor because 37 × 3 = 111 turns every 3-digit repdigit into instant division. Pair it with left-to-right digit partitioning to recite any multiplication table from 1 to 100 in 5 seconds.',
+      '37 is a powerful speed anchor because 37 × 3 = 111 turns every 3-digit repdigit into instant division. Pair it with left-to-right digit partitioning to recite any multiplication table from 1 to 100 in 5 seconds.',
     speedHabits: [
       'Magic Number 37 trick: kkk ÷ 37 = 3k = (k + k + k) → 666 ÷ 37 = 18; 222 ÷ 37 = 6; 999 ÷ 37 = 27 (3-digit repdigits only!).',
       'Any 37 × 3k product snaps back instantly: 37 × 12 = 37 × 3 × 4 = 444; 37 × 36 = 1,332.',
@@ -97,7 +89,6 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   },
   'q-number-series': {
     methodName: 'Pattern-Jump & Dual-Check Series Scan',
-    sourceChannel: 'Both Channels',
     coreTrick:
       'Read large leaps immediately as multiplication/square chains rather than slow differences. On oscillating or decimal series, check step-by-step multipliers (×0.5, ×1, ×1.5) and verify the square-plus-one cascade.',
     speedHabits: [
@@ -106,16 +97,15 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
       'In Wrong Number Series, find ONE ironclad pair near the big end and walk backwards — the wrong term breaks both sides.',
       'Don’t over-stay: if no pattern fires within 35 seconds, flag and move on.',
     ],
-    dailyDrill: 'Drill 5 Missing + 5 Wrong Number Series in Viral Maths rapid-fire rounds (3 min total).',
+    dailyDrill: 'Drill 5 Missing + 5 Wrong Number Series in rapid-fire rounds (3 min total).',
   },
   'q-quadratic': {
     methodName: 'Newton’s Experiment, 4-Step Shortcut & Sign Rules',
-    sourceChannel: 'Viral Maths Personal',
     coreTrick:
-      'From Navneet Sir’s Quadratic marathon: lock Newton’s Experiment (x² = 49 gives ±7, while √49 = +7 only!), move all terms left, apply the 4-Step Shortcut & Sign Rules, balance leading coefficients with integer cross-scaling, and verify with α & β (sum = −b/a, product = c/a).',
+      'Lock Newton’s Experiment (x² = 49 gives ±7, while √49 = +7 only!), move all terms left, apply the 4-Step Shortcut & Sign Rules, balance leading coefficients with integer cross-scaling, and verify with α & β (sum = −b/a, product = c/a).',
     speedHabits: [
       'Newton’s Experiment: x² = 49 → x = +7, −7 (2 roots); √49 = +7 only (principal positive root).',
-      'Sign-flip shortcut: (+,+) → (−,−) | (−,+) → (+,+) | (+,−) → (−big, +small) | (−,−) → (+big, −small).',
+      'Sign-flip shortcut (standard form a > 0): (+,+) → (−,−) | (−,+) → (+,+) | (+,−) → (−big, +small) | (−,−) → (+big, −small).',
       'Large coeffs (4-Step Cross-Scale, zero decimals): 2x² + 6x + 4 = 0 vs y² + 6y + 8 = 0 → raw x (−4,−2), raw y (−4,−2); cross-scale x×1 = (−4,−2), y×2 = (−8,−4) → x ≥ y.',
       'CND in 1 second: if both equations have a > 0 and negative constant (−|c|), mark CND immediately.',
       'α & β quick check: sum of roots α + β = −b/a, product αβ = c/a. Bonus special case (general identity): if a + b + c = 0, roots are 1 and c/a.',
@@ -124,7 +114,6 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   },
   'q-data-sufficiency': {
     methodName: 'Stop-at-Uniqueness DS Strategy',
-    sourceChannel: 'Adda247 · Viral Maths',
     coreTrick:
       'Scan Question + Statements strictly to check if unknowns match independent equations ("1 equation, 2 unknowns" cannot solve uniquely). Stop the moment uniqueness is guaranteed — never grind out full decimal answers.',
     speedHabits: [
@@ -137,7 +126,6 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   },
   'q-quantity-compare': {
     methodName: 'Sign-Extreme & Ratio-Cancel Comparison',
-    sourceChannel: 'Adda247 · Viral Maths',
     coreTrick:
       'You never need exact values in Q1 vs Q2 when canceling shared factors/constants exposes the bigger side instantly — and always test negative/fractional boundaries whenever signs aren’t locked.',
     speedHabits: [
@@ -150,9 +138,8 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   },
   'q-ratio-crossmult': {
     methodName: 'Behrupiya, Ulta N, Luka-Chhupi, Zameen Kabza & Mahabharat',
-    sourceChannel: 'Both Channels',
     coreTrick:
-      'Navneet Sir’s iconic 5-weapon Ratio suite replaces slow equations: Behrupiya (match common term’s face), Ulta N (3-term combine), Luka-Chhupi (hide-and-multiply), Zameen Kabza (4-term neighbor grid), and Mahabharat (first-vs-last column product) — always obeying the Same Unit Rule.',
+      'A 5-weapon Ratio suite replaces slow equations: Behrupiya (match common term’s face), Ulta N (3-term combine), Luka-Chhupi (hide-and-multiply), Zameen Kabza (4-term neighbor grid), and Mahabharat (first-vs-last column product) — always obeying the Same Unit Rule.',
     speedHabits: [
       'Behrupiya (Imposter): A:B = 2:3, B:C = 6:7 → B wears 2 faces (3 & 6); scale A:B ×2 ("Karan Arjun" — scale BOTH sides together!) → 4:6:7.',
       'Ulta N (Inverted N): A:B = 5:14, B:C = 7:9 → (5×7) : (14×7) : (14×9) = 35:98:126 → 5:14:18.',
@@ -167,9 +154,8 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   },
   'q-averages-deviation': {
     methodName: 'Highway Method, Leader of a Group & Third Eye',
-    sourceChannel: 'Both Channels',
     coreTrick:
-      'Use the Highway Method (visual number-line balance) and "Leader of a Group" (entry/exit & cricket/bowling shifts) from his Average marathon, uniform-shift rules, and the Adda247 "Third Eye" balance-point scan to kill bad options before calculating.',
+      'Use the Highway Method (visual number-line balance), "Leader of a Group" (entry/exit & cricket/bowling shifts), uniform-shift rules, and the "Third Eye" balance-point scan to kill bad options before calculating.',
     speedHabits: [
       'Third Eye (Balance-Point Option Elimination): weighted average always pulls toward the heavier weight — drop options sitting closer to the lighter side instantly!',
       'Highway Method & Leader of a Group: track how each newcomer/exit pushes the group line up or down by (gap ÷ new headcount) instead of multiplying huge totals.',
@@ -181,7 +167,6 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   },
   'q-profit-loss': {
     methodName: 'Gap Method, Article-Swap Flip & Direct CP:MP',
-    sourceChannel: 'Both Channels',
     coreTrick:
       'Solve Profit & Loss without "let CP = x": use Gap Method for shifting profit/loss %, Article-Swap Flip for x·CP = y·SP, Quantity-Price cross multiply, and direct CP:MP = (100 − D%) : (100 + P%) for whole-number percentages.',
     speedHabits: [
@@ -190,15 +175,14 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
       'Quantity-Price Cross Multiply: buy 6 for ₹5, sell 5 for ₹6 → CP = 5×5 = 25, SP = 6×6 = 36 (+44%).',
       'Price-Drop Extra-Qty trick: 30% drop buys 3 kg more for ₹40 → Reduced price/kg = (30% of 40) ÷ 3 = ₹4/kg.',
       'CP : MP direct ratio (whole-number %): (100 − D%) : (100 + P%) [or 100 − L% on loss].',
-      'Dishonest weight: single cheat = Error ÷ (True − Error) × 100; double cheat (buy 1,200g & sell 800g as 1 kg) → multiply ratios (1200/1000) × (1000/800) = 1.5 → +50% (NOT a+b+ab/100!).',
+      'Dishonest weight: single cheat (selling short weight at CP) = Error ÷ (True − Error) × 100 [buying extra weight = Error ÷ True × 100]; double cheat (buy 1,200g & sell 800g as 1 kg) → multiply ratios (1200/1000) × (1000/800) = 1.5 → +50% (NOT 20+20+4 = 44% — with a+b+ab/100, use true leg gains +20% and +25%!).',
     ],
     dailyDrill: 'Solve 5 P&L word problems purely via Gap Method, Article-Swap Flip, and CP:MP — zero "let CP = x".',
   },
   'q-si-ci': {
     methodName: 'Slab Approach (2Y/3Y), Fraction Ratio & Effective Rate',
-    sourceChannel: 'Both Channels',
     coreTrick:
-      'Pick whichever of Navneet Sir’s four SI/CI tools cancels cleanest: Slab Approach (2Y/3Y interest slabs), Fraction/Ratio Power (P→A), Effective Rate of Interest (2-step merge), and the 1-Year SI Rate Lock.',
+      'Pick whichever of these four SI/CI tools cancels cleanest: Slab Approach (2Y/3Y interest slabs), Fraction/Ratio Power (P→A), Effective Rate of Interest (2-step merge), and the 1-Year SI Rate Lock.',
     speedHabits: [
       'Slab Approach (2Y/3Y): list Year-1 simple interest on every slab row, then add interest-on-interest below to read CI, SI, and CI−SI simultaneously!',
       '1-Year SI Rate Lock: Rate % = (1-Year SI ÷ Principal) × 100; subtract SI from Amount ONLY at matching years.',
@@ -209,7 +193,6 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   },
   'q-ab-successive': {
     methodName: 'AB Successive Merge & Fraction-Chain Flip',
-    sourceChannel: 'Both Channels',
     coreTrick:
       'Chain two-step successive changes with a + b + ab/100 (or negative sign for discounts), and switch immediately to fraction multipliers whenever a % is fractional (16.66%, 14.28%, 12.5%).',
     speedHabits: [
@@ -222,7 +205,6 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   },
   'q-time-work-pipes': {
     methodName: 'Toy-Work Visualization & Pair-Breakup Trick',
-    sourceChannel: 'Both Channels',
     coreTrick:
       'Turn abstract "work" into concrete toys/units using LCM — and when a Mains question gives only paired days (A+B and B+C worked separately), regroup their days into combined blocks like 4(A+B) + 12(B+C)!',
     speedHabits: [
@@ -235,7 +217,6 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   },
   'q-tsd-trains': {
     methodName: 'Cancel-Train-Length & Direct Ratio Split',
-    sourceChannel: 'Both Channels',
     coreTrick:
       'For two platform/bridge crossings by the same train, subtract times and lengths directly — the train’s own length cancels out in one line! Keep distance proportional to speed when times match.',
     speedHabits: [
@@ -248,9 +229,8 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   },
   'q-boats-streams': {
     methodName: 'D-U-B-S Cross & Standard Speed-Ratio Shortcut',
-    sourceChannel: 'Viral Maths Personal',
     coreTrick:
-      'Lock the 4-variable river cross (D, U, B, S) from his Boat & Stream marathon — and pair it with the standard speed-ratio shortcut B/S = (n + 1)/(n − 1) whenever downstream takes 1/n the time of upstream.',
+      'Lock the 4-variable river cross (D, U, B, S) and pair it with the standard speed-ratio shortcut B/S = (n + 1)/(n − 1) whenever downstream takes 1/n the time of upstream.',
     speedHabits: [
       'Standard speed-ratio shortcut: if D = n × U (same distance, time 1:n), then Still Water (B) : Stream (S) = (n + 1) : (n − 1).',
       'Quick mental check: D = B + S, U = B − S ⇒ B = (D+U)/2, S = (D−U)/2, and D − U = 2S.',
@@ -261,9 +241,8 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   },
   'q-ages-partnership': {
     methodName: 'Internal-Gap Equalizer & Active-Month Scaling',
-    sourceChannel: 'Viral Maths Personal',
     coreTrick:
-      'Remember Viral Maths Ratio Rule #4: you can NEVER subtract two ratios until their internal gap matches! Equalize the age gap first, and always scale partnership capitals by active remaining months.',
+      'Key Ratio Rule: you can NEVER subtract two ratios until their internal gap matches! Equalize the age gap first, and always scale partnership capitals by active remaining months.',
     speedHabits: [
       'Internal-Gap rule: Ratio 1 = 3:5 (gap 2), Ratio 2 = 7:11 (gap 4) → double Ratio 1 to 6:10 (gap 4); subtracting aligned parts (7−6) : (11−10) = 1 unit elapsed for both people!',
       'One real age anchor locks the whole timeline — move backward/forward after scaling 1 unit.',
@@ -274,23 +253,21 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   },
   'q-mixtures-alligation': {
     methodName: 'Final-Ratio Lock, Alligation & Third Eye Seesaw',
-    sourceChannel: 'Both Channels',
     coreTrick:
       'In ratio-based mixture changes (pour water or milk), anchor straight to the final milk:water parts and equate the untouched component’s real liters — and use Third Eye (seesaw balance-point) to eliminate impossible options in seconds.',
     speedHabits: [
       'Final-ratio anchor: if water is poured and final M:W = 2:5, lock milk’s real liters straight to the 2 units.',
       'Two-item P&L / SI / class-avg mix → Alligation cross (High − Mean) : (Mean − Low) outputs base ratio (CP/Principal/Headcount).',
       'Third Eye seesaw check: the mean always sits closer to the heavier quantity — drop options pulled toward the lighter side without cross-multiplying!',
-      'Equal-cost zero-net case ("no profit no loss"): Center = 0 → ratio of CPs flips straight from |−L%| : |+P%| = P : L!',
+      'Equal-cost zero-net case ("no profit no loss"): Center = 0 → ratio of CPs flips straight from |−L%| : |+P%| → CP₁ : CP₂ = P : L!',
       'Repeated replacement: track surviving fraction (1 − x/V)ⁿ for n TOTAL cycles (read "more times" twice!).',
     ],
     dailyDrill: 'Solve 2 "water added" and 2 "alligation zero-net" problems in under 20s each.',
   },
   'q-pnc-probability': {
     methodName: 'Instant nCr Boundary Rules',
-    sourceChannel: 'Adda247 · Viral Maths',
     coreTrick:
-      'Fire the instant combination shortcuts taught in Viral Maths rapid-fire rounds (nC0 = 1, nC1 = n, nC(n−1) = n, symmetry nCr = nC(n−r)) so probability numerators and denominators cancel in seconds.',
+      'Fire the instant combination shortcuts (nC0 = 1, nC1 = n, nC(n−1) = n, symmetry nCr = nC(n−r)) so probability numerators and denominators cancel in seconds.',
     speedHabits: [
       'nC0 = 1 and nCn = 1 always (even for 8000C0 = 1!).',
       'nC1 = n and nC(n−1) = n (so 5C4 = 5C1 = 5 immediately).',
@@ -301,9 +278,8 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   },
   'q-data-interpretation': {
     methodName: 'Sabka Maalik Ek, Ratio-First % & Pie 5/18',
-    sourceChannel: 'Both Channels',
     coreTrick:
-      'From Navneet Sir’s Viral Maths DI Notes: never compute huge ₹ totals when slices share one base ("Sabka Maalik Ek"), reduce values to ratios BEFORE taking %, and flip Pie ° ↔ % with 5/18 and 18/5.',
+      'Never compute huge ₹ totals when slices share one base ("Sabka Maalik Ek"), reduce values to ratios BEFORE taking %, and flip Pie ° ↔ % with 5/18 and 18/5.',
     speedHabits: [
       '"Sabka Maalik Ek" (Shared Total): B = 20%, D = 55% of 2,500 → ratio B:D = 20:55 = 4:11 directly (ignore 2,500!).',
       'Ratio-First % trick: "52 is what % of 130?" → divide by 13 → 4:10 → 40% in 1 second!',
@@ -315,7 +291,6 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   },
   'q-mensuration': {
     methodName: 'Rising-Water Displacement & Shape-Volume Cancel',
-    sourceChannel: 'Viral Maths Personal',
     coreTrick:
       'Don’t calculate separate giant decimal volumes when dropping objects into a vessel or melting solids: equate Object Volume straight to the Rising-Liquid shape (e.g., submerged ball = rising cylinder) and cancel π immediately!',
     speedHabits: [
@@ -328,7 +303,6 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   },
   'q-geometry-trig-apgp': {
     methodName: 'Gauss Sum, Power-Compare & Pythagorean Triplets',
-    sourceChannel: 'Both Channels',
     coreTrick:
       'Compare giant exponents like 2⁷² vs 5³⁶ by taking the HCF of the powers (shrink straight to 2² vs 5¹!), use Gauss n(n+1)/2 for AP sums, and keep Pythagorean triplets ready for instant right-triangle solutions.',
     speedHabits: [
