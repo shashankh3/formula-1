@@ -30,18 +30,12 @@ import {
   Sparkles,
 } from 'lucide-react-native';
 import {
+  GA_PILLAR_MAP,
   recencyWindowLabel,
   resolveRecencyWindow,
 } from '../../../shared/gaEngine';
 import { expandGaAbbreviations } from '../../../shared/gaAbbreviations';
-import {
-  GaLang,
-  getGaCapsuleOverview,
-  getGaPillarMap,
-  getGaUi,
-  getMonthLabel,
-  getPriorityLabel,
-} from '../../../shared/gaHindi';
+import { GA_CAPSULE_OVERVIEWS } from '../../../shared/gaCapsuleOverviews';
 import { GaCapsule, GaPillarId } from '../../../shared/gaTypes';
 import { Colors, Radii } from '../../theme/colors';
 import GaCapsuleDiagram from './GaCapsuleDiagram';
@@ -53,8 +47,6 @@ interface Props {
   isRead: boolean;
   isBookmarked: boolean;
   noteText: string;
-  lang?: GaLang;
-  onChangeLang?: (lang: GaLang) => void;
   onClose: () => void;
   onOpenCapsule: (c: GaCapsule) => void;
   onToggleRead: (id: string) => void;
@@ -70,8 +62,6 @@ export default function GaCapsuleReaderModal({
   isRead,
   isBookmarked,
   noteText,
-  lang = 'en',
-  onChangeLang,
   onClose,
   onOpenCapsule,
   onToggleRead,
@@ -88,12 +78,9 @@ export default function GaCapsuleReaderModal({
   }, [capsule?.id, recallMode]);
 
   if (!capsule) return null;
-  const isHi = lang === 'hi';
-  const ui = getGaUi(lang);
-  const meta = getGaPillarMap(lang)[capsule.pillar];
+  const meta = GA_PILLAR_MAP[capsule.pillar];
   const capSeen = new Set<string>();
-  const ex = (t: string) => (isHi ? t : expandGaAbbreviations(t, { seen: capSeen }));
-  const overviewText = getGaCapsuleOverview(capsule.id, lang, capsule.overview);
+  const ex = (t: string) => expandGaAbbreviations(t, { seen: capSeen });
 
   const toggleReveal = (key: string) => {
     Haptics.selectionAsync().catch(() => {});
@@ -113,7 +100,7 @@ export default function GaCapsuleReaderModal({
         style={[styles.recallValBox, hidden && styles.recallValHidden]}
       >
         <Text style={[styles.recallValText, hidden && styles.recallValHiddenText]}>
-          {hidden ? ui.actions.tapToReveal : value}
+          {hidden ? 'Tap to reveal' : value}
         </Text>
       </Pressable>
     );
@@ -139,26 +126,12 @@ export default function GaCapsuleReaderModal({
 
           <View style={{ flex: 1, alignItems: 'center' }}>
             <Text style={styles.headerPillar} numberOfLines={1}>
-              {meta.shortLabel} · {getMonthLabel(capsule.monthBucket, lang)}
+              {meta.shortLabel.toUpperCase()} · {capsule.monthBucket.toUpperCase()}
             </Text>
             <Text style={styles.headerSource} numberOfLines={1}>
-              {ui.labels.verifiedLabel} {capsule.verifiedAsOf} · {capsule.sourceLabel}
+              Verified {capsule.verifiedAsOf} · {capsule.sourceLabel}
             </Text>
           </View>
-
-          {onChangeLang ? (
-            <Pressable
-              onPress={() => {
-                Haptics.selectionAsync().catch(() => {});
-                onChangeLang(isHi ? 'en' : 'hi');
-              }}
-              style={[styles.iconBtn, { paddingHorizontal: 8, width: 'auto' }, isHi && styles.iconBtnActive]}
-            >
-              <Text style={{ fontSize: 11, fontWeight: '900', color: isHi ? '#FFFFFF' : Colors.navyDeep }}>
-                {isHi ? 'हिंदी' : 'EN'}
-              </Text>
-            </Pressable>
-          ) : null}
 
           <Pressable
             onPress={() => {
@@ -201,7 +174,11 @@ export default function GaCapsuleReaderModal({
             <View style={styles.badgeRow}>
               <View style={[styles.pillBadge, { backgroundColor: meta.softBg, borderColor: meta.border }]}>
                 <Text style={[styles.pillBadgeTxt, { color: meta.color }]}>
-                  {getPriorityLabel(capsule.priority, lang)}
+                  {capsule.priority === 'very-high'
+                    ? 'VERY HIGH ROI'
+                    : capsule.priority === 'high'
+                    ? 'HIGH ROI'
+                    : 'MEDIUM ROI'}
                 </Text>
               </View>
               <View
@@ -221,13 +198,13 @@ export default function GaCapsuleReaderModal({
                     { color: capsule.sourceKind === 'current' ? '#92400E' : Colors.slateMuted },
                   ]}
                 >
-                  {recencyWindowLabel(resolveRecencyWindow(capsule), lang)}
+                  {recencyWindowLabel(resolveRecencyWindow(capsule)).toUpperCase()}
                 </Text>
               </View>
               {capsule.unitId ? (
                 <View style={[styles.pillBadge, { backgroundColor: '#F1F5F9', borderColor: '#CBD5E1' }]}>
                   <Text style={[styles.pillBadgeTxt, { color: Colors.slateMuted }]}>
-                    {ui.labels.unitPrefix} {capsule.unitId}
+                    UNIT {capsule.unitId}
                   </Text>
                 </View>
               ) : null}
@@ -237,43 +214,47 @@ export default function GaCapsuleReaderModal({
             {recallMode ? (
               <View style={styles.recallHint}>
                 <EyeOff size={13} color={Colors.navyMid} />
-                <Text style={styles.recallHintTxt}>{ui.labels.recallOnHint}</Text>
+                <Text style={styles.recallHintTxt}>
+                  Active Recall Mode ON — numbers & facts are masked. Tap each pill to test yourself.
+                </Text>
               </View>
             ) : null}
           </View>
 
           {/* About This Topic (Core Context) */}
-          {overviewText ? (
+          {(capsule.overview ?? GA_CAPSULE_OVERVIEWS[capsule.id]) ? (
             <View style={[styles.structuredCard, { backgroundColor: '#F0F9FF', borderColor: '#BAE6FD', borderLeftWidth: 4, borderLeftColor: '#0369A1' }]}>
               <View style={styles.sectionHead}>
                 <BookOpen size={16} color="#0369A1" strokeWidth={2.3} />
-                <Text style={[styles.sectionTitle, { color: '#0C4A6E' }]}>{ui.labels.aboutTopic}</Text>
+                <Text style={[styles.sectionTitle, { color: '#0C4A6E' }]}>About This Topic</Text>
               </View>
-              <Text style={[styles.kvBody, { color: '#0F172A' }]}>{ex(overviewText)}</Text>
+              <Text style={[styles.kvBody, { color: '#0F172A' }]}>
+                {ex(capsule.overview ?? GA_CAPSULE_OVERVIEWS[capsule.id] ?? '')}
+              </Text>
             </View>
           ) : null}
 
-          <GaCapsuleDiagram capsuleId={capsule.id} lang={lang} />
+          <GaCapsuleDiagram capsuleId={capsule.id} />
 
           {/* RBI 3-Lens Card */}
           {capsule.rbiLens ? (
             <View style={styles.structuredCard}>
               <View style={styles.sectionHead}>
                 <Landmark size={16} color={Colors.navyDeep} strokeWidth={2.3} />
-                <Text style={styles.sectionTitle}>{ui.labels.rbi3Lens}</Text>
+                <Text style={styles.sectionTitle}>RBI Circular 3-Lens Breakdown</Text>
               </View>
               <View style={styles.lensRow}>
-                <Text style={styles.lensLabel}>{ui.labels.whatChanged}</Text>
+                <Text style={styles.lensLabel}>WHAT CHANGED</Text>
                 <Text style={styles.lensBody}>{ex(capsule.rbiLens.whatChanged)}</Text>
               </View>
               <View style={styles.lensDivider} />
               <View style={styles.lensRow}>
-                <Text style={styles.lensLabel}>{ui.labels.whyItMatters}</Text>
+                <Text style={styles.lensLabel}>WHY IT MATTERS</Text>
                 <Text style={styles.lensBody}>{ex(capsule.rbiLens.whyItMatters)}</Text>
               </View>
               <View style={styles.lensDivider} />
               <View style={styles.lensRow}>
-                <Text style={styles.lensLabel}>{ui.labels.whoIsAffected}</Text>
+                <Text style={styles.lensLabel}>WHO IS AFFECTED</Text>
                 <Text style={styles.lensBody}>{ex(capsule.rbiLens.whoIsAffected)}</Text>
               </View>
             </View>
@@ -285,31 +266,31 @@ export default function GaCapsuleReaderModal({
               <View style={styles.sectionHead}>
                 <FileText size={16} color="#92400E" strokeWidth={2.3} />
                 <Text style={[styles.sectionTitle, { color: '#78350F' }]}>
-                  {ui.labels.schemeCard}
+                  5-Point Scheme Card
                 </Text>
               </View>
               {[
-                { k: 'launch', label: ui.labels.launchPeriod, val: capsule.schemeCard.launchYear },
-                { k: 'ministry', label: ui.labels.ministry, val: capsule.schemeCard.ministry },
-                { k: 'objective', label: ui.labels.objective, val: capsule.schemeCard.objective },
-                { k: 'limit', label: ui.labels.limitTarget, val: capsule.schemeCard.limitOrTarget },
+                { k: 'launch', label: 'Launch / Period', val: capsule.schemeCard.launchYear },
+                { k: 'ministry', label: 'Ministry', val: capsule.schemeCard.ministry },
+                { k: 'objective', label: 'Objective', val: capsule.schemeCard.objective },
+                { k: 'limit', label: 'Limit / Target', val: capsule.schemeCard.limitOrTarget },
                 ...(capsule.schemeCard.outlay
-                  ? [{ k: 'outlay', label: ui.labels.outlay, val: capsule.schemeCard.outlay }]
+                  ? [{ k: 'outlay', label: 'Total Outlay / Corpus', val: capsule.schemeCard.outlay }]
                   : []),
                 ...(capsule.schemeCard.tenure
-                  ? [{ k: 'tenure', label: ui.labels.tenure, val: capsule.schemeCard.tenure }]
+                  ? [{ k: 'tenure', label: 'Tenure', val: capsule.schemeCard.tenure }]
                   : []),
                 ...(capsule.schemeCard.eligibility
-                  ? [{ k: 'elig', label: ui.labels.eligibility, val: capsule.schemeCard.eligibility }]
+                  ? [{ k: 'elig', label: 'Eligibility', val: capsule.schemeCard.eligibility }]
                   : []),
                 ...(capsule.schemeCard.subsidyOrRatio
-                  ? [{ k: 'subsidy', label: ui.labels.subsidyRatio, val: capsule.schemeCard.subsidyOrRatio }]
+                  ? [{ k: 'subsidy', label: 'Subsidy / Ratio', val: capsule.schemeCard.subsidyOrRatio }]
                   : []),
                 ...(capsule.schemeCard.implementingAgency
-                  ? [{ k: 'agency', label: ui.labels.implementingAgency, val: capsule.schemeCard.implementingAgency }]
+                  ? [{ k: 'agency', label: 'Implementing Agency', val: capsule.schemeCard.implementingAgency }]
                   : []),
                 ...(capsule.schemeCard.recentUpdate
-                  ? [{ k: 'update', label: ui.labels.recentUpdate, val: capsule.schemeCard.recentUpdate }]
+                  ? [{ k: 'update', label: 'Recent Update', val: capsule.schemeCard.recentUpdate }]
                   : []),
               ].map((row) => (
                 <View key={row.k} style={styles.kvRow}>
@@ -330,16 +311,16 @@ export default function GaCapsuleReaderModal({
               <View style={styles.sectionHead}>
                 <ShieldCheck size={16} color="#0369A1" strokeWidth={2.3} />
                 <Text style={[styles.sectionTitle, { color: '#0C4A6E' }]}>
-                  {ui.labels.reportProfile}
+                  Report / Index Profile
                 </Text>
               </View>
               {[
-                { k: 'pub', label: ui.labels.publisher, val: capsule.reportCard.publisher },
-                { k: 'freq', label: ui.labels.frequency, val: capsule.reportCard.frequency },
-                { k: 'scope', label: ui.labels.themeScope, val: capsule.reportCard.themeOrScope },
-                { k: 'stat', label: ui.labels.indiaHeadline, val: capsule.reportCard.indiaRankOrKeyStat },
+                { k: 'pub', label: 'Publisher', val: capsule.reportCard.publisher },
+                { k: 'freq', label: 'Frequency', val: capsule.reportCard.frequency },
+                { k: 'scope', label: 'Theme / Scope', val: capsule.reportCard.themeOrScope },
+                { k: 'stat', label: 'India / Headline', val: capsule.reportCard.indiaRankOrKeyStat },
                 ...(capsule.reportCard.topCountryOrBenchmark
-                  ? [{ k: 'bench', label: ui.labels.benchmark, val: capsule.reportCard.topCountryOrBenchmark }]
+                  ? [{ k: 'bench', label: 'Benchmark', val: capsule.reportCard.topCountryOrBenchmark }]
                   : []),
               ].map((row) => (
                 <View key={row.k} style={styles.kvRow}>
@@ -359,7 +340,7 @@ export default function GaCapsuleReaderModal({
             <View style={styles.structuredCard}>
               <View style={styles.sectionHead}>
                 <Sparkles size={16} color={Colors.reserveGold} strokeWidth={2.3} />
-                <Text style={styles.sectionTitle}>{ui.labels.mustRecallNumbers}</Text>
+                <Text style={styles.sectionTitle}>Must-Recall Numbers</Text>
               </View>
               <View style={styles.recallGrid}>
                 {capsule.recallPairs.map((pair, idx) => (
@@ -376,7 +357,7 @@ export default function GaCapsuleReaderModal({
           <View style={styles.structuredCard}>
             <View style={styles.sectionHead}>
               <CheckCircle2 size={16} color={Colors.emerald} strokeWidth={2.3} />
-              <Text style={styles.sectionTitle}>{ui.labels.highYieldFacts}</Text>
+              <Text style={styles.sectionTitle}>High-Yield Exam Facts</Text>
             </View>
             <View style={{ gap: 10 }}>
               {capsule.keyFacts.map((fact, idx) => (
@@ -393,7 +374,7 @@ export default function GaCapsuleReaderModal({
             <View style={[styles.structuredCard, { backgroundColor: Colors.crimsonLight, borderColor: Colors.crimsonBorder }]}>
               <View style={styles.sectionHead}>
                 <AlertTriangle size={16} color={Colors.crimson} strokeWidth={2.3} />
-                <Text style={[styles.sectionTitle, { color: '#991B1B' }]}>{ui.labels.examinerTraps}</Text>
+                <Text style={[styles.sectionTitle, { color: '#991B1B' }]}>RBI Examiner Traps</Text>
               </View>
               {capsule.examTraps.map((trap, idx) => (
                 <Text key={idx} style={styles.trapTxt}>
@@ -409,7 +390,7 @@ export default function GaCapsuleReaderModal({
               <View style={styles.sectionHead}>
                 <FileText size={16} color="#5B21B6" strokeWidth={2.3} />
                 <Text style={[styles.sectionTitle, { color: '#4C1D95' }]}>
-                  {ui.labels.paper2Utility}
+                  Paper II Essay / Precis Utility
                 </Text>
               </View>
               <Text style={[styles.kvBody, { color: '#3B0764' }]}>
@@ -432,7 +413,7 @@ export default function GaCapsuleReaderModal({
           <View style={styles.memoryBox}>
             <Lightbulb size={16} color={Colors.reserveGoldBright} strokeWidth={2.4} />
             <View style={{ flex: 1 }}>
-              <Text style={styles.memoryTag}>{ui.labels.memoryHook}</Text>
+              <Text style={styles.memoryTag}>MEMORY HOOK</Text>
               <Text style={styles.memoryTxt}>{ex(capsule.memoryHook)}</Text>
             </View>
           </View>
@@ -441,12 +422,12 @@ export default function GaCapsuleReaderModal({
           <View style={styles.structuredCard}>
             <View style={styles.sectionHead}>
               <PenLine size={15} color={Colors.slateMuted} strokeWidth={2.2} />
-              <Text style={styles.sectionTitle}>{ui.labels.quickNote}</Text>
+              <Text style={styles.sectionTitle}>Your Quick Note</Text>
             </View>
             <TextInput
               value={noteText}
               onChangeText={(t) => onChangeNote(capsule.id, t)}
-              placeholder={ui.labels.notePlaceholder}
+              placeholder="Write your mnemonic, update, or doubt here..."
               placeholderTextColor={Colors.slateDim}
               multiline
               style={styles.noteInput}
@@ -465,7 +446,7 @@ export default function GaCapsuleReaderModal({
                 style={[styles.navBtnTxt, !prevCapsule && { color: Colors.slateDim }]}
                 numberOfLines={1}
               >
-                {prevCapsule ? prevCapsule.title : ui.actions.startLabel}
+                {prevCapsule ? prevCapsule.title : 'Start'}
               </Text>
             </Pressable>
             <Pressable
@@ -477,7 +458,7 @@ export default function GaCapsuleReaderModal({
                 style={[styles.navBtnTxt, !nextCapsule && { color: Colors.slateDim }]}
                 numberOfLines={1}
               >
-                {nextCapsule ? nextCapsule.title : ui.actions.endLabel}
+                {nextCapsule ? nextCapsule.title : 'End'}
               </Text>
               <ArrowRight size={15} color={nextCapsule ? Colors.navyDeep : Colors.slateDim} />
             </Pressable>
@@ -499,7 +480,7 @@ export default function GaCapsuleReaderModal({
               strokeWidth={2.4}
             />
             <Text style={[styles.dockSecondaryTxt, isRead && { color: '#065F46' }]}>
-              {isRead ? ui.actions.completed : ui.actions.markRead}
+              {isRead ? 'Completed' : 'Mark Read'}
             </Text>
           </Pressable>
 
@@ -512,7 +493,7 @@ export default function GaCapsuleReaderModal({
             style={styles.dockPrimary}
           >
             <Play size={14} color={Colors.navyDeep} fill={Colors.navyDeep} />
-            <Text style={styles.dockPrimaryTxt}>{ui.actions.testPillar} {meta.shortLabel}</Text>
+            <Text style={styles.dockPrimaryTxt}>Test {meta.shortLabel}</Text>
           </Pressable>
         </View>
       </KeyboardAvoidingView>

@@ -27,17 +27,10 @@ import {
   XCircle,
 } from 'lucide-react-native';
 import {
+  GA_PILLAR_MAP,
   GaSessionConfig,
   scoreGaSession,
 } from '../../../shared/gaEngine';
-import {
-  GaLang,
-  getGaPillarMap,
-  getGaUi,
-  getMonthLabel,
-  getQuestionFormatLabel,
-  getSourceKindLabel,
-} from '../../../shared/gaHindi';
 import { expandGaAbbreviations } from '../../../shared/gaAbbreviations';
 import { GaQuestion } from '../../../shared/gaTypes';
 import { AiQuestionContext } from '../../../shared/types';
@@ -53,15 +46,32 @@ function formatClock(sec: number): string {
   return `${mm}:${ss}`;
 }
 
-function formatTag(format: GaQuestion['format'], lang: GaLang): string {
-  return getQuestionFormatLabel(format, lang);
+function formatTag(format: GaQuestion['format']): string {
+  switch (format) {
+    case 'statement':
+      return 'MULTI-STATEMENT';
+    case 'caselet':
+      return 'CASELET';
+    case 'match':
+      return 'MATCH PAIRS';
+    case 'odd-one-out':
+      return 'NOT / EXCEPT';
+    case 'number-limit':
+      return 'NUMBER / LIMIT';
+    case 'acronym':
+      return 'ACRONYM';
+    case 'publisher-rank':
+      return 'REPORT / RANK';
+    case 'policy-impact':
+      return 'POLICY LOGIC';
+    default:
+      return 'QUICK RECALL';
+  }
 }
 
 interface Props {
   session: GaSessionConfig | null;
   bookmarkedIds: Set<string>;
-  lang?: GaLang;
-  onChangeLang?: (lang: GaLang) => void;
   onToggleBookmarkQuestion: (id: string) => void;
   onComplete: (params: {
     session: GaSessionConfig;
@@ -76,15 +86,11 @@ interface Props {
 export default function GaQuizModal({
   session,
   bookmarkedIds,
-  lang = 'en',
-  onChangeLang,
   onToggleBookmarkQuestion,
   onComplete,
   onAskTutor,
   onClose,
 }: Props) {
-  const isHi = lang === 'hi';
-  const ui = getGaUi(lang);
   const insets = useSafeAreaInsets();
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<string, number | null>>({});
@@ -167,14 +173,14 @@ export default function GaQuizModal({
 
   const summary = useMemo(() => {
     if (!session || !submitted) return null;
-    return scoreGaSession(session.questions, answers, lang);
-  }, [session, submitted, answers, lang]);
+    return scoreGaSession(session.questions, answers);
+  }, [session, submitted, answers]);
 
   if (!session) return null;
   const q = session.questions[index];
   if (!q) return null;
 
-  const meta = getGaPillarMap(lang)[q.pillar];
+  const meta = GA_PILLAR_MAP[q.pillar];
   const chosen = answers[q.id];
   const hasChosen = chosen !== undefined && chosen !== null;
   const revealFeedback = submitted || (!isMockStrict && hasChosen);
@@ -239,7 +245,7 @@ export default function GaQuizModal({
   };
 
   const qSeen = new Set<string>();
-  const exQ = (t: string) => (isHi ? t : expandGaAbbreviations(t, { seen: qSeen }));
+  const exQ = (t: string) => expandGaAbbreviations(t, { seen: qSeen });
 
   return (
     <Modal visible animationType="slide" presentationStyle="fullScreen" onRequestClose={onClose}>
@@ -258,28 +264,12 @@ export default function GaQuizModal({
 
           <View style={{ flex: 1 }}>
             <Text style={styles.topTitle} numberOfLines={1}>
-              {submitted ? `${session.title} · ${ui.labels.reviewSuffix}` : session.title}
+              {submitted ? `${session.title} · Review` : session.title}
             </Text>
             <Text style={styles.topSub}>
-              {isHi
-                ? `प्रश्न ${index + 1}/${session.questions.length} · ${answeredCount} ${ui.labels.answeredWord} · ${ui.labels.negThird}`
-                : `Q${index + 1}/${session.questions.length} · ${answeredCount} answered · −⅓ neg`}
+              Q{index + 1}/{session.questions.length} · {answeredCount} answered · −⅓ neg
             </Text>
           </View>
-
-          {onChangeLang ? (
-            <Pressable
-              onPress={() => {
-                Haptics.selectionAsync().catch(() => {});
-                onChangeLang(isHi ? 'en' : 'hi');
-              }}
-              style={[styles.topIconBtn, { paddingHorizontal: 9, width: 'auto', backgroundColor: isHi ? Colors.reserveGoldBright : 'rgba(255,255,255,0.14)' }]}
-            >
-              <Text style={{ fontSize: 11, fontWeight: '900', color: isHi ? Colors.navyDeep : '#FFFFFF' }}>
-                {isHi ? 'हिंदी' : 'EN'}
-              </Text>
-            </Pressable>
-          ) : null}
 
           {!submitted && remainingSec !== null ? (
             <View style={[styles.timerPill, remainingSec <= 120 && styles.timerPillUrgent]}>
@@ -320,10 +310,10 @@ export default function GaQuizModal({
                 </View>
                 <View style={{ flex: 1 }}>
                   <Text style={styles.scoreTitle}>
-                    {ui.labels.netScore}: {summary.netMarks} / {summary.total}
+                    Net Score: {summary.netMarks} / {summary.total}
                   </Text>
                   <Text style={styles.scoreSub}>
-                    {ui.stats.accuracy} {summary.accuracyPct}% · {isHi ? 'समय' : 'Time'} {formatClock(elapsedTotal)}
+                    Accuracy {summary.accuracyPct}% · Time {formatClock(elapsedTotal)}
                   </Text>
                 </View>
               </View>
@@ -331,23 +321,23 @@ export default function GaQuizModal({
               <View style={styles.scoreMetrics}>
                 <View style={[styles.scoreChip, { backgroundColor: Colors.emeraldLight }]}>
                   <Text style={[styles.scoreChipVal, { color: '#065F46' }]}>+{summary.correct}</Text>
-                  <Text style={styles.scoreChipLbl}>{ui.labels.right}</Text>
+                  <Text style={styles.scoreChipLbl}>Right</Text>
                 </View>
                 <View style={[styles.scoreChip, { backgroundColor: Colors.crimsonLight }]}>
                   <Text style={[styles.scoreChipVal, { color: '#991B1B' }]}>
                     −{summary.negativeMarks.toFixed(2)}
                   </Text>
-                  <Text style={styles.scoreChipLbl}>{summary.wrong} {ui.labels.wrong}</Text>
+                  <Text style={styles.scoreChipLbl}>{summary.wrong} Wrong</Text>
                 </View>
                 <View style={[styles.scoreChip, { backgroundColor: '#F1F5F9' }]}>
                   <Text style={[styles.scoreChipVal, { color: Colors.slateMuted }]}>{summary.skipped}</Text>
-                  <Text style={styles.scoreChipLbl}>{ui.labels.skipped}</Text>
+                  <Text style={styles.scoreChipLbl}>Skipped</Text>
                 </View>
               </View>
 
               {summary.pillarBreakdown.length > 0 ? (
                 <View style={styles.pillarBreak}>
-                  <Text style={styles.pillarBreakTitle}>{ui.labels.sectionWiseNet}</Text>
+                  <Text style={styles.pillarBreakTitle}>Section-wise Net Marks (Weakest First)</Text>
                   {summary.pillarBreakdown.map((pb) => (
                     <View key={pb.pillarId} style={styles.pbRow}>
                       <Text style={styles.pbLabel}>{pb.label}</Text>
@@ -375,12 +365,12 @@ export default function GaQuizModal({
               <Text style={[styles.tagPillTxt, { color: meta.color }]}>{meta.shortLabel}</Text>
             </View>
             <View style={styles.tagPillNeutral}>
-              <Text style={styles.tagPillNeutralTxt}>{formatTag(q.format, lang)}</Text>
+              <Text style={styles.tagPillNeutralTxt}>{formatTag(q.format)}</Text>
             </View>
             {q.negativeStem ? (
               <View style={styles.notPill}>
                 <AlertTriangle size={11} color="#991B1B" strokeWidth={2.5} />
-                <Text style={styles.notPillTxt}>{ui.labels.negativeStem}</Text>
+                <Text style={styles.notPillTxt}>NEGATIVE STEM</Text>
               </View>
             ) : null}
             <View style={{ flex: 1 }} />
@@ -411,7 +401,7 @@ export default function GaQuizModal({
             {q.caseletPassage ? (
               <View style={styles.caseletBox}>
                 <Text style={styles.caseletTitle}>
-                  {q.caseletTitle ?? ui.labels.caseletPassage}
+                  {(q.caseletTitle ?? 'CASELET PASSAGE').toUpperCase()}
                 </Text>
                 <Text style={styles.caseletBody}>{exQ(q.caseletPassage)}</Text>
               </View>
@@ -434,10 +424,10 @@ export default function GaQuizModal({
               <View style={styles.matchTable}>
                 <View style={styles.matchHeader}>
                   <Text style={styles.matchHeaderTxt}>
-                    {q.matchListTitle?.[0] ?? ui.labels.list1}
+                    {q.matchListTitle?.[0] ?? 'List I'}
                   </Text>
                   <Text style={styles.matchHeaderTxt}>
-                    {q.matchListTitle?.[1] ?? ui.labels.list2}
+                    {q.matchListTitle?.[1] ?? 'List II'}
                   </Text>
                 </View>
                 {q.matchPairs.map((pair, pIdx) => (
@@ -450,7 +440,7 @@ export default function GaQuizModal({
             ) : null}
 
             <Text style={styles.srcNote}>
-              {getSourceKindLabel(q.sourceKind, lang)} · {getMonthLabel(q.monthBucket, lang)} · {ui.labels.verifiedLabel} {q.verifiedAsOf}
+              {q.sourceKind === 'current' ? 'Current Affairs' : 'Static'} · {q.monthBucket} · Verified {q.verifiedAsOf}
             </Text>
           </View>
 
@@ -508,9 +498,9 @@ export default function GaQuizModal({
                 <Text style={styles.ratTitle}>
                   {hasChosen
                     ? chosen === q.correctIndex
-                      ? ui.labels.correctBadge
-                      : ui.labels.incorrectBadge
-                    : ui.labels.skippedBadge}
+                      ? 'Correct (+1.00)'
+                      : 'Incorrect (−0.33)'
+                    : 'Skipped (0.00)'}
                 </Text>
                 <Text style={styles.ratSrc}>{q.sourceLabel}</Text>
               </View>
@@ -523,7 +513,7 @@ export default function GaQuizModal({
               ) : null}
               <Pressable onPress={triggerAskTutor} style={styles.aiBtn}>
                 <Sparkles size={14} color={Colors.reserveGoldBright} />
-                <Text style={styles.aiBtnTxt}>{ui.labels.askTutorDeep}</Text>
+                <Text style={styles.aiBtnTxt}>Ask AI Tutor for deeper note / mnemonic</Text>
               </Pressable>
             </View>
           ) : null}
@@ -544,14 +534,14 @@ export default function GaQuizModal({
               onPress={() => setAnswers((prev) => ({ ...prev, [q.id]: null }))}
               style={styles.clearBtn}
             >
-              <Text style={styles.clearBtnTxt}>{ui.actions.clear}</Text>
+              <Text style={styles.clearBtnTxt}>Clear</Text>
             </Pressable>
           ) : null}
 
           {!submitted && index === session.questions.length - 1 ? (
             <Pressable onPress={finalizeSession} style={styles.submitBtn}>
               <CheckCircle2 size={16} color={Colors.navyDeep} strokeWidth={2.5} />
-              <Text style={styles.submitBtnTxt}>{ui.actions.submitTest}</Text>
+              <Text style={styles.submitBtnTxt}>Submit Test</Text>
             </Pressable>
           ) : index < session.questions.length - 1 ? (
             <Pressable
@@ -560,25 +550,25 @@ export default function GaQuizModal({
             >
               {hasChosen || submitted ? (
                 <>
-                  <Text style={styles.nextBtnTxt}>{ui.actions.nextQuestion}</Text>
+                  <Text style={styles.nextBtnTxt}>Next Question</Text>
                   <ArrowRight size={16} color="#FFFFFF" strokeWidth={2.4} />
                 </>
               ) : (
                 <>
                   <SkipForward size={15} color={Colors.navyDeep} strokeWidth={2.4} />
-                  <Text style={styles.skipBtnTxt}>{ui.actions.skipZero}</Text>
+                  <Text style={styles.skipBtnTxt}>Skip (0.00)</Text>
                 </>
               )}
             </Pressable>
           ) : (
             <Pressable onPress={onClose} style={styles.nextBtn}>
-              <Text style={styles.nextBtnTxt}>{ui.actions.done}</Text>
+              <Text style={styles.nextBtnTxt}>Done</Text>
             </Pressable>
           )}
 
           {!submitted && index < session.questions.length - 1 ? (
             <Pressable onPress={finalizeSession} style={styles.finishChip}>
-              <Text style={styles.finishChipTxt}>{ui.actions.finish}</Text>
+              <Text style={styles.finishChipTxt}>Finish</Text>
             </Pressable>
           ) : null}
         </View>
@@ -589,15 +579,15 @@ export default function GaQuizModal({
             <Pressable style={{ flex: 1 }} onPress={() => setPaletteOpen(false)} />
             <View style={[styles.paletteSheet, { paddingBottom: Math.max(insets.bottom + 12, 20) }]}>
               <View style={styles.paletteHead}>
-                <Text style={styles.paletteTitle}>{ui.labels.questionPalette} ({answeredCount}/{session.questions.length})</Text>
+                <Text style={styles.paletteTitle}>Question Palette ({answeredCount}/{session.questions.length})</Text>
                 <Pressable onPress={() => setPaletteOpen(false)}>
                   <X size={20} color={Colors.navyDeep} />
                 </Pressable>
               </View>
               <View style={styles.legendRow}>
-                <Text style={styles.legendItem}>■ {ui.labels.legendAnswered}</Text>
-                <Text style={styles.legendItem}>■ {ui.labels.legendMarked}</Text>
-                <Text style={styles.legendItem}>■ {ui.labels.legendSkipped}</Text>
+                <Text style={styles.legendItem}>■ Green: Answered</Text>
+                <Text style={styles.legendItem}>■ Gold: Marked</Text>
+                <Text style={styles.legendItem}>■ Grey: Skipped</Text>
               </View>
               <ScrollView contentContainerStyle={styles.paletteGrid}>
                 {session.questions.map((item, i) => {

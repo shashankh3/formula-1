@@ -31,37 +31,22 @@ import {
 import {
   ALL_GA_CAPSULES,
   ALL_GA_QUESTIONS,
+  GA_ACRONYM_FACTS,
+  GA_ELITE_CHEAT_SHEET,
+  GA_NUMBER_FACTS,
+  GA_ONELINER_FACTS,
+  GA_PIB_BY_ID,
   GA_PIB_CATEGORIES,
   GA_PIB_DEFAULT_MONTH_ID,
+  GA_PIB_MONTHS,
+  GA_PIB_TOTAL_ENTRIES,
   GA_PIB_TOTAL_VERIFIED_ITEMS,
   GA_PIB_TOTAL_WATCH_ITEMS,
+  GA_PIB_VERIFIED_ASOF,
+  GA_REPORT_MATRIX,
 } from '../../../shared/gaData';
 import { expandGaAbbreviations } from '../../../shared/gaAbbreviations';
-import {
-  GA_LANG_STORAGE_KEY,
-  GaLang,
-  getGaAcronymFacts,
-  getGaCapsuleOverview,
-  getGaCapsules,
-  getGaEliteCheatSheet,
-  getGaLiveMpc,
-  getGaNumberFacts,
-  getGaOneLinerFacts,
-  getGaPibById,
-  getGaPibMonths,
-  getGaPillarMap,
-  getGaPillars,
-  getGaQuestions,
-  getGaReportMatrix,
-  getGaUi,
-  getGaVerifiedAsOfLabel,
-  getGaWindowLabel,
-  getMonthLabel,
-  getPibCategoryLabel,
-  getQuestionFormatLabel,
-  getSheetCatLabel,
-  getSourceKindLabel,
-} from '../../../shared/gaHindi';
+import { GA_CAPSULE_OVERVIEWS } from '../../../shared/gaCapsuleOverviews';
 import { GaDiagramWeb } from '../components/GaDiagramWeb';
 import { normalizeGaSync } from '../../../shared/syncMerge';
 import {
@@ -69,11 +54,14 @@ import {
   buildGaQuizSession,
   computeGaReadiness,
   computeNextSrsEntry,
+  GA_PILLARS,
+  GA_PILLAR_MAP,
+  GA_WINDOW_LABEL,
   GaSessionConfig,
   getDaysToExam,
   getLocalIsoDate,
+  LIVE_MPC_SNAPSHOT,
   recencyWindowLabel,
-  relocalizeGaSession,
   resolveRecencyWindow,
   scoreGaSession,
 } from '../../../shared/gaEngine';
@@ -160,24 +148,27 @@ function fmtClock(sec: number): string {
   return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
 }
 
-function loadWebGaLang(): GaLang {
-  try {
-    return window.localStorage.getItem(GA_LANG_STORAGE_KEY) === 'hi' ? 'hi' : 'en';
-  } catch {
-    return 'en';
+function formatLabel(format: GaQuestion['format']): string {
+  switch (format) {
+    case 'statement':
+      return 'Multi-Statement';
+    case 'caselet':
+      return 'Caselet';
+    case 'match':
+      return 'Match Pairs';
+    case 'odd-one-out':
+      return 'NOT / Except';
+    case 'number-limit':
+      return 'Number / Limit';
+    case 'acronym':
+      return 'Acronym';
+    case 'publisher-rank':
+      return 'Report / Rank';
+    case 'policy-impact':
+      return 'Policy Logic';
+    default:
+      return 'Quick Recall';
   }
-}
-
-function saveWebGaLang(lang: GaLang) {
-  try {
-    window.localStorage.setItem(GA_LANG_STORAGE_KEY, lang);
-  } catch {
-    // ignore storage quota errors
-  }
-}
-
-function formatLabel(format: GaQuestion['format'], lang: GaLang): string {
-  return getQuestionFormatLabel(format, lang);
 }
 
 export interface GaLaunchRequestWeb {
@@ -206,54 +197,6 @@ export function GaView({
   studyRef.current = study;
   const noteTimersRef = useRef<Record<string, number>>({});
   const [mode, setMode] = useState<GaMode>('command');
-  const [lang, setLang] = useState<GaLang>(() => loadWebGaLang());
-  const isHi = lang === 'hi';
-  const ui = getGaUi(lang);
-  const capsules = useMemo(() => getGaCapsules(lang), [lang]);
-  const questions = useMemo(() => getGaQuestions(lang), [lang]);
-  const numberFacts = useMemo(() => getGaNumberFacts(lang), [lang]);
-  const acronymFacts = useMemo(() => getGaAcronymFacts(lang), [lang]);
-  const reportMatrix = useMemo(() => getGaReportMatrix(lang), [lang]);
-  const oneLinerFacts = useMemo(() => getGaOneLinerFacts(lang), [lang]);
-  const eliteCheatSheet = useMemo(() => getGaEliteCheatSheet(lang), [lang]);
-  const pibMonths = useMemo(() => getGaPibMonths(lang), [lang]);
-  const pibById = useMemo(() => getGaPibById(lang), [lang]);
-  const pillars = useMemo(() => getGaPillars(lang), [lang]);
-  const pillarMap = useMemo(() => getGaPillarMap(lang), [lang]);
-  const liveMpc = useMemo(() => getGaLiveMpc(lang), [lang]);
-  const windowLabel = getGaWindowLabel(lang);
-  const verifiedAsOfLabel = getGaVerifiedAsOfLabel(lang);
-  const maybeEx = useCallback(
-    (t: string, opts?: { seen?: Set<string> }) => (isHi ? t : expandGaAbbreviations(t, opts)),
-    [isHi]
-  );
-
-  const changeLang = useCallback((next: GaLang) => {
-    setLang(next);
-    saveWebGaLang(next);
-    setSession((prev) => (prev ? relocalizeGaSession(prev, getGaQuestions(next), next) : prev));
-  }, []);
-
-  const renderLangToggle = () => (
-    <div className="ga-lang-toggle" role="group" aria-label={ui.langLabel}>
-      <button
-        type="button"
-        className={lang === 'en' ? 'active' : ''}
-        aria-pressed={lang === 'en'}
-        onClick={() => changeLang('en')}
-      >
-        {ui.langToggleEn}
-      </button>
-      <button
-        type="button"
-        className={lang === 'hi' ? 'active' : ''}
-        aria-pressed={lang === 'hi'}
-        onClick={() => changeLang('hi')}
-      >
-        {ui.langToggleHi}
-      </button>
-    </div>
-  );
 
   // Keep UI instantly updated whenever cloud sync pulls fresh GA state from phone,
   // preserving any in-progress local note whose debounced sync timer has not flushed yet.
@@ -380,47 +323,46 @@ export function GaView({
 
   const filteredCapsules = useMemo(() => {
     const q = capSearch.trim().toLowerCase();
-    return capsules.filter((c, i) => {
-      const enC = ALL_GA_CAPSULES[i];
+    return ALL_GA_CAPSULES.filter((c) => {
       if (pillarFilter !== 'all' && c.pillar !== pillarFilter) return false;
       if (windowFilter !== 'all' && resolveRecencyWindow(c) !== windowFilter) return false;
       if (capStatusFilter === 'unread' && readSet.has(c.id)) return false;
       if (capStatusFilter === 'saved' && !bmCapSet.has(c.id)) return false;
       if (!q) return true;
-      const matches = (item: GaCapsule) =>
-        item.title.toLowerCase().includes(q) ||
-        item.tagline.toLowerCase().includes(q) ||
-        item.memoryHook.toLowerCase().includes(q) ||
-        item.keyFacts.some((f) => f.toLowerCase().includes(q));
-      return matches(c) || (enC ? matches(enC) : false);
+      return (
+        c.title.toLowerCase().includes(q) ||
+        c.tagline.toLowerCase().includes(q) ||
+        c.memoryHook.toLowerCase().includes(q) ||
+        c.keyFacts.some((f) => f.toLowerCase().includes(q))
+      );
     });
-  }, [capsules, pillarFilter, windowFilter, capStatusFilter, capSearch, readSet, bmCapSet]);
+  }, [pillarFilter, windowFilter, capStatusFilter, capSearch, readSet, bmCapSet]);
 
   const activeCapsule: GaCapsule | null = activeCapsuleId
-    ? capsules.find((c) => c.id === activeCapsuleId) ?? null
+    ? ALL_GA_CAPSULES.find((c) => c.id === activeCapsuleId) ?? null
     : null;
 
   const timelineCapsules = useMemo(() => {
     const items =
       revMonth === 'All'
-        ? capsules
-        : capsules.filter((c) => c.monthBucket === revMonth);
+        ? ALL_GA_CAPSULES
+        : ALL_GA_CAPSULES.filter((c) => c.monthBucket === revMonth);
     return [...items].sort(
       (a, b) => MONTH_ORDER.indexOf(a.monthBucket) - MONTH_ORDER.indexOf(b.monthBucket)
     );
-  }, [capsules, revMonth]);
+  }, [revMonth]);
 
   const navList = useMemo(() => {
     if (!activeCapsule) return filteredCapsules;
     if (capsuleReturnMode === 'revision') {
       return timelineCapsules.some((c) => c.id === activeCapsule.id)
         ? timelineCapsules
-        : capsules;
+        : ALL_GA_CAPSULES;
     }
     return filteredCapsules.some((c) => c.id === activeCapsule.id)
       ? filteredCapsules
-      : capsules;
-  }, [activeCapsule, capsuleReturnMode, filteredCapsules, timelineCapsules, capsules]);
+      : ALL_GA_CAPSULES;
+  }, [activeCapsule, capsuleReturnMode, filteredCapsules, timelineCapsules]);
 
   const activeCapIdx = activeCapsule ? navList.findIndex((c) => c.id === activeCapsule.id) : -1;
   const prevCapsule = activeCapIdx > 0 ? navList[activeCapIdx - 1] : null;
@@ -496,14 +438,13 @@ export function GaView({
     ) => {
       const seed = Date.now() + study.lastPlayedMockSeed * 19;
       const cfg = buildGaQuizSession({
-        allQuestions: questions,
+        allQuestions: ALL_GA_QUESTIONS,
         mode: quizMode,
         study,
         pillarId,
         monthBuckets: opts?.monthBuckets,
         count: opts?.count,
         seed,
-        lang,
       });
       const nextSeed = study.lastPlayedMockSeed + 1;
       updateStudy((p) => ({ ...p, lastPlayedMockSeed: nextSeed }));
@@ -520,7 +461,7 @@ export function GaView({
       completedRef.current = false;
       setActiveCapsuleId(null);
     },
-    [questions, lang, study, updateStudy, onEmitSyncOps]
+    [study, updateStudy, onEmitSyncOps]
   );
 
   // Trigger quiz launched from Analytics -> GA tab
@@ -539,7 +480,7 @@ export function GaView({
         (elapsedByIdRef.current[currQ.id] ?? 0) + Math.max(0, Date.now() - qStartRef.current);
     }
     setSubmitted(true);
-    const summary = scoreGaSession(session.questions, answers, lang);
+    const summary = scoreGaSession(session.questions, answers);
     const today = getLocalIsoDate();
     const prev = studyRef.current;
     const nextAttempts = { ...prev.attemptsByQuestion };
@@ -589,7 +530,7 @@ export function GaView({
       mockHistory: [newRecord, ...prev.mockHistory].slice(0, 40),
     });
     if (ops.length > 0) onEmitSyncOps(ops);
-  }, [session, qIdx, answers, elapsedSec, lang, commitStudy, onEmitSyncOps]);
+  }, [session, qIdx, answers, elapsedSec, commitStudy, onEmitSyncOps]);
 
   useEffect(() => {
     if (!session || submitted) return;
@@ -607,99 +548,69 @@ export function GaView({
   }, [remainingSec, session, submitted, finalizeQuiz]);
 
   const quizSummary = useMemo(
-    () => (session && submitted ? scoreGaSession(session.questions, answers, lang) : null),
-    [session, submitted, answers, lang]
+    () => (session && submitted ? scoreGaSession(session.questions, answers) : null),
+    [session, submitted, answers]
   );
 
   const numberCats = useMemo(
-    () => ['All', ...Array.from(new Set(numberFacts.map((x) => x.category)))],
-    [numberFacts]
+    () => ['All', ...Array.from(new Set(GA_NUMBER_FACTS.map((x) => x.category)))],
+    []
   );
 
   const filteredNumbers = useMemo(() => {
     const q = sheetQuery.trim().toLowerCase();
-    const enList = getGaNumberFacts('en');
-    return numberFacts.filter((row, idx) => {
+    return GA_NUMBER_FACTS.filter((row) => {
       if (sheetCat !== 'All' && row.category !== sheetCat) return false;
-      if (!q) return true;
-      const enRow = enList[idx];
       return (
+        !q ||
         row.item.toLowerCase().includes(q) ||
         row.value.toLowerCase().includes(q) ||
-        row.note.toLowerCase().includes(q) ||
-        (enRow
-          ? enRow.item.toLowerCase().includes(q) ||
-            enRow.value.toLowerCase().includes(q) ||
-            enRow.note.toLowerCase().includes(q)
-          : false)
+        row.note.toLowerCase().includes(q)
       );
     });
-  }, [numberFacts, sheetQuery, sheetCat]);
+  }, [sheetQuery, sheetCat]);
 
   const filteredAcronyms = useMemo(() => {
     const q = sheetQuery.trim().toLowerCase();
-    const enList = getGaAcronymFacts('en');
-    return acronymFacts.filter((r, idx) => {
-      if (!q) return true;
-      const enR = enList[idx];
-      return (
+    return GA_ACRONYM_FACTS.filter(
+      (r) =>
+        !q ||
         r.acronym.toLowerCase().includes(q) ||
         r.fullForm.toLowerCase().includes(q) ||
-        r.oneLineContext.toLowerCase().includes(q) ||
-        (enR
-          ? enR.acronym.toLowerCase().includes(q) ||
-            enR.fullForm.toLowerCase().includes(q) ||
-            enR.oneLineContext.toLowerCase().includes(q)
-          : false)
-      );
-    });
-  }, [acronymFacts, sheetQuery]);
+        r.oneLineContext.toLowerCase().includes(q)
+    );
+  }, [sheetQuery]);
 
   const filteredReports = useMemo(() => {
     const q = sheetQuery.trim().toLowerCase();
-    const enList = getGaReportMatrix('en');
-    return reportMatrix.filter((r, idx) => {
-      if (!q) return true;
-      const enR = enList[idx];
-      return (
+    return GA_REPORT_MATRIX.filter(
+      (r) =>
+        !q ||
         r.report.toLowerCase().includes(q) ||
         r.publisher.toLowerCase().includes(q) ||
-        r.indiaStat.toLowerCase().includes(q) ||
-        (enR
-          ? enR.report.toLowerCase().includes(q) ||
-            enR.publisher.toLowerCase().includes(q) ||
-            enR.indiaStat.toLowerCase().includes(q)
-          : false)
-      );
-    });
-  }, [reportMatrix, sheetQuery]);
+        r.indiaStat.toLowerCase().includes(q)
+    );
+  }, [sheetQuery]);
 
   const oneLinerCats = useMemo(
-    () => ['All', ...Array.from(new Set(oneLinerFacts.map((x) => x.category)))],
-    [oneLinerFacts]
+    () => ['All', ...Array.from(new Set(GA_ONELINER_FACTS.map((x) => x.category)))],
+    []
   );
 
   const filteredOneLiners = useMemo(() => {
     const q = sheetQuery.trim().toLowerCase();
-    const enList = getGaOneLinerFacts('en');
-    return oneLinerFacts.filter((row, idx) => {
+    return GA_ONELINER_FACTS.filter((row) => {
       if (sheetCat !== 'All' && row.category !== sheetCat) return false;
-      if (!q) return true;
-      const enR = enList[idx];
       return (
+        !q ||
         row.prompt.toLowerCase().includes(q) ||
         row.answer.toLowerCase().includes(q) ||
-        row.monthTag.toLowerCase().includes(q) ||
-        (enR
-          ? enR.prompt.toLowerCase().includes(q) ||
-            enR.answer.toLowerCase().includes(q) ||
-            enR.monthTag.toLowerCase().includes(q)
-          : false)
+        row.monthTag.toLowerCase().includes(q)
       );
     });
-  }, [oneLinerFacts, sheetQuery, sheetCat]);
+  }, [sheetQuery, sheetCat]);
 
-  const pibSelectedMonth = pibById[pibMonthId] ?? pibMonths[0];
+  const pibSelectedMonth = GA_PIB_BY_ID[pibMonthId] ?? GA_PIB_MONTHS[0];
   const pibQueryActive = pibQuery.trim().length > 0;
 
   const pibAvailableCats = useMemo(() => {
@@ -718,15 +629,10 @@ export function GaView({
 
   const pibFilteredItems = useMemo(() => {
     const q = pibQuery.trim().toLowerCase();
-    const enMonths = getGaPibMonths('en');
     if (q) {
       const out: { month: GaPibMonth; item: GaPibItem }[] = [];
-      for (let mi = 0; mi < pibMonths.length; mi++) {
-        const m = pibMonths[mi];
-        const enM = enMonths[mi];
-        for (let ii = 0; ii < m.items.length; ii++) {
-          const item = m.items[ii];
-          const enItem = enM?.items[ii];
+      for (const m of GA_PIB_MONTHS) {
+        for (const item of m.items) {
           if (effectivePibCategory !== 'All' && item.category !== effectivePibCategory) continue;
           const hay = [
             item.title,
@@ -736,16 +642,6 @@ export function GaView({
             item.examAngle,
             item.trap ?? '',
             ...item.keyPoints,
-            ...(enItem
-              ? [
-                  enItem.title,
-                  enItem.headline,
-                  enItem.ministry,
-                  enItem.examAngle,
-                  enItem.trap ?? '',
-                  ...enItem.keyPoints,
-                ]
-              : []),
           ]
             .join(' ')
             .toLowerCase();
@@ -757,32 +653,16 @@ export function GaView({
     return (pibSelectedMonth.items ?? [])
       .filter((item) => effectivePibCategory === 'All' || item.category === effectivePibCategory)
       .map((item) => ({ month: pibSelectedMonth, item }));
-  }, [pibMonths, pibQuery, effectivePibCategory, pibSelectedMonth]);
+  }, [pibQuery, effectivePibCategory, pibSelectedMonth]);
 
   const pibFilteredWatch = useMemo(() => {
     const q = pibQuery.trim().toLowerCase();
-    const enMonths = getGaPibMonths('en');
     const out: { month: GaPibMonth; watch: GaPibWatchItem }[] = [];
-    for (let mi = 0; mi < pibMonths.length; mi++) {
-      const m = pibMonths[mi];
-      const enM = enMonths[mi];
+    for (const m of GA_PIB_MONTHS) {
       if (!q && m.id !== pibSelectedMonth.id) continue;
-      const wList = m.watchlist ?? [];
-      for (let wi = 0; wi < wList.length; wi++) {
-        const w = wList[wi];
-        const enW = enM?.watchlist?.[wi];
+      for (const w of m.watchlist ?? []) {
         if (q) {
-          const hay = [
-            w.title,
-            w.stream,
-            w.whyItMatters,
-            w.watchFor,
-            w.examNote ?? '',
-            w.expectedWindow,
-            ...(enW
-              ? [enW.title, enW.stream, enW.whyItMatters, enW.watchFor, enW.examNote ?? '']
-              : []),
-          ]
+          const hay = [w.title, w.stream, w.whyItMatters, w.watchFor, w.examNote ?? '', w.expectedWindow]
             .join(' ')
             .toLowerCase();
           if (!hay.includes(q)) continue;
@@ -791,13 +671,13 @@ export function GaView({
       }
     }
     return out;
-  }, [pibMonths, pibQuery, effectivePibCategory, pibSelectedMonth]);
+  }, [pibQuery, effectivePibCategory, pibSelectedMonth]);
 
   const pibResultCount = pibFilteredItems.length + pibFilteredWatch.length;
 
   const wrongQuestions = useMemo(
     () =>
-      questions.filter((q) => {
+      ALL_GA_QUESTIONS.filter((q) => {
         const a = study.attemptsByQuestion[q.id];
         return a && a.chosenIndex !== null && !a.isCorrect;
       }).sort((a, b) =>
@@ -805,14 +685,14 @@ export function GaView({
           study.attemptsByQuestion[a.id]?.answeredAt ?? ''
         )
       ),
-    [questions, study.attemptsByQuestion]
+    [study.attemptsByQuestion]
   );
 
   // Active CBT Quiz view
   if (session) {
     const q = session.questions[qIdx];
     if (!q) return null;
-    const meta = pillarMap[q.pillar];
+    const meta = GA_PILLAR_MAP[q.pillar];
     const chosen = answers[q.id];
     const hasChosen = chosen !== undefined && chosen !== null;
     const isStrict = session.mode === 'full-mock';
@@ -859,28 +739,25 @@ export function GaView({
     };
 
     const qSeen = new Set<string>();
-    const exQ = (t: string) => maybeEx(t, { seen: qSeen });
+    const exQ = (t: string) => expandGaAbbreviations(t, { seen: qSeen });
 
     const gaScaleStyle = {
       '--ga-zoom': READER_SCALE_META[scale].zoom,
     } as React.CSSProperties;
 
     return (
-      <div className={`ga-quiz-shell ${isHi ? 'ga-lang-hi' : ''}`} style={gaScaleStyle}>
+      <div className="ga-quiz-shell" style={gaScaleStyle}>
         <div className="ga-quiz-topbar">
           <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSession(null)}>
-            <ArrowLeft size={15} /> {isHi ? 'GA डेस्क पर वापस' : 'Back to GA Desk'}
+            <ArrowLeft size={15} /> Back to GA Desk
           </button>
           <div className="ga-quiz-headmeta">
             <strong>{session.title}</strong>
             <span className="tabular">
-              {isHi
-                ? `प्रश्न ${qIdx + 1}/${session.questions.length} · ${answeredCount} उत्तरित · −⅓ ऋणात्मक`
-                : `Q${qIdx + 1}/${session.questions.length} · ${answeredCount} answered · −⅓ negative`}
+              Q{qIdx + 1}/{session.questions.length} · {answeredCount} answered · −⅓ negative
             </span>
           </div>
           <div className="ga-quiz-right">
-            {renderLangToggle()}
             <FontScaleControl scale={scale} onChange={setScale} />
             {!submitted && remainingSec !== null ? (
               <span className={`ga-timer tabular ${remainingSec <= 120 ? 'urgent' : ''}`}>
@@ -889,7 +766,7 @@ export function GaView({
             ) : null}
             {!submitted ? (
               <button type="button" className="btn btn-primary btn-sm" onClick={finalizeQuiz}>
-                {ui.actions.submitTest}
+                Submit Test
               </button>
             ) : null}
           </div>
@@ -901,18 +778,16 @@ export function GaView({
               <div className="ga-trophy-box"><Trophy size={22} /></div>
               <div>
                 <div className="ga-score-big tabular">
-                  {quizSummary.netMarks} / {quizSummary.total} {ui.labels.netScore}
+                  {quizSummary.netMarks} / {quizSummary.total} Net Marks
                 </div>
                 <div className="ga-score-sub">
-                  {isHi
-                    ? `सटीकता ${quizSummary.accuracyPct}% · समय ${fmtClock(elapsedSec)} · प्रति गलत उत्तर −⅓ कटौती`
-                    : `Accuracy ${quizSummary.accuracyPct}% · Time ${fmtClock(elapsedSec)} · Penalty −⅓ per wrong`}
+                  Accuracy {quizSummary.accuracyPct}% · Time {fmtClock(elapsedSec)} · Penalty −⅓ per wrong
                 </div>
               </div>
               <div className="ga-score-chips">
-                <span className="ga-chip ok">+{quizSummary.correct} {ui.labels.right}</span>
-                <span className="ga-chip bad">−{quizSummary.negativeMarks.toFixed(2)} ({quizSummary.wrong} {ui.labels.wrong})</span>
-                <span className="ga-chip neutral">{quizSummary.skipped} {ui.labels.skipped}</span>
+                <span className="ga-chip ok">+{quizSummary.correct} Right</span>
+                <span className="ga-chip bad">−{quizSummary.negativeMarks.toFixed(2)} ({quizSummary.wrong} Wrong)</span>
+                <span className="ga-chip neutral">{quizSummary.skipped} Skipped</span>
               </div>
             </div>
             <div className="ga-pb-grid">
@@ -934,17 +809,17 @@ export function GaView({
                 <span className="ga-badge" style={{ background: meta.softBg, color: meta.color, borderColor: meta.border }}>
                   {meta.shortLabel}
                 </span>
-                <span className="ga-badge">{formatLabel(q.format, lang)}</span>
+                <span className="ga-badge">{formatLabel(q.format)}</span>
                 {q.negativeStem ? (
                   <span className="ga-badge neg">
-                    <AlertTriangle size={12} /> {ui.labels.negativeStem}
+                    <AlertTriangle size={12} /> Negative Stem
                   </span>
                 ) : null}
                 <div className="ga-q-actions">
                   <button
                     type="button"
                     className={`ga-icon-toggle ${marked.has(q.id) ? 'gold' : ''}`}
-                    title={isHi ? 'समीक्षा के लिए चिह्नित करें' : 'Mark for review'}
+                    title="Mark for review"
                     onClick={() =>
                       setMarked((prev) => {
                         const n = new Set(prev);
@@ -954,12 +829,12 @@ export function GaView({
                       })
                     }
                   >
-                    <Flag size={14} /> {marked.has(q.id) ? (isHi ? 'चिह्नित' : 'Marked') : (isHi ? 'चिह्नित करें' : 'Mark')}
+                    <Flag size={14} /> {marked.has(q.id) ? 'Marked' : 'Mark'}
                   </button>
                   <button
                     type="button"
                     className={`ga-icon-toggle ${bmQSet.has(q.id) ? 'active' : ''}`}
-                    title={isHi ? 'प्रश्न बुकमार्क करें' : 'Bookmark question'}
+                    title="Bookmark question"
                     onClick={() => {
                       const prev = studyRef.current;
                       const nextVal = !prev.bookmarkedQuestionIds.includes(q.id);
@@ -972,7 +847,7 @@ export function GaView({
                       onEmitSyncOps([{ scope: 'ga_bookmark_question', id: q.id, value: nextVal }]);
                     }}
                   >
-                    <Bookmark size={14} /> {bmQSet.has(q.id) ? (isHi ? 'सहेजा गया' : 'Saved') : (isHi ? 'सहेजें' : 'Save')}
+                    <Bookmark size={14} /> {bmQSet.has(q.id) ? 'Saved' : 'Save'}
                   </button>
                 </div>
               </div>
@@ -980,7 +855,7 @@ export function GaView({
               {q.caseletPassage ? (
                 <div className="ga-caselet">
                   <div className="ga-caselet-title">
-                    {q.caseletTitle ?? ui.labels.caseletPassage}
+                    {q.caseletTitle ?? 'Caselet Passage'}
                   </div>
                   <p>{exQ(q.caseletPassage)}</p>
                 </div>
@@ -1004,8 +879,8 @@ export function GaView({
                 <table className="ga-match-table">
                   <thead>
                     <tr>
-                      <th>{q.matchListTitle?.[0] ?? ui.labels.list1}</th>
-                      <th>{q.matchListTitle?.[1] ?? ui.labels.list2}</th>
+                      <th>{q.matchListTitle?.[0] ?? 'List I'}</th>
+                      <th>{q.matchListTitle?.[1] ?? 'List II'}</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -1047,11 +922,11 @@ export function GaView({
                     <strong>
                       {hasChosen
                         ? chosen === q.correctIndex
-                          ? ui.labels.correctBadge
-                          : ui.labels.incorrectBadge
-                        : ui.labels.skippedBadge}
+                          ? 'Correct (+1.00)'
+                          : 'Incorrect (−0.33)'
+                        : 'Skipped (0.00)'}
                     </strong>
-                    <span>{q.sourceLabel} · {ui.labels.verifiedLabel} {q.verifiedAsOf}</span>
+                    <span>{q.sourceLabel} · Verified {q.verifiedAsOf}</span>
                   </div>
                   <p>{exQ(q.explanation)}</p>
                   {q.trapNote ? (
@@ -1060,14 +935,14 @@ export function GaView({
                     </div>
                   ) : null}
                   <button type="button" className="btn btn-dark btn-sm" onClick={openTutor}>
-                    <Sparkles size={14} /> {ui.labels.askTutorDeep}
+                    <Sparkles size={14} /> Ask AI Tutor for deeper note / mnemonic
                   </button>
                 </div>
               ) : null}
 
               <div className="ga-q-nav">
                 <button type="button" className="btn btn-ghost btn-sm" disabled={qIdx === 0} onClick={() => goTo(qIdx - 1)}>
-                  <ArrowLeft size={14} /> {isHi ? 'पिछला' : 'Previous'}
+                  <ArrowLeft size={14} /> Previous
                 </button>
                 {!submitted && hasChosen && isStrict ? (
                   <button
@@ -1075,20 +950,20 @@ export function GaView({
                     className="btn btn-ghost btn-sm"
                     onClick={() => setAnswers((p) => ({ ...p, [q.id]: null }))}
                   >
-                    {isHi ? 'उत्तर हटाएँ' : 'Clear Response'}
+                    Clear Response
                   </button>
                 ) : null}
                 {qIdx < session.questions.length - 1 ? (
                   <button type="button" className="btn btn-primary btn-sm" onClick={() => goTo(qIdx + 1)}>
-                    {hasChosen || submitted ? ui.actions.nextQuestion : ui.actions.skipZero} <ArrowRight size={14} />
+                    {hasChosen || submitted ? 'Next Question' : 'Skip (0.00)'} <ArrowRight size={14} />
                   </button>
                 ) : !submitted ? (
                   <button type="button" className="btn btn-primary btn-sm" onClick={finalizeQuiz}>
-                    {isHi ? 'समाप्त कर स्कोर देखें' : 'Finish & Score'}
+                    Finish & Score
                   </button>
                 ) : (
                   <button type="button" className="btn btn-ghost btn-sm" onClick={() => setSession(null)}>
-                    {isHi ? 'समीक्षा बंद करें' : 'Exit Review'}
+                    Exit Review
                   </button>
                 )}
               </div>
@@ -1096,11 +971,11 @@ export function GaView({
           </div>
 
           <aside className="ga-palette-card">
-            <div className="ga-palette-title">{ui.labels.questionPalette}</div>
+            <div className="ga-palette-title">Question Palette</div>
             <div className="ga-palette-legend">
-              <span><i className="dot ok" /> {isHi ? 'उत्तरित' : 'Answered'}</span>
-              <span><i className="dot gold" /> {isHi ? 'चिह्नित' : 'Marked'}</span>
-              <span><i className="dot bad" /> {isHi ? 'गलत' : 'Wrong'}</span>
+              <span><i className="dot ok" /> Answered</span>
+              <span><i className="dot gold" /> Marked</span>
+              <span><i className="dot bad" /> Wrong</span>
             </div>
             <div className="ga-palette-grid">
               {session.questions.map((item, idx) => {
@@ -1136,33 +1011,30 @@ export function GaView({
   } as React.CSSProperties;
 
   return (
-    <div className={`ga-wrap ${isHi ? 'ga-lang-hi' : ''}`} ref={topRef} style={gaScaleStyle}>
+    <div className="ga-wrap" ref={topRef} style={gaScaleStyle}>
       {/* Hero Banner (compact, hidden inside focused Capsule Reader to avoid scrolling) */}
       {!readingCapsule ? (
         <>
           <section className="ga-hero">
             <div className="ga-hero-left">
               <div className="ga-eyebrow">
-                <Landmark size={13} /> {ui.eyebrow}
+                <Landmark size={13} /> RBI GRADE A · PAPER I GA
               </div>
-              <h2>{ui.heroTitle}</h2>
+              <h2>General Awareness Desk</h2>
               <p>
-                {isHi
-                  ? `50 प्रश्न · 30 मिनट · −⅓ ऋणात्मक · ${windowLabel} (सत्यापित: ${verifiedAsOfLabel})`
-                  : `50 Qs · 30m · −⅓ neg · ${windowLabel} (verified through ${verifiedAsOfLabel})`}
+                50 Qs · 30m · −⅓ neg · {GA_WINDOW_LABEL} (verified through {GA_PIB_VERIFIED_ASOF})
               </p>
             </div>
             <div className="ga-hero-right">
-              {renderLangToggle()}
               <div className="ga-hero-kpis">
-                <div><strong className="tabular">{readiness.readinessPct}%</strong><span>{ui.stats.readiness}</span></div>
-                <div><strong className="tabular">{readiness.capsulesRead}/{readiness.capsulesTotal}</strong><span>{ui.stats.capsulesRead}</span></div>
-                <div><strong className="tabular">{readiness.accuracyPct}%</strong><span>{ui.stats.accuracy}</span></div>
-                <div><strong className="tabular"><Flame size={13} /> {study.gaStreak}d</strong><span>{ui.stats.streak}</span></div>
+                <div><strong className="tabular">{readiness.readinessPct}%</strong><span>Readiness</span></div>
+                <div><strong className="tabular">{readiness.capsulesRead}/{readiness.capsulesTotal}</strong><span>Capsules</span></div>
+                <div><strong className="tabular">{readiness.accuracyPct}%</strong><span>Accuracy</span></div>
+                <div><strong className="tabular"><Flame size={13} /> {study.gaStreak}d</strong><span>Streak</span></div>
               </div>
               <div className="ga-countdown">
                 <strong className="tabular">{daysToExam}d</strong>
-                <span>{isHi ? '18 जन तक' : 'to 18 Jan'}</span>
+                <span>to 18 Jan</span>
               </div>
             </div>
           </section>
@@ -1172,11 +1044,11 @@ export function GaView({
             <div className="ga-tabs">
               {(
                 [
-                  { id: 'command', label: ui.tabs.command },
-                  { id: 'capsules', label: `${ui.tabs.capsules} (${capsules.length})` },
-                  { id: 'sheets', label: `${ui.tabs.sheets} (1P+${numberFacts.length + acronymFacts.length + reportMatrix.length + oneLinerFacts.length})` },
-                  { id: 'pib', label: `${ui.tabs.pib} (${GA_PIB_TOTAL_VERIFIED_ITEMS}+${GA_PIB_TOTAL_WATCH_ITEMS})` },
-                  { id: 'revision', label: `${ui.tabs.revision} (${readiness.dueSrsCount})` },
+                  { id: 'command', label: 'Command' },
+                  { id: 'capsules', label: `Capsules (${ALL_GA_CAPSULES.length})` },
+                  { id: 'sheets', label: `Sheets (1P+${GA_NUMBER_FACTS.length + GA_ACRONYM_FACTS.length + GA_REPORT_MATRIX.length + GA_ONELINER_FACTS.length})` },
+                  { id: 'pib', label: `PIB (${GA_PIB_TOTAL_VERIFIED_ITEMS}+${GA_PIB_TOTAL_WATCH_ITEMS})` },
+                  { id: 'revision', label: `Revise (${readiness.dueSrsCount})` },
                 ] as const
               ).map((t) => (
                 <button
@@ -1192,9 +1064,7 @@ export function GaView({
                 </button>
               ))}
             </div>
-            <div className="ga-tabs-controls">
-              <FontScaleControl scale={scale} onChange={setScale} />
-            </div>
+            <FontScaleControl scale={scale} onChange={setScale} />
           </div>
         </>
       ) : null}
@@ -1205,20 +1075,16 @@ export function GaView({
           <div className="ga-mpc-card">
             <button type="button" className="ga-mpc-head" onClick={() => setMpcOpen((v) => !v)}>
               <span className="ga-live-dot" />
-              <strong>{ui.labels.liveLabel} {liveMpc.meeting} · {liveMpc.date}</strong>
+              <strong>LIVE {LIVE_MPC_SNAPSHOT.meeting} · {LIVE_MPC_SNAPSHOT.date}</strong>
               <span className="ga-mpc-src">
-                {mpcOpen
-                  ? liveMpc.sourceUrl
-                  : isHi
-                  ? 'सभी 6 दरें एवं रुख देखने के लिए क्लिक करें'
-                  : 'Click for all 6 rates & stance'}
+                {mpcOpen ? LIVE_MPC_SNAPSHOT.sourceUrl : 'Click for all 6 rates & stance'}
               </span>
               {mpcOpen ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
             </button>
             <div className="ga-mpc-grid">
-              {liveMpc.metrics.slice(0, mpcOpen ? 6 : 3).map((m) => (
+              {LIVE_MPC_SNAPSHOT.metrics.slice(0, mpcOpen ? 6 : 3).map((m) => (
                 <div key={m.label} className="ga-mpc-cell">
-                  <span className="lbl">{maybeEx(m.label)}</span>
+                  <span className="lbl">{expandGaAbbreviations(m.label)}</span>
                   <strong className="tabular">{m.value}</strong>
                   <span className="delta">{m.delta}</span>
                 </div>
@@ -1226,7 +1092,7 @@ export function GaView({
             </div>
             {mpcOpen ? (
               <div className="ga-mpc-foot">
-                {ui.labels.stanceLabel}: <strong>{liveMpc.stance}</strong> · {isHi ? 'गवर्नर' : 'Governor'}: {liveMpc.governor} · {ui.labels.nextMeeting}: {liveMpc.nextMeeting}
+                Stance: <strong>{LIVE_MPC_SNAPSHOT.stance}</strong> · Governor: {LIVE_MPC_SNAPSHOT.governor} · Next MPC: {LIVE_MPC_SNAPSHOT.nextMeeting}
               </div>
             ) : null}
           </div>
@@ -1235,41 +1101,29 @@ export function GaView({
           <div className="ga-launch-grid">
             <button type="button" className="ga-mock-banner" onClick={() => launchQuiz('full-mock')}>
               <div>
-                <span className="ga-mock-tag">{isHi ? 'प्रामाणिक पेपर I CBT' : 'AUTHENTIC PAPER I CBT'}</span>
-                <h3>{isHi ? 'पूर्ण 50-प्रश्न GA मॉक टेस्ट' : 'Full 50Q GA Mock Test'}</h3>
-                <p>
-                  {isHi
-                    ? '30:00 टाइमर · 5 विकल्प (A–E) · सख्त −⅓ ऋणात्मक · संतुलित RBI/बैंकिंग, योजनाएँ, रिपोर्ट एवं स्टैटिक'
-                    : '30:00 timer · 5 options (A–E) · Strict −⅓ negative · Balanced RBI/Banking, Schemes, Reports & Static'}
-                </p>
+                <span className="ga-mock-tag">AUTHENTIC PAPER I CBT</span>
+                <h3>Full 50Q GA Mock Test</h3>
+                <p>30:00 timer · 5 options (A–E) · Strict −⅓ negative · Balanced RBI/Banking, Schemes, Reports &amp; Static</p>
               </div>
               <span className="ga-play-circle"><Play size={20} fill="currentColor" /></span>
             </button>
 
             <button type="button" className="ga-action-tile" onClick={() => launchQuiz('sprint')}>
               <span className="ga-tile-icon ok"><Zap size={18} /></span>
-              <strong>{ui.actions.dailySprint}</strong>
-              <span>{isHi ? '9 मिनट अनुकूलित मिश्रण' : '9 min adaptive mix'}</span>
+              <strong>Daily 15Q Sprint</strong>
+              <span>9 min adaptive mix</span>
             </button>
 
             <button type="button" className="ga-action-tile" onClick={() => launchQuiz('statements')}>
               <span className="ga-tile-icon navy"><Layers size={18} /></span>
-              <strong>{ui.actions.statementDrill}</strong>
-              <span>{isHi ? 'विश्लेषणात्मक व मिलान प्रश्न' : 'Analytical & match Qs'}</span>
+              <strong>Stmt &amp; Caselet</strong>
+              <span>Analytical &amp; match Qs</span>
             </button>
 
             <button type="button" className="ga-action-tile" onClick={() => launchQuiz('rescue')}>
               <span className="ga-tile-icon bad"><RotateCcw size={18} /></span>
-              <strong>{ui.actions.mistakeRescue}</strong>
-              <span>
-                {readiness.wrongCount > 0
-                  ? isHi
-                    ? `${readiness.wrongCount} कमज़ोर प्रश्न`
-                    : `${readiness.wrongCount} weak Qs`
-                  : isHi
-                  ? 'वॉर्म-अप मिश्रण'
-                  : 'Warm-up mix'}
-              </span>
+              <strong>Mistake Rescue</strong>
+              <span>{readiness.wrongCount > 0 ? `${readiness.wrongCount} weak Qs` : 'Warm-up mix'}</span>
             </button>
           </div>
 
@@ -1282,8 +1136,8 @@ export function GaView({
             >
               <span className="ga-tile-icon gold"><CalendarClock size={18} /></span>
               <div className="info">
-                <strong>{isHi ? 'अक्टू–दिस 2026 तीव्र स्प्रिंट (25 प्रश्न)' : 'Oct–Dec 2026 Tight Sprint (25Q)'}</strong>
-                <span>{isHi ? '15 मिनट नवीनतम-प्रथम अभ्यास · अक्टू, नव व दिस 2026' : '15 min recency-first drill · Oct, Nov & Dec 2026'}</span>
+                <strong>Oct–Dec 2026 Tight Sprint (25Q)</strong>
+                <span>15 min recency-first drill · Oct, Nov &amp; Dec 2026</span>
               </div>
               <ArrowRight size={16} />
             </button>
@@ -1294,8 +1148,8 @@ export function GaView({
             >
               <span className="ga-tile-icon navy"><Landmark size={18} /></span>
               <div className="info">
-                <strong>{isHi ? 'RBI परिपत्र एवं रिपोर्ट क्विज़ (20 प्रश्न)' : 'RBI Circulars & Reports Quiz (20Q)'}</strong>
-                <span>{isHi ? 'मास्टर निदेश, MPC विभाजन, जुर्माना, DPI एवं FI-Index' : 'Master Directions, MPC splits, penalties, DPI & FI-Index'}</span>
+                <strong>RBI Circulars &amp; Reports Quiz (20Q)</strong>
+                <span>Master Directions, MPC splits, penalties, DPI &amp; FI-Index</span>
               </div>
               <ArrowRight size={16} />
             </button>
@@ -1305,17 +1159,11 @@ export function GaView({
           <button type="button" className="ga-pib-promo" onClick={() => setMode('pib')}>
             <span className="ga-pib-promo-icon"><FileText size={18} /></span>
             <div className="info">
-              <span className="ga-mock-tag">{ui.labels.pibBannerTag}</span>
+              <span className="ga-mock-tag">MONTHLY PIB DESK · JUL 2026 → JAN 2027</span>
               <strong>
-                {isHi
-                  ? `${GA_PIB_TOTAL_VERIFIED_ITEMS} सत्यापित PIB विज्ञप्तियाँ + ${GA_PIB_TOTAL_WATCH_ITEMS}-श्रेणी जनवरी 2027 वॉचलिस्ट`
-                  : `${GA_PIB_TOTAL_VERIFIED_ITEMS} verified PIB releases + ${GA_PIB_TOTAL_WATCH_ITEMS}-stream Jan 2027 watchlist`}
+                {GA_PIB_TOTAL_VERIFIED_ITEMS} verified PIB releases + {GA_PIB_TOTAL_WATCH_ITEMS}-stream Jan 2027 watchlist
               </strong>
-              <span>
-                {isHi
-                  ? 'परीक्षा दृष्टिकोण, ट्रैप एवं स्व-परीक्षण मास्क सहित माह-वार विज्ञप्तियाँ।'
-                  : 'Month-by-month releases with exam angles, traps and self-test mask.'}
-              </span>
+              <span>Month-by-month releases with exam angles, traps and self-test mask.</span>
             </div>
             <ArrowRight size={18} />
           </button>
@@ -1323,13 +1171,13 @@ export function GaView({
           {/* 8-Pillar ROI Grid */}
           <div>
             <div className="ga-sec-head">
-              <h3>{ui.labels.pillarsTitle}</h3>
-              <span>{isHi ? 'लक्षित अभ्यास शुरू करने के लिए किसी स्तंभ पर क्लिक करें' : 'Click any pillar to launch a targeted drill'}</span>
+              <h3>Syllabus Priority Grid (8 Pillars)</h3>
+              <span>Click any pillar to launch a targeted drill</span>
             </div>
             <div className="ga-pillar-grid">
-              {pillars.map((p) => {
-                const caps = capsules.filter((c) => c.pillar === p.id);
-                const qs = questions.filter((q) => q.pillar === p.id);
+              {GA_PILLARS.map((p) => {
+                const caps = ALL_GA_CAPSULES.filter((c) => c.pillar === p.id);
+                const qs = ALL_GA_QUESTIONS.filter((q) => q.pillar === p.id);
                 const readC = caps.filter((c) => readSet.has(c.id)).length;
                 const attQ = qs.filter((q) => study.attemptsByQuestion[q.id]).length;
                 const pct = caps.length + qs.length > 0 ? Math.round(((readC + attQ) / (caps.length + qs.length)) * 100) : 0;
@@ -1340,11 +1188,7 @@ export function GaView({
                       <span className="ga-pillar-weight">{p.weightPctLabel}</span>
                     </div>
                     <strong>{p.shortLabel}</strong>
-                    <span className="sub">
-                      {isHi
-                        ? `${caps.length} नोट्स · ${qs.length} प्रश्न · ${pct}%`
-                        : `${caps.length} notes · ${qs.length} Qs · ${pct}%`}
-                    </span>
+                    <span className="sub">{caps.length} notes · {qs.length} Qs · {pct}%</span>
                     <div className="ga-bar"><div style={{ width: `${pct}%`, background: p.color }} /></div>
                   </button>
                 );
@@ -1355,8 +1199,8 @@ export function GaView({
           {study.mockHistory.length > 0 ? (
             <div>
               <div className="ga-sec-head">
-                <h3>{ui.labels.recentMocks}</h3>
-                <span>{isHi ? '−⅓ ऋणात्मक के बाद शुद्ध अंक' : 'Net marks after −⅓ negative'}</span>
+                <h3>Recent GA Runs</h3>
+                <span>Net marks after −⅓ negative</span>
               </div>
               <div className="ga-history-grid">
                 {study.mockHistory.slice(0, 4).map((m) => (
@@ -1364,9 +1208,7 @@ export function GaView({
                     <Trophy size={16} />
                     <div className="info">
                       <strong>{m.title}</strong>
-                      <span>
-                        {m.date} · {m.correct}✓ {m.wrong}✗ {m.skipped}— · {m.accuracyPct}% {isHi ? 'सटीकता' : 'acc'}
-                      </span>
+                      <span>{m.date} · {m.correct}✓ {m.wrong}✗ {m.skipped}— · {m.accuracyPct}% acc</span>
                     </div>
                     <strong className="score tabular">{m.netMarks}/{m.total}</strong>
                   </div>
@@ -1379,8 +1221,8 @@ export function GaView({
           <button type="button" className="ga-tutor-strip" onClick={() => onAskTutor(null)}>
             <span className="ga-tutor-ico"><Sparkles size={16} /></span>
             <div className="info">
-              <strong>{isHi ? 'त्वरित GA मेमोरी ट्रिक या व्याख्या चाहिए?' : 'Need a quick GA mnemonic or explanation?'}</strong>
-              <span>{isHi ? 'किसी भी परिपत्र, योजना या अवधारणा के लिए AI ट्यूटर खोलें' : 'Open Ask AI Tutor for any circular, scheme or concept'}</span>
+              <strong>Need a quick GA mnemonic or explanation?</strong>
+              <span>Open Ask AI Tutor for any circular, scheme or concept</span>
             </div>
             <ArrowRight size={16} />
           </button>
@@ -1397,7 +1239,7 @@ export function GaView({
                 type="text"
                 value={capSearch}
                 onChange={(e) => setCapSearch(e.target.value)}
-                placeholder={ui.labels.searchCapsules}
+                placeholder="Search MPC, PMAY, Basel III, GII 38, Ramsar…"
               />
               {capSearch ? (
                 <button type="button" onClick={() => setCapSearch('')}><X size={14} /></button>
@@ -1408,20 +1250,20 @@ export function GaView({
               className="ga-select"
               value={windowFilter}
               onChange={(e) => setWindowFilter(e.target.value as GaRecencyWindow | 'all')}
-              aria-label={isHi ? 'समय-सीमा फ़िल्टर' : 'Filter by recency window'}
+              aria-label="Filter by recency window"
             >
-              <option value="all">{isHi ? 'सभी दायरे' : 'All Windows'}</option>
-              <option value="rolling_6_months">{isHi ? '6-माह दायरा' : '6-Mo CA'}</option>
-              <option value="rolling_4_months">{isHi ? '4-माह समसामयिकी' : '4-Mo CA'}</option>
-              <option value="evergreen_policy">{isHi ? 'सदाबहार नीति' : 'Evergreen'}</option>
+              <option value="all">All Windows</option>
+              <option value="rolling_6_months">6-Mo CA</option>
+              <option value="rolling_4_months">4-Mo CA</option>
+              <option value="evergreen_policy">Evergreen</option>
             </select>
 
-            <div className="ga-status-switch" role="group" aria-label={isHi ? 'पठन स्थिति फ़िल्टर' : 'Filter by read status'}>
+            <div className="ga-status-switch" role="group" aria-label="Filter by read status">
               {(
                 [
-                  { id: 'all', label: ui.actions.allPillars },
-                  { id: 'unread', label: isHi ? 'अपठित' : 'Unread' },
-                  { id: 'saved', label: `${isHi ? 'सहेजे' : 'Saved'} (${bmCapSet.size})` },
+                  { id: 'all', label: 'All' },
+                  { id: 'unread', label: 'Unread' },
+                  { id: 'saved', label: `Saved (${bmCapSet.size})` },
                 ] as const
               ).map((st) => (
                 <button
@@ -1442,9 +1284,9 @@ export function GaView({
               className={`ga-filter-chip ${pillarFilter === 'all' ? 'active' : ''}`}
               onClick={() => setPillarFilter('all')}
             >
-              {ui.actions.allPillars} ({capsules.length})
+              All ({ALL_GA_CAPSULES.length})
             </button>
-            {pillars.map((p) => (
+            {GA_PILLARS.map((p) => (
               <button
                 key={p.id}
                 type="button"
@@ -1455,7 +1297,7 @@ export function GaView({
               </button>
             ))}
             <span className="ga-count-hint tabular">
-              {filteredCapsules.length} {isHi ? 'परिणाम' : 'shown'}
+              {filteredCapsules.length} shown
             </span>
           </div>
 
@@ -1463,7 +1305,7 @@ export function GaView({
           {filteredCapsules.length > 0 ? (
             <div className="ga-cap-grid">
               {filteredCapsules.map((c) => {
-                const meta = pillarMap[c.pillar];
+                const meta = GA_PILLAR_MAP[c.pillar];
                 const isRead = readSet.has(c.id);
                 const isSaved = bmCapSet.has(c.id);
                 return (
@@ -1477,7 +1319,7 @@ export function GaView({
                     <div className="ga-cap-card-body">
                       <div className="ga-cap-card-top">
                         <span className="ga-cap-pillar" style={{ color: meta.color }}>
-                          {meta.shortLabel} · {getMonthLabel(c.monthBucket, lang)}
+                          {meta.shortLabel} · {c.monthBucket}
                         </span>
                         <span className="ga-cap-icons">
                           {isSaved ? <Bookmark size={13} className="saved-ico" /> : null}
@@ -1486,7 +1328,7 @@ export function GaView({
                       </div>
                       <strong>{c.title}</strong>
                       <p>{c.tagline}</p>
-                      <span className="ga-cap-hook">{isHi ? 'हुक:' : 'Hook:'} {c.memoryHook}</span>
+                      <span className="ga-cap-hook">Hook: {c.memoryHook}</span>
                     </div>
                   </button>
                 );
@@ -1494,31 +1336,29 @@ export function GaView({
             </div>
           ) : (
             <div className="ga-box">
-              <p style={{ margin: 0 }}>{ui.labels.noMatchCapsules}</p>
+              <p style={{ margin: 0 }}>No GA capsules match that filter.</p>
             </div>
           )}
         </div>
       ) : null}
 
       {mode === 'capsules' && activeCapsule ? (() => {
-        const meta = pillarMap[activeCapsule.pillar];
+        const meta = GA_PILLAR_MAP[activeCapsule.pillar];
         const isRead = readSet.has(activeCapsule.id);
         const isSaved = bmCapSet.has(activeCapsule.id);
         const capSeen = new Set<string>();
-        const ex = (t: string) => maybeEx(t, { seen: capSeen });
-        const overviewText = getGaCapsuleOverview(activeCapsule.id, lang, activeCapsule.overview);
+        const ex = (t: string) => expandGaAbbreviations(t, { seen: capSeen });
         return (
           <div className="ga-reader-full">
             <div className="ga-reader-dock">
               <button type="button" className="btn btn-ghost btn-sm" onClick={closeCapsule}>
-                <ArrowLeft size={15} /> {isHi ? (capsuleReturnMode === 'revision' ? 'रिवीज़न पर वापस' : 'कैप्सूल पर वापस') : `Back to ${capsuleReturnMode === 'revision' ? 'Revise' : 'Capsules'}`}
+                <ArrowLeft size={15} /> Back to {capsuleReturnMode === 'revision' ? 'Revise' : 'Capsules'}
               </button>
               <span className="ga-reader-dock-meta tabular">
-                {meta.shortLabel} · {getMonthLabel(activeCapsule.monthBucket, lang)}
+                {meta.shortLabel} · {activeCapsule.monthBucket}
                 {activeCapIdx >= 0 ? ` · ${activeCapIdx + 1}/${navList.length}` : ''}
               </span>
               <div className="ga-reader-btns">
-                {renderLangToggle()}
                 <FontScaleControl scale={scale} onChange={setScale} />
                 <button
                   type="button"
@@ -1526,7 +1366,7 @@ export function GaView({
                   onClick={() => setRecallMode((v) => !v)}
                 >
                   {recallMode ? <EyeOff size={14} /> : <Eye size={14} />}
-                  {recallMode ? (isHi ? 'स्मरण मोड चालू' : 'Recall ON') : (isHi ? 'तथ्य छिपाएँ' : 'Mask Facts')}
+                  {recallMode ? 'Recall ON' : 'Mask Facts'}
                 </button>
                 <button
                   type="button"
@@ -1543,7 +1383,7 @@ export function GaView({
                     onEmitSyncOps([{ scope: 'ga_bookmark_capsule', id: activeCapsule.id, value: nextVal }]);
                   }}
                 >
-                  <Bookmark size={14} /> {isSaved ? (isHi ? 'सहेजा गया' : 'Saved') : (isHi ? 'सहेजें' : 'Save')}
+                  <Bookmark size={14} /> {isSaved ? 'Saved' : 'Save'}
                 </button>
                 <button
                   type="button"
@@ -1571,14 +1411,14 @@ export function GaView({
                     onEmitSyncOps(ops);
                   }}
                 >
-                  <CheckCircle2 size={14} /> {isRead ? ui.actions.completed : ui.actions.markRead}
+                  <CheckCircle2 size={14} /> {isRead ? 'Completed' : 'Mark Read'}
                 </button>
                 <button
                   type="button"
                   className="btn btn-primary btn-sm"
                   onClick={() => launchQuiz('pillar', activeCapsule.pillar)}
                 >
-                  <Play size={13} fill="currentColor" /> {ui.actions.testPillar} {meta.shortLabel}
+                  <Play size={13} fill="currentColor" /> Test {meta.shortLabel}
                 </button>
               </div>
             </div>
@@ -1587,73 +1427,71 @@ export function GaView({
               <div className="ga-reader-head">
                 <div>
                   <span className="ga-badge" style={{ background: meta.softBg, color: meta.color, borderColor: meta.border }}>
-                    {meta.shortLabel} · {getMonthLabel(activeCapsule.monthBucket, lang)}
+                    {meta.shortLabel} · {activeCapsule.monthBucket}
                   </span>{' '}
                   <span className="ga-badge gold">
-                    {recencyWindowLabel(resolveRecencyWindow(activeCapsule), lang)}
+                    {recencyWindowLabel(resolveRecencyWindow(activeCapsule))}
                   </span>
                   {activeCapsule.unitId ? (
                     <>
                       {' '}
-                      <span className="ga-badge">{ui.labels.unitPrefix} {activeCapsule.unitId}</span>
+                      <span className="ga-badge">Unit {activeCapsule.unitId}</span>
                     </>
                   ) : null}
-                  <span className="ga-reader-src">
-                    {ui.labels.verifiedLabel} {activeCapsule.verifiedAsOf} · {activeCapsule.sourceLabel}
-                  </span>
+                  <span className="ga-reader-src">Verified {activeCapsule.verifiedAsOf} · {activeCapsule.sourceLabel}</span>
                   <h3>{ex(activeCapsule.title)}</h3>
                   <p>{ex(activeCapsule.tagline)}</p>
                 </div>
               </div>
 
-                {overviewText ? (
+                {(activeCapsule.overview ?? GA_CAPSULE_OVERVIEWS[activeCapsule.id]) ? (
                   <div className="ga-overview-box">
-                    <h4><BookOpen size={15} /> {ui.labels.aboutTopic}</h4>
-                    <p>{ex(overviewText)}</p>
+                    <h4><BookOpen size={15} /> About This Topic</h4>
+                    <p>{ex(activeCapsule.overview ?? GA_CAPSULE_OVERVIEWS[activeCapsule.id] ?? '')}</p>
                   </div>
                 ) : null}
 
-                <GaDiagramWeb capsuleId={activeCapsule.id} lang={lang} />
+                <GaDiagramWeb capsuleId={activeCapsule.id} />
 
                 {activeCapsule.rbiLens ? (
                   <div className="ga-box">
-                    <h4><Landmark size={15} /> {ui.labels.rbi3Lens}</h4>
-                    <div className="ga-kv"><span>{ui.labels.whatChanged}</span><p>{ex(activeCapsule.rbiLens.whatChanged)}</p></div>
-                    <div className="ga-kv"><span>{ui.labels.whyItMatters}</span><p>{ex(activeCapsule.rbiLens.whyItMatters)}</p></div>
-                    <div className="ga-kv"><span>{ui.labels.whoIsAffected}</span><p>{ex(activeCapsule.rbiLens.whoIsAffected)}</p></div>
+                    <h4><Landmark size={15} /> RBI Circular 3-Lens Breakdown</h4>
+                    <div className="ga-kv"><span>What Changed</span><p>{ex(activeCapsule.rbiLens.whatChanged)}</p></div>
+                    <div className="ga-kv"><span>Why It Matters</span><p>{ex(activeCapsule.rbiLens.whyItMatters)}</p></div>
+                    <div className="ga-kv"><span>Who Is Affected</span><p>{ex(activeCapsule.rbiLens.whoIsAffected)}</p></div>
                   </div>
                 ) : null}
 
                 {activeCapsule.schemeCard ? (
                   <div className="ga-box amber">
-                    <h4><FileText size={15} /> {ui.labels.schemeCard}</h4>
-                    <div className="ga-kv"><span>{ui.labels.launchPeriod}</span><p>{recallMode && !revealed.has('sc-l') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-l')}>{ui.actions.tapToReveal}</button> : ex(activeCapsule.schemeCard.launchYear)}</p></div>
-                    <div className="ga-kv"><span>{ui.labels.ministry}</span><p>{recallMode && !revealed.has('sc-m') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-m')}>{ui.actions.tapToReveal}</button> : ex(activeCapsule.schemeCard.ministry)}</p></div>
-                    <div className="ga-kv"><span>{ui.labels.objective}</span><p>{ex(activeCapsule.schemeCard.objective)}</p></div>
-                    <div className="ga-kv"><span>{ui.labels.limitTarget}</span><p>{recallMode && !revealed.has('sc-t') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-t')}>{ui.actions.tapToReveal}</button> : ex(activeCapsule.schemeCard.limitOrTarget)}</p></div>
-                    {activeCapsule.schemeCard.outlay ? <div className="ga-kv"><span>{ui.labels.outlay}</span><p>{recallMode && !revealed.has('sc-o') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-o')}>{ui.actions.tapToReveal}</button> : ex(activeCapsule.schemeCard.outlay)}</p></div> : null}
-                    {activeCapsule.schemeCard.tenure ? <div className="ga-kv"><span>{ui.labels.tenure}</span><p>{ex(activeCapsule.schemeCard.tenure)}</p></div> : null}
-                    {activeCapsule.schemeCard.eligibility ? <div className="ga-kv"><span>{ui.labels.eligibility}</span><p>{ex(activeCapsule.schemeCard.eligibility)}</p></div> : null}
-                    {activeCapsule.schemeCard.subsidyOrRatio ? <div className="ga-kv"><span>{ui.labels.subsidyRatio}</span><p>{ex(activeCapsule.schemeCard.subsidyOrRatio)}</p></div> : null}
-                    {activeCapsule.schemeCard.implementingAgency ? <div className="ga-kv"><span>{ui.labels.implementingAgency}</span><p>{ex(activeCapsule.schemeCard.implementingAgency)}</p></div> : null}
-                    {activeCapsule.schemeCard.recentUpdate ? <div className="ga-kv"><span>{ui.labels.recentUpdate}</span><p>{ex(activeCapsule.schemeCard.recentUpdate)}</p></div> : null}
+                    <h4><FileText size={15} /> Scheme Profile Card</h4>
+                    <div className="ga-kv"><span>Launch / Period</span><p>{recallMode && !revealed.has('sc-l') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-l')}>Click to reveal</button> : ex(activeCapsule.schemeCard.launchYear)}</p></div>
+                    <div className="ga-kv"><span>Ministry</span><p>{recallMode && !revealed.has('sc-m') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-m')}>Click to reveal</button> : ex(activeCapsule.schemeCard.ministry)}</p></div>
+                    <div className="ga-kv"><span>Objective</span><p>{ex(activeCapsule.schemeCard.objective)}</p></div>
+                    <div className="ga-kv"><span>Limit / Target</span><p>{recallMode && !revealed.has('sc-t') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-t')}>Click to reveal</button> : ex(activeCapsule.schemeCard.limitOrTarget)}</p></div>
+                    {activeCapsule.schemeCard.outlay ? <div className="ga-kv"><span>Total Outlay / Corpus</span><p>{recallMode && !revealed.has('sc-o') ? <button className="ga-mask-pill" onClick={() => toggleReveal('sc-o')}>Click to reveal</button> : ex(activeCapsule.schemeCard.outlay)}</p></div> : null}
+                    {activeCapsule.schemeCard.tenure ? <div className="ga-kv"><span>Tenure</span><p>{ex(activeCapsule.schemeCard.tenure)}</p></div> : null}
+                    {activeCapsule.schemeCard.eligibility ? <div className="ga-kv"><span>Eligibility</span><p>{ex(activeCapsule.schemeCard.eligibility)}</p></div> : null}
+                    {activeCapsule.schemeCard.subsidyOrRatio ? <div className="ga-kv"><span>Subsidy / Ratio</span><p>{ex(activeCapsule.schemeCard.subsidyOrRatio)}</p></div> : null}
+                    {activeCapsule.schemeCard.implementingAgency ? <div className="ga-kv"><span>Implementing Agency</span><p>{ex(activeCapsule.schemeCard.implementingAgency)}</p></div> : null}
+                    {activeCapsule.schemeCard.recentUpdate ? <div className="ga-kv"><span>Recent Update</span><p>{ex(activeCapsule.schemeCard.recentUpdate)}</p></div> : null}
                   </div>
                 ) : null}
 
                 {activeCapsule.reportCard ? (
                   <div className="ga-box blue">
-                    <h4><ShieldCheck size={15} /> {ui.labels.reportProfile}</h4>
-                    <div className="ga-kv"><span>{ui.labels.publisher}</span><p>{recallMode && !revealed.has('rp-p') ? <button className="ga-mask-pill" onClick={() => toggleReveal('rp-p')}>{ui.actions.tapToReveal}</button> : ex(activeCapsule.reportCard.publisher)}</p></div>
-                    <div className="ga-kv"><span>{ui.labels.frequency}</span><p>{ex(activeCapsule.reportCard.frequency)}</p></div>
-                    <div className="ga-kv"><span>{ui.labels.themeScope}</span><p>{ex(activeCapsule.reportCard.themeOrScope)}</p></div>
-                    <div className="ga-kv"><span>{ui.labels.indiaHeadline}</span><p>{recallMode && !revealed.has('rp-s') ? <button className="ga-mask-pill" onClick={() => toggleReveal('rp-s')}>{ui.actions.tapToReveal}</button> : ex(activeCapsule.reportCard.indiaRankOrKeyStat)}</p></div>
-                    {activeCapsule.reportCard.topCountryOrBenchmark ? <div className="ga-kv"><span>{ui.labels.benchmark}</span><p>{ex(activeCapsule.reportCard.topCountryOrBenchmark)}</p></div> : null}
+                    <h4><ShieldCheck size={15} /> Report / Index Profile</h4>
+                    <div className="ga-kv"><span>Publisher</span><p>{recallMode && !revealed.has('rp-p') ? <button className="ga-mask-pill" onClick={() => toggleReveal('rp-p')}>Click to reveal</button> : ex(activeCapsule.reportCard.publisher)}</p></div>
+                    <div className="ga-kv"><span>Frequency</span><p>{ex(activeCapsule.reportCard.frequency)}</p></div>
+                    <div className="ga-kv"><span>Theme / Scope</span><p>{ex(activeCapsule.reportCard.themeOrScope)}</p></div>
+                    <div className="ga-kv"><span>India / Headline</span><p>{recallMode && !revealed.has('rp-s') ? <button className="ga-mask-pill" onClick={() => toggleReveal('rp-s')}>Click to reveal</button> : ex(activeCapsule.reportCard.indiaRankOrKeyStat)}</p></div>
+                    {activeCapsule.reportCard.topCountryOrBenchmark ? <div className="ga-kv"><span>Benchmark</span><p>{ex(activeCapsule.reportCard.topCountryOrBenchmark)}</p></div> : null}
                   </div>
                 ) : null}
 
                 {activeCapsule.recallPairs?.length ? (
                   <div className="ga-box">
-                    <h4><Sparkles size={15} /> {ui.labels.mustRecallNumbers}</h4>
+                    <h4><Sparkles size={15} /> Must-Recall Numbers</h4>
                     <div className="ga-recall-grid">
                       {activeCapsule.recallPairs.map((pair, idx) => {
                         const key = `p-${idx}`;
@@ -1666,7 +1504,7 @@ export function GaView({
                             onClick={() => recallMode && toggleReveal(key)}
                           >
                             <span>{ex(pair.label)}</span>
-                            <strong className="tabular">{hidden ? ui.actions.tapToReveal : ex(pair.value)}</strong>
+                            <strong className="tabular">{hidden ? 'Click to reveal' : ex(pair.value)}</strong>
                           </button>
                         );
                       })}
@@ -1675,7 +1513,7 @@ export function GaView({
                 ) : null}
 
                 <div className="ga-box">
-                  <h4><CheckCircle2 size={15} /> {ui.labels.highYieldFacts}</h4>
+                  <h4><CheckCircle2 size={15} /> High-Yield Exam Facts</h4>
                   <ul className="ga-facts">
                     {activeCapsule.keyFacts.map((f, idx) => (
                       <li key={idx}>{ex(f)}</li>
@@ -1685,7 +1523,7 @@ export function GaView({
 
                 {activeCapsule.examTraps?.length ? (
                   <div className="ga-box crimson">
-                    <h4><AlertTriangle size={15} /> {ui.labels.examinerTraps}</h4>
+                    <h4><AlertTriangle size={15} /> RBI Examiner Traps</h4>
                     <ul className="ga-facts">
                       {activeCapsule.examTraps.map((t, idx) => (
                         <li key={idx}>{ex(t)}</li>
@@ -1696,7 +1534,7 @@ export function GaView({
 
                 {activeCapsule.paper2Utility ? (
                   <div className="ga-paper2-box">
-                    <h4><FileText size={15} /> {ui.labels.paper2Utility}</h4>
+                    <h4><FileText size={15} /> Paper II Descriptive English Utility</h4>
                     <p>{ex(activeCapsule.paper2Utility.essayAngle)}</p>
                     <div className="ga-kw-row">
                       {activeCapsule.paper2Utility.keywords.map((kw) => (
@@ -1709,13 +1547,13 @@ export function GaView({
                 <div className="ga-hook">
                   <Lightbulb size={18} />
                   <div>
-                    <span>{ui.labels.memoryHook}</span>
+                    <span>MEMORY HOOK</span>
                     <strong>{ex(activeCapsule.memoryHook)}</strong>
                   </div>
                 </div>
 
                 <div className="ga-box">
-                  <h4>{ui.labels.quickNote}</h4>
+                  <h4>Personal Study Note</h4>
                   <textarea
                     className="ga-note-area"
                     value={study.notesByCapsule[activeCapsule.id] ?? ''}
@@ -1732,7 +1570,7 @@ export function GaView({
                         onEmitSyncOps([{ scope: 'ga_note', id: capId, text: val }]);
                       }, 650);
                     }}
-                    placeholder={ui.labels.notePlaceholder}
+                    placeholder="Write your mnemonic, update, or doubt here (synced across devices)…"
                   />
                 </div>
 
@@ -1744,7 +1582,7 @@ export function GaView({
                     disabled={!prevCapsule}
                     onClick={() => prevCapsule && openCapsule(prevCapsule.id, capsuleReturnMode)}
                   >
-                    <ArrowLeft size={14} /> {prevCapsule ? prevCapsule.title : ui.actions.startLabel}
+                    <ArrowLeft size={14} /> {prevCapsule ? prevCapsule.title : 'Start'}
                   </button>
                   <button
                     type="button"
@@ -1752,7 +1590,7 @@ export function GaView({
                     disabled={!nextCapsule}
                     onClick={() => nextCapsule && openCapsule(nextCapsule.id, capsuleReturnMode)}
                   >
-                    {nextCapsule ? nextCapsule.title : ui.actions.endLabel} <ArrowRight size={14} />
+                    {nextCapsule ? nextCapsule.title : 'End'} <ArrowRight size={14} />
                   </button>
                 </div>
               </article>
@@ -1765,19 +1603,19 @@ export function GaView({
           <div className="ga-sheet-toolbar">
             <div className="ga-sheet-switch">
               <button type="button" className={sheet === 'master' ? 'active' : ''} onClick={() => { setSheet('master'); setSheetQuery(''); setSheetRevealed(new Set()); }}>
-                {isHi ? '1-पृष्ठ शीट' : '1-Page Sheet'}
+                1-Page Sheet
               </button>
               <button type="button" className={sheet === 'numbers' ? 'active' : ''} onClick={() => { setSheet('numbers'); setSheetQuery(''); setSheetCat('All'); setSheetRevealed(new Set()); }}>
-                {ui.labels.numbersSheetTab} ({numberFacts.length})
+                Numbers ({GA_NUMBER_FACTS.length})
               </button>
               <button type="button" className={sheet === 'acronyms' ? 'active' : ''} onClick={() => { setSheet('acronyms'); setSheetQuery(''); setSheetRevealed(new Set()); }}>
-                {ui.labels.acronymsSheetTab} ({acronymFacts.length})
+                Acronyms ({GA_ACRONYM_FACTS.length})
               </button>
               <button type="button" className={sheet === 'reports' ? 'active' : ''} onClick={() => { setSheet('reports'); setSheetQuery(''); setSheetRevealed(new Set()); }}>
-                {ui.labels.reportsSheetTab} ({reportMatrix.length})
+                Reports ({GA_REPORT_MATRIX.length})
               </button>
               <button type="button" className={sheet === 'oneliners' ? 'active' : ''} onClick={() => { setSheet('oneliners'); setSheetQuery(''); setSheetCat('All'); setSheetRevealed(new Set()); }}>
-                {ui.labels.oneLinersSheetTab} ({oneLinerFacts.length})
+                One-Liners ({GA_ONELINER_FACTS.length})
               </button>
             </div>
             <div className="ga-search">
@@ -1788,14 +1626,12 @@ export function GaView({
                 onChange={(e) => setSheetQuery(e.target.value)}
                 placeholder={
                   sheet === 'numbers'
-                    ? ui.labels.searchNumbers
+                    ? 'Search Repo, CKYC, PMAY, 103…'
                     : sheet === 'acronyms'
-                    ? ui.labels.searchAcronyms
+                    ? 'Search PRAVAAH, RTGS, ULPIN…'
                     : sheet === 'oneliners'
-                    ? ui.labels.searchOneLiners
-                    : sheet === 'master'
-                    ? ui.labels.searchCheat
-                    : ui.labels.searchReports
+                    ? 'Search MPC, Defence, Ramsar, Soil Day…'
+                    : 'Search WIPO, GII, FSR, RSF…'
                 }
               />
               {sheetQuery ? (
@@ -1808,7 +1644,7 @@ export function GaView({
               onClick={() => { setSheetMask((v) => !v); setSheetRevealed(new Set()); }}
             >
               {sheetMask ? <EyeOff size={14} /> : <Eye size={14} />}
-              {sheetMask ? ui.actions.masked : (isHi ? 'स्व-परीक्षण मोड' : 'Self-Test Mode')}
+              {sheetMask ? 'Masked' : 'Self-Test Mode'}
             </button>
           </div>
 
@@ -1817,23 +1653,17 @@ export function GaView({
               <div className="ga-cheatsheet-hero">
                 <div>
                   <span className="ga-mock-tag">
-                    {isHi
-                      ? `सत्यापित ${eliteCheatSheet.verifiedAsOf} · लक्ष्य ${eliteCheatSheet.examTarget}`
-                      : `VERIFIED ${eliteCheatSheet.verifiedAsOf.toUpperCase()} · TARGET ${eliteCheatSheet.examTarget.toUpperCase()}`}
+                    VERIFIED {GA_ELITE_CHEAT_SHEET.verifiedAsOf.toUpperCase()} · TARGET {GA_ELITE_CHEAT_SHEET.examTarget.toUpperCase()}
                   </span>
-                  <h3>{eliteCheatSheet.title}</h3>
-                  <p>
-                    {isHi
-                      ? 'अंतिम-चरण त्वरित रिवीज़न शीट: MPC, प्रमुख अधिनियम, RBI 2026 आँकड़े, बजट FY27, FTA एवं वैश्विक सूचकांक।'
-                      : 'Last-mile rapid revision sheet covering MPC, core statutes, RBI 2026 numbers, Budget FY27, FTAs & global indices.'}
-                  </p>
+                  <h3>{GA_ELITE_CHEAT_SHEET.title}</h3>
+                  <p>Last-mile rapid revision sheet covering MPC, core statutes, RBI 2026 numbers, Budget FY27, FTAs &amp; global indices.</p>
                 </div>
                 <button type="button" className="btn btn-ghost btn-sm" onClick={() => window.print()}>
-                  {isHi ? 'प्रिंट / PDF सहेजें' : 'Print / Save PDF'}
+                  Print / Save PDF
                 </button>
               </div>
               <div className="ga-cheatsheet-grid">
-                {eliteCheatSheet.sections.filter((sec) => {
+                {GA_ELITE_CHEAT_SHEET.sections.filter((sec) => {
                   const q = sheetQuery.trim().toLowerCase();
                   if (!q) return true;
                   return sec.title.toLowerCase().includes(q) || sec.bullets.some((b) => b.toLowerCase().includes(q));
@@ -1864,34 +1694,28 @@ export function GaView({
                     className={`ga-filter-chip ${sheetCat === cat ? 'active' : ''}`}
                     onClick={() => setSheetCat(cat)}
                   >
-                    {getSheetCatLabel(cat, lang)}
+                    {cat}
                   </button>
                 ))}
               </div>
               <div className="ga-table-wrap">
                 <table className="ga-data-table">
                   <thead>
-                    <tr>
-                      <th>{isHi ? 'श्रेणी' : 'Category'}</th>
-                      <th>{isHi ? 'संकेतक / पहचान पत्र' : 'Metric / Identifier'}</th>
-                      <th>{isHi ? 'सटीक मान' : 'Exact Value'}</th>
-                      <th>{isHi ? 'परीक्षा नोट' : 'Exam Note'}</th>
-                      <th>{ui.labels.verifiedLabel}</th>
-                    </tr>
+                    <tr><th>Category</th><th>Metric / Identifier</th><th>Exact Value</th><th>Exam Note</th><th>Verified</th></tr>
                   </thead>
                   <tbody>
                     {filteredNumbers.map((row) => {
                       const hidden = sheetMask && !sheetRevealed.has(row.id);
                       return (
                         <tr key={row.id} onClick={() => sheetMask && toggleSheetReveal(row.id)} className={sheetMask ? 'clickable' : ''}>
-                          <td><span className="ga-badge">{getSheetCatLabel(row.category, lang)}</span></td>
-                          <td><strong>{maybeEx(row.item)}</strong></td>
+                          <td><span className="ga-badge">{row.category}</span></td>
+                          <td><strong>{expandGaAbbreviations(row.item)}</strong></td>
                           <td>
                             <span className={`ga-val-pill tabular ${hidden ? 'masked' : ''}`}>
-                              {hidden ? (isHi ? 'देखें?' : 'Reveal?') : row.value}
+                              {hidden ? 'Reveal?' : row.value}
                             </span>
                           </td>
-                          <td>{hidden ? <span className="dim">{ui.labels.tapNoteValue}</span> : maybeEx(row.note)}</td>
+                          <td>{hidden ? <span className="dim">Click to reveal note</span> : expandGaAbbreviations(row.note)}</td>
                           <td className="dim">{row.verifiedAsOf}</td>
                         </tr>
                       );
@@ -1917,8 +1741,8 @@ export function GaView({
                       <strong>{row.acronym}</strong>
                       {row.focusLetter ? <span className="ga-badge gold">“{row.focusLetter}” = {hidden ? '???' : row.focusMeaning}</span> : null}
                     </div>
-                    <p className={hidden ? 'masked-txt' : ''}>{hidden ? ui.labels.tapFullForm : row.fullForm}</p>
-                    <span className="ctx">{hidden ? ui.labels.contextHidden : maybeEx(row.oneLineContext)}</span>
+                    <p className={hidden ? 'masked-txt' : ''}>{hidden ? 'Click to reveal full form' : row.fullForm}</p>
+                    <span className="ctx">{hidden ? 'Context hidden during self-test' : expandGaAbbreviations(row.oneLineContext)}</span>
                   </button>
                 );
               })}
@@ -1929,23 +1753,17 @@ export function GaView({
             <div className="ga-table-wrap">
               <table className="ga-data-table">
                 <thead>
-                  <tr>
-                    <th>{isHi ? 'रिपोर्ट / सूचकांक' : 'Report / Index'}</th>
-                    <th>{ui.labels.publisher}</th>
-                    <th>{ui.labels.frequency}</th>
-                    <th>{ui.labels.indiaHeadline}</th>
-                    <th>{isHi ? 'वर्ष' : 'Year'}</th>
-                  </tr>
+                  <tr><th>Report / Index</th><th>Publisher</th><th>Frequency</th><th>India Rank / Headline</th><th>Year</th></tr>
                 </thead>
                 <tbody>
                   {filteredReports.map((row) => {
                     const hidden = sheetMask && !sheetRevealed.has(row.id);
                     return (
                       <tr key={row.id} onClick={() => sheetMask && toggleSheetReveal(row.id)} className={sheetMask ? 'clickable' : ''}>
-                        <td><strong>{maybeEx(row.report)}</strong></td>
-                        <td>{hidden ? <span className="ga-val-pill masked">{isHi ? 'देखें?' : 'Reveal?'}</span> : maybeEx(row.publisher)}</td>
+                        <td><strong>{expandGaAbbreviations(row.report)}</strong></td>
+                        <td>{hidden ? <span className="ga-val-pill masked">Reveal?</span> : expandGaAbbreviations(row.publisher)}</td>
                         <td>{row.frequency}</td>
-                        <td>{hidden ? <span className="ga-val-pill masked">{isHi ? 'देखें?' : 'Reveal?'}</span> : <strong className="ok-txt">{maybeEx(row.indiaStat)}</strong>}</td>
+                        <td>{hidden ? <span className="ga-val-pill masked">Reveal?</span> : <strong className="ok-txt">{expandGaAbbreviations(row.indiaStat)}</strong>}</td>
                         <td className="dim">{row.year}</td>
                       </tr>
                     );
@@ -1965,30 +1783,25 @@ export function GaView({
                     className={`ga-filter-chip ${sheetCat === cat ? 'active' : ''}`}
                     onClick={() => setSheetCat(cat)}
                   >
-                    {getSheetCatLabel(cat, lang)}
+                    {cat}
                   </button>
                 ))}
               </div>
               <div className="ga-table-wrap">
                 <table className="ga-data-table">
                   <thead>
-                    <tr>
-                      <th>{isHi ? 'श्रेणी' : 'Category'}</th>
-                      <th>{isHi ? 'त्वरित प्रश्न' : 'Rapid Prompt'}</th>
-                      <th>{isHi ? 'उत्तर' : 'Answer'}</th>
-                      <th>{isHi ? 'टैग' : 'Tag'}</th>
-                    </tr>
+                    <tr><th>Category</th><th>Rapid Prompt</th><th>Answer</th><th>Tag</th></tr>
                   </thead>
                   <tbody>
                     {filteredOneLiners.map((row) => {
                       const hidden = sheetMask && !sheetRevealed.has(row.id);
                       return (
                         <tr key={row.id} onClick={() => sheetMask && toggleSheetReveal(row.id)} className={sheetMask ? 'clickable' : ''}>
-                          <td><span className="ga-badge">{getSheetCatLabel(row.category, lang)}</span></td>
-                          <td><strong>{maybeEx(row.prompt)}</strong></td>
+                          <td><span className="ga-badge">{row.category}</span></td>
+                          <td><strong>{expandGaAbbreviations(row.prompt)}</strong></td>
                           <td>
                             <span className={`ga-val-pill wrap ${hidden ? 'masked' : ''}`}>
-                              {hidden ? (isHi ? 'देखें?' : 'Reveal?') : maybeEx(row.answer)}
+                              {hidden ? 'Reveal?' : expandGaAbbreviations(row.answer)}
                             </span>
                           </td>
                           <td className="dim">{row.monthTag}</td>
@@ -2007,23 +1820,23 @@ export function GaView({
         <div className="ga-stack">
           <section className="ga-pib-banner">
             <div>
-              <span className="tag">{ui.labels.pibBannerTag}</span>
-              <h3>{ui.labels.pibBannerTitle}</h3>
+              <span className="tag">MONTHLY PIB DESK · 1 JUL 2026 – 18 JAN 2027</span>
+              <h3>PIB Monthly Capsules</h3>
               <p>
-                {isHi
-                  ? `जुलाई–दिसम्बर 2026 के लिए छह सत्यापित मासिक PIB डेस्क एवं स्पष्ट रूप से चिह्नित जनवरी 2027 वॉचलिस्ट। प्रत्येक विज्ञप्ति में मंत्रालय, सटीक आँकड़े, परीक्षा दृष्टिकोण और परीक्षक ट्रैप शामिल हैं — सत्यापित: ${verifiedAsOfLabel}।`
-                  : `Six verified monthly PIB desks (Jul–Dec 2026) plus a clearly flagged January 2027 watchlist. Every release carries the ministry, exact numbers, exam angle and the trap examiners set — verified through ${verifiedAsOfLabel}.`}
+                Six verified monthly PIB desks (Jul–Dec 2026) plus a clearly flagged January 2027
+                watchlist. Every release carries the ministry, exact numbers, exam angle and the trap
+                examiners set — verified through {GA_PIB_VERIFIED_ASOF}.
               </p>
             </div>
             <div className="ga-pib-stats">
-              <div><strong>{GA_PIB_TOTAL_VERIFIED_ITEMS}</strong><span>{ui.stats.verified}</span></div>
-              <div><strong>{GA_PIB_TOTAL_WATCH_ITEMS}</strong><span>{ui.stats.janWatch}</span></div>
-              <div><strong>{pibMonths.length}</strong><span>{ui.stats.months}</span></div>
+              <div><strong>{GA_PIB_TOTAL_VERIFIED_ITEMS}</strong><span>Verified releases</span></div>
+              <div><strong>{GA_PIB_TOTAL_WATCH_ITEMS}</strong><span>Jan watch streams</span></div>
+              <div><strong>{GA_PIB_MONTHS.length}</strong><span>Monthly sections</span></div>
             </div>
           </section>
 
           <div className="ga-pib-month-grid">
-            {pibMonths.map((m) => {
+            {GA_PIB_MONTHS.map((m) => {
               const active = !pibQueryActive && pibMonthId === m.id;
               return (
                 <button
@@ -2040,11 +1853,11 @@ export function GaView({
                   <span className="ga-pib-month-top">{m.shortLabel}</span>
                   <span className="ga-pib-month-count">
                     {m.status === 'verified'
-                      ? `${m.items.length} ${ui.labels.releasesWord}`
-                      : `${m.watchlist?.length ?? 0} ${ui.labels.watchWord}`}
+                      ? `${m.items.length} releases`
+                      : `${m.watchlist?.length ?? 0} watch streams`}
                   </span>
                   <span className={`ga-pib-status ${m.status}`}>
-                    {m.status === 'verified' ? ui.labels.verifiedLabel : ui.labels.pendingLabel}
+                    {m.status === 'verified' ? 'Verified' : 'Pending'}
                   </span>
                 </button>
               );
@@ -2058,7 +1871,7 @@ export function GaView({
                 type="text"
                 value={pibQuery}
                 onChange={(e) => setPibQuery(e.target.value)}
-                placeholder={ui.labels.searchPib}
+                placeholder="Search all PIB months: schemes, ministries, outlays, reports…"
               />
               {pibQuery ? (
                 <button type="button" onClick={() => setPibQuery('')}><X size={14} /></button>
@@ -2073,7 +1886,7 @@ export function GaView({
               }}
             >
               {pibMask ? <EyeOff size={14} /> : <Eye size={14} />}
-              {pibMask ? ui.actions.masked : (isHi ? 'स्व-परीक्षण मोड' : 'Self-Test Mode')}
+              {pibMask ? 'Masked' : 'Self-Test Mode'}
             </button>
           </div>
 
@@ -2084,7 +1897,7 @@ export function GaView({
                 className={`ga-filter-chip ${effectivePibCategory === 'All' ? 'active' : ''}`}
                 onClick={() => setPibCategory('All')}
               >
-                {getPibCategoryLabel('All', lang)}
+                All categories
               </button>
               {pibAvailableCats.map((cat) => (
                 <button
@@ -2093,7 +1906,7 @@ export function GaView({
                   className={`ga-filter-chip ${effectivePibCategory === cat ? 'active' : ''}`}
                   onClick={() => setPibCategory(cat)}
                 >
-                  {getPibCategoryLabel(cat, lang)}
+                  {cat}
                 </button>
               ))}
             </div>
@@ -2102,13 +1915,10 @@ export function GaView({
           {pibQueryActive ? (
             <div className="ga-pib-result-count">
               <span>
-                <strong>{pibResultCount}</strong>{' '}
-                {isHi
-                  ? `${ui.labels.matchWord} ${ui.labels.acrossAllPib} “${pibQuery.trim()}”`
-                  : `match${pibResultCount === 1 ? '' : 'es'} across all PIB months for “${pibQuery.trim()}”`}
+                <strong>{pibResultCount}</strong> match{pibResultCount === 1 ? '' : 'es'} across all PIB months for “{pibQuery.trim()}”
               </span>
               <button type="button" className="btn btn-ghost btn-sm" onClick={() => setPibQuery('')}>
-                {ui.actions.monthlyView}
+                Back to monthly view
               </button>
             </div>
           ) : (
@@ -2117,15 +1927,15 @@ export function GaView({
                 <div className="ga-pib-monthhead-top">
                   <h3>{pibSelectedMonth.label}</h3>
                   <span className={`ga-pib-status ${pibSelectedMonth.status}`}>
-                    {pibSelectedMonth.status === 'verified' ? ui.labels.verifiedReleases : ui.labels.watchlistPending}
+                    {pibSelectedMonth.status === 'verified' ? 'Verified releases' : 'Watchlist — not yet published'}
                   </span>
                 </div>
-                <p>{maybeEx(pibSelectedMonth.summary)}</p>
+                <p>{expandGaAbbreviations(pibSelectedMonth.summary)}</p>
                 <span className="ga-pib-window">
-                  {pibSelectedMonth.windowLabel} · {maybeEx(pibSelectedMonth.sourceLabel)} ·{' '}
+                  {pibSelectedMonth.windowLabel} · {expandGaAbbreviations(pibSelectedMonth.sourceLabel)} ·{' '}
                   {pibSelectedMonth.status === 'verified'
-                    ? `${ui.labels.verifiedLabel} ${isHi ? verifiedAsOfLabel : pibSelectedMonth.verifiedAsOf}`
-                    : isHi ? verifiedAsOfLabel : pibSelectedMonth.verifiedAsOf}
+                    ? `Verified ${pibSelectedMonth.verifiedAsOf}`
+                    : pibSelectedMonth.verifiedAsOf}
                 </span>
               </div>
               {pibSelectedMonth.items.length > 0 ? (
@@ -2135,14 +1945,14 @@ export function GaView({
                     className="btn btn-ghost btn-sm"
                     onClick={() => setPibOpen(new Set(pibSelectedMonth.items.map((it) => it.id)))}
                   >
-                    {ui.actions.expandAll}
+                    Expand all
                   </button>
                   <button
                     type="button"
                     className="btn btn-ghost btn-sm"
                     onClick={() => setPibOpen(new Set())}
                   >
-                    {ui.actions.collapseAll}
+                    Collapse all
                   </button>
                 </div>
               ) : null}
@@ -2154,23 +1964,23 @@ export function GaView({
               {(pibSelectedMonth.watchlist ?? []).map((w) => {
                 const hidden = pibMask && !pibRevealed.has(w.id);
                 const seen = new Set<string>();
-                const ex = (t: string) => maybeEx(t, { seen });
+                const ex = (t: string) => expandGaAbbreviations(t, { seen });
                 return (
                   <article key={w.id} className="ga-pib-watch-card">
                     <div className="ga-pib-meta">
-                      <span className="ga-badge gold">{ui.labels.watchlistNoFacts}</span>
+                      <span className="ga-badge gold">Watchlist · No facts asserted</span>
                       <span className="ga-pib-ministry">{ex(w.expectedWindow)}</span>
                     </div>
                     <strong>{ex(w.title)}</strong>
                     <span className="ga-pib-stream">{ex(w.stream)}</span>
                     {hidden ? (
                       <button type="button" className="ga-pib-mask-box" onClick={() => togglePibReveal(w.id)}>
-                        <EyeOff size={14} /> {ui.actions.tapToRevealWatch}
+                        <EyeOff size={14} /> Self-test active — click to reveal why it matters &amp; what to watch
                       </button>
                     ) : (
                       <>
-                        <p><strong>{ui.labels.whyMattersInline}</strong> {ex(w.whyItMatters)}</p>
-                        <p><strong>{ui.labels.watchFor}</strong> {ex(w.watchFor)}</p>
+                        <p><strong>Why it matters:</strong> {ex(w.whyItMatters)}</p>
+                        <p><strong>Watch for:</strong> {ex(w.watchFor)}</p>
                         {w.examNote ? (
                           <div className="ga-pib-note"><Lightbulb size={13} /> <span>{ex(w.examNote)}</span></div>
                         ) : null}
@@ -2188,13 +1998,13 @@ export function GaView({
                 const open = pibOpen.has(item.id);
                 const hidden = pibMask && !pibRevealed.has(item.id);
                 const seen = new Set<string>();
-                const ex = (t: string) => maybeEx(t, { seen });
+                const ex = (t: string) => expandGaAbbreviations(t, { seen });
                 return (
                   <article key={item.id} className={`ga-pib-card ${open ? 'open' : ''}`}>
                     <button type="button" className="ga-pib-card-head" onClick={() => togglePibOpen(item.id)}>
                       <div className="ga-pib-meta">
                         <span className="ga-pib-date">{item.dateLabel}</span>
-                        <span className="ga-badge">{getPibCategoryLabel(item.category, lang)}</span>
+                        <span className="ga-badge">{item.category}</span>
                         {pibQueryActive ? <span className="ga-badge gold">{month.shortLabel}</span> : null}
                         <span className="ga-pib-ministry">{ex(item.ministry)}</span>
                       </div>
@@ -2207,7 +2017,7 @@ export function GaView({
                       <div className="ga-pib-body">
                         {hidden ? (
                           <button type="button" className="ga-pib-mask-box" onClick={() => togglePibReveal(item.id)}>
-                            <EyeOff size={14} /> {ui.actions.tapToRevealAll}
+                            <EyeOff size={14} /> Self-test active — click to reveal headline, key points, exam angle &amp; trap
                           </button>
                         ) : (
                           <>
@@ -2218,17 +2028,17 @@ export function GaView({
                               ))}
                             </ul>
                             <div className="ga-pib-angle">
-                              <strong>{ui.labels.examAngle}</strong>
+                              <strong>Exam angle</strong>
                               <p>{ex(item.examAngle)}</p>
                             </div>
                             {item.trap ? (
                               <div className="ga-pib-trap">
                                 <AlertTriangle size={14} />
-                                <span><strong>{ui.labels.examTrap}</strong> {ex(item.trap)}</span>
+                                <span><strong>Exam trap:</strong> {ex(item.trap)}</span>
                               </div>
                             ) : null}
                             <div className="ga-pib-source">
-                              {item.sourceLabel ?? month.sourceLabel} · {isHi ? verifiedAsOfLabel : month.verifiedAsOf}
+                              {item.sourceLabel ?? month.sourceLabel} · {month.verifiedAsOf}
                             </div>
                           </>
                         )}
@@ -2244,29 +2054,29 @@ export function GaView({
             <div className="ga-pib-watch-grid">
               {effectivePibCategory !== 'All' ? (
                 <p className="ga-pib-window" style={{ gridColumn: '1 / -1', margin: 0 }}>
-                  {ui.labels.uncatWatchNote} “{getPibCategoryLabel(effectivePibCategory, lang)}”
+                  Matching watchlist streams (uncategorised — shown alongside “{effectivePibCategory}” search results):
                 </p>
               ) : null}
               {pibFilteredWatch.map(({ month, watch }) => {
                 const hidden = pibMask && !pibRevealed.has(watch.id);
                 const seen = new Set<string>();
-                const ex = (t: string) => maybeEx(t, { seen });
+                const ex = (t: string) => expandGaAbbreviations(t, { seen });
                 return (
                   <article key={watch.id} className="ga-pib-watch-card">
                     <div className="ga-pib-meta">
-                      <span className="ga-badge gold">{isHi ? `वॉचलिस्ट · ${month.shortLabel}` : `Watchlist · ${month.shortLabel}`}</span>
+                      <span className="ga-badge gold">Watchlist · {month.shortLabel}</span>
                       <span className="ga-pib-ministry">{ex(watch.expectedWindow)}</span>
                     </div>
                     <strong>{ex(watch.title)}</strong>
                     <span className="ga-pib-stream">{ex(watch.stream)}</span>
                     {hidden ? (
                       <button type="button" className="ga-pib-mask-box" onClick={() => togglePibReveal(watch.id)}>
-                        <EyeOff size={14} /> {ui.actions.tapToRevealWatch}
+                        <EyeOff size={14} /> Self-test active — click to reveal why it matters &amp; what to watch
                       </button>
                     ) : (
                       <>
-                        <p><strong>{ui.labels.whyMattersInline}</strong> {ex(watch.whyItMatters)}</p>
-                        <p><strong>{ui.labels.watchFor}</strong> {ex(watch.watchFor)}</p>
+                        <p><strong>Why it matters:</strong> {ex(watch.whyItMatters)}</p>
+                        <p><strong>Watch for:</strong> {ex(watch.watchFor)}</p>
                         {watch.examNote ? (
                           <div className="ga-pib-note"><Lightbulb size={13} /> <span>{ex(watch.examNote)}</span></div>
                         ) : null}
@@ -2280,7 +2090,7 @@ export function GaView({
 
           {pibResultCount === 0 ? (
             <div className="ga-box">
-              <p style={{ margin: 0 }}>{ui.labels.emptyPib}</p>
+              <p style={{ margin: 0 }}>No PIB releases or watchlist streams match that search/filter.</p>
             </div>
           ) : null}
         </div>
@@ -2291,35 +2101,35 @@ export function GaView({
           <div className="ga-rev-grid">
             <button type="button" className="ga-mock-banner" onClick={() => launchQuiz('srs')}>
               <div>
-                <span className="ga-mock-tag">{isHi ? 'लीटनर स्पेस्ड रिपिटीशन' : 'LEITNER SPACED REPETITION'}</span>
-                <h3>{ui.actions.srsDue} ({readiness.dueSrsCount} {ui.labels.questionsWord})</h3>
-                <p>{isHi ? '1 दिन → 3 दिन → 7 दिन अंतराल। नए प्रश्न जोड़ने से पहले देय प्रश्नों को पूरा करें।' : '1d → 3d → 7d intervals. Clear due recalls before adding new items.'}</p>
+                <span className="ga-mock-tag">LEITNER SPACED REPETITION</span>
+                <h3>Due Queue ({readiness.dueSrsCount} Qs)</h3>
+                <p>1d → 3d → 7d intervals. Clear due recalls before adding new items.</p>
               </div>
               <span className="ga-play-circle"><CalendarClock size={20} /></span>
             </button>
             <div className="ga-action-tile static">
               <span className="ga-tile-icon bad"><AlertTriangle size={18} /></span>
-              <strong>{wrongQuestions.length} {ui.stats.mistakes}</strong>
-              <span>{isHi ? 'गलती लॉग' : 'Mistake Log'}</span>
+              <strong>{wrongQuestions.length} Mistakes</strong>
+              <span>Mistake Log</span>
             </div>
             <div className="ga-action-tile static">
               <span className="ga-tile-icon gold"><Bookmark size={18} /></span>
-              <strong>{savedQuestionsCount + bmCapSet.size} {isHi ? 'सहेजे' : 'Saved'}</strong>
-              <span>{isHi ? 'प्रश्न + कैप्सूल' : 'Qs + Capsules'}</span>
+              <strong>{savedQuestionsCount + bmCapSet.size} Saved</strong>
+              <span>Qs + Capsules</span>
             </div>
             <div className="ga-action-tile static">
               <span className="ga-tile-icon ok"><BookOpen size={18} /></span>
-              <strong>{readiness.capsulesRead} {ui.labels.readStatusRead}</strong>
-              <span>{isHi ? `कुल ${readiness.capsulesTotal} नोट्स में से` : `of ${readiness.capsulesTotal} notes`}</span>
+              <strong>{readiness.capsulesRead} Read</strong>
+              <span>of {readiness.capsulesTotal} notes</span>
             </div>
           </div>
 
           {wrongQuestions.length > 0 ? (
             <div>
               <div className="ga-sec-head">
-                <h3>{isHi ? 'हालिया गलती लॉग' : 'Recent Mistake Log'}</h3>
+                <h3>Recent Mistake Log</h3>
                 <button type="button" className="ga-text-link" onClick={() => launchQuiz('rescue')}>
-                  {isHi ? 'सभी सुधारें →' : 'Rescue All →'}
+                  Rescue All →
                 </button>
               </div>
               <div className="ga-mistake-grid">
@@ -2335,8 +2145,8 @@ export function GaView({
 
           <div>
             <div className="ga-sec-head">
-              <h3>{isHi ? `परीक्षा अवधि (${windowLabel})` : `Exam Window (${windowLabel})`}</h3>
-              <span>{isHi ? `सत्यापित: ${verifiedAsOfLabel} · पढ़ने के लिए कार्ड पर क्लिक करें` : `Verified through ${verifiedAsOfLabel} · Click card to read`}</span>
+              <h3>Exam Window ({GA_WINDOW_LABEL})</h3>
+              <span>Verified through {GA_PIB_VERIFIED_ASOF} · Click card to read</span>
             </div>
             <div className="ga-chip-strip" style={{ marginBottom: 10 }}>
               {(['All', ...MONTH_ORDER] as const).map((m) => (
@@ -2346,7 +2156,7 @@ export function GaView({
                   className={`ga-filter-chip ${revMonth === m ? 'active' : ''}`}
                   onClick={() => setRevMonth(m)}
                 >
-                  {getMonthLabel(m, lang)}
+                  {m}
                 </button>
               ))}
               {revMonth !== 'All' && revMonth !== 'Jan 2027 (Pending)' ? (
@@ -2360,7 +2170,7 @@ export function GaView({
                     })
                   }
                 >
-                  {isHi ? `क्विज़: ${getMonthLabel(revMonth, lang)} →` : `Quiz ${revMonth} →`}
+                  Quiz {revMonth} →
                 </button>
               ) : null}
             </div>
@@ -2375,7 +2185,7 @@ export function GaView({
                     onClick={() => openCapsule(cap.id, 'revision')}
                   >
                     <div className="ga-timeline-meta">
-                      <span className="ga-badge gold">{getMonthLabel(cap.monthBucket, lang)}</span>
+                      <span className="ga-badge gold">{cap.monthBucket}</span>
                       {isRead ? <CheckCircle2 size={14} className="read-ok" /> : null}
                     </div>
                     <strong>{cap.title}</strong>

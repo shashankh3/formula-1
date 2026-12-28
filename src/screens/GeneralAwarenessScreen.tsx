@@ -30,7 +30,6 @@ import {
   X,
   Zap,
 } from 'lucide-react-native';
-import AsyncStorage from '@react-native-async-storage/async-storage';
 import {
   ALL_GA_CAPSULES,
   ALL_GA_QUESTIONS,
@@ -39,25 +38,15 @@ import {
 } from '../../shared/gaData';
 import { expandGaAbbreviations } from '../../shared/gaAbbreviations';
 import {
-  GA_LANG_STORAGE_KEY,
-  GaLang,
-  getGaCapsules,
-  getGaLiveMpc,
-  getGaPillars,
-  getGaPillarMap,
-  getGaQuestions,
-  getGaUi,
-  getGaWindowLabel,
-  getMonthLabel,
-} from '../../shared/gaHindi';
-import {
   buildGaQuizSession,
   computeGaReadiness,
   computeNextSrsEntry,
+  GA_PILLARS,
+  GA_PILLAR_MAP,
   GaSessionConfig,
   getDaysToExam,
   getLocalIsoDate,
-  relocalizeGaSession,
+  LIVE_MPC_SNAPSHOT,
   scoreGaSession,
 } from '../../shared/gaEngine';
 import {
@@ -100,17 +89,6 @@ export default function GeneralAwarenessScreen() {
   const { openSensei, gaSync, emitSyncOps, gaLaunchRequest, clearGaLaunchRequest } = useDailyCoach();
 
   const [mode, setMode] = useState<GaMode>('command');
-  const [lang, setLang] = useState<GaLang>('en');
-  const isHi = lang === 'hi';
-  const ui = getGaUi(lang);
-  const capsules = useMemo(() => getGaCapsules(lang), [lang]);
-  const questions = useMemo(() => getGaQuestions(lang), [lang]);
-  const pillars = useMemo(() => getGaPillars(lang), [lang]);
-  const pillarMap = useMemo(() => getGaPillarMap(lang), [lang]);
-  const liveMpc = useMemo(() => getGaLiveMpc(lang), [lang]);
-  const windowLabel = getGaWindowLabel(lang);
-  const maybeEx = useCallback((t: string) => (isHi ? t : expandGaAbbreviations(t)), [isHi]);
-
   const [study, setStudy] = useState<GaStudyState>(DEFAULT_GA_STUDY_STATE);
   const studyRef = React.useRef<GaStudyState>(DEFAULT_GA_STUDY_STATE);
   studyRef.current = study;
@@ -122,7 +100,7 @@ export default function GeneralAwarenessScreen() {
   // Capsule filters
   const [pillarFilter, setPillarFilter] = useState<GaPillarId | 'all'>('all');
   const [search, setSearch] = useState('');
-  const [activeCapsuleId, setActiveCapsuleId] = useState<string | null>(null);
+  const [activeCapsule, setActiveCapsule] = useState<GaCapsule | null>(null);
   const [capsuleReturnMode, setCapsuleReturnMode] = useState<'capsules' | 'revision'>('capsules');
 
   // Revision filters
@@ -131,20 +109,8 @@ export default function GeneralAwarenessScreen() {
   // Quiz runner
   const [activeQuiz, setActiveQuiz] = useState<GaSessionConfig | null>(null);
 
-  const changeLang = useCallback((next: GaLang) => {
-    Haptics.selectionAsync().catch(() => {});
-    setLang(next);
-    AsyncStorage.setItem(GA_LANG_STORAGE_KEY, next).catch(() => {});
-    setActiveQuiz((prev) => (prev ? relocalizeGaSession(prev, getGaQuestions(next), next) : prev));
-  }, []);
-
   useEffect(() => {
     let alive = true;
-    AsyncStorage.getItem(GA_LANG_STORAGE_KEY)
-      .then((val) => {
-        if (alive && val === 'hi') setLang('hi');
-      })
-      .catch(() => {});
     loadGaStudyState().then((loaded) => {
       if (alive && !gaSyncRef.current) {
         studyRef.current = loaded;
@@ -236,25 +202,19 @@ export default function GeneralAwarenessScreen() {
     [study]
   );
 
-  const activeCapsule = useMemo<GaCapsule | null>(
-    () => (activeCapsuleId ? capsules.find((c) => c.id === activeCapsuleId) ?? null : null),
-    [activeCapsuleId, capsules]
-  );
-
   const filteredCapsules = useMemo(() => {
     const q = search.trim().toLowerCase();
-    return capsules.filter((c, i) => {
-      const enC = ALL_GA_CAPSULES[i];
+    return ALL_GA_CAPSULES.filter((c) => {
       if (pillarFilter !== 'all' && c.pillar !== pillarFilter) return false;
       if (!q) return true;
-      const matches = (item: GaCapsule) =>
-        item.title.toLowerCase().includes(q) ||
-        item.tagline.toLowerCase().includes(q) ||
-        item.keyFacts.some((f) => f.toLowerCase().includes(q)) ||
-        item.memoryHook.toLowerCase().includes(q);
-      return matches(c) || (enC ? matches(enC) : false);
+      return (
+        c.title.toLowerCase().includes(q) ||
+        c.tagline.toLowerCase().includes(q) ||
+        c.keyFacts.some((f) => f.toLowerCase().includes(q)) ||
+        c.memoryHook.toLowerCase().includes(q)
+      );
     });
-  }, [capsules, pillarFilter, search]);
+  }, [pillarFilter, search]);
 
   const launchQuiz = useCallback(
     (
@@ -266,7 +226,7 @@ export default function GeneralAwarenessScreen() {
       Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => {});
       const seed = Date.now() + study.lastPlayedMockSeed * 13;
       const cfg = buildGaQuizSession({
-        allQuestions: questions,
+        allQuestions: ALL_GA_QUESTIONS,
         mode: quizMode,
         study,
         pillarId,
@@ -274,7 +234,6 @@ export default function GeneralAwarenessScreen() {
         count: opts?.count,
         seed,
         untimed,
-        lang,
       });
       const nextSeed = study.lastPlayedMockSeed + 1;
       updateStudy((prev) => ({
@@ -284,7 +243,7 @@ export default function GeneralAwarenessScreen() {
       emitSyncOps([{ scope: 'ga_seed', seed: nextSeed }]);
       setActiveQuiz(cfg);
     },
-    [questions, lang, study, updateStudy, emitSyncOps]
+    [study, updateStudy, emitSyncOps]
   );
 
   // Launch drill requested from Progress -> GA Analytics tab
@@ -378,7 +337,7 @@ export default function GeneralAwarenessScreen() {
       totalTimeSec: number;
     }) => {
       const { session, answersById, elapsedById, totalTimeSec } = params;
-      const summary = scoreGaSession(session.questions, answersById, lang);
+      const summary = scoreGaSession(session.questions, answersById);
       const today = getLocalIsoDate();
       const prev = studyRef.current;
       const nextAttempts = { ...prev.attemptsByQuestion };
@@ -436,12 +395,12 @@ export default function GeneralAwarenessScreen() {
       );
       if (ops.length > 0) emitSyncOps(ops);
     },
-    [lang, commitStudy, emitSyncOps]
+    [commitStudy, emitSyncOps]
   );
 
   const wrongQuestions = useMemo(
     () =>
-      questions.filter((q) => {
+      ALL_GA_QUESTIONS.filter((q) => {
         const a = study.attemptsByQuestion[q.id];
         return a && a.chosenIndex !== null && !a.isCorrect;
       }).sort((a, b) =>
@@ -449,23 +408,23 @@ export default function GeneralAwarenessScreen() {
           study.attemptsByQuestion[a.id]?.answeredAt ?? ''
         )
       ),
-    [questions, study.attemptsByQuestion]
+    [study.attemptsByQuestion]
   );
 
   const savedQuestions = useMemo(
-    () => questions.filter((q) => bookmarkQuestionSet.has(q.id)),
-    [questions, bookmarkQuestionSet]
+    () => ALL_GA_QUESTIONS.filter((q) => bookmarkQuestionSet.has(q.id)),
+    [bookmarkQuestionSet]
   );
 
   const timelineCapsules = useMemo(() => {
     const items =
       revMonth === 'All'
-        ? capsules
-        : capsules.filter((c) => c.monthBucket === revMonth);
+        ? ALL_GA_CAPSULES
+        : ALL_GA_CAPSULES.filter((c) => c.monthBucket === revMonth);
     return [...items].sort(
       (a, b) => MONTH_ORDER.indexOf(a.monthBucket) - MONTH_ORDER.indexOf(b.monthBucket)
     );
-  }, [capsules, revMonth]);
+  }, [revMonth]);
 
   const activeNavList = capsuleReturnMode === 'revision' ? timelineCapsules : filteredCapsules;
   const effectiveCapIdx = activeCapsule
@@ -485,58 +444,36 @@ export default function GeneralAwarenessScreen() {
           <View style={{ flex: 1 }}>
             <View style={styles.examTagRow}>
               <Landmark size={13} color={Colors.reserveGoldBright} strokeWidth={2.5} />
-              <Text style={styles.examTag}>{ui.eyebrow}</Text>
+              <Text style={styles.examTag}>RBI GRADE A · PAPER I GA</Text>
             </View>
-            <Text style={styles.heroTitle}>{ui.heroTitle}</Text>
+            <Text style={styles.heroTitle}>General Awareness Desk</Text>
             <Text style={styles.heroSub}>
-              {isHi
-                ? `50 प्रश्न · 30 मिनट · −⅓ ऋणात्मक · ${windowLabel}`
-                : `50 Qs · 30m · −⅓ neg · ${windowLabel}`}
+              50 Qs · 30m · −⅓ neg · 1 Jul 2026 – 18 Jan 2027
             </Text>
           </View>
 
-          <View style={{ alignItems: 'flex-end', gap: 6 }}>
-            <View style={styles.langToggle}>
-              <Pressable
-                onPress={() => changeLang('en')}
-                style={[styles.langBtn, lang === 'en' && styles.langBtnActive]}
-              >
-                <Text style={[styles.langTxt, lang === 'en' && styles.langTxtActive]}>
-                  {ui.langToggleEn}
-                </Text>
-              </Pressable>
-              <Pressable
-                onPress={() => changeLang('hi')}
-                style={[styles.langBtn, lang === 'hi' && styles.langBtnActive]}
-              >
-                <Text style={[styles.langTxt, lang === 'hi' && styles.langTxtActive]}>
-                  {ui.langToggleHi}
-                </Text>
-              </Pressable>
-            </View>
-            <View style={styles.countdownBox}>
-              <Text style={styles.countdownNum}>{daysToExam}d</Text>
-              <Text style={styles.countdownLbl}>{isHi ? '18 जन तक' : 'to 18 Jan'}</Text>
-            </View>
+          <View style={styles.countdownBox}>
+            <Text style={styles.countdownNum}>{daysToExam}d</Text>
+            <Text style={styles.countdownLbl}>to 18 Jan</Text>
           </View>
         </View>
 
         <View style={styles.kpiStrip}>
           <View style={styles.kpiCell}>
             <Text style={styles.kpiVal}>{readiness.readinessPct}%</Text>
-            <Text style={styles.kpiLbl}>{ui.stats.readiness}</Text>
+            <Text style={styles.kpiLbl}>Readiness</Text>
           </View>
           <View style={styles.kpiDiv} />
           <View style={styles.kpiCell}>
             <Text style={styles.kpiVal}>
               {readiness.capsulesRead}/{readiness.capsulesTotal}
             </Text>
-            <Text style={styles.kpiLbl}>{ui.stats.capsulesRead}</Text>
+            <Text style={styles.kpiLbl}>Capsules</Text>
           </View>
           <View style={styles.kpiDiv} />
           <View style={styles.kpiCell}>
             <Text style={styles.kpiVal}>{readiness.accuracyPct}%</Text>
-            <Text style={styles.kpiLbl}>{ui.stats.accuracy}</Text>
+            <Text style={styles.kpiLbl}>Accuracy</Text>
           </View>
           <View style={styles.kpiDiv} />
           <View style={styles.kpiCell}>
@@ -544,7 +481,7 @@ export default function GeneralAwarenessScreen() {
               <Flame size={13} color={Colors.reserveGoldBright} fill={Colors.reserveGoldBright} />
               <Text style={styles.kpiVal}>{study.gaStreak}d</Text>
             </View>
-            <Text style={styles.kpiLbl}>{ui.stats.streak}</Text>
+            <Text style={styles.kpiLbl}>GA Streak</Text>
           </View>
         </View>
       </View>
@@ -554,11 +491,11 @@ export default function GeneralAwarenessScreen() {
         <View style={styles.segBar}>
           {(
             [
-              { id: 'command', label: ui.tabs.command },
-              { id: 'capsules', label: ui.tabs.capsules },
-              { id: 'sheets', label: isHi ? 'शीट' : 'Sheets' },
-              { id: 'pib', label: ui.tabs.pib },
-              { id: 'revision', label: ui.tabs.revision },
+              { id: 'command', label: 'Command' },
+              { id: 'capsules', label: 'Capsules' },
+              { id: 'sheets', label: 'Sheets' },
+              { id: 'pib', label: 'PIB' },
+              { id: 'revision', label: 'Revise' },
             ] as const
           ).map((tab) => {
             const active = mode === tab.id;
@@ -596,7 +533,7 @@ export default function GeneralAwarenessScreen() {
               <View style={styles.mpcHead}>
                 <View style={styles.liveDot} />
                 <Text style={styles.mpcTitle}>
-                  {ui.labels.liveLabel} {liveMpc.meeting} · {liveMpc.date}
+                  LIVE {LIVE_MPC_SNAPSHOT.meeting} · {LIVE_MPC_SNAPSHOT.date}
                 </Text>
                 {mpcExpanded ? (
                   <ChevronUp size={16} color={Colors.navyDeep} />
@@ -606,9 +543,9 @@ export default function GeneralAwarenessScreen() {
               </View>
 
               <View style={styles.mpcTickerRow}>
-                {liveMpc.metrics.slice(0, mpcExpanded ? 6 : 3).map((m) => (
+                {LIVE_MPC_SNAPSHOT.metrics.slice(0, mpcExpanded ? 6 : 3).map((m) => (
                   <View key={m.label} style={styles.mpcChip}>
-                    <Text style={styles.mpcChipLbl}>{maybeEx(m.label)}</Text>
+                    <Text style={styles.mpcChipLbl}>{expandGaAbbreviations(m.label)}</Text>
                     <Text style={styles.mpcChipVal}>{m.value}</Text>
                     <Text style={styles.mpcChipDelta}>{m.delta}</Text>
                   </View>
@@ -618,10 +555,10 @@ export default function GeneralAwarenessScreen() {
               {mpcExpanded ? (
                 <View style={styles.mpcFoot}>
                   <Text style={styles.mpcFootTxt}>
-                    {ui.labels.stanceLabel}: {liveMpc.stance} · {isHi ? 'गवर्नर' : 'Gov'}: {liveMpc.governor}
+                    Stance: {LIVE_MPC_SNAPSHOT.stance} · Gov: {LIVE_MPC_SNAPSHOT.governor}
                   </Text>
                   <Text style={styles.mpcFootSrc}>
-                    {ui.labels.sourceLabel}: {liveMpc.sourceUrl} · {ui.labels.nextMeeting}: {liveMpc.nextMeeting}
+                    Source: {LIVE_MPC_SNAPSHOT.sourceUrl} · Next MPC: {LIVE_MPC_SNAPSHOT.nextMeeting}
                   </Text>
                 </View>
               ) : null}
@@ -633,12 +570,10 @@ export default function GeneralAwarenessScreen() {
               style={({ pressed }) => [styles.mockHero, pressed && { opacity: 0.94 }]}
             >
               <View style={{ flex: 1, gap: 4 }}>
-                <Text style={styles.mockTag}>{isHi ? 'प्रामाणिक पेपर I CBT' : 'AUTHENTIC PAPER I CBT'}</Text>
-                <Text style={styles.mockTitle}>{isHi ? 'पूर्ण 50-प्रश्न GA मॉक टेस्ट' : 'Full 50Q GA Mock Test'}</Text>
+                <Text style={styles.mockTag}>AUTHENTIC PAPER I CBT</Text>
+                <Text style={styles.mockTitle}>Full 50Q GA Mock Test</Text>
                 <Text style={styles.mockSub}>
-                  {isHi
-                    ? '30:00 टाइमर · 5 विकल्प (A–E) · सख्त −⅓ ऋणात्मक · संतुलित RBI/बैंकिंग, योजनाएँ, रिपोर्ट एवं स्टैटिक'
-                    : '30:00 timer · 5 options (A–E) · Strict −⅓ negative · Balanced RBI/Banking, Schemes, Reports & Static'}
+                  30:00 timer · 5 options (A–E) · Strict −⅓ negative · Balanced RBI/Banking, Schemes, Reports & Static
                 </Text>
               </View>
               <View style={styles.mockPlay}>
@@ -655,8 +590,8 @@ export default function GeneralAwarenessScreen() {
                 <View style={[styles.drillIcon, { backgroundColor: Colors.emeraldLight }]}>
                   <Zap size={16} color={Colors.emerald} strokeWidth={2.5} />
                 </View>
-                <Text style={styles.drillTitle}>{ui.actions.dailySprint}</Text>
-                <Text style={styles.drillSub}>{isHi ? '9 मिनट अनुकूलित मिश्रण' : '9 min adaptive mix'}</Text>
+                <Text style={styles.drillTitle}>Daily 15Q Sprint</Text>
+                <Text style={styles.drillSub}>9 min adaptive mix</Text>
               </Pressable>
 
               <Pressable
@@ -666,8 +601,8 @@ export default function GeneralAwarenessScreen() {
                 <View style={[styles.drillIcon, { backgroundColor: Colors.navyTint }]}>
                   <Layers size={16} color={Colors.navyDeep} strokeWidth={2.4} />
                 </View>
-                <Text style={styles.drillTitle}>{ui.actions.statementDrill}</Text>
-                <Text style={styles.drillSub}>{isHi ? 'विश्लेषणात्मक व मिलान' : 'Analytical & match Qs'}</Text>
+                <Text style={styles.drillTitle}>Stmt & Caselet</Text>
+                <Text style={styles.drillSub}>Analytical & match Qs</Text>
               </Pressable>
 
               <Pressable
@@ -677,15 +612,9 @@ export default function GeneralAwarenessScreen() {
                 <View style={[styles.drillIcon, { backgroundColor: Colors.crimsonLight }]}>
                   <RotateCcw size={16} color={Colors.crimson} strokeWidth={2.4} />
                 </View>
-                <Text style={styles.drillTitle}>{ui.actions.mistakeRescue}</Text>
+                <Text style={styles.drillTitle}>Mistake Rescue</Text>
                 <Text style={styles.drillSub}>
-                  {readiness.wrongCount > 0
-                    ? isHi
-                      ? `${readiness.wrongCount} कमज़ोर प्रश्न`
-                      : `${readiness.wrongCount} weak Qs`
-                    : isHi
-                    ? 'वॉर्म-अप मिश्रण'
-                    : 'Warm-up mix'}
+                  {readiness.wrongCount > 0 ? `${readiness.wrongCount} weak Qs` : 'Warm-up mix'}
                 </Text>
               </Pressable>
             </View>
@@ -700,8 +629,8 @@ export default function GeneralAwarenessScreen() {
                   <CalendarClock size={16} color="#B45309" strokeWidth={2.4} />
                 </View>
                 <View style={{ flex: 1, gap: 1 }}>
-                  <Text style={styles.drillTitle}>{isHi ? 'अक्टू–दिस स्प्रिंट (25Q)' : 'Oct–Dec Sprint (25Q)'}</Text>
-                  <Text style={styles.drillSub}>{isHi ? 'नवीनतम-प्रथम अभ्यास' : 'Recency-first drill'}</Text>
+                  <Text style={styles.drillTitle}>Oct–Dec Sprint (25Q)</Text>
+                  <Text style={styles.drillSub}>Recency-first drill</Text>
                 </View>
               </Pressable>
 
@@ -713,8 +642,8 @@ export default function GeneralAwarenessScreen() {
                   <Landmark size={16} color={Colors.navyDeep} strokeWidth={2.4} />
                 </View>
                 <View style={{ flex: 1, gap: 1 }}>
-                  <Text style={styles.drillTitle}>{isHi ? 'RBI परिपत्र (20Q)' : 'RBI Circulars (20Q)'}</Text>
-                  <Text style={styles.drillSub}>{isHi ? 'निदेश, MPC एवं DPI' : 'Directions, MPC & DPI'}</Text>
+                  <Text style={styles.drillTitle}>RBI Circulars (20Q)</Text>
+                  <Text style={styles.drillSub}>Directions, MPC &amp; DPI</Text>
                 </View>
               </Pressable>
             </View>
@@ -731,16 +660,12 @@ export default function GeneralAwarenessScreen() {
                 <BookOpen size={17} color={Colors.navyDeep} strokeWidth={2.3} />
               </View>
               <View style={{ flex: 1, gap: 2 }}>
-                <Text style={styles.pibPromoTag}>{ui.labels.pibBannerTag}</Text>
+                <Text style={styles.pibPromoTag}>MONTHLY PIB DESK · JUL 2026 → JAN 2027</Text>
                 <Text style={styles.pibPromoTitle}>
-                  {isHi
-                    ? `${GA_PIB_TOTAL_VERIFIED_ITEMS} सत्यापित PIB विज्ञप्तियाँ + ${GA_PIB_TOTAL_WATCH_ITEMS}-श्रेणी जनवरी वॉचलिस्ट`
-                    : `${GA_PIB_TOTAL_VERIFIED_ITEMS} verified PIB releases + ${GA_PIB_TOTAL_WATCH_ITEMS}-stream Jan watchlist`}
+                  {GA_PIB_TOTAL_VERIFIED_ITEMS} verified PIB releases + {GA_PIB_TOTAL_WATCH_ITEMS}-stream Jan watchlist
                 </Text>
                 <Text style={styles.pibPromoSub}>
-                  {isHi
-                    ? 'परीक्षा दृष्टिकोण, ट्रैप एवं स्व-परीक्षण मास्क सहित माह-वार विज्ञप्तियाँ'
-                    : 'Month-by-month releases with exam angles, traps & self-test mask'}
+                  Month-by-month releases with exam angles, traps & self-test mask
                 </Text>
               </View>
               <ArrowRight size={16} color={Colors.navyDeep} />
@@ -749,15 +674,15 @@ export default function GeneralAwarenessScreen() {
             {/* Pillar ROI Heat Grid */}
             <View style={styles.sectionBlock}>
               <View style={styles.secHeadRow}>
-                <Text style={styles.secHeading}>{ui.labels.pillarsTitle}</Text>
-                <Text style={styles.secHint}>{isHi ? 'टैप करें → अभ्यास' : 'Tap pillar → Drill'}</Text>
+                <Text style={styles.secHeading}>Syllabus Priority Grid (8 Pillars)</Text>
+                <Text style={styles.secHint}>Tap pillar → Drill</Text>
               </View>
 
               <View style={styles.pillarGrid}>
-                {pillars.map((p) => {
-                  const caps = capsules.filter((c) => c.pillar === p.id);
+                {GA_PILLARS.map((p) => {
+                  const caps = ALL_GA_CAPSULES.filter((c) => c.pillar === p.id);
                   const readCount = caps.filter((c) => readSet.has(c.id)).length;
-                  const qs = questions.filter((q) => q.pillar === p.id);
+                  const qs = ALL_GA_QUESTIONS.filter((q) => q.pillar === p.id);
                   const attCount = qs.filter((q) => study.attemptsByQuestion[q.id]).length;
                   const pct =
                     caps.length + qs.length > 0
@@ -783,9 +708,7 @@ export default function GeneralAwarenessScreen() {
                         {p.shortLabel}
                       </Text>
                       <Text style={styles.pillarMeta}>
-                        {isHi
-                          ? `${caps.length} नोट्स · ${qs.length} प्रश्न`
-                          : `${caps.length} notes · ${qs.length} Qs`}
+                        {caps.length} notes · {qs.length} Qs
                       </Text>
                       <View style={styles.miniBar}>
                         <View
@@ -805,8 +728,8 @@ export default function GeneralAwarenessScreen() {
             {study.mockHistory.length > 0 ? (
               <View style={styles.sectionBlock}>
                 <View style={styles.secHeadRow}>
-                  <Text style={styles.secHeading}>{ui.labels.recentMocks}</Text>
-                  <Text style={styles.secHint}>{isHi ? '−⅓ के बाद शुद्ध' : 'Net after −⅓'}</Text>
+                  <Text style={styles.secHeading}>Recent GA Runs</Text>
+                  <Text style={styles.secHint}>Net after −⅓</Text>
                 </View>
                 <View style={{ gap: 8 }}>
                   {study.mockHistory.slice(0, 4).map((m) => (
@@ -817,7 +740,7 @@ export default function GeneralAwarenessScreen() {
                       <View style={{ flex: 1 }}>
                         <Text style={styles.historyTitle}>{m.title}</Text>
                         <Text style={styles.historySub}>
-                          {m.date} · {m.correct}✓ {m.wrong}✗ {m.skipped}— · {m.accuracyPct}% {isHi ? 'सटीकता' : 'acc'}
+                          {m.date} · {m.correct}✓ {m.wrong}✗ {m.skipped}— · {m.accuracyPct}% acc
                         </Text>
                       </View>
                       <Text style={styles.historyScore}>
@@ -836,12 +759,8 @@ export default function GeneralAwarenessScreen() {
             >
               <Sparkles size={16} color={Colors.reserveGoldBright} />
               <View style={{ flex: 1 }}>
-                <Text style={styles.tutorTitle}>
-                  {isHi ? 'त्वरित GA मेमोरी ट्रिक या व्याख्या चाहिए?' : 'Need a quick GA mnemonic or explanation?'}
-                </Text>
-                <Text style={styles.tutorSub}>
-                  {isHi ? 'किसी भी परिपत्र, योजना या अवधारणा के लिए AI ट्यूटर खोलें' : 'Open Ask AI Tutor for any circular, scheme or concept'}
-                </Text>
+                <Text style={styles.tutorTitle}>Need a quick GA mnemonic or explanation?</Text>
+                <Text style={styles.tutorSub}>Open Ask AI Tutor for any circular, scheme or concept</Text>
               </View>
               <ArrowRight size={15} color="#FFFFFF" />
             </Pressable>
@@ -855,7 +774,7 @@ export default function GeneralAwarenessScreen() {
               <TextInput
                 value={search}
                 onChangeText={setSearch}
-                placeholder={ui.labels.searchCapsules}
+                placeholder="Search MPC, PMAY, Basel III, GII 38, Ramsar..."
                 placeholderTextColor={Colors.slateDim}
                 style={styles.searchInput}
               />
@@ -881,10 +800,10 @@ export default function GeneralAwarenessScreen() {
                     pillarFilter === 'all' && styles.filterChipTxtActive,
                   ]}
                 >
-                  {ui.actions.allPillars} ({capsules.length})
+                  All ({ALL_GA_CAPSULES.length})
                 </Text>
               </Pressable>
-              {pillars.map((p) => {
+              {GA_PILLARS.map((p) => {
                 const active = pillarFilter === p.id;
                 return (
                   <Pressable
@@ -902,7 +821,7 @@ export default function GeneralAwarenessScreen() {
 
             <View style={{ gap: 9 }}>
               {filteredCapsules.map((cap) => {
-                const meta = pillarMap[cap.pillar];
+                const meta = GA_PILLAR_MAP[cap.pillar];
                 const isRead = readSet.has(cap.id);
                 const isSaved = bookmarkCapsuleSet.has(cap.id);
                 return (
@@ -911,7 +830,7 @@ export default function GeneralAwarenessScreen() {
                     onPress={() => {
                       Haptics.selectionAsync().catch(() => {});
                       setCapsuleReturnMode('capsules');
-                      setActiveCapsuleId(cap.id);
+                      setActiveCapsule(cap);
                     }}
                     style={styles.capCard}
                   >
@@ -919,7 +838,7 @@ export default function GeneralAwarenessScreen() {
                     <View style={{ flex: 1, gap: 4 }}>
                       <View style={styles.capTopRow}>
                         <Text style={[styles.capPillar, { color: meta.color }]}>
-                          {meta.shortLabel} · {getMonthLabel(cap.monthBucket, lang)}
+                          {meta.shortLabel.toUpperCase()} · {cap.monthBucket.toUpperCase()}
                         </Text>
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 5 }}>
                           {isSaved ? (
@@ -935,7 +854,7 @@ export default function GeneralAwarenessScreen() {
                         {cap.tagline}
                       </Text>
                       <Text style={styles.capHook} numberOfLines={1}>
-                        {isHi ? 'हुक:' : 'Hook:'} {cap.memoryHook}
+                        Hook: {cap.memoryHook}
                       </Text>
                     </View>
                   </Pressable>
@@ -943,16 +862,16 @@ export default function GeneralAwarenessScreen() {
               })}
               {filteredCapsules.length === 0 ? (
                 <View style={styles.emptyCard}>
-                  <Text style={styles.emptyTxt}>{ui.labels.noMatchCapsules}</Text>
+                  <Text style={styles.emptyTxt}>No GA capsules match that filter.</Text>
                 </View>
               ) : null}
             </View>
           </>
         ) : null}
 
-        {mode === 'sheets' ? <GaRapidSheetsView lang={lang} /> : null}
+        {mode === 'sheets' ? <GaRapidSheetsView /> : null}
 
-        {mode === 'pib' ? <GaPibView lang={lang} /> : null}
+        {mode === 'pib' ? <GaPibView /> : null}
 
         {mode === 'revision' ? (
           <>
@@ -966,12 +885,10 @@ export default function GeneralAwarenessScreen() {
               </View>
               <View style={{ flex: 1 }}>
                 <Text style={styles.srsTitle}>
-                  {ui.actions.srsDue} ({readiness.dueSrsCount})
+                  Due Spaced-Repetition Queue ({readiness.dueSrsCount})
                 </Text>
                 <Text style={styles.srsSub}>
-                  {isHi
-                    ? 'लीटनर समय-सारणी (1 दिन → 3 दिन → 7 दिन)। नए प्रश्न जोड़ने से पहले देय प्रश्न पूरे करें।'
-                    : 'Leitner schedule (1d → 3d → 7d). Drill items due today before adding new ones.'}
+                  Leitner schedule (1d → 3d → 7d). Drill items due today before adding new ones.
                 </Text>
               </View>
               <ArrowRight size={17} color={Colors.navyDeep} />
@@ -982,19 +899,19 @@ export default function GeneralAwarenessScreen() {
               <View style={styles.revStatCard}>
                 <AlertCircle size={17} color={Colors.crimson} />
                 <Text style={styles.revStatVal}>{wrongQuestions.length}</Text>
-                <Text style={styles.revStatLbl}>{isHi ? 'गलती लॉग' : 'Mistake Log'}</Text>
+                <Text style={styles.revStatLbl}>Mistake Log</Text>
               </View>
               <View style={styles.revStatCard}>
                 <Bookmark size={17} color={Colors.reserveGold} />
                 <Text style={styles.revStatVal}>
                   {savedQuestions.length + bookmarkCapsuleSet.size}
                 </Text>
-                <Text style={styles.revStatLbl}>{isHi ? 'सहेजे गए' : 'Saved Items'}</Text>
+                <Text style={styles.revStatLbl}>Saved Items</Text>
               </View>
               <View style={styles.revStatCard}>
                 <BookOpen size={17} color={Colors.emerald} />
                 <Text style={styles.revStatVal}>{readiness.capsulesRead}</Text>
-                <Text style={styles.revStatLbl}>{isHi ? 'पढ़े नोट्स' : 'Read Notes'}</Text>
+                <Text style={styles.revStatLbl}>Read Notes</Text>
               </View>
             </View>
 
@@ -1002,9 +919,9 @@ export default function GeneralAwarenessScreen() {
             {wrongQuestions.length > 0 ? (
               <View style={styles.sectionBlock}>
                 <View style={styles.secHeadRow}>
-                  <Text style={styles.secHeading}>{isHi ? 'हालिया गलती लॉग' : 'Recent Mistake Log'}</Text>
+                  <Text style={styles.secHeading}>Recent Mistake Log</Text>
                   <Pressable onPress={() => launchQuiz('rescue')}>
-                    <Text style={styles.secLink}>{isHi ? 'सभी सुधारें →' : 'Rescue All →'}</Text>
+                    <Text style={styles.secLink}>Rescue All →</Text>
                   </Pressable>
                 </View>
                 <View style={{ gap: 8 }}>
@@ -1024,9 +941,7 @@ export default function GeneralAwarenessScreen() {
 
             {/* Current Affairs Timeline */}
             <View style={styles.sectionBlock}>
-              <Text style={styles.secHeading}>
-                {isHi ? `परीक्षा अवधि (${windowLabel})` : `Exam Window (${windowLabel})`}
-              </Text>
+              <Text style={styles.secHeading}>Exam Window (1 Jul 2026 – 18 Jan 2027)</Text>
               <ScrollView
                 horizontal
                 showsHorizontalScrollIndicator={false}
@@ -1041,7 +956,7 @@ export default function GeneralAwarenessScreen() {
                       style={[styles.filterChip, active && styles.filterChipActive]}
                     >
                       <Text style={[styles.filterChipTxt, active && styles.filterChipTxtActive]}>
-                        {getMonthLabel(m, lang)}
+                        {m}
                       </Text>
                     </Pressable>
                   );
@@ -1059,9 +974,7 @@ export default function GeneralAwarenessScreen() {
                   style={styles.monthQuizBtn}
                 >
                   <Play size={13} color="#FFFFFF" fill="#FFFFFF" />
-                  <Text style={styles.monthQuizBtnTxt}>
-                    {isHi ? `क्विज़: ${getMonthLabel(revMonth, lang)} →` : `Quiz ${revMonth} →`}
-                  </Text>
+                  <Text style={styles.monthQuizBtnTxt}>Quiz {revMonth} →</Text>
                 </Pressable>
               ) : null}
 
@@ -1071,12 +984,12 @@ export default function GeneralAwarenessScreen() {
                     key={cap.id}
                     onPress={() => {
                       setCapsuleReturnMode('revision');
-                      setActiveCapsuleId(cap.id);
+                      setActiveCapsule(cap);
                     }}
                     style={styles.timelineRow}
                   >
                     <View style={styles.timelineDate}>
-                      <Text style={styles.timelineDateTxt}>{getMonthLabel(cap.monthBucket, lang)}</Text>
+                      <Text style={styles.timelineDateTxt}>{cap.monthBucket}</Text>
                     </View>
                     <View style={{ flex: 1 }}>
                       <Text style={styles.timelineTitle}>{cap.title}</Text>
@@ -1101,10 +1014,8 @@ export default function GeneralAwarenessScreen() {
         isRead={activeCapsule ? readSet.has(activeCapsule.id) : false}
         isBookmarked={activeCapsule ? bookmarkCapsuleSet.has(activeCapsule.id) : false}
         noteText={activeCapsule ? study.notesByCapsule[activeCapsule.id] ?? '' : ''}
-        lang={lang}
-        onChangeLang={changeLang}
-        onClose={() => setActiveCapsuleId(null)}
-        onOpenCapsule={(c) => setActiveCapsuleId(c.id)}
+        onClose={() => setActiveCapsule(null)}
+        onOpenCapsule={(c) => setActiveCapsule(c)}
         onToggleRead={handleToggleRead}
         onToggleBookmark={handleToggleBookmarkCapsule}
         onChangeNote={handleChangeNote}
@@ -1114,8 +1025,6 @@ export default function GeneralAwarenessScreen() {
       <GaQuizModal
         session={activeQuiz}
         bookmarkedIds={bookmarkQuestionSet}
-        lang={lang}
-        onChangeLang={changeLang}
         onToggleBookmarkQuestion={handleToggleBookmarkQuestion}
         onComplete={handleCompleteQuiz}
         onAskTutor={(ctx) => openSensei(ctx)}
@@ -1171,31 +1080,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 12,
     paddingVertical: 8,
     alignItems: 'center',
-  },
-  langToggle: {
-    flexDirection: 'row',
-    backgroundColor: 'rgba(255,255,255,0.12)',
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.22)',
-    borderRadius: Radii.pill,
-    padding: 2,
-    gap: 2,
-  },
-  langBtn: {
-    paddingHorizontal: 9,
-    paddingVertical: 4,
-    borderRadius: Radii.pill,
-  },
-  langBtnActive: {
-    backgroundColor: Colors.reserveGoldBright,
-  },
-  langTxt: {
-    fontSize: 10.5,
-    fontWeight: '800',
-    color: '#E2E8F0',
-  },
-  langTxtActive: {
-    color: Colors.navyDeep,
   },
   countdownNum: {
     fontSize: 18,
