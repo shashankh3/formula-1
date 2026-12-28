@@ -12,14 +12,19 @@ import {
   X,
 } from 'lucide-react-native';
 import {
-  GA_PIB_BY_ID,
   GA_PIB_CATEGORIES,
   GA_PIB_DEFAULT_MONTH_ID,
-  GA_PIB_MONTHS,
   GA_PIB_TOTAL_VERIFIED_ITEMS,
   GA_PIB_TOTAL_WATCH_ITEMS,
-  GA_PIB_VERIFIED_ASOF,
 } from '../../../shared/gaData';
+import {
+  GaLang,
+  getGaPibById,
+  getGaPibMonths,
+  getGaUi,
+  getGaVerifiedAsOfLabel,
+  getPibCategoryLabel,
+} from '../../../shared/gaHindi';
 import { expandGaAbbreviations } from '../../../shared/gaAbbreviations';
 import type {
   GaPibCategory,
@@ -29,7 +34,19 @@ import type {
 } from '../../../shared/gaTypes';
 import { Colors, Radii } from '../../theme/colors';
 
-export default function GaPibView() {
+interface Props {
+  lang?: GaLang;
+}
+
+export default function GaPibView({ lang = 'en' }: Props) {
+  const isHi = lang === 'hi';
+  const ui = getGaUi(lang);
+  const pibMonths = useMemo(() => getGaPibMonths(lang), [lang]);
+  const pibById = useMemo(() => getGaPibById(lang), [lang]);
+  const verifiedAsOfLabel = getGaVerifiedAsOfLabel(lang);
+  const maybeEx = (t: string, opts?: { seen?: Set<string> }) =>
+    isHi ? t : expandGaAbbreviations(t, opts);
+
   const [monthId, setMonthId] = useState<string>(GA_PIB_DEFAULT_MONTH_ID);
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<GaPibCategory | 'All'>('All');
@@ -37,7 +54,7 @@ export default function GaPibView() {
   const [revealed, setRevealed] = useState<Set<string>>(new Set());
   const [open, setOpen] = useState<Set<string>>(new Set());
 
-  const selectedMonth = GA_PIB_BY_ID[monthId] ?? GA_PIB_MONTHS[0];
+  const selectedMonth = pibById[monthId] ?? pibMonths[0];
   const queryActive = query.trim().length > 0;
 
   const availableCats = useMemo<GaPibCategory[]>(() => {
@@ -56,10 +73,15 @@ export default function GaPibView() {
 
   const filteredItems = useMemo<{ month: GaPibMonth; item: GaPibItem }[]>(() => {
     const q = query.trim().toLowerCase();
+    const enMonths = getGaPibMonths('en');
     if (q) {
       const out: { month: GaPibMonth; item: GaPibItem }[] = [];
-      for (const m of GA_PIB_MONTHS) {
-        for (const item of m.items) {
+      for (let mi = 0; mi < pibMonths.length; mi++) {
+        const m = pibMonths[mi];
+        const enM = enMonths[mi];
+        for (let ii = 0; ii < m.items.length; ii++) {
+          const item = m.items[ii];
+          const enItem = enM?.items[ii];
           if (effectiveCategory !== 'All' && item.category !== effectiveCategory) continue;
           const hay = [
             item.title,
@@ -69,6 +91,16 @@ export default function GaPibView() {
             item.examAngle,
             item.trap ?? '',
             ...item.keyPoints,
+            ...(enItem
+              ? [
+                  enItem.title,
+                  enItem.headline,
+                  enItem.ministry,
+                  enItem.examAngle,
+                  enItem.trap ?? '',
+                  ...enItem.keyPoints,
+                ]
+              : []),
           ]
             .join(' ')
             .toLowerCase();
@@ -80,14 +112,20 @@ export default function GaPibView() {
     return (selectedMonth.items ?? [])
       .filter((item) => effectiveCategory === 'All' || item.category === effectiveCategory)
       .map((item) => ({ month: selectedMonth, item }));
-  }, [query, effectiveCategory, selectedMonth]);
+  }, [pibMonths, query, effectiveCategory, selectedMonth]);
 
   const filteredWatch = useMemo<{ month: GaPibMonth; watch: GaPibWatchItem }[]>(() => {
     const q = query.trim().toLowerCase();
+    const enMonths = getGaPibMonths('en');
     const out: { month: GaPibMonth; watch: GaPibWatchItem }[] = [];
-    for (const m of GA_PIB_MONTHS) {
+    for (let mi = 0; mi < pibMonths.length; mi++) {
+      const m = pibMonths[mi];
+      const enM = enMonths[mi];
       if (!q && m.id !== selectedMonth.id) continue;
-      for (const w of m.watchlist ?? []) {
+      const wList = m.watchlist ?? [];
+      for (let wi = 0; wi < wList.length; wi++) {
+        const w = wList[wi];
+        const enW = enM?.watchlist?.[wi];
         if (q) {
           const hay = [
             w.title,
@@ -96,6 +134,9 @@ export default function GaPibView() {
             w.watchFor,
             w.examNote ?? '',
             w.expectedWindow,
+            ...(enW
+              ? [enW.title, enW.stream, enW.whyItMatters, enW.watchFor, enW.examNote ?? '']
+              : []),
           ]
             .join(' ')
             .toLowerCase();
@@ -105,7 +146,7 @@ export default function GaPibView() {
       }
     }
     return out;
-  }, [query, effectiveCategory, selectedMonth]);
+  }, [pibMonths, query, effectiveCategory, selectedMonth]);
 
   const totalMatches = filteredItems.length + filteredWatch.length;
 
@@ -140,13 +181,15 @@ export default function GaPibView() {
   const renderWatchCard = (month: GaPibMonth, w: GaPibWatchItem, showMonth: boolean) => {
     const hidden = mask && !revealed.has(w.id);
     const seen = new Set<string>();
-    const ex = (t: string) => expandGaAbbreviations(t, { seen });
+    const ex = (t: string) => maybeEx(t, { seen });
     return (
       <View key={w.id} style={styles.watchCard}>
         <View style={styles.watchMeta}>
           <View style={styles.watchBadge}>
             <Text style={styles.watchBadgeTxt}>
-              {showMonth ? `WATCHLIST · ${month.shortLabel.toUpperCase()}` : 'WATCHLIST · NO FACTS ASSERTED'}
+              {showMonth
+                ? `${isHi ? 'वॉचलिस्ट' : 'WATCHLIST'} · ${month.shortLabel}`
+                : ui.labels.watchlistNoFacts}
             </Text>
           </View>
           <Text style={styles.watchWindow}>{ex(w.expectedWindow)}</Text>
@@ -156,16 +199,16 @@ export default function GaPibView() {
         {hidden ? (
           <Pressable onPress={() => toggleReveal(w.id)} style={styles.maskCardBtn}>
             <EyeOff size={14} color={Colors.reserveGoldBright} />
-            <Text style={styles.maskCardTxt}>Tap to reveal why it matters &amp; what to watch</Text>
+            <Text style={styles.maskCardTxt}>{ui.actions.tapToRevealWatch}</Text>
           </Pressable>
         ) : (
           <>
             <Text style={styles.watchBody}>
-              <Text style={styles.watchLabel}>Why it matters: </Text>
+              <Text style={styles.watchLabel}>{ui.labels.whyMattersInline} </Text>
               {ex(w.whyItMatters)}
             </Text>
             <Text style={styles.watchBody}>
-              <Text style={styles.watchLabel}>Watch for: </Text>
+              <Text style={styles.watchLabel}>{ui.labels.watchFor} </Text>
               {ex(w.watchFor)}
             </Text>
             {w.examNote ? (
@@ -184,7 +227,7 @@ export default function GaPibView() {
     const isOpen = open.has(item.id);
     const hidden = mask && !revealed.has(item.id);
     const seen = new Set<string>();
-    const ex = (t: string) => expandGaAbbreviations(t, { seen });
+    const ex = (t: string) => maybeEx(t, { seen });
     return (
       <View key={item.id} style={[styles.itemCard, isOpen && styles.itemCardOpen]}>
         <Pressable onPress={() => toggleOpen(item.id)} style={styles.itemHead}>
@@ -193,7 +236,7 @@ export default function GaPibView() {
               <Text style={styles.datePillTxt}>{item.dateLabel}</Text>
             </View>
             <View style={styles.catBadge}>
-              <Text style={styles.catBadgeTxt}>{item.category}</Text>
+              <Text style={styles.catBadgeTxt}>{getPibCategoryLabel(item.category, lang)}</Text>
             </View>
             {showMonth ? (
               <View style={styles.monthMiniBadge}>
@@ -216,9 +259,7 @@ export default function GaPibView() {
             {hidden ? (
               <Pressable onPress={() => toggleReveal(item.id)} style={styles.maskCardBtn}>
                 <EyeOff size={14} color={Colors.reserveGoldBright} />
-                <Text style={styles.maskCardTxt}>
-                  Tap to reveal headline, key points, exam angle &amp; trap
-                </Text>
+                <Text style={styles.maskCardTxt}>{ui.actions.tapToRevealAll}</Text>
               </Pressable>
             ) : (
               <>
@@ -232,20 +273,20 @@ export default function GaPibView() {
                   ))}
                 </View>
                 <View style={styles.angleBox}>
-                  <Text style={styles.angleLabel}>EXAM ANGLE</Text>
+                  <Text style={styles.angleLabel}>{ui.labels.examAngle}</Text>
                   <Text style={styles.angleTxt}>{ex(item.examAngle)}</Text>
                 </View>
                 {item.trap ? (
                   <View style={styles.trapBox}>
                     <AlertTriangle size={13} color="#92400E" />
                     <Text style={styles.trapTxt}>
-                      <Text style={styles.trapLabel}>EXAM TRAP: </Text>
+                      <Text style={styles.trapLabel}>{ui.labels.examTrap} </Text>
                       {ex(item.trap)}
                     </Text>
                   </View>
                 ) : null}
                 <Text style={styles.itemSource}>
-                  {item.sourceLabel ?? month.sourceLabel} · {month.verifiedAsOf}
+                  {item.sourceLabel ?? month.sourceLabel} · {isHi ? verifiedAsOfLabel : month.verifiedAsOf}
                 </Text>
               </>
             )}
@@ -259,27 +300,27 @@ export default function GaPibView() {
     <View style={styles.wrap}>
       {/* Banner */}
       <View style={styles.banner}>
-        <Text style={styles.bannerTag}>MONTHLY PIB DESK · 1 JUL 2026 – 18 JAN 2027</Text>
-        <Text style={styles.bannerTitle}>PIB Monthly Capsules</Text>
+        <Text style={styles.bannerTag}>{ui.labels.pibBannerTag}</Text>
+        <Text style={styles.bannerTitle}>{ui.labels.pibBannerTitle}</Text>
         <Text style={styles.bannerSub}>
-          {GA_PIB_TOTAL_VERIFIED_ITEMS} verified releases across Jul–Dec 2026 +{' '}
-          {GA_PIB_TOTAL_WATCH_ITEMS}-stream Jan 2027 watchlist. Verified through{' '}
-          {GA_PIB_VERIFIED_ASOF}.
+          {isHi
+            ? `जुलाई–दिसम्बर 2026 की ${GA_PIB_TOTAL_VERIFIED_ITEMS} सत्यापित विज्ञप्तियाँ + ${GA_PIB_TOTAL_WATCH_ITEMS}-श्रेणी जनवरी 2027 वॉचलिस्ट। सत्यापित: ${verifiedAsOfLabel}।`
+            : `${GA_PIB_TOTAL_VERIFIED_ITEMS} verified releases across Jul–Dec 2026 + ${GA_PIB_TOTAL_WATCH_ITEMS}-stream Jan 2027 watchlist. Verified through ${verifiedAsOfLabel}.`}
         </Text>
         <View style={styles.bannerStats}>
           <View style={styles.bannerStat}>
             <Text style={styles.bannerStatVal}>{GA_PIB_TOTAL_VERIFIED_ITEMS}</Text>
-            <Text style={styles.bannerStatLbl}>Verified</Text>
+            <Text style={styles.bannerStatLbl}>{ui.stats.verified}</Text>
           </View>
           <View style={styles.bannerStatDiv} />
           <View style={styles.bannerStat}>
             <Text style={styles.bannerStatVal}>{GA_PIB_TOTAL_WATCH_ITEMS}</Text>
-            <Text style={styles.bannerStatLbl}>Jan watch</Text>
+            <Text style={styles.bannerStatLbl}>{ui.stats.janWatch}</Text>
           </View>
           <View style={styles.bannerStatDiv} />
           <View style={styles.bannerStat}>
-            <Text style={styles.bannerStatVal}>{GA_PIB_MONTHS.length}</Text>
-            <Text style={styles.bannerStatLbl}>Months</Text>
+            <Text style={styles.bannerStatVal}>{pibMonths.length}</Text>
+            <Text style={styles.bannerStatLbl}>{ui.stats.months}</Text>
           </View>
         </View>
       </View>
@@ -290,7 +331,7 @@ export default function GaPibView() {
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={styles.monthRow}
       >
-        {GA_PIB_MONTHS.map((m) => {
+        {pibMonths.map((m) => {
           const active = !queryActive && monthId === m.id;
           return (
             <Pressable
@@ -307,8 +348,8 @@ export default function GaPibView() {
               </Text>
               <Text style={[styles.monthChipSub, active && styles.monthChipSubActive]}>
                 {m.status === 'verified'
-                  ? `${m.items.length} releases`
-                  : `${m.watchlist?.length ?? 0} watch`}
+                  ? `${m.items.length} ${ui.labels.releasesWord}`
+                  : `${m.watchlist?.length ?? 0} ${ui.labels.watchWord}`}
               </Text>
               <View
                 style={[
@@ -326,7 +367,7 @@ export default function GaPibView() {
                       : styles.monthStatusTxtPending,
                   ]}
                 >
-                  {m.status === 'verified' ? 'Verified' : 'Pending'}
+                  {m.status === 'verified' ? ui.labels.verifiedLabel : ui.labels.pendingLabel}
                 </Text>
               </View>
             </Pressable>
@@ -341,7 +382,7 @@ export default function GaPibView() {
           <TextInput
             value={query}
             onChangeText={setQuery}
-            placeholder="Search all PIB months: schemes, ministries, outlays…"
+            placeholder={ui.labels.searchPib}
             placeholderTextColor={Colors.slateDim}
             style={styles.searchInput}
           />
@@ -365,7 +406,7 @@ export default function GaPibView() {
             <Eye size={15} color={Colors.navyDeep} />
           )}
           <Text style={[styles.maskBtnTxt, mask && { color: '#FFFFFF' }]}>
-            {mask ? 'Masked' : 'Test'}
+            {mask ? ui.actions.masked : ui.actions.testMask}
           </Text>
         </Pressable>
       </View>
@@ -386,7 +427,7 @@ export default function GaPibView() {
                 style={[styles.catChip, active && styles.catChipActive]}
               >
                 <Text style={[styles.catChipTxt, active && styles.catChipTxtActive]}>
-                  {cat === 'All' ? 'All categories' : cat}
+                  {getPibCategoryLabel(cat, lang)}
                 </Text>
               </Pressable>
             );
@@ -398,11 +439,13 @@ export default function GaPibView() {
       {queryActive ? (
         <View style={styles.resultRow}>
           <Text style={styles.resultTxt}>
-            <Text style={styles.resultStrong}>{totalMatches}</Text> match
-            {totalMatches === 1 ? '' : 'es'} across all PIB months for “{query.trim()}”
+            <Text style={styles.resultStrong}>{totalMatches}</Text>{' '}
+            {isHi
+              ? `${ui.labels.matchWord} ${ui.labels.acrossAllPib} “${query.trim()}”`
+              : `match${totalMatches === 1 ? '' : 'es'} across all PIB months for “${query.trim()}”`}
           </Text>
           <Pressable onPress={() => setQuery('')}>
-            <Text style={styles.resultLink}>Monthly view</Text>
+            <Text style={styles.resultLink}>{ui.actions.monthlyView}</Text>
           </Pressable>
         </View>
       ) : (
@@ -426,19 +469,19 @@ export default function GaPibView() {
                 ]}
               >
                 {selectedMonth.status === 'verified'
-                  ? 'Verified releases'
-                  : 'Watchlist — not yet published'}
+                  ? ui.labels.verifiedReleases
+                  : ui.labels.watchlistPending}
               </Text>
             </View>
           </View>
           <Text style={styles.monthHeadSummary}>
-            {expandGaAbbreviations(selectedMonth.summary)}
+            {maybeEx(selectedMonth.summary)}
           </Text>
           <Text style={styles.monthHeadMeta}>
-            {selectedMonth.windowLabel} · {expandGaAbbreviations(selectedMonth.sourceLabel)} ·{' '}
+            {selectedMonth.windowLabel} · {maybeEx(selectedMonth.sourceLabel)} ·{' '}
             {selectedMonth.status === 'verified'
-              ? `Verified ${selectedMonth.verifiedAsOf}`
-              : selectedMonth.verifiedAsOf}
+              ? `${ui.labels.verifiedLabel} ${isHi ? verifiedAsOfLabel : selectedMonth.verifiedAsOf}`
+              : isHi ? verifiedAsOfLabel : selectedMonth.verifiedAsOf}
           </Text>
           {selectedMonth.items.length > 0 ? (
             <View style={styles.monthActions}>
@@ -446,10 +489,10 @@ export default function GaPibView() {
                 onPress={() => setOpen(new Set(selectedMonth.items.map((it) => it.id)))}
                 style={styles.monthActionBtn}
               >
-                <Text style={styles.monthActionTxt}>Expand all</Text>
+                <Text style={styles.monthActionTxt}>{ui.actions.expandAll}</Text>
               </Pressable>
               <Pressable onPress={() => setOpen(new Set())} style={styles.monthActionBtn}>
-                <Text style={styles.monthActionTxt}>Collapse all</Text>
+                <Text style={styles.monthActionTxt}>{ui.actions.collapseAll}</Text>
               </Pressable>
             </View>
           ) : null}
@@ -473,7 +516,7 @@ export default function GaPibView() {
         <View style={styles.list}>
           {effectiveCategory !== 'All' ? (
             <Text style={styles.monthHeadMeta}>
-              Matching watchlist streams (uncategorised — shown alongside “{effectiveCategory}” results):
+              {ui.labels.uncatWatchNote} “{getPibCategoryLabel(effectiveCategory, lang)}”
             </Text>
           ) : null}
           {filteredWatch.map(({ month, watch }) => renderWatchCard(month, watch, true))}
@@ -482,9 +525,7 @@ export default function GaPibView() {
 
       {totalMatches === 0 ? (
         <View style={styles.emptyCard}>
-          <Text style={styles.emptyTxt}>
-            No PIB releases or watchlist streams match that search/filter.
-          </Text>
+          <Text style={styles.emptyTxt}>{ui.labels.emptyPib}</Text>
         </View>
       ) : null}
     </View>

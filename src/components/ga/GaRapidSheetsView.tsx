@@ -3,18 +3,34 @@ import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-
 import * as Haptics from 'expo-haptics';
 import { Eye, EyeOff, Search, X } from 'lucide-react-native';
 import {
-  GA_ACRONYM_FACTS,
-  GA_ELITE_CHEAT_SHEET,
-  GA_NUMBER_FACTS,
-  GA_ONELINER_FACTS,
-  GA_REPORT_MATRIX,
-} from '../../../shared/gaData';
+  GaLang,
+  getGaAcronymFacts,
+  getGaEliteCheatSheet,
+  getGaNumberFacts,
+  getGaOneLinerFacts,
+  getGaReportMatrix,
+  getGaUi,
+  getSheetCatLabel,
+} from '../../../shared/gaHindi';
 import { expandGaAbbreviations } from '../../../shared/gaAbbreviations';
 import { Colors, Radii } from '../../theme/colors';
 
 type SheetTab = 'master' | 'numbers' | 'acronyms' | 'reports' | 'oneliners';
 
-export default function GaRapidSheetsView() {
+interface Props {
+  lang?: GaLang;
+}
+
+export default function GaRapidSheetsView({ lang = 'en' }: Props) {
+  const isHi = lang === 'hi';
+  const ui = getGaUi(lang);
+  const numberFacts = useMemo(() => getGaNumberFacts(lang), [lang]);
+  const acronymFacts = useMemo(() => getGaAcronymFacts(lang), [lang]);
+  const reportMatrix = useMemo(() => getGaReportMatrix(lang), [lang]);
+  const oneLinerFacts = useMemo(() => getGaOneLinerFacts(lang), [lang]);
+  const eliteCheatSheet = useMemo(() => getGaEliteCheatSheet(lang), [lang]);
+  const ex = (t: string) => (isHi ? t : expandGaAbbreviations(t));
+
   const [sheet, setSheet] = useState<SheetTab>('numbers');
   const [query, setQuery] = useState('');
   const [catFilter, setCatFilter] = useState<string>('All');
@@ -32,64 +48,92 @@ export default function GaRapidSheetsView() {
   };
 
   const numberCats = useMemo(
-    () => ['All', ...Array.from(new Set(GA_NUMBER_FACTS.map((x) => x.category)))],
-    []
+    () => ['All', ...Array.from(new Set(numberFacts.map((x) => x.category)))],
+    [numberFacts]
   );
 
   const filteredNumbers = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return GA_NUMBER_FACTS.filter((row) => {
+    const enList = getGaNumberFacts('en');
+    return numberFacts.filter((row, idx) => {
       if (catFilter !== 'All' && row.category !== catFilter) return false;
       if (!q) return true;
+      const enRow = enList[idx];
       return (
         row.item.toLowerCase().includes(q) ||
         row.value.toLowerCase().includes(q) ||
-        row.note.toLowerCase().includes(q)
+        row.note.toLowerCase().includes(q) ||
+        (enRow
+          ? enRow.item.toLowerCase().includes(q) ||
+            enRow.value.toLowerCase().includes(q) ||
+            enRow.note.toLowerCase().includes(q)
+          : false)
       );
     });
-  }, [query, catFilter]);
+  }, [numberFacts, query, catFilter]);
 
   const filteredAcronyms = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return GA_ACRONYM_FACTS.filter((row) => {
+    const enList = getGaAcronymFacts('en');
+    return acronymFacts.filter((row, idx) => {
       if (!q) return true;
+      const enRow = enList[idx];
       return (
         row.acronym.toLowerCase().includes(q) ||
         row.fullForm.toLowerCase().includes(q) ||
-        row.oneLineContext.toLowerCase().includes(q)
+        row.oneLineContext.toLowerCase().includes(q) ||
+        (enRow
+          ? enRow.acronym.toLowerCase().includes(q) ||
+            enRow.fullForm.toLowerCase().includes(q) ||
+            enRow.oneLineContext.toLowerCase().includes(q)
+          : false)
       );
     });
-  }, [query]);
+  }, [acronymFacts, query]);
 
   const filteredReports = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return GA_REPORT_MATRIX.filter((row) => {
+    const enList = getGaReportMatrix('en');
+    return reportMatrix.filter((row, idx) => {
       if (!q) return true;
+      const enRow = enList[idx];
       return (
         row.report.toLowerCase().includes(q) ||
         row.publisher.toLowerCase().includes(q) ||
-        row.indiaStat.toLowerCase().includes(q)
+        row.indiaStat.toLowerCase().includes(q) ||
+        (enRow
+          ? enRow.report.toLowerCase().includes(q) ||
+            enRow.publisher.toLowerCase().includes(q) ||
+            enRow.indiaStat.toLowerCase().includes(q)
+          : false)
       );
     });
-  }, [query]);
+  }, [reportMatrix, query]);
 
   const oneLinerCats = useMemo(
-    () => ['All', ...Array.from(new Set(GA_ONELINER_FACTS.map((x) => x.category)))],
-    []
+    () => ['All', ...Array.from(new Set(oneLinerFacts.map((x) => x.category)))],
+    [oneLinerFacts]
   );
 
   const filteredOneLiners = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return GA_ONELINER_FACTS.filter((row) => {
+    const enList = getGaOneLinerFacts('en');
+    return oneLinerFacts.filter((row, idx) => {
       if (catFilter !== 'All' && row.category !== catFilter) return false;
       if (!q) return true;
+      const enRow = enList[idx];
       return (
         row.prompt.toLowerCase().includes(q) ||
         row.answer.toLowerCase().includes(q) ||
-        row.monthTag.toLowerCase().includes(q)
+        row.monthTag.toLowerCase().includes(q) ||
+        (enRow
+          ? enRow.prompt.toLowerCase().includes(q) ||
+            enRow.answer.toLowerCase().includes(q) ||
+            enRow.monthTag.toLowerCase().includes(q)
+          : false)
       );
     });
-  }, [query, catFilter]);
+  }, [oneLinerFacts, query, catFilter]);
 
   return (
     <View style={styles.wrap}>
@@ -97,11 +141,11 @@ export default function GaRapidSheetsView() {
       <View style={styles.switcherRow}>
         {(
           [
-            { id: 'master', label: '1-Page' },
-            { id: 'numbers', label: `Nums (${GA_NUMBER_FACTS.length})` },
-            { id: 'acronyms', label: `Acros (${GA_ACRONYM_FACTS.length})` },
-            { id: 'reports', label: `Rpts (${GA_REPORT_MATRIX.length})` },
-            { id: 'oneliners', label: `1-Line (${GA_ONELINER_FACTS.length})` },
+            { id: 'master', label: ui.labels.masterSheetTab },
+            { id: 'numbers', label: `${ui.labels.numbersSheetTab} (${numberFacts.length})` },
+            { id: 'acronyms', label: `${ui.labels.acronymsSheetTab} (${acronymFacts.length})` },
+            { id: 'reports', label: `${ui.labels.reportsSheetTab} (${reportMatrix.length})` },
+            { id: 'oneliners', label: `${ui.labels.oneLinersSheetTab} (${oneLinerFacts.length})` },
           ] as const
         ).map((t) => {
           const active = sheet === t.id;
@@ -139,12 +183,14 @@ export default function GaRapidSheetsView() {
             onChangeText={setQuery}
             placeholder={
               sheet === 'numbers'
-                ? 'Search Repo, CKYC, PMAY, 103...'
+                ? ui.labels.searchNumbers
                 : sheet === 'acronyms'
-                ? 'Search PRAVAAH, RTGS, ULPIN...'
+                ? ui.labels.searchAcronyms
                 : sheet === 'oneliners'
-                ? 'Search MPC, Defence, Ramsar...'
-                : 'Search WIPO, GII, FSR, RSF...'
+                ? ui.labels.searchOneLiners
+                : sheet === 'master'
+                ? ui.labels.searchCheat
+                : ui.labels.searchReports
             }
             placeholderTextColor={Colors.slateDim}
             style={styles.searchInput}
@@ -169,7 +215,7 @@ export default function GaRapidSheetsView() {
             <Eye size={15} color={Colors.navyDeep} />
           )}
           <Text style={[styles.maskBtnTxt, quizMask && { color: '#FFFFFF' }]}>
-            {quizMask ? 'Masked' : 'Test'}
+            {quizMask ? ui.actions.masked : ui.actions.testMask}
           </Text>
         </Pressable>
       </View>
@@ -189,7 +235,9 @@ export default function GaRapidSheetsView() {
                   onPress={() => setCatFilter(cat)}
                   style={[styles.catChip, active && styles.catChipActive]}
                 >
-                  <Text style={[styles.catChipTxt, active && styles.catChipTxtActive]}>{cat}</Text>
+                  <Text style={[styles.catChipTxt, active && styles.catChipTxtActive]}>
+                    {getSheetCatLabel(cat, lang)}
+                  </Text>
                 </Pressable>
               );
             })}
@@ -206,16 +254,16 @@ export default function GaRapidSheetsView() {
                 >
                   <View style={{ flex: 1, gap: 2 }}>
                     <Text style={styles.numCat}>
-                      {row.category.toUpperCase()} · {row.verifiedAsOf}
+                      {getSheetCatLabel(row.category, lang)} · {row.verifiedAsOf}
                     </Text>
-                    <Text style={styles.numItem}>{expandGaAbbreviations(row.item)}</Text>
+                    <Text style={styles.numItem}>{ex(row.item)}</Text>
                     <Text style={styles.numNote}>
-                      {isHidden ? 'Tap to reveal note & value' : expandGaAbbreviations(row.note)}
+                      {isHidden ? ui.labels.tapNoteValue : ex(row.note)}
                     </Text>
                   </View>
                   <View style={[styles.valBadge, isHidden && styles.valBadgeHidden]}>
                     <Text style={[styles.valBadgeTxt, isHidden && styles.valBadgeHiddenTxt]}>
-                      {isHidden ? 'Tap?' : row.value}
+                      {isHidden ? (isHi ? 'देखें?' : 'Tap?') : row.value}
                     </Text>
                   </View>
                 </Pressable>
@@ -247,13 +295,13 @@ export default function GaRapidSheetsView() {
                 </View>
                 {isHidden ? (
                   <View style={styles.maskedLine}>
-                    <Text style={styles.maskedLineTxt}>Tap to reveal full form</Text>
+                    <Text style={styles.maskedLineTxt}>{ui.labels.tapFullForm}</Text>
                   </View>
                 ) : (
                   <Text style={styles.acrFull}>{row.fullForm}</Text>
                 )}
                 <Text style={styles.acrCtx}>
-                  {isHidden ? 'Context hidden during self-test' : expandGaAbbreviations(row.oneLineContext)}
+                  {isHidden ? ui.labels.contextHidden : ex(row.oneLineContext)}
                 </Text>
               </Pressable>
             );
@@ -272,22 +320,22 @@ export default function GaRapidSheetsView() {
                 style={styles.repCard}
               >
                 <View style={styles.repTop}>
-                  <Text style={styles.repName}>{expandGaAbbreviations(row.report)}</Text>
+                  <Text style={styles.repName}>{ex(row.report)}</Text>
                   <Text style={styles.repYear}>{row.year}</Text>
                 </View>
                 <View style={styles.repMetaRow}>
                   <View style={styles.repTag}>
                     <Text style={styles.repTagTxt}>
-                      {isHidden ? 'Tap publisher?' : expandGaAbbreviations(row.publisher)}
+                      {isHidden ? ui.labels.tapPublisher : ex(row.publisher)}
                     </Text>
                   </View>
                   <Text style={styles.repFreq}>{row.frequency}</Text>
                 </View>
                 <Text style={styles.repStat}>
-                  {isHidden ? 'Tap to reveal India rank / stat' : expandGaAbbreviations(row.indiaStat)}
+                  {isHidden ? ui.labels.tapIndiaRank : ex(row.indiaStat)}
                 </Text>
                 <Text style={styles.repBench}>
-                  {isHidden ? 'Benchmark hidden during self-test' : row.benchmark}
+                  {isHidden ? ui.labels.benchmarkHidden : row.benchmark}
                 </Text>
               </Pressable>
             );
@@ -299,11 +347,13 @@ export default function GaRapidSheetsView() {
         <View style={styles.list}>
           <View style={styles.cheatHero}>
             <Text style={styles.cheatKicker}>
-              VERIFIED {GA_ELITE_CHEAT_SHEET.verifiedAsOf.toUpperCase()} · {GA_ELITE_CHEAT_SHEET.examTarget.toUpperCase()}
+              {isHi
+                ? `सत्यापित ${eliteCheatSheet.verifiedAsOf} · लक्ष्य ${eliteCheatSheet.examTarget}`
+                : `VERIFIED ${eliteCheatSheet.verifiedAsOf.toUpperCase()} · ${eliteCheatSheet.examTarget.toUpperCase()}`}
             </Text>
-            <Text style={styles.cheatTitle}>{GA_ELITE_CHEAT_SHEET.title}</Text>
+            <Text style={styles.cheatTitle}>{eliteCheatSheet.title}</Text>
           </View>
-          {GA_ELITE_CHEAT_SHEET.sections
+          {eliteCheatSheet.sections
             .filter((sec) => {
               const q = query.trim().toLowerCase();
               if (!q) return true;
@@ -343,7 +393,9 @@ export default function GaRapidSheetsView() {
                   onPress={() => setCatFilter(cat)}
                   style={[styles.catChip, active && styles.catChipActive]}
                 >
-                  <Text style={[styles.catChipTxt, active && styles.catChipTxtActive]}>{cat}</Text>
+                  <Text style={[styles.catChipTxt, active && styles.catChipTxtActive]}>
+                    {getSheetCatLabel(cat, lang)}
+                  </Text>
                 </Pressable>
               );
             })}
@@ -359,12 +411,12 @@ export default function GaRapidSheetsView() {
                   style={styles.oneLinerCard}
                 >
                   <Text style={styles.numCat}>
-                    {row.category.toUpperCase()} · {row.monthTag}
+                    {getSheetCatLabel(row.category, lang)} · {row.monthTag}
                   </Text>
-                  <Text style={styles.numItem}>{expandGaAbbreviations(row.prompt)}</Text>
+                  <Text style={styles.numItem}>{ex(row.prompt)}</Text>
                   <View style={[styles.oneLinerAns, isHidden && styles.valBadgeHidden]}>
                     <Text style={[styles.oneLinerAnsTxt, isHidden && styles.valBadgeHiddenTxt]}>
-                      {isHidden ? 'Tap to reveal answer' : expandGaAbbreviations(row.answer)}
+                      {isHidden ? ui.labels.tapAnswer : ex(row.answer)}
                     </Text>
                   </View>
                 </Pressable>

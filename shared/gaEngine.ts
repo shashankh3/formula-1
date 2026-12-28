@@ -1,4 +1,10 @@
 import {
+  GA_PILLARS_HI,
+  GA_QUIZ_TITLES_HI,
+  GA_RECENCY_LABELS_HI,
+} from './gaHindiUi';
+import type { GaLang } from './gaHindiTypes';
+import {
   GaAttemptEntry,
   GaMockRecord,
   GaModuleId,
@@ -58,7 +64,8 @@ export function resolveRecencyWindow(item: {
   return 'rolling_6_months';
 }
 
-export function recencyWindowLabel(w: GaRecencyWindow): string {
+export function recencyWindowLabel(w: GaRecencyWindow, lang: GaLang = 'en'): string {
+  if (lang === 'hi') return GA_RECENCY_LABELS_HI[w];
   switch (w) {
     case 'rolling_6_months':
       return '6-Mo Window';
@@ -231,30 +238,130 @@ export function seededShuffle<T>(items: T[], seed: number): T[] {
 }
 
 const UNSHUFFLABLE_OPTION_RE =
-  /\b(?:above|below|both|neither|either|none|all\b|only\s+(?:i|ii|iii|iv|1|2|3|4)\b|\([a-e]\))/i;
+  /\b(?:above|below|both|neither|either|none|all\b|only\s+(?:i|ii|iii|iv|1|2|3|4)\b|\([a-e]\))|उपरोक्त|दोनों|कोई नहीं|न तो|या तो|केवल\s*(?:\(?(?:i|ii|iii|iv|1|2|3|4)\)?)|सभी/i;
 
 /**
  * Deterministically shuffles answer options on a session copy when all options
  * are independent (never touching "All of the above", "None", statement combos,
  * or letter-referenced options) to eliminate A/B/C/E answer-position bias.
  */
-function shuffleQuestionOptions(q: GaQuestion, seed: number): GaQuestion {
-  if (q.options.length < 2) return q;
-  if (q.correctIndex < 0 || q.correctIndex >= q.options.length) return q;
-  if (q.options.some((opt) => UNSHUFFLABLE_OPTION_RE.test(opt))) return q;
-  const indices = seededShuffle(
-    q.options.map((_, i) => i),
-    seed
-  );
+function shuffleQuestionOptions(
+  q: GaQuestion,
+  seed: number
+): { question: GaQuestion; perm: number[] } {
+  const identity = q.options.map((_, i) => i);
+  if (q.options.length < 2) return { question: q, perm: identity };
+  if (q.correctIndex < 0 || q.correctIndex >= q.options.length) {
+    return { question: q, perm: identity };
+  }
+  if (q.options.some((opt) => UNSHUFFLABLE_OPTION_RE.test(opt))) {
+    return { question: q, perm: identity };
+  }
+  const indices = seededShuffle(identity, seed);
   return {
-    ...q,
-    options: indices.map((i) => q.options[i]),
-    correctIndex: indices.indexOf(q.correctIndex),
+    question: {
+      ...q,
+      options: indices.map((i) => q.options[i]),
+      correctIndex: indices.indexOf(q.correctIndex),
+    },
+    perm: indices,
   };
 }
 
-function finalizeSessionQuestions(questions: GaQuestion[], seed: number): GaQuestion[] {
-  return questions.map((q, i) => shuffleQuestionOptions(q, seed + (i + 1) * 7919));
+function finalizeSessionQuestions(
+  questions: GaQuestion[],
+  seed: number
+): { questions: GaQuestion[]; optionPermsById: Record<string, number[]> } {
+  const optionPermsById: Record<string, number[]> = {};
+  const out = questions.map((q, i) => {
+    const res = shuffleQuestionOptions(q, seed + (i + 1) * 7919);
+    optionPermsById[q.id] = res.perm;
+    return res.question;
+  });
+  return { questions: out, optionPermsById };
+}
+
+export function relocalizeGaSession(
+  session: GaSessionConfig,
+  allQuestionsInLang: GaQuestion[],
+  lang: GaLang
+): GaSessionConfig {
+  const byId = new Map(allQuestionsInLang.map((q) => [q.id, q]));
+  const isHi = lang === 'hi';
+  const questions = session.questions.map((orig) => {
+    const loc = byId.get(orig.id);
+    if (!loc) return orig;
+    const perm = session.optionPermsById?.[orig.id];
+    if (!perm || perm.length !== loc.options.length) {
+      return { ...loc, correctIndex: orig.correctIndex };
+    }
+    return {
+      ...loc,
+      options: perm.map((i) => loc.options[i]),
+      correctIndex: perm.indexOf(loc.correctIndex),
+    };
+  });
+
+  const n = questions.length;
+  let title = session.title;
+  let subtitle = session.subtitle;
+  if (session.mode === 'full-mock') {
+    title = isHi ? GA_QUIZ_TITLES_HI['full-mock'].title : 'RBI Grade A Paper I GA Mock';
+    subtitle = isHi
+      ? GA_QUIZ_TITLES_HI['full-mock'].subtitle(n, session.timeLimitSec === null)
+      : `${n} Qs · ${session.timeLimitSec === null ? 'Untimed' : '30:00'} · −⅓ Negative`;
+  } else if (session.mode === 'pillar' && session.pillarId) {
+    const shortLbl = isHi
+      ? GA_PILLARS_HI[session.pillarId].shortLabel
+      : GA_PILLAR_MAP[session.pillarId].shortLabel;
+    title = isHi ? GA_QUIZ_TITLES_HI.pillar.title(shortLbl) : `${shortLbl} Drill`;
+    subtitle = isHi
+      ? GA_QUIZ_TITLES_HI.pillar.subtitle(n)
+      : `${n} Qs · RBI-grade mix · −⅓ Negative`;
+  } else if (session.mode === 'statements') {
+    title = isHi ? GA_QUIZ_TITLES_HI.statements.title : 'Statement, Match & Caselet';
+    subtitle = isHi
+      ? GA_QUIZ_TITLES_HI.statements.subtitle(n)
+      : `${n} analytical statement / caselet / match / NOT Qs`;
+  } else if (session.mode === 'rescue') {
+    const isWarm = /Warm-Up|वॉर्म-अप/i.test(session.title);
+    title = isHi
+      ? GA_QUIZ_TITLES_HI.rescue.title(!isWarm)
+      : isWarm
+      ? 'Warm-Up Rescue Mix'
+      : 'Mistake Rescue Drill';
+    subtitle = isHi
+      ? GA_QUIZ_TITLES_HI.rescue.subtitle(n)
+      : `${n} Qs · Turn weak recalls into +1 marks`;
+  } else if (session.mode === 'srs') {
+    const isDaily = /Daily Active|दैनिक सक्रिय/i.test(session.title);
+    title = isHi
+      ? GA_QUIZ_TITLES_HI.srs.title(!isDaily)
+      : isDaily
+      ? 'Daily Active Recall'
+      : 'Due Revision Queue';
+    subtitle = isHi
+      ? GA_QUIZ_TITLES_HI.srs.subtitle(n)
+      : `${n} Qs · Spaced repetition check`;
+  } else if (session.mode === 'rbi-circulars') {
+    title = isHi ? GA_QUIZ_TITLES_HI['rbi-circulars'].title : 'RBI Circulars & Reports Quiz';
+    subtitle = isHi
+      ? GA_QUIZ_TITLES_HI['rbi-circulars'].subtitle(n)
+      : `${n} Qs · Master Directions, MPC, Penalties & Indices`;
+  } else if (session.mode === 'oct-dec-sprint') {
+    const label = isHi ? 'अक्टू–दिस 2026' : 'Oct–Dec 2026';
+    title = isHi ? GA_QUIZ_TITLES_HI['oct-dec-sprint'].title(label) : `${label} Tight Sprint`;
+    subtitle = isHi
+      ? GA_QUIZ_TITLES_HI['oct-dec-sprint'].subtitle(n)
+      : `${n} Qs · Recency-first CBT drill · −⅓ Negative`;
+  } else if (session.mode === 'sprint') {
+    title = isHi ? GA_QUIZ_TITLES_HI.sprint.title : 'Daily 15Q RBI Sprint';
+    subtitle = isHi
+      ? GA_QUIZ_TITLES_HI.sprint.subtitle(n)
+      : `${n} Qs · 9:00 clock · −⅓ Negative`;
+  }
+
+  return { ...session, title, subtitle, questions };
 }
 
 /**
@@ -280,6 +387,7 @@ export interface GaSessionConfig {
   pillarId?: GaPillarId;
   timeLimitSec: number | null; // null = untimed study mode
   questions: GaQuestion[];
+  optionPermsById?: Record<string, number[]>;
 }
 
 export function buildGaQuizSession(params: {
@@ -291,8 +399,11 @@ export function buildGaQuizSession(params: {
   count?: number;
   seed?: number;
   untimed?: boolean;
+  lang?: GaLang;
 }): GaSessionConfig {
   const { allQuestions, mode, study, pillarId } = params;
+  const lang: GaLang = params.lang ?? 'en';
+  const isHi = lang === 'hi';
   const seed = params.seed ?? Date.now();
   const today = getLocalIsoDate();
 
@@ -339,16 +450,19 @@ export function buildGaQuizSession(params: {
 
     return {
       id: `ga-mock-${seed}`,
-      title: 'RBI Grade A Paper I GA Mock',
-      subtitle: `${chosen.length} Qs · ${params.untimed ? 'Untimed' : '30:00'} · −⅓ Negative`,
+      title: isHi ? GA_QUIZ_TITLES_HI['full-mock'].title : 'RBI Grade A Paper I GA Mock',
+      subtitle: isHi
+        ? GA_QUIZ_TITLES_HI['full-mock'].subtitle(chosen.length, Boolean(params.untimed))
+        : `${chosen.length} Qs · ${params.untimed ? 'Untimed' : '30:00'} · −⅓ Negative`,
       mode,
       timeLimitSec: params.untimed ? null : RBI_GA_MOCK_SECONDS,
-      questions: finalizeSessionQuestions(seededShuffle(chosen.slice(0, target), seed + 31), seed + 101),
+      ...finalizeSessionQuestions(seededShuffle(chosen.slice(0, target), seed + 31), seed + 101),
     };
   }
 
   if (mode === 'pillar' && pillarId) {
     const meta = GA_PILLAR_MAP[pillarId];
+    const shortLbl = isHi ? GA_PILLARS_HI[pillarId].shortLabel : meta.shortLabel;
     const pool = seededShuffle(
       allQuestions.filter((q) => q.pillar === pillarId),
       seed
@@ -356,12 +470,14 @@ export function buildGaQuizSession(params: {
     const picked = pool.slice(0, params.count ?? 12);
     return {
       id: `ga-pillar-${pillarId}-${seed}`,
-      title: `${meta.shortLabel} Drill`,
-      subtitle: `${picked.length} Qs · RBI-grade mix · −⅓ Negative`,
+      title: isHi ? GA_QUIZ_TITLES_HI.pillar.title(shortLbl) : `${meta.shortLabel} Drill`,
+      subtitle: isHi
+        ? GA_QUIZ_TITLES_HI.pillar.subtitle(picked.length)
+        : `${picked.length} Qs · RBI-grade mix · −⅓ Negative`,
       mode,
       pillarId,
       timeLimitSec: params.untimed ? null : picked.length * 36,
-      questions: finalizeSessionQuestions(picked, seed + 211),
+      ...finalizeSessionQuestions(picked, seed + 211),
     };
   }
 
@@ -374,11 +490,13 @@ export function buildGaQuizSession(params: {
     const picked = pool.slice(0, params.count ?? 12);
     return {
       id: `ga-stmt-${seed}`,
-      title: 'Statement, Match & Caselet',
-      subtitle: `${picked.length} analytical statement / caselet / match / NOT Qs`,
+      title: isHi ? GA_QUIZ_TITLES_HI.statements.title : 'Statement, Match & Caselet',
+      subtitle: isHi
+        ? GA_QUIZ_TITLES_HI.statements.subtitle(picked.length)
+        : `${picked.length} analytical statement / caselet / match / NOT Qs`,
       mode,
       timeLimitSec: params.untimed ? null : picked.length * 45,
-      questions: finalizeSessionQuestions(picked, seed + 307),
+      ...finalizeSessionQuestions(picked, seed + 307),
     };
   }
 
@@ -391,11 +509,17 @@ export function buildGaQuizSession(params: {
     const picked = seededShuffle(source, seed).slice(0, params.count ?? 15);
     return {
       id: `ga-rescue-${seed}`,
-      title: wrongOrSkipped.length > 0 ? 'Mistake Rescue Drill' : 'Warm-Up Rescue Mix',
-      subtitle: `${picked.length} Qs · Turn weak recalls into +1 marks`,
+      title: isHi
+        ? GA_QUIZ_TITLES_HI.rescue.title(wrongOrSkipped.length > 0)
+        : wrongOrSkipped.length > 0
+        ? 'Mistake Rescue Drill'
+        : 'Warm-Up Rescue Mix',
+      subtitle: isHi
+        ? GA_QUIZ_TITLES_HI.rescue.subtitle(picked.length)
+        : `${picked.length} Qs · Turn weak recalls into +1 marks`,
       mode,
       timeLimitSec: params.untimed ? null : picked.length * 36,
-      questions: finalizeSessionQuestions(picked, seed + 401),
+      ...finalizeSessionQuestions(picked, seed + 401),
     };
   }
 
@@ -409,11 +533,17 @@ export function buildGaQuizSession(params: {
     const picked = seededShuffle(fallback, seed).slice(0, params.count ?? 15);
     return {
       id: `ga-srs-${seed}`,
-      title: due.length > 0 ? 'Due Revision Queue' : 'Daily Active Recall',
-      subtitle: `${picked.length} Qs · Spaced repetition check`,
+      title: isHi
+        ? GA_QUIZ_TITLES_HI.srs.title(due.length > 0)
+        : due.length > 0
+        ? 'Due Revision Queue'
+        : 'Daily Active Recall',
+      subtitle: isHi
+        ? GA_QUIZ_TITLES_HI.srs.subtitle(picked.length)
+        : `${picked.length} Qs · Spaced repetition check`,
       mode,
       timeLimitSec: params.untimed ? null : picked.length * 36,
-      questions: finalizeSessionQuestions(picked, seed + 503),
+      ...finalizeSessionQuestions(picked, seed + 503),
     };
   }
 
@@ -433,14 +563,16 @@ export function buildGaQuizSession(params: {
       return rank(bb) - rank(aa);
     });
     const picked = seededShuffle(pool.slice(0, params.count ?? 25), seed + 13);
-    const label = params.monthBuckets?.length === 1 ? params.monthBuckets[0] : 'Oct–Dec 2026';
+    const label = params.monthBuckets?.length === 1 ? params.monthBuckets[0] : (isHi ? 'अक्टू–दिस 2026' : 'Oct–Dec 2026');
     return {
       id: `ga-sprint-month-${seed}`,
-      title: `${label} Tight Sprint`,
-      subtitle: `${picked.length} Qs · Recency-first CBT drill · −⅓ Negative`,
+      title: isHi ? GA_QUIZ_TITLES_HI['oct-dec-sprint'].title(label) : `${label} Tight Sprint`,
+      subtitle: isHi
+        ? GA_QUIZ_TITLES_HI['oct-dec-sprint'].subtitle(picked.length)
+        : `${picked.length} Qs · Recency-first CBT drill · −⅓ Negative`,
       mode,
       timeLimitSec: params.untimed ? null : picked.length * 36,
-      questions: finalizeSessionQuestions(picked, seed + 601),
+      ...finalizeSessionQuestions(picked, seed + 601),
     };
   }
 
@@ -459,11 +591,13 @@ export function buildGaQuizSession(params: {
     const picked = pool.slice(0, params.count ?? 20);
     return {
       id: `ga-rbi-circ-${seed}`,
-      title: 'RBI Circulars & Reports Quiz',
-      subtitle: `${picked.length} Qs · Master Directions, MPC, Penalties & Indices`,
+      title: isHi ? GA_QUIZ_TITLES_HI['rbi-circulars'].title : 'RBI Circulars & Reports Quiz',
+      subtitle: isHi
+        ? GA_QUIZ_TITLES_HI['rbi-circulars'].subtitle(picked.length)
+        : `${picked.length} Qs · Master Directions, MPC, Penalties & Indices`,
       mode,
       timeLimitSec: params.untimed ? null : picked.length * 36,
-      questions: finalizeSessionQuestions(picked, seed + 701),
+      ...finalizeSessionQuestions(picked, seed + 701),
     };
   }
 
@@ -487,17 +621,20 @@ export function buildGaQuizSession(params: {
   const picked = seededShuffle(prioritized.slice(0, count), seed + 17);
   return {
     id: `ga-sprint-${seed}`,
-    title: 'Daily 15Q RBI Sprint',
-    subtitle: `${picked.length} Qs · 9:00 clock · −⅓ Negative`,
+    title: isHi ? GA_QUIZ_TITLES_HI.sprint.title : 'Daily 15Q RBI Sprint',
+    subtitle: isHi
+      ? GA_QUIZ_TITLES_HI.sprint.subtitle(picked.length)
+      : `${picked.length} Qs · 9:00 clock · −⅓ Negative`,
     mode: 'sprint',
     timeLimitSec: params.untimed ? null : picked.length * 36,
-    questions: finalizeSessionQuestions(picked, seed + 809),
+    ...finalizeSessionQuestions(picked, seed + 809),
   };
 }
 
 export function scoreGaSession(
   questions: GaQuestion[],
-  answersById: Record<string, number | null>
+  answersById: Record<string, number | null>,
+  lang: GaLang = 'en'
 ): GaScoreSummary {
   let correct = 0;
   let wrong = 0;
@@ -512,7 +649,7 @@ export function scoreGaSession(
     if (!byPillar[q.pillar]) {
       byPillar[q.pillar] = {
         pillarId: q.pillar,
-        label: GA_PILLAR_MAP[q.pillar].shortLabel,
+        label: lang === 'hi' ? GA_PILLARS_HI[q.pillar].shortLabel : GA_PILLAR_MAP[q.pillar].shortLabel,
         total: 0,
         correct: 0,
         wrong: 0,
