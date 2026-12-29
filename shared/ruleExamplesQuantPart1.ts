@@ -73,7 +73,7 @@ export const QUANT_RULE_EXAMPLES_PART_1: Record<string, RuleQuickExample> = {
     prompt: 'Verify whether 364 ÷ 7 = 52 or 54 using Digital Sum only.',
     steps: [
       'Compute DS of the numerator: DS(364) = cancel (3 + 6) → 4.',
-      'The denominator is 7, so multiply top & bottom by 4 (its mod-9 friend, since 7 × 4 = 28 → 2+8 = 10 → 1).',
+      'The denominator is 7, so multiply top & bottom by 4 (since 7 × 4 = 28 → 2+8 = 10 → DS 1).',
       'Compute new numerator DS: 4 × 4 = 16 → 1 + 6 = 7. So LHS has DS = 7 ÷ 1 = 7.',
       'Check options: DS(52) = 5 + 2 = 7 ✓, while DS(54) = 5 + 4 = 9 ✗.',
     ],
@@ -338,7 +338,7 @@ export const QUANT_RULE_EXAMPLES_PART_1: Record<string, RuleQuickExample> = {
       'Largest cube ≤ 12 is 2³ = 8 (3³ = 27 > 12) → tens digit = 2. Combine tens (2) + units (3) = 23.',
     ],
     answer: '32  and  23',
-    takeaway: 'Only 2↔8 and 3↔7 swap; every other digit keeps itself — valid strictly for exact perfect cubes.',
+    takeaway: 'Only 2↔8 and 3↔7 swap; the other 6 digits (0, 1, 4, 5, 6, 9) stay the same — works only for exact perfect cubes.',
   },
   'q-squares-cubes-roots:4': {
     title: 'End-Digit Filter & Square Root',
@@ -519,11 +519,11 @@ export const QUANT_RULE_EXAMPLES_PART_1: Record<string, RuleQuickExample> = {
     steps: [
       'Use 17×10 = 170 → 238 − 170 = 68 = 17×4 ⇒ 238 ÷ 17 = 14.',
       'Use 19×10 = 190 → 266 − 190 = 76 = 19×4 ⇒ 266 ÷ 19 = 14.',
-      'Recall repdigit anchor 37 × 3 = 111 → 777 = 7 × 111 = 7 × 3 × 37 = 21 × 37 ⇒ 777 ÷ 37 = 21.',
+      'Use 37 × 3 = 111 → 777 = 7 × 111 = 7 × 3 × 37 = 21 × 37 ⇒ 777 ÷ 37 = 21.',
       'Sum all three: 14 + 14 + 21 = 49.',
     ],
     answer: '49',
-    takeaway: 'Any 3-digit repdigit aaa equals 3a × 37 — dividing 777 by 37 is literally 7 × 3 = 21.',
+    takeaway: 'Any 3-digit repeat number (aaa) equals 3a × 37 — dividing 777 by 37 is simply 7 × 3 = 21.',
   },
 
   // 7. q-number-series (7)

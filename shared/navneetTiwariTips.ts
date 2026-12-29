@@ -343,9 +343,9 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
   'q-hcf-lcm-primes': {
     methodName: 'Magic Number 37 & 1–100 Table Partition',
     coreTrick:
-      'Memorize one golden identity — 37 × 3 = 111 — to crush every 3-digit repdigit instantly, and use left-to-right digit partitioning to recite any multiplication table from 1 to 100 in seconds.',
+      'Remember 37 × 3 = 111 to solve any 3-digit repeat number (111, 222, …, 999) divided by 37 quickly, and split numbers into tens and units (67 × 4 = 240 + 28) for fast mental tables.',
     speedHabits: [
-      'Magic 37: for any 3-digit repdigit kkk (111 to 999), kkk ÷ 37 = 3k = k + k + k (e.g. 666 ÷ 37 = 18).',
+      'Magic 37: for any 3-digit repeat number kkk (111 to 999), kkk ÷ 37 = 3k = k + k + k (e.g. 666 ÷ 37 = 18).',
       'Reverse snap: 37 × 3m = (37 × 3) × m = 111 × m (e.g. 37 × 12 = 111 × 4 = 444).',
       'Mental table (1–100): split tens and units left-to-right (67 × 4 = 60×4 + 7×4 = 240 + 28 = 268).',
       'Cancel prime factors BEFORE taking % (52/130 → divide by 13 → 4/10 = 40%).',
@@ -361,7 +361,7 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
         ],
         why: '37 divides 111 exactly 3 times, so every copy of 111 equals 3×37 — therefore k copies (kkk) equal 3k × 37 = (k + k + k) × 37.',
         result: '18  |  1,332',
-        watchOut: 'The digit-sum rule works ONLY for 3-digit identical repdigits (111, 222, …, 999) divided by 37 — not random numbers like 456.',
+        watchOut: 'The digit-sum rule works ONLY for 3-digit repeat numbers (111, 222, …, 999) divided by 37 — not random numbers like 456.',
       },
       {
         title: 'Left-to-Right Mental Tables (1–100)',
@@ -980,13 +980,13 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
     dailyDrill: 'Equalize 3 pairs of mismatched age ratios mentally before reading the question numbers.',
   },
   'q-mixtures-alligation': {
-    methodName: 'Final-Ratio Lock, Alligation & Third Eye Seesaw',
+    methodName: 'Final-Ratio Lock & Alligation Criss-Cross',
     coreTrick:
       'Lock your ratio straight to the component that was NOT poured, use the Alligation criss-cross (High − Mean) : (Mean − Low) with matching base units, and flip |−L%| : |+P%| instantly on zero-net mixes.',
     speedHabits: [
       'Final-ratio anchor: water poured ⇒ milk is untouched → equate real milk liters straight to milk’s ratio units.',
       'Alligation cross outputs the ratio of the DENOMINATOR unit (CP, Principal, Headcount, kg, or Time).',
-      'Third Eye seesaw: Mean always sits closer to the heavier pile.',
+      'Mean always sits closer to the larger quantity.',
       'Zero-net (0% profit/loss) mix: Center = 0 ⇒ CP(at +P%) : CP(at −L%) flips to L : P (smaller % gets bigger CP!).',
       'Repeated replacement: surviving fraction = (1 − x/V)ⁿ where n = TOTAL cycles ("3 MORE times" ⇒ n = 4!).',
     ],
@@ -1000,11 +1000,11 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
           'To balance at ₹46, total saved MUST equal total over: q₁ × 6 = q₂ × 14.',
           'Rearrange into a ratio: q₁ / q₂ = 14 / 6 = (60 − 46) / (46 − 40) = 7 : 3!',
         ],
-        why: 'The diagonal cross is literally solving the seesaw torque balance q₁(Mean − Low) = q₂(High − Mean) without writing q₁ or q₂.',
+        why: 'Subtracting diagonally balances the savings and extra cost: q₁(Mean − Low) = q₂(High − Mean).',
         result: '7 : 3 (heavier on ₹40)',
       },
       {
-        title: 'Why Zero-Net Profit/Loss Flips to CP₁ : CP₂ = P : L',
+        title: 'Why Zero-Net Profit/Loss Flips to CP₁ : CP₂ = L : P',
         example: 'Item 1 sold at +20% profit, Item 2 at −12% loss; overall 0% net.',
         steps: [
           'Put Mean = 0% right between +20% and −12%.',

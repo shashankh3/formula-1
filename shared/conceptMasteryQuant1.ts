@@ -8,18 +8,18 @@ import type { ConceptMasteryGuide } from './conceptMasteryTypes';
 export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
   'q-vbodmas-digitalsum': {
     intuitiveHook:
-      'Think of a math line like traffic lights: a top bar and brackets jump the queue, "of" locks hands like a married couple before division, and equal signs (± or ÷×) simply drive left-to-right.',
+      'VBODMAS is simply the agreed order for solving a math line: solve top bars and brackets first, then multiply "of" pairs before any nearby division (÷), then work ÷/× and +/− from left to right.',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
-      methodName: 'One-Line Mental Merge & Factor Cancel',
+      methodName: 'Split at +/− & Cancel Early',
       coreTrick:
-        'Break the expression into independent "+" / "−" islands separated by plus and minus signs. Finish each island mentally in one gulp (converting "%" directly to fractions and cancelling divisors) so your rough sheet only holds 3 tiny numbers instead of 6 messy lines.',
+        'Split a long math line at the top-level "+" and "−" signs into small separate parts. Finish each small part in your head (turn "%" into simple fractions and cancel common factors first) so you only write 3 small numbers on rough paper.',
       whenToUse:
-        'When the expression has 3+ additive chunks with fractions, percentages, or big exact products.',
+        'When the expression has 3+ additive parts with fractions, percentages, or big exact products.',
       quickSteps: [
-        'Draw light slashes mentally between top-level "+" and "−" signs to isolate islands.',
-        'Evaluate each island completely (keeping fractions un-multiplied so common factors cancel).',
-        'Combine those tiny finished integers left-to-right, then sanity-check Unit Digit.',
+        'Mentally split the line at each top-level "+" and "−" sign into small parts.',
+        'Finish each part separately (cancel fractions before multiplying big numbers).',
+        'Add or subtract the small finished numbers left-to-right, then check the last digit.',
       ],
     },
     comparison: {
@@ -32,24 +32,24 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
       ],
       smartSec: '~9s',
       smartWay: [
-        '3 islands: [48 ÷ 6 of 2] + [25% of 160] + [−18 + 12].',
-        'Island 1: "6 of 2" = 12 → 48 ÷ 12 = 4.',
-        'Island 2: 1/4 × 160 = 40  |  Island 3: −18 + 12 = −6.',
-        'Merge: 4 + 40 − 6 = 38.',
+        'Split into 3 parts: [48 ÷ 6 of 2] + [25% of 160] + [−18 + 12].',
+        'Part 1: "6 of 2" = 12 → 48 ÷ 12 = 4.',
+        'Part 2: 1/4 × 160 = 40  |  Part 3: −18 + 12 = −6.',
+        'Combine: 4 + 40 − 6 = 38.',
       ],
       answer: '38',
-      whyFaster: 'Splitting at top-level +/− signs protects order of operations and turns one scary line into 3 tiny mental sums.',
+      whyFaster: 'Splitting at top-level +/− signs protects order of operations and turns one long line into 3 tiny sums.',
     },
     mentalBlueprint: [
-      { label: 'Scan Bars & Brackets', hint: 'Solve vinculum, (), {}, [] inside-out' },
-      { label: 'Glue "Of" First', hint: 'Bind a of b before any nearby ÷' },
-      { label: 'Solve Islands', hint: 'Finish ÷/× chains strictly left → right' },
-      { label: 'Last-Second Check', hint: 'Unit digit + DS (EXACT MCQs only!)' },
+      { label: 'Scan Bars & Brackets', hint: 'Top bar first, then (), {}, [] inside-out' },
+      { label: 'Do "Of" First', hint: 'Multiply "a of b" before any nearby ÷' },
+      { label: 'Solve Each Part', hint: 'Run ÷/× chains strictly left → right' },
+      { label: 'Final Quick Check', hint: 'Unit digit + DS (EXACT MCQs only)' },
     ],
   },
   'q-approximation': {
     intuitiveHook:
-      'Approximation is weighing apples on a balance scale: look how far apart the options sit first, then tilt one side slightly up and the other slightly down when multiplying so errors cancel out.',
+      'In Approximation, look at how far apart the options are before rounding. When multiplying, round one number slightly UP and the other slightly DOWN so the errors cancel out. When dividing, round both the same way.',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Smart Range Bracketing & % Split',
@@ -90,7 +90,7 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
   },
   'q-pct-fractions': {
     intuitiveHook:
-      'A percentage is just a nickname for a fraction out of 100 — 16.67% is literally one slice of a 6-slice pizza. And whenever a percentage looks awkward, you can legally swap A% of B into B% of A!',
+      'A percentage is just a fraction out of 100 — for example, 16.67% is 1/6. And whenever a percentage looks awkward, you can swap the numbers: A% of B always equals B% of A (so 16% of 75 = 75% of 16 = 12).',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Ratio Scaling From Fraction Families',
@@ -130,18 +130,18 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
   },
   'q-squares-cubes-roots': {
     intuitiveHook:
-      'Think of squares 1–30 and cubes 1–15 as your math vocabulary — like reading whole words instead of spelling letter-by-letter. For cube roots, only two cheeky pairs swap last digits: 2↔8 and 3↔7!',
+      'Learn squares (1²–30²) and cubes (1³–15²) by heart so you recognize 289 (17²) or 1,331 (11³) immediately. For cube roots of exact perfect cubes, look at the last digit: 2↔8 and 3↔7 swap, and every other digit stays the same (0, 1, 4, 5, 6, 9).',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
-      methodName: 'Base-50/100 Anchor + Instant Power Recognition',
+      methodName: 'Base-50/100 Squares & Quick Power Recognition',
       coreTrick:
-        'Anchor every square mentally around 25, 50, or 100 — and treat √x² vs √16 as two separate ideas. When hunting large square roots inside DI/Approx, lock the tens digit range first (e.g. 50² = 2,500, 60² = 3,600) and check the last digit + midpoint (55² = 3,025).',
+        'Find squares from 26² to 125² fast using 50 or 100 as your starting point — and never mix up x² = 16 (±4) with √16 (+4 only). To find a large exact square root, first find the tens digit from 50² = 2,500, 60² = 3,600, etc., then check the last digit and midpoint (like 55² = 3,025).',
       whenToUse:
-        'Any square between 26²–125², perfect square/cube roots, and CI power factors like 1.07².',
+        'Any square between 26²–125², exact square/cube roots, and CI factors like 1.07².',
       quickSteps: [
-        'For 26–75: let d = |n − 50|. First part = (25 ± d); last 2 digits = d² (pad with 0 if <10, carry 1+ left if ≥100).',
-        'For 76–125: let d = |n − 100|. First part = (n ± d); last 2 digits = d² (carry left if d ≥ 10).',
-        'For ∛: flip ending digit (2↔8, 3↔7) to get UNITS digit; drop last 3 digits and pick largest cube ≤ left for TENS digit; combine both.',
+        'For 26²–75²: find gap d from 50. Left part = 25 − d (below 50) or 25 + d (above 50). Right part = d² as 2 digits (write 09 for 9; carry hundreds digit left if 100 or more).',
+        'For 76²–125²: find gap d from 100. Left part = number − d (below 100) or number + d (above 100). Right part = d² as 2 digits (write 09 for 9; carry left if 100 or more).',
+        'For exact cube roots (up to 6 digits): check the number’s ending digit (swap 2↔8 and 3↔7; keep 0,1,4,5,6,9 the same) to get the answer’s last digit. Drop the last 3 digits and take the biggest cube ≤ what is left for the first digit.',
       ],
     },
     comparison: {
@@ -154,23 +154,23 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
       ],
       smartSec: '~7s',
       smartWay: [
-        '47² (d = 3 below 50): first part = 25 − 3 = 22; last 2 digits = 3² = 09 (pad 0 to make 2 digits) → join 22 & 09 = 2,209.',
-        '∛12,167: ends in 7 → flip (3↔7, since 3³ = 27) gives units digit = 3. Drop last 3 digits (167) → left is 12. Since 2³ = 8 ≤ 12 < 27 = 3³, tens digit = 2. Combine tens (2) + units (3) = 23.',
+        '47² (3 below 50): left part = 25 − 3 = 22; right 2 digits = 3² = 09 (add a 0 to make 2 digits). Join: 2,209.',
+        '∛12,167: ends in 7, so last digit is 3 (because 3³ = 27 ends in 7). Drop the last 3 digits (167) to leave 12. Biggest cube ≤ 12 is 2³ = 8 (3³ = 27 is too big), so first digit is 2. Combine: 23.',
         'Add: 2,209 + 23 = 2,232.',
       ],
       answer: '2,232',
-      whyFaster: 'Base-50 splits the square into two tiny chunks (22 and 09), and the 3↔7 cube flip reads units (3) + tens (2) = 23 instantly.',
+      whyFaster: 'Base-50 breaks 47² into two easy parts (22 and 09), and the 3↔7 cube rule gives 23 straight away.',
     },
     mentalBlueprint: [
-      { label: 'Pick Nearest Base', hint: '50 (anchor 25) or 100 (anchor n±d)' },
-      { label: 'Pad 2 Right Digits', hint: '47²: left 22, right 09 → 2,209' },
-      { label: 'Cube Last-Digit Flip', hint: 'Only 2↔8 & 3↔7 swap; others stay' },
-      { label: 'Lock √ Sign Rule', hint: 'x² = 16 → ±4 · √16 → +4 only' },
+      { label: 'Pick 50 or 100', hint: 'Near 50 → use 25±d · Near 100 → use n±d' },
+      { label: 'Keep 2 Right Digits', hint: '47²: 25−3 = 22 and 3² = 09 → 2,209' },
+      { label: 'Cube Last-Digit Rule', hint: 'Swap 2↔8 & 3↔7 · Keep 0,1,4,5,6,9' },
+      { label: 'Check √ Sign Rule', hint: 'x² = 16 → ±4 · √16 → +4 only' },
     ],
   },
   'q-number-system': {
     intuitiveHook:
-      'Think of numbers like Lego bricks built out of prime blocks. Divisibility rules and factor pairs let you peek right inside any huge number without cracking it open by long division.',
+      'Every whole number is built from prime factors (like 72 = 8 × 9). Divisibility rules let you test whether a big number divides cleanly without doing long division.',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Prime Factorization & Min-Max Squeeze',
@@ -211,7 +211,7 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
   },
   'q-hcf-lcm-primes': {
     intuitiveHook:
-      'HCF is the BIGGEST piece size both ropes cut into evenly (never bigger than the smaller rope). LCM is the FIRST moment two blinking lights flash together again (never smaller than the bigger number).',
+      'HCF is the biggest number that divides both numbers evenly (always ≤ the smaller number). LCM is the smallest number both divide into evenly (always ≥ the bigger number).',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Ratio-Gap HCF & "Bigger-Multiple" LCM',
@@ -250,7 +250,7 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
   },
   'q-number-series': {
     intuitiveHook:
-      'Treat a series like a mountain trail: a gentle flat slope means someone is adding or subtracting; a sudden vertical cliff means multiplication is hiding; and a brief step-down halfway means "×0.5" just showed up!',
+      'Check how fast the series grows first: slow growth means adding or subtracting gaps; a big jump at the end means multiplication; and if term 2 drops to about half of term 1, try ×0.5, ×1, ×1.5, ×2.',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Double-Gap Ladder & End-Ratio Estimate',
@@ -289,12 +289,12 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
   },
   'q-quadratic': {
     intuitiveHook:
-      'Signs are a free cheat sheet before you factor a single number: reading the two signs right-to-left tells you both roots’ signs in half a second — and when both equations end in minus, they overlap immediately (CND)!',
+      'Check the equation signs right-to-left before factoring — they tell you the signs of both roots right away. And if both equations end with a minus sign (c < 0, with a > 0), mark CND immediately.',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
-      methodName: 'Prime-Factor Atom Regrouping',
+      methodName: 'Prime Factor Regrouping',
       coreTrick:
-        'When a × c feels huge (like 120, 216, or 360), never hunt factor pairs by guesswork. Split (a × c) into tiny prime atoms (2, 3, 5, 7) and regroup them into two numbers whose SUM (when c > 0) or DIFFERENCE (when c < 0) equals |b|!',
+        'When a × c is large (like 120, 216, or 360), do not guess factor pairs. Split (a × c) into small prime factors (2, 3, 5, 7) and group them into two numbers whose SUM (if c > 0) or DIFFERENCE (if c < 0) equals |b|.',
       whenToUse:
         'Whenever c ≥ 60 or a × c ≥ 100 stalls normal multiplication-table intuition.',
       quickSteps: [
@@ -329,7 +329,7 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
   },
   'q-data-sufficiency': {
     intuitiveHook:
-      'Think of Data Sufficiency as a judge asking "is there enough evidence to convict?", NOT "calculate the exact sentence to 2 decimal places!" Stop the instant you confirm ONE unique answer exists.',
+      'In Data Sufficiency, you only need to decide IF there is enough information for ONE exact answer — you do not need to finish calculating the final number.',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Zero-Leakage Equation Counting',
@@ -368,12 +368,12 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
   },
   'q-quantity-compare': {
     intuitiveHook:
-      'Quantity I vs II is a stress test, not a one-number demo. Never assume a mystery variable is a friendly positive integer like 2 — try negative numbers and tiny fractions to see if the winner flips!',
+      'Never test only positive whole numbers like x = 2 in Q1 vs Q2! Always test negative numbers and fractions between 0 and 1 (like −2, −0.5, 0.5, and 2) to check if the larger side switches.',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
-      methodName: '4-Point Boundary Plug-In',
+      methodName: '4-Number Test (−2, −0.5, 0.5, 2)',
       coreTrick:
-        'Test the 4 sneaky zones: (−2), (−0.5), (+0.5), (+2) — plus 0 if allowed! If Quantity I wins on +2 and loses on −2 (or +0.5), stop immediately and mark CND.',
+        'Test these 4 values: −2, −0.5, +0.5, +2 (plus 0 if allowed). If Quantity I is bigger for one value and smaller for another, stop right away and mark CND.',
       whenToUse:
         'Algebraic, ratio, or unrestricted-variable Q1 vs Q2 problems in SBI/IBPS Mains.',
       quickSteps: [
@@ -406,12 +406,12 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
   },
   'q-ratio-crossmult': {
     intuitiveHook:
-      'A ratio is just a recipe card ("3 cups milk : 2 cups water"), never the actual bowl size. One-line unitary scaling and Cross-Multiplication let you solve Income, Ages, and Caselets without touching x or y!',
+      'A ratio shows the proportion (like 3 cups milk for every 2 cups water), not the actual total. Scaling ratios directly and using Cross-Multiplication lets you solve word problems without x and y.',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
-      methodName: 'One-Line Unitary Scaling & Gap Equalizer',
+      methodName: 'One-Line Scaling & Gap Equalizer',
       coreTrick:
-        'Skip solving "let 1 unit = k" on a separate line! Write (Given Value ÷ Its Ratio Part) × Required Ratio Part in one clean gulp. When both sides shift equally (like ages or equal savings), simply equalize the gap between the ratios.',
+        'Skip writing "let 1 unit = k" on a separate line. Just compute (Given Value ÷ Its Ratio Part) × Needed Ratio Part in one step. When both sides change by the same amount (like ages or equal savings), make the gap between the two ratio numbers match.',
       whenToUse:
         'All direct ratio word problems, 3-variable chains, and Caselet DI bridge links.',
       quickSteps: [
@@ -447,7 +447,7 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
   },
   'q-averages-deviation': {
     intuitiveHook:
-      'Think of Average as everyone pooling their extra pocket money and sharing evenly so all piles match. You never need to count the full ₹500 each friend already has — only measure the tiny leftovers!',
+      'Average means sharing everything equally. Instead of adding big numbers like 498, 506, and 510, pick an easy middle number (500) and average only the small differences (−2, +6, +10).',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Junior Satisfaction Method (JSM)',

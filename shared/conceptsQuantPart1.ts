@@ -17,19 +17,19 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
     examTags: ['RBI', 'SBI Pre', 'SSC'],
     practiceTopicId: 'rbi-approx',
     whyItMatters:
-      'Simplification questions are pure free marks in Prelims and RBI Grade A — yet one single slip between "of" and "÷" flips a guaranteed +1 into a painful −¼ or −⅓ penalty. Mastering VBODMAS and Digital Sum lets you clear 5 questions in under 90 seconds.',
+      'Simplification questions are easy marks in Prelims and RBI Grade A — yet one mistake between "of" and "÷" turns a sure +1 into a −¼ or −⅓ penalty. Knowing VBODMAS and Digital Sum lets you solve 5 questions in under 90 seconds.',
     simpleIdea:
-      'Think of a math expression like a kitchen recipe with a strict priority line. If you cook step 4 before step 1, the entire dish collapses even if every tiny ingredient is right. VBODMAS is simply the universal order everyone on earth agrees to follow.\n\nThe biggest surprise for beginners is the word "of". Many schoolbooks casually tell you "of means multiply", which makes students treat it the same as ×. In actual exams, "of" behaves like a glued mini-bracket — it binds its left and right numbers TOGETHER tightly BEFORE normal division (÷) is even allowed to run.\n\nDigital Sum (also called "Casting Out 9s") is your built-in lie detector. Whenever you add the digits of a number repeatedly until a single digit remains (for example 473 → 4+7+3=14 → 1+4=5), any exact equation keeps the exact same Digital Sum on both sides!',
+      'VBODMAS is simply the agreed order for solving a math line so everyone gets the same answer. Solve brackets and bars first, then "of" and powers/roots, then divide/multiply, and finally add/subtract.\n\nWatch out for the word "of". Many schoolbooks just say "of means multiply", so students treat it like ×. In exams, "of" acts like hidden brackets — multiply the two numbers around "of" BEFORE doing any division (÷) next to it. Example: 36 ÷ 6 of 2 means 36 ÷ (6 × 2) = 36 ÷ 12 = 3.\n\nDigital Sum is a quick way to check exact answers. Add a number’s digits again and again until one digit is left (473 → 4+7+3 = 14 → 1+4 = 5). In any exact calculation, both sides of "=" give the same Digital Sum.',
     rules: [
       {
         heading: '1. Complete VBODMAS Hierarchy',
         detail:
-          'VBODMAS sets the exact priority line so two people solving the same expression always reach one answer. V = Vinculum (a top horizontal bar covering numbers, acting as an invisible bracket — evaluate what sits under the bar FIRST, even before the minus sign in front of it). B = Brackets strictly inside-out: round ( ) → curly { } → square [ ]. O = Of and Orders (powers like ², ³ and roots like √, ∛).\n\nOnly after V, B, and O are cleared do you execute D = Division (÷), M = Multiplication (×), A = Addition (+), and S = Subtraction (−). Exam trap in SSC CGL & SBI Pre: ignoring a top bar covering (9 − 3) in "14 − 9 − 3" wrongly yields 2 instead of 8.',
+          'VBODMAS gives the exact order to solve a math line: V = Bar (vinculum), a horizontal line drawn over numbers — solve what is under the bar FIRST, even before a minus sign in front of it. B = Brackets, solved inside-out: round ( ) → curly { } → square [ ]. O = Of and Orders (powers like ², ³ and roots like √, ∛).\n\nOnly after V, B, and O are done do you run D = Division (÷), M = Multiplication (×), A = Addition (+), and S = Subtraction (−). Common trap in SSC CGL & SBI Pre: ignoring a top bar over (9 − 3) in "14 − 9 − 3" gives 2 instead of 8.',
       },
       {
         heading: '2. "Of" Always Beats Division',
         detail:
-          'Students hear "of means multiply" and treat it equal to ×, which costs easy marks. In Simplification, "of" behaves like an invisible bracket glued around its two neighbouring terms — it runs at rank O, strictly BEFORE normal Division (D) or Multiplication (M).\n\nProcedure: rewrite "a of b" as "(a × b)" before doing any ÷ next to it. For example, 36 ÷ 6 of 2 becomes 36 ÷ 12 = 3, whereas 36 ÷ 6 × 2 has no "of" so ÷ and × go left-to-right: (36 ÷ 6) × 2 = 12. Always watch for "÷ ... of ..." and "% of ..." chains in RBI Grade A and SBI PO Pre.',
+          'People often hear "of means multiply" and treat it the same as ×, which costs easy marks. In Simplification, "of" acts like invisible brackets around the two numbers touching it — solve it BEFORE nearby Division (÷) or Multiplication (×).\n\nQuick rule: rewrite "a of b" as "(a × b)" first. Example: 36 ÷ 6 of 2 becomes 36 ÷ 12 = 3, while 36 ÷ 6 × 2 has no "of", so go left-to-right: (36 ÷ 6) × 2 = 12. Watch for "÷ ... of ..." and "% of ..." chains in RBI Grade A and SBI PO Pre.',
       },
       {
         heading: '3. Equal-Rank Left-to-Right Rule',
@@ -44,22 +44,22 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
       {
         heading: '5. How Digital Sum Works',
         detail:
-          'Digital Sum (casting out 9s) finds a number’s remainder when divided by 9. Because 10 ≡ 1 (mod 9), every digit contributes just itself, so any exact addition, subtraction, or multiplication preserves Digital Sum on both sides of the "=" sign.\n\nProcedure: drop every 9 and every group of digits summing to 9 (1+8, 2+7, 3+6, 4+5), then add whatever remains until a single digit (1–9) appears. Example: 5,427,183 → drop (5+4), (2+7), (1+8) → DS = 3. If every digit cancels out, DS = 0, which is identical to DS = 9. Remember: matching DS eliminates wrong options, though two options can share a DS — pair it with Unit Digit.',
+          'Digital Sum ("casting out 9s") gives the same remainder you get when dividing by 9. Because every digit counts simply as itself, any exact addition, subtraction, or multiplication gives the same Digital Sum on both sides of "=".\n\nHow to do it: ignore every 9 and any digits that add up to 9 (1+8, 2+7, 3+6, 4+5), then add what is left until one digit (1–9) remains. Example: 5,427,183 → drop (5+4), (2+7), (1+8) → DS = 3. If everything drops out, DS = 0, which counts the same as DS = 9. Remember: two wrong options can share a DS, so check the last (unit) digit too.',
       },
       {
         heading: '6. Division inside Digital Sum',
         detail:
-          'You cannot simply divide two Digital Sums (e.g. DS 6 ÷ DS 3 ≠ 2 reliably). Instead, multiply both numerator and denominator by the "mod-9 friend" that turns the denominator’s Digital Sum into 1 (since dividing by 1 changes nothing).\n\nLookup pairs: ÷2 → ×5 (10→1) | ÷4 → ×7 (28→1) | ÷5 → ×2 (10→1) | ÷7 → ×4 (28→1) | ÷8 → ×8 (64→1). Edge case: NEVER apply Digital Sum directly when the denominator’s DS is 3, 6, or 9 — first divide top AND bottom by the common 3 or 9 to make the fraction exact and clean. If a factor of 3 remains in the denominator, skip Digital Sum.',
+          'You cannot just divide two Digital Sums (DS 6 ÷ DS 3 does not always give 2). Instead, multiply both top and bottom by a number that turns the bottom’s Digital Sum into 1 (because dividing by 1 changes nothing).\n\nQuick multipliers to turn the bottom DS into 1: ÷2 → ×5 (10→1) | ÷4 → ×7 (28→1) | ÷5 → ×2 (10→1) | ÷7 → ×4 (28→1) | ÷8 → ×8 (64→1). Warning: do NOT use Digital Sum when the bottom’s DS is 3, 6, or 9 — first divide top AND bottom by 3 or 9 if possible. If 3 or 9 is still left in the bottom, skip Digital Sum.',
       },
       {
         heading: '7. Negative Digital Sum Fix',
         detail:
-          'Digital Sum works on a repeating circle of 9 numbers (1 through 9, where 0 and 9 occupy the same spot). If subtracting Digital Sums gives a negative result — like 2 − 7 = −5 — you have simply stepped backwards past 0 on that circle.\n\nFix: add 9 once (or multiples of 9 until positive) to return to the 1–9 circle: −5 + 9 = 4. Check: 65 − 16 = 49 → DS(65) = 2, DS(16) = 7, 2 − 7 = −5 → +9 = 4, and DS(49) = 4+9 = 13 → 4 ✓. Never leave a negative sign or blindly drop the minus sign (turning −5 into 5 is wrong!).',
+          'If subtracting two Digital Sums gives a negative number — like 2 − 7 = −5 — simply add 9 to make it positive (between 1 and 9): −5 + 9 = 4.\n\nQuick check: 65 − 16 = 49. DS(65) = 6+5 = 11 → 2, DS(16) = 1+6 = 7. So 2 − 7 = −5 → add 9 → 4. And DS(49) = 4+9 = 13 → 4 ✓. Never just drop the minus sign (turning −5 into 5 is wrong!).',
       },
       {
-        heading: '8. Sacred Exact-Only Rule',
+        heading: '8. Exact Questions Only Rule',
         detail:
-          'Digital Sum checks EXACT integer/terminating-decimal identities modulo 9. Even a tiny change of ±0.01 breaks the exact remainder mod 9, completely corrupting the check.\n\nTherefore, use Digital Sum ONLY on EXACT Simplification questions (never on Approximation questions asking "what approximate value"). Also watch recurring decimals like 33.33% (= 1/3) or rounded percentages in exact prompts: convert them to exact fractions first before trusting Digital Sum, otherwise your own rounding ruins a reliable lie detector.',
+          'Digital Sum only works when the answer is EXACT. Even a tiny rounding change like 0.01 breaks the remainder when dividing by 9, making the check give the wrong result.\n\nUse Digital Sum ONLY on exact Simplification questions — NEVER on Approximation questions ("find the approximate value"). If an exact question prints a rounded % like 33.33%, rewrite it as its exact fraction (1/3) first before using Digital Sum.',
       },
     ],
     workedExample: {
@@ -101,7 +101,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
     shortcut: 'Pair Unit Digit + Digital Sum together on exact MCQs: Unit digit deletes half the options in 1 second, Digital Sum confirms the winner in 2 more seconds.',
     commonTrap: 'Doing 100 − 40 + 15 as 100 − 55 = 45 (treating − as covering +15), solving ÷ before "of", or using Digital Sum on Approximation questions.',
     whenToSkip: 'Simplification should take 12–20 seconds max. If a nested fraction takes >35s and looks ugly with repeating decimals, skip and return on Round 2.',
-    remember: '"Of" marries first. Split mixed fractions. Digital Sum = EXACT questions ONLY.',
+    remember: '"Of" goes before ÷. Split mixed fractions. Digital Sum = EXACT questions only.',
   },
   {
     id: 'q-approximation',
@@ -115,7 +115,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
     whyItMatters:
       'SBI PO Prelims and RBI Grade A regularly give 5 Approximation questions worth 5 clean marks in ~2 minutes. The trap is wasting time calculating exact decimals when the options sit 15–40 units apart — or rounding carelessly in the same direction until you land on a decoy choice.',
     simpleIdea:
-      'Approximation is controlled estimation — NOT wild guessing. First glance at the 4 options! If options are 120, 160, 200, 240, you have massive room to round comfortably. If options are 121, 124, 127, 130, stay sharp and track whether your rounding went slightly UP or slightly DOWN.\n\nImagine weighing groceries on two balance pans. When multiplying A × B, if you round A slightly UP (say 19.6 → 20), gently nudge B slightly DOWN (say 14.3 → 14) so the two tiny errors cancel each other out! When dividing A ÷ B, nudge BOTH in the same direction (both slightly up or both slightly down) so the ratio stays rock-solid.',
+      'Approximation means smart rounding, not wild guessing. Always check how far apart the options are first! If options are far apart (120, 160, 200, 240), you can round comfortably. If they are close (121, 124, 127, 130), track whether you rounded UP or DOWN.\n\nWhen multiplying (A × B), if you round one number UP (19.6 → 20), round the other slightly DOWN (14.3 → 14) so the two small errors cancel out.\n\nWhen dividing (A ÷ B), round BOTH numbers in the same direction (both slightly up or both slightly down) so the answer stays very close to the exact value.',
     rules: [
       {
         heading: '1. Standard Rounding Cutoff',
@@ -130,7 +130,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
       {
         heading: '3. Opposite Rounding in Multiplication',
         detail:
-          'In A × B, pushing both factors UP exaggerates the product twice (creating a fake decoy match), while pushing both DOWN undershoots badly. Think of a see-saw: nudging one factor slightly UP (+0.4) and the other slightly DOWN (−0.3) cancels the percentage errors.\n\nCheck: 19.6 × 14.3 ≈ 20 × 14 = 280, vs exact 280.28 (just 0.1% off!). Note the relative size rule: +1 added to a small number (like 10) causes a +10% jump, so compensate with a roughly equal % nudge on the bigger factor.',
+          'In A × B, rounding both numbers UP makes the answer much too big, and rounding both DOWN makes it much too small. Round one slightly UP and the other slightly DOWN so the errors balance out.\n\nCheck: 19.6 × 14.3 ≈ 20 × 14 = 280 (exact is 280.28 — only 0.1% off!). Keep the % change roughly similar: adding 1 to a small number like 10 is a big 10% jump, so adjust the bigger number by roughly 10% down.',
       },
       {
         heading: '4. Same-Direction Rounding in Division',
@@ -148,9 +148,9 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
           'In Banking Prelims, almost every square root inside an Approximation line sits within ±2 of an exact perfect square (e.g. √624.5 near 625 = 25², √1,295 near 1,296 = 36²). Memorizing 1²–35² turns every root into a 1-second lookup.\n\nIf a root sits halfway between two squares (say √210, between 14² = 196 and 15² = 225), estimate proportionally: 210 is 14 out of 29 of the way across → ≈ 14.48 (exact 14.49!). Always check nearby squares before wasting time on long division.',
       },
       {
-        heading: '7. Zero Digital Sum Allowed',
+        heading: '7. Never Use Digital Sum on Approximation',
         detail:
-          'Digital Sum detects exact equality modulo 9 — changing a value by even ±0.12 shifts the remainder completely and makes Digital Sum useless. Students trained on Simplification often slip into checking DS on Approximation MCQs out of muscle memory and accidentally delete the TRUE option.\n\nRule: the instant you see the words "approximate value" or "≈", lock Digital Sum away. Use mental ↑ / ↓ drift tracking and quick reverse sanity checks (multiply quotient × divisor) instead.',
+          'Digital Sum only works on EXACT answers. Rounding even by 0.12 changes the remainder when dividing by 9, so Digital Sum can easily make you delete the RIGHT option.\n\nRule: the moment you see "approximate value" or "≈", do not use Digital Sum. Instead, note whether you rounded ↑ or ↓, and double-check division by multiplying back (answer × bottom ≈ top).',
       },
     ],
     workedExample: {
@@ -206,12 +206,12 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
     whyItMatters:
       'Percentages sit inside 70% of the entire Quant paper — Data Interpretation, Profit & Loss, SI & CI, Mixtures, Ratios, Caselets, and Arithmetic all speak in %. Converting ugly % into tiny fractions instantly doubles your speed.',
     simpleIdea:
-      '"Percent" literally translates to "per 100" — imagine cutting any whole quantity into 100 equal pizza slices. Instead of counting 25 slices out of 100 every single time, your brain knows 25/100 is just 1 quarter (1/4)! The exact same shortcut works for ugly-looking decimals like 14.28% (= 1/7) and 16.67% (= 1/6).\n\nWhen a percentage does NOT match a famous fraction (like 37% or 68%), don’t do long column multiplication! Split it into friendly building blocks your brain already loves: 50% (half), 25% (quarter), 10% (move decimal left 1 place), 5% (half of 10%), and 1% (move decimal left 2 places).\n\nFinally, remember the magic Swap Trick: A% of B ALWAYS equals B% of A (because (A × B)/100 = (B × A)/100). If someone asks 16% of 75, flip it instantly to 75% of 16 = ¾ of 16 = 12!',
+      '"Percent" simply means "out of 100". So 25% is 25/100 = 1/4. Learning common fraction matches lets you turn ugly percentages like 14.29% (= 1/7) and 16.67% (= 1/6) into one quick division.\n\nIf a percentage is NOT a common fraction (like 37% or 68%), split it into easy parts: 50% (half), 25% (quarter), 10% (move decimal 1 left), 5% (half of 10%), and 1% (move decimal 2 left).\n\nUseful swap trick: A% of B always equals B% of A. So 16% of 75 = 75% of 16 = (3/4) × 16 = 12!',
     rules: [
       {
-        heading: '1. Complete Reciprocal Table (1/2 to 1/25)',
+        heading: '1. Common Fraction-to-% Table (1/2 to 1/25)',
         detail:
-          'Every fraction 1/n converts to (100 ÷ n)% — memorizing 1/2 to 1/25 turns ugly decimal multiplications into single-digit divisions across DI, Profit & Loss, and SI/CI.\n\n1/2 = 50% | 1/3 = 33.33% | 1/4 = 25% | 1/5 = 20% | 1/6 = 16.67% | 1/7 = 14.29% (often printed 14.28%) | 1/8 = 12.5% | 1/9 = 11.11% | 1/10 = 10% | 1/11 = 9.09% | 1/12 = 8.33% | 1/13 = 7.69% | 1/14 = 7.14% | 1/15 = 6.67% | 1/16 = 6.25% | 1/17 = 5.88% | 1/18 = 5.56% | 1/19 = 5.26% | 1/20 = 5% | 1/21 = 4.76% | 1/22 = 4.55% | 1/23 = 4.35% | 1/24 = 4.17% (4.1667%) | 1/25 = 4%.\n\nExam tip: notice the neat mirror pair 1/9 = 11.11% vs 1/11 = 9.09% — they swap digits! And 1/14 is simply half of 1/7, while 1/24 is half of 1/12.',
+          'To turn any fraction 1/n into %, compute 100 ÷ n. Knowing 1/2 to 1/25 turns decimal multiplication into simple single-digit division in DI, Profit & Loss, and SI/CI.\n\n1/2 = 50% | 1/3 = 33.33% | 1/4 = 25% | 1/5 = 20% | 1/6 = 16.67% | 1/7 = 14.29% (often printed 14.28%) | 1/8 = 12.5% | 1/9 = 11.11% | 1/10 = 10% | 1/11 = 9.09% | 1/12 = 8.33% | 1/13 = 7.69% | 1/14 = 7.14% | 1/15 = 6.67% | 1/16 = 6.25% | 1/17 = 5.88% | 1/18 = 5.56% | 1/19 = 5.26% | 1/20 = 5% | 1/21 = 4.76% | 1/22 = 4.55% | 1/23 = 4.35% | 1/24 = 4.17% (4.1667%) | 1/25 = 4%.\n\nEasy patterns: 1/9 = 11.11% and 1/11 = 9.09% swap digits. 1/14 is half of 1/7, and 1/24 is half of 1/12.',
       },
       {
         heading: '2. Sibling Multiples of 1/7 & 1/8',
@@ -236,7 +236,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
       {
         heading: '6. Swap Trick (A% of B = B% of A)',
         detail:
-          'Because multiplication is commutative, (A × B) ÷ 100 is always identical to (B × A) ÷ 100 — so you can freely swap the % sign onto whichever number turns into a famous fraction (25, 50, 75, 12.5, 20, 33.33, etc.).\n\nExamples: 16% of 75 = 75% of 16 = ¾ × 16 = 12. 24% of 50 = 50% of 24 = 12. 36% of 25 = 25% of 36 = 9. 84% of 12.5 = 12.5% of 84 = 84 ÷ 8 = 10.5. Check both ways whenever you see numbers ending in 25, 50, 75, 12.5, or 37.5 — it wipes out decimal multiplication instantly.',
+          'Because A × B equals B × A, (A × B) ÷ 100 always equals (B × A) ÷ 100. You can move the "%" sign to whichever number makes an easier fraction (like 25%, 50%, 75%, or 12.5%).\n\nExamples: 16% of 75 = 75% of 16 = (3/4) × 16 = 12. 24% of 50 = 50% of 24 = 12. 36% of 25 = 25% of 36 = 9. 84% of 12.5 = 12.5% of 84 = 84 ÷ 8 = 10.5.',
       },
       {
         heading: '7. "More Than" vs "Of" Base Switch',
@@ -299,17 +299,17 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
     whyItMatters:
       'Every Quadratic, Number Series, SI/CI, Mensuration, and Replacement question quietly tests whether you recognize numbers like 289 (17²), 676 (26²), 1,331 (11³), 512 (2⁹ / 8³), and 4,096 (8⁴ = 16³ = 2¹²). Instant recognition turns a 45-second hunt into a 3-second spot.',
     simpleIdea:
-      'Think of squares and cubes as the alphabet of Quant — you shouldn’t have to spell out 17 × 17 in the middle of an exam sentence! Memorize 1²–30² and 1³–15³ until they fire like reflexes.\n\nFor numbers near 50 (like 47² or 56²), use Base-50: compare distance d from 50, shift 25 by ±d for the left digits, and paste d² (always 2 digits!) on the right. And for cube roots of perfect cubes, notice a weird miracle of base-10 math: only TWO pairs swap last digits (2↔8 and 3↔7), while every other digit ends in itself!',
+      'Memorize squares (1² to 30²) and cubes (1³ to 15³). When a question shows 289 or 1,331, you will know straight away that 289 = 17² and 1,331 = 11³ without multiplying.\n\nTo square a number near 50, see how far it is from 50. Add or subtract that gap from 25 for the first part. Then square the gap for the last 2 digits (always 2 digits). For 47² (3 below 50): 25 − 3 = 22, and 3² = 09 → 2,209. For 56² (6 above 50): 25 + 6 = 31, and 6² = 36 → 3,136.\n\nTo find the last digit of a cube root (only for exact perfect cubes), look at the number’s last digit. Most stay the same: 0→0, 1→1, 4→4, 5→5, 6→6, 9→9. Only four digits swap in pairs: 2 becomes 8 (and 8 becomes 2), and 3 becomes 7 (and 7 becomes 3). Example: 12,167 ends in 7, so its cube root ends in 3.',
     rules: [
       {
-        heading: '1. Base-50 Square Formula (26² to 75²)',
+        heading: '1. Base-50 Square Trick (26² to 75²)',
         detail:
-          'Expanding (50 ± d)² gives 2,500 ± 100d + d² — which simply puts (25 ± d) in the hundreds place and d² in the last two digits! This lets you square any integer from 26 to 75 mentally in 2 seconds using only 1²–25².\n\nProcedure: find d = |n − 50|. First part (left) = 25 ± d (minus below 50, plus above). Last 2 digits (right) = d², written as EXACTLY 2 digits (pad with 0 if d ≤ 3, carry extra hundreds digit left if d² ≥ 100!). Examples: 47² (d=3): left 22, right 09 → 2,209. 56² (d=6): left 31, right 36 → 3,136. 62² (d=12): left 37, right 144 → carry 1 left → 38 & 44 = 3,844. Trap: forgetting the pad zero (47² ≠ 229) or carry!',
+          'To square any number from 26 to 75 in your head, check how far it is from 50 (call that gap d). First part = 25 − d (if below 50) or 25 + d (if above 50). Last 2 digits = d², written as EXACTLY 2 digits (write 0 in front if d² is 1, 4, or 9; carry the extra hundreds digit to the left if d² is 100 or more).\n\nExamples: 47² (3 below 50): 25 − 3 = 22, and 3² = 09 → 2,209. 56² (6 above 50): 25 + 6 = 31, and 6² = 36 → 3,136. 62² (12 above 50): 25 + 12 = 37, and 12² = 144 → keep 44, carry 1 to 37 → 3,844. Why it works: (50 ± d)² = 100(25 ± d) + d².',
       },
       {
-        heading: '2. Base-100 Square Formula (76² to 125²)',
+        heading: '2. Base-100 Square Trick (76² to 125²)',
         detail:
-          'Expanding (100 ± d)² gives 10,000 ± 200d + d², which equals 100 × (n ± d) + d². Because (100 ± 2d) is just the number n shifted again by its own distance ±d from 100, there is no "25" anchor to remember here.\n\nProcedure: find d = |n − 100|. First part (left) = n − d (if below 100) or n + d (if above). Last 2 digits (right) = d² in EXACTLY 2 digits (pad leading 0 if d ≤ 3, carry left if d ≥ 10!). Examples: 96² (d=4): left 92, right 16 → 9,216. 107² (d=7): left 114, right 49 → 11,449. Ideal for compound interest 2-year factors like 1.07² = 1.1449!',
+          'To square any number near 100 (from 76 to 125), check how far it is from 100 (call that gap d). First part = subtract d from the number itself (if below 100) or add d to the number itself (if above 100). Last 2 digits = d², written as EXACTLY 2 digits (write 0 in front if d² < 10; carry left if d² ≥ 100).\n\nExamples: 96² (4 below 100): 96 − 4 = 92, and 4² = 16 → 9,216. 107² (7 above 100): 107 + 7 = 114, and 7² = 49 → 11,449. Very handy for 2-year compound interest like 1.07² = 1.1449. Why it works: (100 ± d)² = 100(100 ± 2d) + d².',
       },
       {
         heading: '3. Numbers Ending in 5',
@@ -317,9 +317,9 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
           'For any number written as 10n + 5, expanding (10n + 5)² gives 100n² + 100n + 25 = 100n(n + 1) + 25. So every square ending in 5 always finishes with "25", while the digits to the left equal n × (n + 1).\n\nExamples: 35² → 3×4 = 12, attach 25 → 1,225. 75² → 7×8 = 56, attach 25 → 5,625. 115² → 11×12 = 132, attach 25 → 13,225. Bonus exam trick: this instantly helps estimate √3,025 = 55 or bracket non-squares like √4,200 (just below 65² = 4,225) in Mensuration and Quadratics!',
       },
       {
-        heading: '4. Cube Root Last-Digit Flip',
+        heading: '4. Cube Root Last-Digit Rule',
         detail:
-          'In base-10 arithmetic, the unit digit of a cube uniquely matches the unit digit of its root — no two digits collide! Even easier, 8 of the 10 digits keep themselves unchanged: 0→0, 1→1, 4→4, 5→5, 6→6, 9→9. Only TWO complement pairs (adding to 10) flip: 2↔8 (since 2³=8, 8³=512) and 3↔7 (3³=27, 7³=343).\n\nProcedure: read the last digit (flip if 2, 3, 7, 8) for the UNITS digit; drop the last 3 digits and take the largest cube ≤ the remaining left part for the TENS digit; combine tens + units (e.g. ∛12,167: 7 flips to 3 units; drop 167 → 12 has 2³=8 ≤ 12 < 27=3³ → 2 tens → 23). Strict rule: works ONLY on EXACT perfect cubes (up to 6 digits).',
+          'For exact perfect cubes, every last digit (0–9) matches one unique cube-root last digit. Six of the 10 digits stay the same: 0→0, 1→1, 4→4, 5→5, 6→6, 9→9. Only 4 digits swap in pairs: 2↔8 (since 2³ = 8 and 8³ = 512) and 3↔7 (since 3³ = 27 and 7³ = 343).\n\nSteps (for exact cubes up to 6 digits): (1) Read the last digit (swap if 2, 3, 7, or 8) to get the LAST digit of the answer. (2) Drop the last 3 digits. Pick the biggest cube ≤ what is left to get the FIRST digit. Example: ∛12,167 → ends in 7, so last digit is 3; drop 167 to leave 12; since 2³ = 8 ≤ 12 < 27 = 3³, first digit is 2. Answer: 23.',
       },
       {
         heading: '5. Square Root End-Digit Filter',
@@ -332,9 +332,9 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
           'Banking Mains and Number Series repeatedly reuse a compact cluster of higher powers disguised with decimals or roots. Recognizing them on sight saves 30–60 seconds on SI/CI, Mixtures (4-cycle replacement!), and exponent questions.\n\nPowers of 2: 2⁵=32, 2⁶=64, 2⁷=128, 2⁸=256, 2⁹=512, 2¹⁰=1,024, 2¹¹=2,048, 2¹²=4,096. Powers of 3: 3⁴=81, 3⁵=243, 3⁶=729. Cross-identities: 4,096 = 8⁴ = 16³ = 2¹² (so 0.8⁴ = 0.4096!), 729 = 9³ = 27² = 3⁶, and 64 = 4³ = 8² = 2⁶. Also keep 11³=1,331 and 12³=1,728 locked for CI!',
       },
       {
-        heading: '7. Sacred Principal Root Rule (Exam Trap!)',
+        heading: '7. Principal Root Rule (Common Exam Trap!)',
         detail:
-          'By universal mathematical definition, the radical sign √ always means the principal (non-negative) square root ONLY. By contrast, an even-power equation like x² = 16 asks "which numbers square to 16?", giving TWO roots: +4 and −4.\n\nCompare: x² = 16 ⇒ x ∈ {+4, −4}, whereas y = √16 ⇒ y = +4 ONLY, so comparing x vs y yields x ≤ y (NOT x = y!). Same trap in expressions: −2 × √9 = −2 × (+3) = −6 (NEVER ±6!). Meanwhile odd-power equations like z³ = −64 keep the original sign and give a single real root z = −4.',
+          'The square-root symbol √ always means the POSITIVE (or zero) answer only. By contrast, an equation like x² = 16 asks "which numbers square to 16?", so it has TWO answers: +4 and −4.\n\nCompare: x² = 16 gives x = +4 or −4, while y = √16 gives y = +4 only. So comparing x and y gives x ≤ y (NOT x = y!). Same rule in calculations: −2 × √9 = −2 × (+3) = −6 (NEVER ±6!). Odd powers keep their sign: z³ = −64 has only one real answer, z = −4.',
       },
     ],
     workedExample: {
@@ -388,17 +388,17 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
     whyItMatters:
       'SBI PO Mains loves disguising simple Number System facts inside puzzles — like "smallest even prime", "proper mixed fraction", or "5 distinct integer weights summing to 200". One forgotten definition (like thinking 1 is prime or 91 is prime) destroys the entire setup.',
     simpleIdea:
-      'Number System is about reading the personality of numbers instead of crunching them. Is it prime or composite? Even or odd? Can it divide by 3, 9, or 11? Is it forced to stay positive or an integer?\n\nFor "Maximum / Minimum" integer puzzles (a huge SBI PO Mains staple), picture a fixed budget of ₹200 shared among 5 friends with strict rank order M < O < N < P < Q. To let Q grab the BIGGEST possible pile, everyone below Q must take the TINY minimum allowed by the strict "<" gaps!',
+      'Number System questions test simple facts about numbers: Is it prime? Is it divisible by 3, 9, or 11? Is it forced to be a whole positive number?\n\nFor "Maximum / Minimum" puzzles with a fixed total (say 5 different whole numbers M < O < N < P < Q that add up to 200): to make Q as BIG as possible, make every other movable number as SMALL as the "<" rules allow.',
     rules: [
       {
-        heading: '1. Prime Number Sacred Facts',
+        heading: '1. Prime Number Facts',
         detail:
-          'A prime number is an integer greater than 1 with EXACTLY two positive factors: 1 and itself. Therefore 1 is NEITHER prime nor composite (only 1 factor), and 2 is the SMALLEST and ONLY even prime number. Memorize key counts: 15 primes ≤ 50, 25 primes ≤ 100 (and 10 primes between 50 and 100).\n\nQuick test for any n < 121: try dividing only by primes 2, 3, 5, and 7. Watch famous composite impostors tested in SSC CGL & SBI Mains: 51 (3×17), 57 (3×19), 87 (3×29), 91 (7×13), 93 (3×31), and 49 (7×7).',
+          'A prime number is a whole number greater than 1 with EXACTLY two positive factors: 1 and itself. So 1 is NEITHER prime nor composite (only 1 factor), and 2 is the smallest and ONLY even prime. Key counts: 15 primes up to 50, 25 primes up to 100 (and 10 primes between 50 and 100).\n\nQuick check for any number below 121: try dividing by 2, 3, 5, and 7. Common numbers that look prime but are NOT: 51 (3×17), 57 (3×19), 87 (3×29), 91 (7×13), 93 (3×31), and 49 (7×7).',
       },
       {
-        heading: '2. Complete Divisibility Toolkit',
+        heading: '2. Divisibility Rules',
         detail:
-          'Divisibility rules inspect digits instead of long dividing, letting you eliminate options in 2 seconds across Pie DI, Mensuration, and Number Puzzles. ÷2: last digit even | ÷3: digit sum ÷3 | ÷4: last 2 digits ÷4 | ÷5: ends 0 or 5 | ÷8: last 3 digits ÷8 | ÷9: digit sum ÷9 | ÷25: last 2 digits 00/25/50/75 | ÷11: |(sum of odd positions) − (sum of even positions)| = 0 or multiple of 11.\n\nComposite divisor rule: split ONLY into COPRIME factors! Check ÷6 via (2 & 3), ÷12 via (3 & 4), ÷72 via (8 & 9), ÷88 via (8 & 11) — never test ÷12 via (2 & 6), which shares factor 2 and lets 18 sneak through!',
+          'Use these quick digit checks instead of long division: ÷2: last digit is even | ÷3: digit sum divides by 3 | ÷4: last 2 digits divide by 4 | ÷5: ends in 0 or 5 | ÷8: last 3 digits divide by 8 | ÷9: digit sum divides by 9 | ÷25: last 2 digits are 00, 25, 50, or 75 | ÷11: add digits in odd spots, add digits in even spots, subtract — result is 0 or a multiple of 11.\n\nFor big divisors, split into two factors that share NO common factor other than 1 (coprime). Test ÷6 with (2 & 3), ÷12 with (3 & 4), ÷72 with (8 & 9), ÷88 with (8 & 11). Never test ÷12 with (2 & 6), because 2 and 6 overlap — 18 passes both 2 and 6, yet 18 does not divide by 12!',
       },
       {
         heading: '3. Proper Mixed Fraction Rule',
@@ -406,19 +406,19 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
           'A mixed fraction A(B/C) splits a value into whole part A plus fractional part B/C. Calling it a "proper" mixed fraction strictly enforces 0 < B < C — numerator B must be smaller than denominator C (with natural-number inputs B ≥ 1, C ≥ 2).\n\nWhy exams care: one simple inequality like "B > 2" cascades instantly into B ≥ 3 and forces C ≥ 4, wiping out almost all candidate factor pairs in SBI PO Mains puzzles! Never allow B = C (that equals 1 whole) or B > C (that is an improper fraction).',
       },
       {
-        heading: '4. Unit Digit Cycles (Exponents)',
+        heading: '4. Unit Digit Cycles (Last Digit of Powers)',
         detail:
-          'The last digit of aⁿ depends only on the last digit of a and repeats in a short cycle of length 1, 2, or 4. Cyclicity 1 (always end in themselves for n ≥ 1): 0, 1, 5, 6. Cyclicity 2: 4 (odd→4, even→6) and 9 (odd→9, even→1). Cyclicity 4: 2, 3, 7, 8.\n\nProcedure for 2, 3, 7, 8: divide exponent n by 4 and take the remainder r. If r = 1, 2, or 3, compute (last digit)ʳ. Critical edge case: if r = 0 (exact multiple of 4), use power 4 (NEVER power 0 — e.g. 2⁴ ends in 6, not 1!). And for any nonzero base with exponent literally 0, unit digit is 1.',
+          'The last digit of aⁿ repeats in a short pattern of 1, 2, or 4 steps (depending only on the last digit of a). Always keep the same last digit (for n ≥ 1): 0, 1, 5, 6. Repeat every 2 powers: 4 (odd→4, even→6) and 9 (odd→9, even→1). Repeat every 4 powers: 2, 3, 7, 8.\n\nHow to find it for 2, 3, 7, or 8: divide the power n by 4 and check the remainder r. If r is 1, 2, or 3, use (last digit)ʳ. If r = 0 (exact multiple of 4), use power 4 (NEVER power 0 — e.g. 2⁴ ends in 6, not 1!). Any nonzero number raised to power 0 equals 1.',
       },
       {
-        heading: '5. Max/Min Strict Inequality Bounds',
+        heading: '5. Max/Min Whole-Number Puzzles',
         detail:
-          'In sum-constrained integer puzzles with strict ordering (say distinct integers M < O < N < P < Q summing to 200, with M and N fixed), imagine a fixed pot of ₹200 shared among ranked friends. To maximize ONE variable, starve every movable neighbour down to its smallest allowed integer gap (+1).\n\nExample (M = 21, N = 35 fixed): to maximize Q, push O = M+1 = 22 and P = N+1 = 36, leaving Q = 200 − (21+22+35+36) = 86. To maximize P while keeping P < Q, push O = 22 (leaving P + Q = 122), then split evenly (61, 61) and nudge 1 apart → P = 60, Q = 62. Edge case: check if "distinct" or "strict <" forbids ties!',
+          'When distinct whole numbers must stay in strict order (like M < O < N < P < Q adding to 200, with M and N fixed): to make ONE number as large as possible, make every other changeable number as small as allowed (just +1 above the number before it).\n\nExample (M = 21, N = 35 fixed): to maximize Q, set O = 22 and P = 36, leaving Q = 200 − (21+22+35+36) = 86. To maximize P while keeping P < Q, set O = 22 (so P + Q = 122), split evenly (61, 61), then move 1 apart → P = 60, Q = 62. Always check whether numbers must be "distinct" (no ties allowed).',
       },
       {
-        heading: '6. Remainder Basics & Natural Sums',
+        heading: '6. Remainders & Quick Sum Formulas',
         detail:
-          'Every integer division satisfies the Euclidean identity: Dividend = Divisor × Quotient + Remainder, strictly subject to 0 ≤ R < Divisor. If a problem gives a "remainder" larger than the divisor, keep subtracting the divisor until R sits inside range; if negative (say −3 mod 7), add the divisor (−3 + 7 = 4).\n\nPair this with three instant sum formulas used in Averages and Number Series: first n natural numbers (1+2+…+n) = n(n+1)/2; first n odd numbers (1+3+…+(2n−1)) = n²; first n even numbers (2+4+…+2n) = n(n+1). Quick sanity check for n = 4: naturals = 10, odds = 16, evens = 20.',
+          'Basic division rule: Dividend = Divisor × Quotient + Remainder, where Remainder is from 0 up to (Divisor − 1). If you get a negative remainder (like −3 when dividing by 7), add the divisor: −3 + 7 = 4.\n\nThree handy sum formulas for Averages and Series: 1 + 2 + … + n = n(n+1)/2 | First n odd numbers (1 + 3 + …) = n² | First n even numbers (2 + 4 + …) = n(n+1). Quick check for n = 4: naturals = 10, odds = 16, evens = 20.',
       },
     ],
     workedExample: {
@@ -463,12 +463,12 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
     whyItMatters:
       'Prime tables up to 47 secretly power DI division, Profit & Loss cancellation (₹7,440 ÷ 31, 119 = 17×7, 133 = 19×7), and Number Series. Without them, every calculation feels sluggish.',
     simpleIdea:
-      'HCF (Highest Common Factor) is the BIGGEST ruler that measures two boards with zero leftover wood. LCM (Lowest Common Multiple) is the FIRST time two traffic lights flashing on different cycles blink together again.\n\nBecause LCM already contains all prime building blocks of both numbers (and HCF counts the overlap once), multiplying HCF × LCM always recreates the exact original product a × b!',
+      'HCF (Highest Common Factor) is the BIGGEST number that divides both numbers evenly (no remainder). LCM (Lowest Common Multiple) is the SMALLEST number that both numbers divide into evenly.\n\nFor any TWO numbers a and b: HCF × LCM = a × b.',
     rules: [
       {
         heading: '1. Golden Two-Number Identity',
         detail:
-          'For any two positive integers a and b, HCF picks the lowest power of each shared prime while LCM picks the highest power of every prime. Together they cover every prime power exactly as a × b does, so HCF(a, b) × LCM(a, b) = a × b always holds.\n\nProcedure: given any 3 of the 4 quantities, solve the 4th in one division. Sacred trap: this identity holds strictly for TWO numbers only — never for 3 numbers! Counterexample: for 2, 4, 6, HCF = 2 and LCM = 12, so HCF × LCM = 24 ≠ 48 (= 2 × 4 × 6). Also note HCF always divides LCM evenly.',
+          'For any two positive numbers a and b, HCF keeps the lowest power of shared primes while LCM keeps the highest power of every prime. Together they cover the same prime factors as a × b, so HCF(a, b) × LCM(a, b) = a × b always holds.\n\nUse: given any 3 of these 4 numbers, divide to find the 4th. Trap: this ONLY works for TWO numbers — never for 3 numbers! Example: for 2, 4, 6, HCF = 2 and LCM = 12, so HCF × LCM = 24 ≠ 48 (= 2 × 4 × 6). Also, HCF always divides LCM evenly.',
       },
       {
         heading: '2. Coprime Numbers Rule',
@@ -491,9 +491,9 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
           'Two classic remainder templates dominate SSC CGL and Prelims bell/tile/grouping questions. Template 1 (same remainder r when divided by a, b, c): Number = k × LCM(a, b, c) + r (with 0 ≤ r < smallest divisor; usually k ≥ 1 gives the least number larger than the divisors — watch whether the prompt allows k = 0 giving r itself!).\n\nTemplate 2 (different remainders r₁, r₂, r₃ sharing a constant gap d = a − r₁ = b − r₂ = c − r₃): Number = k × LCM(a, b, c) − d (with k ≥ 1). For "largest 4-digit number", pick the largest k keeping the result ≤ 9,999.',
       },
       {
-        heading: '6. High-Yield Prime Table Anchors',
+        heading: '6. Useful Prime Table Products',
         detail:
-          'Standard school tables stop at 12, yet Banking DI, Profit & Loss, and Series love dividing by primes 13, 17, 19, 23, 29, 31, and 37 — spotting these composites instantaneously avoids frantic trial division.\n\n13×7=91, 13×8=104, 13×9=117 | 17×6=102, 17×7=119, 17×8=136, 17×9=153 | 19×6=114, 19×7=133, 19×8=152, 19×9=171 | 23×4=92, 23×6=138, 23×7=161 | 29×3=87, 29×6=174 | 31×3=93, 31×4=124 | 37×3=111, 37×6=222, 37×9=333 (every 3-digit repdigit aaa = a × 3 × 37!). Watch 91, 119, 133, and 161 — all are multiples of 7.',
+          'Standard tables stop at 12, yet exams often divide by 13, 17, 19, 23, 29, 31, and 37. Learning these common products avoids slow division:\n\n13×7=91, 13×8=104, 13×9=117 | 17×6=102, 17×7=119, 17×8=136, 17×9=153 | 19×6=114, 19×7=133, 19×8=152, 19×9=171 | 23×4=92, 23×6=138, 23×7=161 | 29×3=87, 29×6=174 | 31×3=93, 31×4=124 | 37×3=111, 37×6=222, 37×9=333 (every 3-digit repeat number like 222 or 555 equals digit × 3 × 37). Watch 91, 119, 133, and 161 — all divide by 7.',
       },
     ],
     workedExample: {
@@ -518,7 +518,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
         answer: '9:01:12 AM',
       },
     ],
-    shortcut: 'Magic number 37 × 3 = 111! So 666 ÷ 37 = 18 instantly (6 × 3). Any 3-digit repdigit (111, 222, …, 999) divides cleanly by 37!',
+    shortcut: 'Shortcut for 37: since 37 × 3 = 111, any 3-digit repeated number (111, 222, …, 999) divides evenly by 37. Example: 666 ÷ 37 = 6 × 3 = 18.',
     commonTrap: 'Multiplying by HCF² instead of HCF when computing LCM from ratios, or applying HCF × LCM = a × b × c to three numbers.',
     whenToSkip: 'Direct HCF/LCM takes <20 seconds; clear immediately in Round 1.',
     remember: 'HCF(a,b) × LCM(a,b) = a × b.  Asked word (HCF/LCM) stays on TOP for fractions.',
@@ -535,7 +535,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
     whyItMatters:
       'Number Series appears in nearly every Banking Prelims and Mains paper (usually 3 to 5 questions). Missing series are fast marks, whereas Wrong Number Series is the #1 time-sink trap if you refuse to skip when stuck past 35 seconds.',
     simpleIdea:
-      'Stop staring blankly at numbers hoping magic strikes! Look only at the FIRST number and the LAST number to read the "speedometer" (slope) of the series:\n\n• If the numbers climb gradually (e.g. 12 → 17 → 27 → 44 → 70), it is ALWAYS Addition / Subtraction gaps (or squares/cubes/primes).\n• If term 2 dips down to roughly HALF of term 1 (e.g. 24 → 12 → 12 → 18 → 36), scream "×0.5" immediately! Multipliers rise in half-steps: ×0.5, ×1, ×1.5, ×2, ×2.5.\n• If the numbers explode huge by the end (e.g. 3 → 7 → 22 → 89 → 446), test Multiplication ± Adjustment (×1, ×2, ×3, ×4, ×5).',
+      'Before guessing a series pattern, compare the FIRST number and the LAST number to see how fast it grows.\n\nIf the numbers grow slowly (12 → 17 → 27 → 44 → 70), subtract neighbor terms to find the gaps (or check squares, cubes, and primes).\n\nIf the 2nd number drops to about half of the 1st (24 → 12 → 12 → 18 → 36), try multiplying by 0.5, 1, 1.5, 2, 2.5.\n\nIf the numbers jump up very fast (3 → 7 → 22 → 89 → 446), try multiplying by 1, 2, 3, 4, 5 and then adding or subtracting a small number.',
     rules: [
       {
         heading: '1. Slow Slope — Difference & Double Difference',
@@ -627,7 +627,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
     whyItMatters:
       'Quadratic Equations is the fastest 5-mark gift in RBI Grade A and SBI PO Prelims — a trained candidate clears all 5 in under 60–90 seconds! And in Mains, quadratic root properties (Vieta’s formulas) feed straight into DI and Number Series.',
     simpleIdea:
-      'In ax² + bx + c = 0, you look for two numbers that MULTIPLY to (a × c) and ADD to b — then flip both signs to get the true roots. Because sign-flipping is 100% predictable, you don’t even need to solve the numbers when signs alone tell you which variable is bigger!\n\nThink of the Sign Table as a radar screen: if one equation produces (+, +) and the other produces (−, −), x > y is instantly proven in 0.5 seconds. If BOTH equations have constant term c < 0, each has one positive and one negative root — they ALWAYS crisscross each other, so the answer is instant CND (No Relation)!',
+      'For ax² + bx + c = 0, find two numbers that multiply to (a × c) and add up to b, then flip their signs to get the roots. Because the signs of b and c tell you the signs of both roots right away, check signs BEFORE doing any math.\n\nIf one equation has two positive roots (+, +) and the other has two negative roots (−, −), then x > y immediately.\n\nIf BOTH equations end with a negative constant (c < 0, with a > 0), each equation has one + root and one − root. Since each positive root beats the other’s negative root, the answer is always CND (No relation).',
     rules: [
       {
         heading: '1. Complete 4-Row Sign Table (Equation → Roots)',
@@ -645,7 +645,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
           'To compare roots of a₁x² + b₁x + c₁ = 0 and a₂y² + b₂y + c₂ = 0 (with a₁, a₂ > 0), you normally divide x’s split factors by a₁ and y’s split factors by a₂, creating ugly fractions like 5/2 vs 12/5. Multiplying BOTH sets by the positive number (a₁ × a₂) preserves every inequality direction!\n\nProcedure: factor (a₁·c₁) into raw split pair (r₁, r₂) and apply signs; multiply raw x by a₂ only. Factor (a₂·c₂) into (s₁, s₂) and apply signs; multiply raw y by a₁ only. Clean integers every time! Trap: make sure a₁ and a₂ are both positive before cross-multiplying.',
       },
       {
-        heading: '4. Vieta’s Formulas (Mains Superpower)',
+        heading: '4. Vieta’s Formulas (Sum & Product of Roots)',
         detail:
           'For any quadratic ax² + bx + c = 0 (a ≠ 0) with roots α and β, you do NOT need to calculate α or β separately to find their sum or product: Sum (α + β) = −b ÷ a, and Product (α × β) = c ÷ a.\n\nSBI PO Mains loves pairing Vieta’s formulas with identities like α² + β² = (α + β)² − 2αβ, (α − β)² = (α + β)² − 4αβ, or finding a missing parameter k when one root is double the other (α, 2α). Double-check the negative sign on −b/a — forgetting it when b is negative is the #1 careless error.',
       },
@@ -716,12 +716,12 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
     whyItMatters:
       'Data Sufficiency is the #1 smart-selection weapon in SBI PO Mains and RBI Grade A. Because you do NOT need to finish ugly final multiplications, DS gives higher marks-per-minute than heavy arithmetic — IF you obey the isolation rule.',
     simpleIdea:
-      'Imagine you are a detective testing two separate witness folders: Folder I and Folder II. First open Folder I alone and ask: "Does this guarantee ONE single exact answer?" Now CLOSE Folder I and wipe it completely from your memory! Open Folder II alone and ask the exact same question.\n\nMost students fail DS by accidently keeping a clue from Folder I in their head while reading Folder II (making them falsely think "II alone works!"). Remember: only combine I + II if BOTH fail individually.',
+      'Data Sufficiency asks one simple question: "Do we have enough information to find ONE exact answer?" You do not have to calculate the final ugly number.\n\nAlways test Statement I by itself first. Then FORGET Statement I completely, and test Statement II by itself.\n\nOnly combine I + II if neither statement works on its own. Most mistakes happen when people accidentally keep a clue from Statement I in mind while reading Statement II.',
     rules: [
       {
-        heading: '1. Sacred Isolation Checklist',
+        heading: '1. Keep Statement I and II Separate',
         detail:
-          'Data Sufficiency tests logical discipline more than math. Human memory naturally leaks clues from Statement I into Statement II, causing false "II alone works" errors in RBI Grade A and SBI PO Mains.\n\nStrict checklist: (1) Read the question stem alone and write down what exact quantity or Yes/No you need. (2) Test I completely alone; mark ✓ or ✗. (3) Mentally ERASE I completely and test II alone; mark ✓ or ✗. (4) For 3-statement Mains DS, erase I & II and test III alone. (5) Combine pairs (I+II, I+III, II+III) ONLY from statements that failed alone, and test all 3 only if every pair fails.',
+          'Never mix facts from Statement I when testing Statement II.\n\nStep-by-step order: (1) Read the question and note what exact number (or Yes/No) you need. (2) Test Statement I alone (✓ or ✗). (3) Forget Statement I and test Statement II alone (✓ or ✗). (4) For 3-statement Mains DS, test III alone too. (5) Combine pairs (I+II, I+III, II+III) only from statements that failed alone, and test all 3 only if every pair fails.',
       },
       {
         heading: '2. Unique Answer Requirement',
@@ -794,7 +794,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
     whyItMatters:
       'Q1 vs Q2 looks easy — solve two mini-problems and compare! That is exactly why examiners hide sneaky edge cases (negatives, decimals between 0 and 1, or even-count negative products) to catch careless students rushing at full speed.',
     simpleIdea:
-      'Most people live in a "positive whole number world" (they instinctively test x = 2 or a = 10). SBI PO Mains ruthlessly punishes that habit! A single negative sign flips inequalities backwards (−9 is GREATER than −10!), and a tiny fraction like 0.5 shrinks when squared (0.5² = 0.25) yet explodes when inverted (1 ÷ 0.5 = 2).\n\nAlways compare ONLY the pure numerical values (even when Q1 is speed in km/h and Q2 is time in hours) unless the problem explicitly restricts units.',
+      'Do not test only positive whole numbers like x = 2! Always check negatives and fractions between 0 and 1 too.\n\nNegatives flip comparisons: −9 is GREATER than −10. Fractions between 0 and 1 behave backwards when squared: 0.5² = 0.25 (smaller than 0.5), while 1 ÷ 0.5 = 2 (bigger than 0.5).\n\nIn exams, compare only the plain numbers (e.g. 40 vs 40 gives Q1 = Q2), unless both quantities measure the same thing in different units like m/s vs km/h.',
     rules: [
       {
         heading: '1. The Mandatory 4-Number Stress Test',

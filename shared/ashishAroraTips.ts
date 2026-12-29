@@ -49,11 +49,11 @@ export const ASHISH_ARORA_TIPS: Record<string, AshishAroraChapterTip> = {
   'q-squares-cubes-roots': {
     methodName: 'Speed Foundation (Tables 30, Squares 50, Cubes 30)',
     coreTrick:
-      'Speed Math foundation beats blind mock spamming! Pair Base-50 squares (first part = 25 ± d, last 2 digits = d²) with the 2-second cube-root flip (only 2↔8 and 3↔7 swap; every other ending digit stays itself).',
+      'Learn tables to 30, squares to 50, and cubes to 30 first. For Base-50 squares (26²–75²), find how far the number is from 50 (gap d): left part = 25 ± d, last 2 digits = d² (always 2 digits). For exact cube roots, swap only 2↔8 and 3↔7; keep 0, 1, 4, 5, 6, 9 the same.',
     speedHabits: [
-      'Always keep 2 digits on the right in Base-50 — because (50 ± d)² = 100(25 ± d) + d²: 47² → 25−3 = 22 | 09 = 2,209. Carry extra digit left when d ≥ 10: 62² → 37 | 144 → 3,844.',
+      'Base-50 example: 47² is 3 below 50 → left = 25 − 3 = 22, right = 3² = 09 (write 0 to keep 2 digits) → 2,209. If d² is 100 or more, carry left: 62² → 25+12 = 37, 12² = 144 → 3,844.',
       'Spot 256, 512, 1024, 4096 immediately as powers of 2 (and 0.8⁴ = 0.4096!).',
-      'Remember the exam favourite: x² = 16 gives ±4, while √16 gives +4 ONLY.',
+      'Remember the exam favourite: x² = 16 gives ±4, while √16 gives +4 only.',
     ],
     dailyDrill: 'Drill Cards (Levels 1–3) until squares 10–50 and cubes 1–20 fire in under 2 seconds.',
   },
@@ -73,7 +73,7 @@ export const ASHISH_ARORA_TIPS: Record<string, AshishAroraChapterTip> = {
     coreTrick:
       'Knowing prime tables up to 47 (especially 13, 17, 19, 23, 29, 37) lets you slice ugly DI and P&L fractions in one look instead of doing long division on rough paper.',
     speedHabits: [
-      'Lock 37 × 3 = 111! Any repdigit (222, 333, 666, 999) divides cleanly by 37.',
+      'Remember 37 × 3 = 111: any 3-digit repeat number (222, 333, 666, 999) divides evenly by 37.',
       'Check ratio + HCF fast: LCM = HCF × a × b (never multiply by HCF twice!).',
       'For fraction HCF/LCM, keep the asked word (HCF or LCM) strictly in the numerator.',
     ],
@@ -124,7 +124,7 @@ export const ASHISH_ARORA_TIPS: Record<string, AshishAroraChapterTip> = {
     dailyDrill: 'Do 3 Q1/Q2 comparisons right after DS inside your daily Checklist.',
   },
   'q-ratio-crossmult': {
-    methodName: 'Ratio Method & Cross-Multiplication (Kill x & y)',
+    methodName: 'Ratio Method & Cross-Multiplication (Skip x & y)',
     coreTrick:
       'Ditch simultaneous x & y equations! When two ratios shift by different rupee amounts (Income A:B → Exp C:D), use Cross-Multiplication: |AD − BC| units = |CS₂ − DS₁|. Plug 1 unit strictly into the TOP (initial) row!',
     speedHabits: [
@@ -296,7 +296,7 @@ export const ASHISH_ARORA_TIPS: Record<string, AshishAroraChapterTip> = {
       'Scan endpoints directly with your eyes along open gates — > beats ≥ beats =. On Mains coded sets, write the 5 tiny symbol pairs ONCE in the corner and jump straight to semicolon ";" shortcut bridges!',
     speedHabits: [
       'Check Either–Or immediately whenever matching endpoints fail alone.',
-      'Strict proven V < T kills inclusive V ≤ T in Banking exams!',
+      'In Banking exams, proven strict V < T makes inclusive V ≤ T FALSE.',
       'Opposite gate anywhere along the path = broken road (no relation).',
     ],
     dailyDrill: 'Hit 5 Inequalities in under 55 seconds with zero careless flips.',
@@ -368,9 +368,9 @@ export const ASHISH_ARORA_TIPS: Record<string, AshishAroraChapterTip> = {
     dailyDrill: 'Always inspect Final Step of Mains Input–Output for 30s before deciding attempt vs skip.',
   },
   'r-critical-reasoning': {
-    methodName: 'Extreme-Word Killer (Highest Mains ROI)',
+    methodName: 'Drop Extreme Words (High Mains Score)',
     coreTrick:
-      'While everyone wastes 10 minutes on mega puzzles, Critical Reasoning hands you clean marks in 30–40s per Q! Cross out extreme words ("all", "only", "never", "solely", "completely") and test assumptions by flipping them opposite (Negation Test).',
+      'In Critical Reasoning, you can score fast marks (30–40s each) without heavy rough work. Rule out extreme words ("all", "only", "never", "solely", "completely") and test assumptions by flipping them to the opposite (Negation Test).',
     speedHabits: [
       'Check scope switches: "NEW vs EXISTING", "BUY vs EAT", "mixed response vs everyone".',
       'In Cause & Effect: the PROBLEM (5× fraud) is the Cause; committees/rules are Effects.',

@@ -48,12 +48,12 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
   },
   'q-si-ci': {
     intuitiveHook:
-      'Simple Interest pays flat pocket money every single year. Compound Interest is a snowball — last year’s interest earns extra interest of its own! That is why 2Y uses 2:1 and 3Y uses 3:3:1.',
+      'Simple Interest adds the exact same amount every year (on the starting sum only). Compound Interest also earns interest on your past interest — that is why 2 years uses the 2:1 pattern and 3 years uses 3:3:1.',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
-      methodName: 'Pascal Ratio Method (2:1, 3:3:1, 4:6:4:1)',
+      methodName: 'Quick Ratio Pattern (2:1, 3:3:1, 4:6:4:1)',
       coreTrick:
-        'Kill the bulky (1 + R/100)³ formula forever! Take R% of P to get a, R% of a to get b, and R% of b to get c. Multiply by 2:1 (for 2Y) or 3:3:1 (for 3Y). Even better: the FIRST term is always SI, and everything after it is directly (CI − SI)!',
+        'Skip the long (1 + R/100)³ formula! Find a = R% of P, then b = R% of a, then c = R% of b. For 2 years, CI = 2a + b. For 3 years, CI = 3a + 3b + c. Notice the first part (3a) is always SI, and the rest (3b + c) is (CI − SI).',
       whenToUse:
         'Exact 2Y/3Y CI totals, (CI − SI) differences, and awkward rates like 12.5% or 16.67%.',
       quickSteps: [
@@ -88,7 +88,7 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
   },
   'q-ab-successive': {
     intuitiveHook:
-      'Whenever two numbers multiply to the same fixed budget (Price × Qty = ₹500), raising one forces the other to shrink — imagine stretching a rubber sheet sideways: keeping the area equal pulls the height down.',
+      'When two numbers multiply to a fixed total (Price × Qty = ₹500), raising one forces the other to drop — if Price goes up by +1/4 (+25%), Qty must drop by −1/5 (−20%) to keep the total the same.',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Ratio Table Before → After',
@@ -128,7 +128,7 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
   },
   'q-time-work-pipes': {
     intuitiveHook:
-      'Ditch 1/12 + 1/18 fractions forever! Think of the job as building a wall of LEGO bricks: pick a smart brick count (LCM of days) so every worker lays clean whole bricks per day — and a leaking pipe simply steals bricks!',
+      'Skip fractions like 1/12 + 1/18! Pick Total Work = LCM of all given days so each worker does a clean whole number of units per day. A leaking pipe simply removes units (negative rate).',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Efficiency Ratio & Chain Rule (MDH/W)',
@@ -168,7 +168,7 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
   },
   'q-tsd-trains': {
     intuitiveHook:
-      'Same distance is a seesaw: go 20% faster and time shrinks automatically! And when two trains cross each other, imagine walking past a parked train — you walk your own body length PLUS the whole other train’s length.',
+      'For the same distance, higher speed means less time (speed ratio 4:5 gives time ratio 5:4). When two trains cross each other, total distance covered is ALWAYS both train lengths added together (L₁ + L₂).',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Stoppage Formula & Meet-After-Crossing',
@@ -219,7 +219,7 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
       quickSteps: [
         'Write B = (D+U)/2 and S = (D−U)/2 in one glance.',
         'Round-trip total T = (2Bd) ÷ (B²−S²)  |  Time gap ΔT = (2Sd) ÷ (B²−S²).',
-        'Check if D + U = T (or a clean factor of T) for an instant d = D×U kill.',
+        'Check if D + U = T (or a clean factor of T) to spot d = D×U instantly.',
       ],
     },
     comparison: {
@@ -287,7 +287,7 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
   },
   'q-mixtures-alligation': {
     intuitiveHook:
-      'Alligation is a playground seesaw: the final blend always sits between Cheap and Dear — and pulls heavier toward whichever side it leans closer to! In replacement jars, remember draw #2 pours out a MIX, never pure liquid.',
+      'Alligation finds the mix ratio between a cheaper and a costlier rate: the final mix sits between both, and gets more weight from whichever side it is closer to. In repeated replacement, after the 1st draw you remove a MIX — never pure liquid.',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Constant-Substance Lock (Zero Equations)',
@@ -327,7 +327,7 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
   },
   'q-pnc-probability': {
     intuitiveHook:
-      'Pick C (Combination) when grabbing a handful (order doesn’t care), pick P (Permutation) when handing out Gold-Silver-Bronze medals (order matters!). And whenever you read "at least one", flip straight to 1 − P(none)!',
+      'Use C (Combination) when order does not matter (picking a group). Use P (Permutation) when order matters (1st/2nd/3rd place, codes, or seating). For "at least one", calculate 1 − P(none).',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Slot Filling & Complementary Subtraction',
@@ -367,7 +367,7 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
   },
   'q-data-interpretation': {
     intuitiveHook:
-      'Think of DI like reading a restaurant menu before ordering: check the units (Lakhs vs Crores) and footnotes for 15 calm seconds first. And if two slices live in the same pie, throw away the giant rupee total completely!',
+      'Always read DI titles, units (Lakhs vs Crores), and footnotes for 15–20 seconds before calculating. If two slices come from the same pie or total, ignore the big rupee total and compare % or degrees directly.',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Visual Option Gap & Cancel-Pool Scan',
@@ -407,7 +407,7 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
   },
   'q-mensuration': {
     intuitiveHook:
-      'Sort every shape question into 3 buckets: Fence (1D perimeter, m), Paint (2D area/TSA, m² — remember Hemisphere TSA adds the flat lid!), and Water (3D volume, m³). Melting never loses water — cancel π immediately!',
+      'Keep 3 measures separate: Perimeter (length around, in m), Area/Surface Area (outside surface, in m² — Hemisphere TSA includes the flat circle top!), and Volume (space inside, in m³). Melting keeps Volume equal, so cancel π first.',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
       methodName: '11-Divisibility Check & Ratio Scaling',
@@ -446,7 +446,7 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
   },
   'q-geometry-trig-apgp': {
     intuitiveHook:
-      'Think of Pythagorean triplets (3-4-5, 5-12-13, 8-15-17) as instant right-triangle shortcuts, and AP/GP as steady climbing stairs — AP climbs by adding the same step, GP climbs by multiplying the same zoom factor (both using n − 1)!',
+      'Learn common right-triangle triplets (3-4-5, 5-12-13, 8-15-17) so you skip Pythagoras squaring. In sequences, AP adds the same gap each step while GP multiplies by the same number each step — both use (n − 1) jumps for the nth term.',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Prime Cancellation & Triplet Snap',

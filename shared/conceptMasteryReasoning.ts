@@ -8,7 +8,7 @@ import type { ConceptMasteryGuide } from './conceptMasteryTypes';
 export const CONCEPT_MASTERY_REASONING: Record<string, ConceptMasteryGuide> = {
   'r-syllogism': {
     intuitiveHook:
-      'Picture Venn circles as fenced pastures. "Only a few A are B" means A has one foot INSIDE B and one foot permanently CHAINED outside B — so all of A can never squeeze into B, while B is still totally free to hop inside A!',
+      '"Only a few A are B" means TWO things: some A are B, AND some A are definitely NOT B. So all of A can never fit inside B — though all of B can still fit inside A.',
     companionMethod: {
       badge: 'Zero-Error Logic',
       methodName: '100-50 Fast Sanity Cross-Check',
@@ -46,18 +46,18 @@ export const CONCEPT_MASTERY_REASONING: Record<string, ConceptMasteryGuide> = {
   },
   'r-inequality': {
     intuitiveHook:
-      'Think of every inequality sign as a one-way turnstile gate: > lets you walk right, < blocks you going right, and = is an open doorway both ways. One single flipped gate crashes the entire road!',
+      'Read each symbol as a direction: ">" lets you go left to right, "<" goes right to left, and "=" works both ways. If even one sign flips against your path, there is no definite relation.',
     companionMethod: {
       badge: 'Zero-Error Logic',
-      methodName: 'Open-Door Eye Scan & Corner Legend',
+      methodName: 'Quick Eye Scan & Corner Key',
       coreTrick:
-        'Never rewrite long statements on rough paper! Place your eyes on endpoint 1 and glide toward endpoint 2 checking gate direction. On coded Mains sets, jot a tiny 5-symbol key in the corner once and scan straight off the screen.',
+        'Do not rewrite long statements. Follow the chain with your eyes from the first letter to the second, checking sign directions (> beats ≥ beats =). For coded sets, write a tiny 5-symbol key in the corner once and scan straight from the screen.',
       whenToUse:
         'All direct, semicolon-bridged, and coded Inequalities in Prelims & SBI PO Mains.',
       quickSteps: [
-        'Walk from Start → End; walking backward flips > to < and ≥ to ≤.',
-        'Strongest aligned gate wins (> beats ≥ beats =); any flip = broken bridge.',
-        'Remember strict kills inclusive in Banking: proven V < T makes V ≤ T FALSE!',
+        'Move Start → End; moving right-to-left flips > to < and ≥ to ≤.',
+        'Strongest same-direction sign wins (> beats ≥ beats =); any flip means no relation.',
+        'In Banking exams, a strict result beats inclusive: proven V < T makes V ≤ T FALSE.',
       ],
     },
     comparison: {
@@ -80,13 +80,13 @@ export const CONCEPT_MASTERY_REASONING: Record<string, ConceptMasteryGuide> = {
     mentalBlueprint: [
       { label: 'Spot Bridges First', hint: 'Scan after ";" before calling broken' },
       { label: 'Priority Ladder', hint: '> beats ≥ beats = along aligned path' },
-      { label: 'Strict Kills Inclusive', hint: 'Proven < kills ≤ · Proven ≥ kills >' },
+      { label: 'Strict Beats Inclusive', hint: 'Proven < makes ≤ FALSE · Proven ≥ makes > FALSE' },
       { label: 'Check Either–Or', hint: 'Same endpoints covering >, <, = cleanly' },
     ],
   },
   'r-blood-relations': {
     intuitiveHook:
-      'Think of a family tree like floors of an apartment building: grandparents on floor +2, parents on +1, you/siblings/spouse on 0, kids on −1, grandkids on −2. Tag every person (+) or (−) — never guess gender from a name!',
+      'Think of a family tree as levels: grandparents (+2), parents (+1), you/siblings/spouse (0), children (−1), grandchildren (−2). Mark everyone (+) male, (−) female, or (?) unknown — never guess gender from a name.',
     companionMethod: {
       badge: 'Zero-Error Logic',
       methodName: 'Gender + Floor Filter (Skip Drawing!)',
@@ -124,7 +124,7 @@ export const CONCEPT_MASTERY_REASONING: Record<string, ConceptMasteryGuide> = {
   },
   'r-direction-sense': {
     intuitiveHook:
-      'Skip crooked pencil zig-zags! Drop the starting point at (0, 0) on an invisible compass grid: North/South fight each other vertically (N − S), East/West fight horizontally (E − W) — and the straight shortcut is always Pythagoras!',
+      'Put the start at (0, 0) instead of guessing lengths by hand: subtract North − South for vertical distance and East − West for horizontal distance, then use Pythagoras for the straight-line distance.',
     companionMethod: {
       badge: 'Zero-Error Logic',
       methodName: 'NESW Cancel & Shadow Rule',
@@ -162,7 +162,7 @@ export const CONCEPT_MASTERY_REASONING: Record<string, ConceptMasteryGuide> = {
   },
   'r-coding-alphabet': {
     intuitiveHook:
-      'Think of the alphabet as a row of 26 locker numbers: EJOTY (5·10·15·20·25) gives you instant landmarks, and every letter’s mirror partner (A↔Z, B↔Y, L↔O) always adds up to exactly 27!',
+      'Treat A–Z as numbers 1 to 26: memorize EJOTY (5·10·15·20·25) to find any letter fast, and remember opposite letters (A↔Z, B↔Y, L↔O) always add up to 27.',
     companionMethod: {
       badge: 'Zero-Error Logic',
       methodName: 'Common-Word Intersect (Chinese Coding)',
@@ -199,7 +199,7 @@ export const CONCEPT_MASTERY_REASONING: Record<string, ConceptMasteryGuide> = {
   },
   'r-words-ranking': {
     intuitiveHook:
-      'Think of Ranking like counting chairs in a cinema: if you are 7th from the left AND 5th from the right, you got counted TWICE — so subtract 1 (7 + 5 − 1 = 11 chairs!). For anagrams, anchor the extreme end first.',
+      'If you are 7th from the left AND 5th from the right, you got counted twice — so subtract 1: 7 + 5 − 1 = 11 people total. For word puzzles, lock the most fixed end letter first.',
     companionMethod: {
       badge: 'Zero-Error Logic',
       methodName: 'Total vs Sum Overlap Check',
@@ -236,7 +236,7 @@ export const CONCEPT_MASTERY_REASONING: Record<string, ConceptMasteryGuide> = {
   },
   'r-seating-puzzles': {
     intuitiveHook:
-      'Think of a circular table like a rubber band — snip it open into a straight "Thread" line so left and right sit side-by-side cleanly! And the second a clue splits into two options, draw Case 1 & Case 2 side-by-side — never erase!',
+      'Draw a circle as a straight numbered row (1 to N, wrapping N back to 1) so left and right are easy to read. When a clue allows 2 options, write Case 1 and Case 2 side-by-side instead of erasing.',
     companionMethod: {
       badge: 'Zero-Error Logic',
       methodName: 'Thread Method + 4-Step Funnel',
@@ -274,7 +274,7 @@ export const CONCEPT_MASTERY_REASONING: Record<string, ConceptMasteryGuide> = {
   },
   'r-input-output-ds': {
     intuitiveHook:
-      'Watching a librarian sort messy books step-by-step confuses everyone — jump straight to the finished shelf (FINAL step) first to see the rule immediately! Then use 1-letter initials so tracing takes a fraction of the ink.',
+      'In Machine Input–Output, read the FINAL step first — it shows the finished sorting rule straight away. Then write only the first letter of each word (a, c, d) to trace steps quickly.',
     companionMethod: {
       badge: 'Zero-Error Logic',
       methodName: 'Final-Step Reverse Trace & Sealed DS',
@@ -311,12 +311,12 @@ export const CONCEPT_MASTERY_REASONING: Record<string, ConceptMasteryGuide> = {
   },
   'r-critical-reasoning': {
     intuitiveHook:
-      'Think of Critical Reasoning like a strict courtroom lawyer: you are ONLY allowed to use words written in the paragraph! Extreme promises ("all", "only", "never", "solely") and outside trivia lose the case every single time.',
+      'Only trust what is actually written in the passage! Wrong options usually sneak in extreme words ("all", "only", "never", "solely") or outside facts not stated anywhere in the text.',
     companionMethod: {
       badge: 'Zero-Error Logic',
-      methodName: 'Negation Test + Scope-Word Microscope',
+      methodName: 'Negation Test & Exact-Word Check',
       coreTrick:
-        'Test Assumptions by flipping them to their exact opposite — if the author’s statement collapses, it IS implicit! For Inferences and Causes, circle scope words (NEW vs EXISTING, Buyer vs User, Intent vs Result, Mixed vs All) — distractors almost always swap one quiet word.',
+        'Test an Assumption by flipping it to its opposite — if the statement stops making sense, the assumption is valid. For Inferences and Causes, compare exact wording (NEW vs EXISTING, Buyer vs User, Intent vs Result, Mixed vs All) because wrong options quietly swap one word.',
       whenToUse:
         'SBI PO Mains (8–12 quick marks!) & RBI Grade A standalone Assumption / Inference / Cause sets.',
       quickSteps: [
@@ -337,10 +337,10 @@ export const CONCEPT_MASTERY_REASONING: Record<string, ConceptMasteryGuide> = {
         'Scope word check on II: stem says "NEW buildings", II swaps to "EXISTING" → FALSE!',
       ],
       answer: 'Only I is implicit',
-      whyFaster: 'Negation + scope-word matching turns fuzzy reading into binary courtroom checks.',
+      whyFaster: 'Flipping assumptions and checking exact word changes removes guesswork.',
     },
     mentalBlueprint: [
-      { label: 'Kill Extreme Words', hint: 'Drop all, only, never, solely, completely' },
+      { label: 'Drop Extreme Words', hint: 'Drop all, only, never, solely, completely' },
       { label: 'Negation Test', hint: 'Flip assumption; if stem dies → VALID' },
       { label: 'Check Scope Swaps', hint: 'NEW vs OLD · Buyer vs User · Intent vs Result' },
       { label: 'Re-Read Negatives', hint: 'Underline CANNOT / NOT / WEAKENS twice' },
@@ -348,7 +348,7 @@ export const CONCEPT_MASTERY_REASONING: Record<string, ConceptMasteryGuide> = {
   },
   'r-series-analogy-odd': {
     intuitiveHook:
-      'Think of alphanumeric counting like two people walking toward each other or away: Opposite directions (L + R) ADD distance, Same directions (L + L or R + R) SUBTRACT — and you ALWAYS count from the side named LAST!',
+      'For position questions like "5th left of 9th from the right": opposite sides (L + R) ADD (9 + 5 = 14); same sides (L + L or R + R) SUBTRACT. Always count from the side named LAST.',
     companionMethod: {
       badge: 'Zero-Error Logic',
       methodName: 'Template Brackets & Chunk Factoring',
@@ -385,7 +385,7 @@ export const CONCEPT_MASTERY_REASONING: Record<string, ConceptMasteryGuide> = {
   },
   'r-clocks-calendars': {
     intuitiveHook:
-      'Clocks and Calendars run on just two tiny leftovers: the minute hand gains 5.5° every minute (so angle = |30H − 5.5M|), and calendars repeat every 7 days (so only the remainder mod 7 ever shifts a weekday!).',
+      'Two quick rules cover Clocks and Calendars: the minute hand gains 5.5° per minute (so angle = |30H − 5.5M|), and weekdays repeat every 7 days (so only the remainder after dividing by 7 matters).',
     companionMethod: {
       badge: 'Zero-Error Logic',
       methodName: 'Mental 5.5M Split & Knuckle Mod-7',

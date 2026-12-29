@@ -213,7 +213,7 @@ export const QUANT_RULE_EXAMPLES_PART_2: Record<string, RuleQuickExample> = {
     takeaway: 'Always divide free items by TOTAL items taken home (X + Y), never by paid items alone (X).',
   },
   'q-profit-loss:4': {
-    title: 'Faulty Weight Cheater Gain %',
+    title: 'Faulty Weight (Dishonest Seller) Gain %',
     prompt: 'A grocer claims to sell rice at cost price but uses an 800 g weight instead of 1 kg (1,000 g). Find his actual gain %.',
     steps: [
       'Identify what the customer pays for (Claimed = 1,000 g) and what leaves the shop (Actual cost = 800 g).',
@@ -273,7 +273,7 @@ export const QUANT_RULE_EXAMPLES_PART_2: Record<string, RuleQuickExample> = {
     takeaway: 'Under SI, count the (n − 1) parts of extra interest you earn — never multiply time directly by n.',
   },
   'q-si-ci:1': {
-    title: 'CI Snowball Exponential Rule',
+    title: 'CI Compounding Power Rule',
     prompt: 'A sum at Compound Interest doubles itself in 5 years. In how many years will it become 8 times itself?',
     steps: [
       'Express the target multiple as a power of the first multiple: 8 = 2³ (so exponent m = 3).',
@@ -558,7 +558,7 @@ export const QUANT_RULE_EXAMPLES_PART_2: Record<string, RuleQuickExample> = {
       'Result = 48 km/h (strictly below the plain average 50 km/h!).',
     ],
     answer: '48 km/h (check on 120 km one-way: 240 ÷ (3 + 2) = 48 km/h)',
-    takeaway: 'For equal distances, harmonic mean is always strictly lower than (S₁ + S₂) ÷ 2 because you spend longer moving slowly.',
+    takeaway: 'For equal distances, average speed is always lower than (S₁ + S₂) ÷ 2 because you spend more time at the slower speed.',
   },
   'q-tsd-trains:5': {
     title: 'Minutes-Per-km Multi-Leg Clock',

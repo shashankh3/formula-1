@@ -47,7 +47,7 @@ export const STUDIFIED_CHECKLIST_STEPS: StudifiedChecklistStep[] = [
     label: 'Arithmetic & DS',
     targetText: '5 Qs • Ratio / LCM',
     topicId: 'bank-arithmetic',
-    tip: 'Kaushik & Ashish rule: Kill x-equations with Ratio, Cross-Multiply, LCM & Alligation.',
+    tip: 'Use Ratio, Cross-Multiply, LCM & Alligation instead of long x-equations.',
   },
   {
     step: 6,
@@ -97,7 +97,7 @@ export const STUDIFIED_PLAYBOOK_CARDS: DojoCardItem[] = [
   {
     id: 'st-ratio-method',
     category: 'Arithmetic',
-    front: 'Ratio Method (Ditch x & y Variables)',
+    front: 'Ratio Method (Skip x & y Variables)',
     primary: 'Convert % & words into integer ratio units',
     secondary: '1 Ratio Unit = Actual Gap ÷ Unit Gap',
     detail: 'Ideal for Partnerships, Ages, P&L, SI/CI & Speed-Time-Distance.',
@@ -118,7 +118,7 @@ export const STUDIFIED_PLAYBOOK_CARDS: DojoCardItem[] = [
     front: 'LCM Method (Time & Work / Pipes)',
     primary: 'Total Work = LCM of all given days/hours',
     secondary: 'Efficiency (units/day) = Total Work ÷ Time',
-    detail: 'Kills 1/12 + 1/18 fraction algebra completely. Negative efficiency = leak pipe.',
+    detail: 'Avoids 1/12 + 1/18 fraction math completely. Negative rate = leak pipe.',
     trap: 'For "leaves X days before finish", add X days of their work to total & divide by ALL.',
   },
   {
@@ -385,7 +385,7 @@ export function getStudifiedTipForTopic(
     case 'quadratic':
       return {
         methodName: 'Sign First, Cross-Multiply a',
-        tip: 'Compare signs before factoring. Multiply roots by the opposite coefficient to kill fractions.',
+        tip: 'Compare signs before factoring. Multiply roots by the opposite leading number to avoid fractions.',
         kind: 'quad_cross',
       };
     case 'data-interpretation':

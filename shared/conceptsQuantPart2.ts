@@ -97,7 +97,7 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
     whyItMatters:
       'In Data Interpretation tables, examiners often ask the average of five 4-digit numbers (like 1,248 + 1,263 + 1,239 + 1,255 + 1,245). Adding those blindly wastes 30 seconds and invites carry errors; the Deviation Method finishes it mentally in 5 seconds!',
     simpleIdea:
-      'Imagine 5 friends holding unequal piles of coins: ₹498, ₹506, ₹492, ₹504, ₹510. "Average" simply means putting everyone’s extra coins into a middle pot and sharing equally so all 5 piles match.\n\nInstead of counting all 2,510 coins, pretend everyone already has ₹500 (your Assumed Base)! Now track ONLY the tiny leftovers: −2, +6, −8, +4, +10. That adds up to +10 coins in the pot. Split +10 across 5 friends = +2 each → True Average = 500 + 2 = ₹502!',
+      'Think of Average as sharing everything equally among everyone in the group. You do not have to add giant numbers like 496 + 512 + 488 + 504 + 520 + 498.\n\nPick one easy middle number (say 500) and write only how far each number is from 500: −4, +12, −12, +4, +20, −2.\n\nThose small gaps add up to +18. Divide +18 by 6 numbers = +3. So the true average is 500 + 3 = 503!',
     rules: [
       {
         heading: '1. Weighted Deviation Formula',
@@ -168,9 +168,9 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
     examTags: ['RBI', 'SBI Pre', 'SBI Mains', 'SSC'],
     practiceTopicId: 'profit-loss',
     whyItMatters:
-      'Profit & Loss is packed with classic exam traps that look innocent yet punish anyone dividing by the wrong base (CP vs SP vs MP, or X vs X+Y, or 1000g vs actual weight). Knowing these 7 sacred bases guarantees 100% accuracy.',
+      'Profit & Loss has common exam traps where students divide by the wrong starting number (CP vs SP vs MP, X vs X+Y, or 1000g vs actual weight). Knowing these 7 base rules keeps your answers accurate.',
     simpleIdea:
-      'Think of three price tags attached to every product:\n1. CP (Cost Price): what the shopkeeper PAID to buy/make it. Profit % and Loss % live on CP (unless explicitly told "calculated on SP").\n2. MP (Marked Price / MRP): the inflated price tag stuck on the box. Markup % goes UP from CP to MP. Discount % ALWAYS cuts DOWN from MP.\n3. SP (Selling Price): the final cash paid by the customer — where Profit and Discount shake hands!\n\nWhenever you chain multiple markups, discounts, or a cheater’s faulty weight, convert every single step into a fraction multiplier (SP/CP) and multiply them together in ONE clean line!',
+      'Every product has three prices:\n\n1. CP (Cost Price): what the shop paid to buy or make it. Profit % and Loss % are calculated on CP (unless the question says "on SP").\n\n2. MP (Marked Price / MRP): the tag price printed on the item. Markup % goes UP from CP to MP. Discount % always comes OFF MP.\n\n3. SP (Selling Price): the final amount the customer pays.\n\nWhen a question combines markup, discount, and a faulty weight, turn each step into a fraction (SP ÷ CP) and multiply them together in one line.',
     rules: [
       {
         heading: '1. Golden CP ↔ MP Direct Bridge',
@@ -193,7 +193,7 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
           'Discount always measures what you got free divided by the total marked price of everything you carried out the door — both paid and free items. In "Buy 3 Get 1 Free," you pay for 3 items while taking home 4 identical items.\n\nFormula: Discount % = Free ÷ Total × 100 = Y ÷ (X + Y) × 100. If a store adds an extra cash discount d% on top of "Buy X Get Y Free," convert the freebie to a multiplier X ÷ (X + Y) and multiply by (1 − d/100). Trap: dividing Y by X (getting 33.33% for Buy 3 Get 1) is the #1 exam trap in this topic.',
       },
       {
-        heading: '5. Faulty Weight (Cheater Shopkeeper)',
+        heading: '5. Faulty Weight (Dishonest Shopkeeper)',
         detail:
           'Suppose a dealer claims to sell 1,000 g at cost price but secretly gives only 800 g. He recovers money for 1,000 g while spending only the cost of 800 g, so his actual investment (denominator) is 800 g — never 1,000 g.\n\nFormula (at CP): Gain % = (Claimed − Actual) ÷ Actual × 100. If he also adds a markup, discount, or extra profit % at the same time, include (Claimed ÷ Actual) inside your SP/CP multiplier chain. Trap: SSC and Banking options almost always include (Claimed − Actual) ÷ Claimed (20% instead of 25%) to catch rushed candidates.',
       },
@@ -259,13 +259,13 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
     unit: 'Arithmetic',
     order: 14,
     title: 'Simple & Compound Interest (SI & CI)',
-    tagline: 'Linear growth vs snowball powers, 2Y/3Y diff ratios & compounding frequency',
+    tagline: 'Flat SI vs compounding CI powers, 2Y/3Y diff ratios & compounding frequency',
     examTags: ['RBI', 'SBI Pre', 'SBI Mains', 'SSC'],
     practiceTopicId: 'si-ci',
     whyItMatters:
       'SI/CI problems look scary because of exponents like (1 + R/100)³ — yet Banking exams almost ALWAYS pick friendly rates (5%, 10%, 12%, 15%, 20%, 25%) where fraction tree / ratio rules solve them in 15 seconds with zero exponent pain!',
     simpleIdea:
-      'Think of SI (Simple Interest) as straight stairs: every year you earn the exact same rupee interest on the ORIGINAL principal only. So if ₹1,000 earns ₹100 in Year 1, it earns ₹100 in Year 2, ₹100 in Year 3, forever!\n\nThink of CI (Compound Interest) as a snowball rolling downhill: in Year 2, you earn interest on Principal PLUS interest on Year 1’s interest! That tiny "interest on interest" IS literally (CI − SI). Because CI multiplies your money every cycle, doubling in 5 years turns into 4× in 10 years and 8× in 15 years (powers, NEVER addition!).',
+      'In Simple Interest (SI), you earn the exact same amount of interest every year — always calculated on your starting amount only. If ₹1,000 earns ₹100 in Year 1, it earns ₹100 in Year 2, ₹100 in Year 3, and so on.\n\nIn Compound Interest (CI), you earn interest on your starting amount AND on past interest too. That extra "interest on interest" is the difference (CI − SI).\n\nBecause CI multiplies your money each cycle instead of adding a flat amount, money that doubles (×2) in 5 years becomes 4× (2²) in 10 years and 8× (2³) in 15 years.',
     rules: [
       {
         heading: '1. SI Linear "n-Times" Rule',
@@ -273,9 +273,9 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
           'Under Simple Interest, your original Principal P never grows — only the earned interest piles up at a constant rate per year. So to become n times your starting sum, you actually earn (n − 1) parts of interest, NOT n parts!\n\nFormula (at constant rate R): (n₁ − 1) ÷ T₁ = (n₂ − 1) ÷ T₂. Similarly, at constant time T: (n₁ − 1) ÷ R₁ = (n₂ − 1) ÷ R₂. Example: doubling (+1P) in 5 years means tripling (+2P) takes 10 years. Trap: multiplying time by n instead of (n − 1) — claiming 2× in 5y gives 3× in 7.5y is the classic mistake.',
       },
       {
-        heading: '2. CI Snowball Power Rule',
+        heading: '2. CI Compounding Power Rule',
         detail:
-          'Under Compound Interest, each fixed time block T multiplies your ENTIRE balance by the same growth factor k, because interest itself starts earning interest. So in 1 block you reach k¹×, in 2 blocks k²×, and in m blocks kᵐ×.\n\nFormula: ×k in T years ⇒ ×kᵐ in m × T years. Match both multiples to the same base (e.g., 4 = 2², 8 = 2³, 27 = 3³) and multiply time by the exponent m. Trap: applying the linear SI rule to CI (saying doubling in 5y gives 4× in 15y instead of 10y) instantly costs the mark.',
+          'Under Compound Interest, each fixed time period T multiplies your WHOLE balance by the same number k (because interest also earns interest). So after 1 period it is k×, after 2 periods k²×, after 3 periods k³×.\n\nRule: if money becomes k times in T years, it becomes kᵐ times in m × T years. Example: doubles (2¹) in 5 yrs → becomes 4× (2²) in 2 × 5 = 10 yrs → becomes 8× (2³) in 3 × 5 = 15 yrs. Trap: do not apply the SI rule here (saying 4× takes 15 yrs is wrong!).',
       },
       {
         heading: '3. Memorized 2-Year Effective CI Rates',
@@ -426,7 +426,7 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
     whyItMatters:
       'Time & Work / Pipes shows up in every single Prelims, Mains, and SSC paper — and school-method fraction algebra (1/12 + 1/18 − 1/30) is painfully slow and error-prone. LCM Bricks eliminates fractions completely!',
     simpleIdea:
-      'Never say "A does 1/12 of the job per day"! Pick a brick count equal to the LCM of all day-counts (for 12 and 18 days, say the job is building a 36-brick wall!). Immediately A lays 3 bricks/day and B lays 2 bricks/day — zero fractions, pure counting!\n\nIf a pipe is a leak/outlet, it simply steals bricks (negative speed!). And if someone leaves X days BEFORE the wall finishes, use the genius shortcut: pretend they DID stay, ADD their missed bricks to the pile, and divide by ALL workers!',
+      'Pick a simple whole number for Total Work using the LCM of all given days (instead of slow fractions like 1/12 + 1/18). For 12 days and 18 days, say the job is 36 units of work. Then A does 3 units/day and B does 2 units/day — easy counting!\n\nA drain or leak pipe works backwards, so give it a negative rate (it removes units).\n\nIf a worker leaves X days BEFORE the job ends, pretend they stayed until the end: add their X days of extra work to the total, then divide by ALL workers together.',
     rules: [
       {
         heading: '1. Core LCM Setup',
@@ -505,7 +505,7 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
     whyItMatters:
       'TSD & Trains test unit discipline under speed pressure. Almost every mistake happens for just two silly reasons: swapping 5/18 with 18/5, or forgetting to add BOTH lengths when trains pass each other.',
     simpleIdea:
-      'One core equation powers everything: Distance = Speed × Time. For the SAME distance, Speed and Time flip like a seesaw — if you drive in ratio 7 : 6 faster, your trip takes time in ratio 6 : 7 shorter!\n\nWhen two moving objects interact, freeze one of them mentally: moving TOWARDS each other makes them close the gap faster (ADD speeds: S₁ + S₂). Chasing in the SAME direction makes the gap shrink slower (SUBTRACT speeds: |S₁ − S₂|).',
+      'Everything uses one formula: Distance = Speed × Time. When the distance stays the same, Speed and Time flip: if your speed ratio is 7 : 6, your time ratio is 6 : 7.\n\nWhen two objects move toward each other, ADD their speeds (S₁ + S₂) because they close the gap together.\n\nWhen one chases the other in the same direction, SUBTRACT their speeds (|S₁ − S₂|).',
     rules: [
       {
         heading: '1. Unit Conversion (5/18 vs 18/5)',
@@ -579,7 +579,7 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
     whyItMatters:
       'Boats & Streams is a compact, formula-tight chapter where 3 tiny formulas handle 95% of Prelims and Mains questions. Zero reason to ever lose marks here!',
     simpleIdea:
-      'Imagine walking on a flat airport moving walkway:\n• Walk WITH the belt (Downstream): D = B + S (belt helps you).\n• Walk AGAINST the belt (Upstream): U = B − S (belt slows you).\n\nNotice your own walking speed B sits EXACTLY halfway between U and D! That means adding D + U and dividing by 2 cancels S and hands you B; subtracting D − U and dividing by 2 cancels B and hands you S!',
+      'Think of a boat moving on a river like walking on a moving walkway at an airport.\n\nGoing WITH the current (Downstream): D = B + S (the river helps you move faster).\n\nGoing AGAINST the current (Upstream): U = B − S (the river slows you down).\n\nYour still-water boat speed B is always halfway between U and D: B = (D + U) ÷ 2, and stream speed S = (D − U) ÷ 2.',
     rules: [
       {
         heading: '1. Core 5 Identities',
@@ -599,7 +599,7 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
       {
         heading: '4. Round-Trip Average Speed',
         detail:
-          'A round trip covers equal distance d downstream (at D) and upstream (at U), so apply the harmonic mean formula: Avg = 2DU ÷ (D + U). Substituting D = B + S and U = B − S simplifies this neatly to (B² − S²) ÷ B.\n\nBecause the boat spends more time fighting the current upstream than riding it downstream, round-trip average speed is ALWAYS strictly smaller than still-water speed B! Notice d cancels completely — you never need distance. Trap: answering B (the plain average of D and U) is always wrong whenever S > 0.',
+          'A round trip covers the same distance d downstream (at speed D) and upstream (at speed U). The average speed formula for two equal distances is: Avg = 2DU ÷ (D + U), which simplifies to (B² − S²) ÷ B.\n\nBecause the boat spends more time going slowly upstream than fast downstream, the round-trip average speed is always LESS than the still-water speed B. Trap: taking the plain average (D + U) ÷ 2 = B is always wrong whenever the stream flows (S > 0).',
       },
       {
         heading: '5. Time Ratio Shortcut (Same Distance)',

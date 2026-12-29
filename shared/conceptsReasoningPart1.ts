@@ -17,7 +17,7 @@ export const REASONING_CONCEPTS_PART_1: ConceptLesson[] = [
     whyItMatters:
       'Syllogism gives 3 to 5 guaranteed, fast marks in almost every Banking Prelims, RBI Grade A, and SBI PO Mains paper. Losing even 1 mark here from misreading "Only a few" or "Only" is unforgivable.',
     simpleIdea:
-      'Rule #1 of Syllogism: throw away real-world facts! Even if the question says "All cats are tables", obey the circles blindly.\n\nTwo modern phrases decide 80% of Banking syllogisms:\n• "Only a few A are B" carries a DOUBLE meaning — it forces (1) Some A are B AND (2) Some A are permanently NOT B! That stops ALL of A from ever entering B, while B is still completely free to sit inside A!\n• "Only A are B" flips the order AND adds exclusivity — it means "All B are A", and B is locked inside A so NO other circle can ever touch B!',
+      'First rule of Syllogism: ignore real-world facts. Even if a statement says "All cats are tables", follow only the given statements.\n\nTwo phrases decide most Banking syllogisms:\n\n"Only a few A are B" means TWO things at once: (1) Some A are B, AND (2) Some A are definitely NOT B. So ALL of A can never be inside B — but ALL of B can still be inside A.\n\n"Only A are B" flips the order to "All B are A", AND locks B so that NO third circle C can ever overlap B.',
     rules: [
       {
         heading: '1. Four Standard Statements',
@@ -99,7 +99,7 @@ export const REASONING_CONCEPTS_PART_1: ConceptLesson[] = [
     whyItMatters:
       'Inequalities is the highest accuracy-per-second chapter in all of Reasoning — 5 questions in under 60 seconds in Prelims, and coded bridge inequalities yield easy free marks in SBI PO Mains.',
     simpleIdea:
-      'Picture every inequality symbol as a one-way traffic gate:\n• > lets you walk left → right (and < blocks you going left → right).\n• = is an open hallway allowing travel both ways.\n\nTo test whether P relates to S, just walk from P to S! If even ONE gate flips against your direction, the road collapses (no relation!). If all gates point your way, the strongest sign you stepped through wins.',
+      'Follow the direction of each symbol when reading from start to end:\n\n">" lets you move left-to-right (bigger to smaller), while "<" blocks that direction.\n\n"=" allows moving both ways.\n\nTo check P against S, walk from P to S. If even one sign points the opposite way, there is no definite relation. If all signs point the same way, the strongest sign along the path wins (> beats ≥ beats =).',
     rules: [
       {
         heading: '1. Sign Priority Ladder',
@@ -127,9 +127,9 @@ export const REASONING_CONCEPTS_PART_1: ConceptLesson[] = [
           'In SBI PO Prelims and Mains, statements are broken into fragments separated by commas or semicolons — often with a sneaky direct bridge tacked onto the end (like "; H ≥ L") after an intentionally broken middle chain.\n\nProcedure: start from the first endpoint, spot every copy of that letter across ALL fragments (especially after semicolons), and hop through the cleanest common bridge letter to reach the target endpoint. Never conclude "no relation" until you have checked whether a semicolon fragment bypasses the broken middle!',
       },
       {
-        heading: '6. Sacred Strict-Kills-Inclusive Rule (SBI/IBPS/RBI)',
+        heading: '6. Strict Beats Inclusive Rule (SBI/IBPS/RBI)',
         detail:
-          'This is the #1 Banking Reasoning rule that trips up math-minded beginners! Suppose your chain proves strict V < T (equality is impossible). In school algebra, V < T might look compatible with V ≤ T — but in SBI, IBPS, and RBI Reasoning, "V ≤ T" asserts that equality remains possible, so strict V < T KILLS V ≤ T and makes it DEFINITELY FALSE!\n\nThe mirror rule holds too: if the chain proves inclusive T ≥ L (equality IS possible), then strict "T > L" is FALSE. Remember: the proven sign must match the conclusion’s strictness unless ≥ splits cleanly into an Either–Or pair.',
+          'This is the #1 Banking Reasoning rule that trips up beginners! Suppose the chain proves strict V < T (they can NEVER be equal). In Banking exams (SBI, IBPS, RBI), "V ≤ T" claims equality is still possible — so proven V < T makes "V ≤ T" FALSE!\n\nThe reverse also holds: if the chain proves T ≥ L (equality IS possible), then strict "T > L" is FALSE. The conclusion must match whether equality is allowed (unless ≥ splits cleanly into an Either–Or pair: > and =).',
       },
       {
         heading: '7. Coded Symbol Table Corner Hack',
@@ -177,7 +177,7 @@ export const REASONING_CONCEPTS_PART_1: ConceptLesson[] = [
     whyItMatters:
       'Prelims gives 3 quick Blood Relation marks; SBI PO Mains upgrades them into dense 7-symbol coded chains asking "how many definite males?" or "which expression means X is grandmother of Y?". Without a clean symbol method, one missed gender ruins all 3 marks.',
     simpleIdea:
-      'Never trace "father’s wife’s brother’s daughter" inside your head! Draw a tiny vertical family map using just two tags on every letter:\n• Gender: (+) for male, (−) for female, (?) if unknown.\n• Generation: +2 (grandparents), +1 (parents/aunts/uncles), 0 (self/siblings/cousins/spouse), −1 (children/nieces/nephews), −2 (grandchildren).\n\nUse double line (══) for married couples and single line (──) for siblings so you never mix a spouse with a brother or sister!',
+      'Never trace long sentences like "father’s wife’s brother’s daughter" in your head! Draw a simple vertical family chart and mark two things on each letter:\n\nGender: (+) for male, (−) for female, (?) if unknown.\n\nGeneration level: +2 (grandparents), +1 (parents/aunts/uncles), 0 (self/siblings/cousins/spouse), −1 (children/nieces/nephews), −2 (grandchildren).\n\nUse a double line (══) for married couples and a single line (──) for siblings so you never mix them up.',
     rules: [
       {
         heading: '1. 2-Second Gender Elimination Filter',
@@ -253,7 +253,7 @@ export const REASONING_CONCEPTS_PART_1: ConceptLesson[] = [
     whyItMatters:
       'Direction Sense yields 3 effortless marks in both Prelims and SBI PO Mains! Using (x, y) coordinates instead of crooked hand drawings eliminates scale errors ("did 6m go past 5m?") completely.',
     simpleIdea:
-      'Put your starting anchor at (0, 0) on an imaginary graph sheet:\n• East = +x, West = −x\n• North = +y, South = −y\n\nEvery step just adds or subtracts from x or y! Opposite steps wipe each other out automatically (+5 East and −5 West = 0), and shortest distance is literally √(Δx² + Δy²) — almost always a clean 3-4-5, 6-8-10, or 5-12-13 triangle!',
+      'Put the starting point at (0, 0) instead of guessing lengths by hand:\n\nEast = +x, West = −x.\n\nNorth = +y, South = −y.\n\nJust add or subtract every move from x or y. Opposite moves cancel out (+5 East and −5 West = 0). The straight-line distance from start to end is √(Δx² + Δy²) — usually a familiar triplet like 3-4-5, 6-8-10, or 5-12-13.',
     rules: [
       {
         heading: '1. Coded Offset Decoding (SBI PO Mains!)',
@@ -328,7 +328,7 @@ export const REASONING_CONCEPTS_PART_1: ConceptLesson[] = [
     whyItMatters:
       'Alphabet rank knowledge shows up everywhere — Coding–Decoding, Letter-Pair counting ("TRANSMISSION"), Odd-One-Out, Analogy, and Alphanumeric Series. If you still count A, B, C, D on your fingers, you lose 15 seconds on every single question.',
     simpleIdea:
-      'Stop thinking of A–Z as letters — think of them as numbers 1 to 26! Memorizing just 5 anchor spots (E=5, J=10, O=15, T=20, Y=25) means you are never more than 2 steps away from ANY letter in the alphabet.\n\nAnd every letter has a secret twin from the reverse end (Z=1, Y=2, …, A=26): Forward Rank + Reverse Rank ALWAYS equals 27! So L (12) is opposite O (15) because 12 + 15 = 27.',
+      'Think of A–Z as numbers 1 to 26. Memorize 5 quick reference points — E=5, J=10, O=15, T=20, Y=25 — so you can find any letter’s position in at most 2 steps.\n\nEach letter also has a reverse-end partner counted from Z (Z=1, Y=2, …, A=26). Forward position + Reverse position always equals 27. Example: L is 12 and O is 15, so L and O are opposites (12 + 15 = 27).',
     rules: [
       {
         heading: '1. Fast Anchor Series',

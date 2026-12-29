@@ -75,23 +75,23 @@ const TOPIC_PLAIN_GUIDE: Record<
   },
   'squares-21-50': {
     plain:
-      'Instead of multiplying 46 × 46 by hand, measure how far 46 sits from 50 (gap d = 4).',
+      'Instead of multiplying 46 × 46 by hand, check how far 46 is from 50 (4 below 50). Subtract 4 from 25 for the left part, and square 4 for the last 2 digits.',
     example: {
       setup: 'Find 46² (Base-50 trick)',
-      calc: 'Gap from 50 is 4 → left side = 25 − 4 = 21, right side = 4² = 16',
+      calc: '46 is 4 below 50 → left = 25 − 4 = 21, last 2 digits = 4² = 16',
       result: '46² = 2,116',
     },
-    hook: 'Base-50: Left = 25 ± d, last 2 digits = d² (pad with 0 if d ≤ 3, carry left if d ≥ 10).',
+    hook: 'Base-50: compare to 50 (gap d). Left = 25 − d (below 50) or 25 + d (above 50). Right = d² as 2 digits (write 09 for 9; carry left if 100+).',
   },
   'cubes-1-30': {
     plain:
-      'Cube roots look scary, but the last digit instantly reveals which number produced it.',
+      'For an exact perfect cube, the last digit tells you how its cube root ends. Swap 2↔8 and 3↔7; keep 0, 1, 4, 5, 6, 9 the same.',
     example: {
       setup: 'Find ∛1,728',
-      calc: 'Ends in 8 → flip (2↔8, since 2³=8) gives units = 2. Drop 728 → left is 1 (1³=1 ≤ 1 < 8=2³) → tens = 1. Combine 1 & 2',
+      calc: 'Ends in 8, so last digit is 2 (since 2³ = 8). Drop last 3 digits (728) to leave 1. Biggest cube ≤ 1 is 1³ = 1, so first digit is 1.',
       result: '∛1,728 = 12',
     },
-    hook: 'Only 2↔8 and 3↔7 flip their last digit. Every other digit stays the same!',
+    hook: 'Exact cube roots: swap 2↔8 and 3↔7; keep 0, 1, 4, 5, 6, 9 the same.',
   },
   'prime-tables-50': {
     plain:
@@ -470,8 +470,8 @@ function resolveQuestionGuide(params: SimpleExplanationInput): ConceptGuide | nu
   if (cardId === 'ap-cbrt-snap' || key.includes('cbrt-sqrt') || prompt.includes('∛')) {
     return {
       plain:
-        'Cube roots reveal themselves from their last digit: only 2↔8 and 3↔7 flip, while 1, 4, 5, 6, 9, 0 stay the same. Drop the last 3 digits to place the tens digit.',
-      hook: 'Flip only 2↔8 and 3↔7. Keep every other unit digit the same!',
+        'For exact perfect cubes, the last digit tells you the root’s last digit: swap 2↔8 and 3↔7, and keep 0, 1, 4, 5, 6, 9 the same. Drop the last 3 digits to find the tens digit.',
+      hook: 'Exact cube roots: swap 2↔8 and 3↔7; keep 0, 1, 4, 5, 6, 9 the same.',
     };
   }
   if (cardId === 'ap-unit-cancel' || key.includes('pct-1875') || (params.topicId === 'rbi-approx' && sub === 'fractions')) {
