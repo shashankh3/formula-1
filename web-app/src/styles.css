@@ -6855,7 +6855,7 @@ a {
 
 .cmp-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 14px;
 }
 
@@ -6926,12 +6926,101 @@ a {
 
 .cmp-panel ol {
   margin: 0;
-  padding-left: 18px;
+  padding: 0;
+  list-style: none;
+  counter-reset: cmp-step;
   display: flex;
   flex-direction: column;
-  gap: 7px;
-  font-size: calc(var(--r-text) * 0.97);
-  line-height: 1.62;
+  gap: 10px;
+  font-size: calc(var(--r-text) * 0.98);
+  line-height: 1.65;
+}
+
+.cmp-panel ol > li {
+  position: relative;
+  padding-left: 34px;
+  counter-increment: cmp-step;
+}
+
+.cmp-panel ol > li::before {
+  content: counter(cmp-step);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.76rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.cmp-panel.is-slow ol > li::before {
+  background: #ffffff;
+  border: 1px solid #fecaca;
+  color: #991b1b;
+}
+
+.cmp-panel.is-fast ol > li {
+  padding-top: 10px;
+  border-top: 1px solid rgba(6, 95, 70, 0.14);
+}
+
+.cmp-panel.is-fast ol > li:first-child {
+  padding-top: 0;
+  border-top: none;
+}
+
+.cmp-panel.is-fast ol > li::before {
+  top: 12px;
+  background: #ffffff;
+  border: 1px solid #a7f3d0;
+  color: #065f46;
+}
+
+.cmp-panel.is-fast ol > li:first-child::before {
+  top: 2px;
+}
+
+.reader-sheet.theme-obsidian .cmp-panel.is-slow ol > li::before {
+  background: rgba(252, 165, 165, 0.14);
+  border-color: rgba(252, 165, 165, 0.3);
+  color: #fecaca;
+}
+
+.reader-sheet.theme-obsidian .cmp-panel.is-fast ol > li {
+  border-top-color: rgba(134, 239, 172, 0.18);
+}
+
+.reader-sheet.theme-obsidian .cmp-panel.is-fast ol > li::before {
+  background: rgba(134, 239, 172, 0.16);
+  border-color: rgba(134, 239, 172, 0.32);
+  color: #bbf7d0;
+}
+
+.math-lead {
+  font-weight: 800;
+}
+
+.math-ok {
+  color: #15803d;
+  font-weight: 800;
+}
+
+.math-no {
+  color: #b91c1c;
+  font-weight: 800;
+}
+
+.reader-sheet.theme-obsidian .math-ok {
+  color: #86efac;
+}
+
+.reader-sheet.theme-obsidian .math-no {
+  color: #fca5a5;
 }
 
 .cmp-ans {
@@ -7107,25 +7196,58 @@ a {
 
 .nv-bd-steps {
   margin: 0;
-  padding-left: 20px;
+  padding: 0;
+  list-style: none;
+  counter-reset: nv-step;
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  font-size: calc(var(--r-text) * 0.91);
-  line-height: 1.58;
+  gap: 8px;
+  font-size: calc(var(--r-text) * 0.93);
+  line-height: 1.62;
+}
+
+.nv-bd-steps > li {
+  position: relative;
+  padding-left: 30px;
+  counter-increment: nv-step;
+}
+
+.nv-bd-steps > li::before {
+  content: counter(nv-step);
+  position: absolute;
+  left: 0;
+  top: 2px;
+  width: 21px;
+  height: 21px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.72rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  background: #ecfeff;
+  border: 1px solid #a5f3fc;
+  color: #0e7490;
+}
+
+.reader-sheet.theme-obsidian .nv-bd-steps > li::before {
+  background: rgba(103, 232, 249, 0.14);
+  border-color: rgba(103, 232, 249, 0.3);
+  color: #a5f3fc;
 }
 
 .nv-bd-why {
-  padding: 8px 11px;
-  border-radius: 8px;
-  border-left: 3px solid #0e7490;
+  padding: 9px 12px;
+  border-radius: 9px;
+  border: 1px solid #a5f3fc;
   background: rgba(236, 254, 255, 0.9);
-  font-size: calc(var(--r-text) * 0.89);
-  line-height: 1.54;
+  font-size: calc(var(--r-text) * 0.91);
+  line-height: 1.56;
 }
 
 .reader-sheet.theme-obsidian .nv-bd-why {
-  border-left-color: #22d3ee;
+  border-color: rgba(103, 232, 249, 0.28);
   background: rgba(6, 182, 212, 0.14);
 }
 

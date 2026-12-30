@@ -2,42 +2,47 @@ import type { ConceptMasteryGuide } from './conceptMasteryTypes';
 
 /**
  * Quant Part 2 mastery enrichment (Chapters 13–24):
- * Core Arithmetic, DI, Mensuration & Geometry/Trig/AP-GP.
+ * Core Arithmetic, DI, Mensuration & Geometry/Trig/AP-GP —
+ * every shortcut clearly explained with step-by-step reasoning.
  */
 export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
   'q-profit-loss': {
     intuitiveHook:
-      'Every shop product wears 3 tags: CP (what the shop paid), MP (the inflated sticker price), and SP (the final cash received). Profit % always lives on CP, Discount % always comes off MP — SP is simply where the two meet!',
+      'Every shop product wears 3 tags: CP (what the shop paid), MP (the inflated sticker price), and SP (the final cash received). Profit % always sits on CP, Discount % always comes off MP — SP is simply where the two meet!',
     companionMethod: {
       badge: 'Kaushik Mohanty Style',
       methodName: 'One-Row CP : SP : MP Ratio Chain',
       coreTrick:
-        'Convert Profit % and Discount % straight into clean fractions and stitch CP : SP and SP : MP together by matching SP (or jump straight via CP : MP = (100−D) : (100+P)). Zero "let CP = x" needed, even when freebies or faulty weights stack up!',
+        'Convert Markup %, Discount %, and faulty weights straight into simple fractions and multiply them in ONE row! Each fraction tells you "money received ÷ real cost" — cancel top & bottom before multiplying, zero "let CP = x" needed.',
       whenToUse:
         'Markup + Discount, successive discounts, Buy X Get Y free, and dishonestly weighed goods.',
       quickSteps: [
-        'Write every step as one multiplier (SP/CP): Markup = (1+M), Disc = (1−D).',
-        'Include Freebie = X/(X+Y) and Faulty Weight = Claimed/Actual in the same row.',
-        'Multiply all fractions together and cancel cleanly — subtract 1 to read net P/L%.',
+        'Write each change as a fraction: Markup +50% → 150/100 = 3/2; Discount −20% → 80/100 = 4/5.',
+        'Include Freebies (paid ÷ total taken) and Faulty Weight (claimed ÷ actual grams given) in the same row.',
+        'Cancel matching numbers top-to-bottom, multiply, and compare the result to 1 (e.g., 4/3 = +1/3 = +33.33%).',
       ],
     },
     comparison: {
-      samplePrompt: 'Markup +50%, discount 20%, AND uses 900g for 1 kg. Find net profit %.',
+      samplePrompt: 'A shop marks goods +50%, gives a 20% discount, AND uses 900g instead of 1 kg. Find net profit %.',
       normalSec: '~68s',
       normalWay: [
-        'Assumes CP of 1,000g = ₹1,000 → 900g costs ₹900.',
+        'Assumes CP of 1,000g = ₹1,000 → so 900g really costs ₹900.',
         'Marks up MP = 1,000 × 1.5 = ₹1,500.',
         'Applies 20% discount: SP = 1,500 × 0.8 = ₹1,200.',
         'Profit = (1,200 − 900) ÷ 900 × 100 = 300/9 = 33.33%.',
       ],
       smartSec: '~9s',
+      smartLabel: 'Smart Way (Step-by-Step)',
       smartWay: [
-        'Markup +50% → 3/2 | Discount −20% → 4/5 | Faulty 900g → 10/9.',
-        'Multiply in 1 line: (3/2) × (4/5) × (10/9) = 120/90 = 4/3.',
-        '4/3 is +1/3 above CP → +33.33% profit!',
+        'Turn Markup into a fraction: +50% means ₹100 becomes ₹150 → multiplier = 150/100 = 3/2.',
+        'Turn Discount into a fraction: −20% means you keep 80% → multiplier = 80/100 = 4/5.',
+        'Turn Faulty Weight into a fraction: Shop charges for 1,000g while giving only 900g → multiplier = 1,000/900 = 10/9.',
+        'Multiply all three & cancel: (3/2) × (4/5) × (10/9) = 120/90 = 4/3 (every ₹3 of real cost brings ₹4 back!).',
+        'Read net profit %: Profit is 1 part out of 3 → 1/3 = 33.33% profit.',
       ],
       answer: '33.33% profit',
-      whyFaster: 'Chaining fractions collapses 4 intermediate rupee prices into one instant cancellation.',
+      whyFaster:
+        'Each fraction already holds its exact ratio — chaining them skips inventing ₹1,000, ₹1,500, and ₹1,200 completely!',
     },
     mentalBlueprint: [
       { label: 'Lock the Base', hint: 'P/L on CP · Disc on MP · Free = Y/(X+Y)' },
@@ -53,36 +58,39 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Quick Ratio Pattern (2:1, 3:3:1, 4:6:4:1)',
       coreTrick:
-        'Skip the long (1 + R/100)³ formula! Find a = R% of P, then b = R% of a, then c = R% of b. For 2 years, CI = 2a + b. For 3 years, CI = 3a + 3b + c. Notice the first part (3a) is always SI, and the rest (3b + c) is (CI − SI).',
+        'Skip the long (1 + R/100)³ formula! Find a = R% of P, then b = R% of a, then c = R% of b. Why 3:3:1? Year 1 earns a; Year 2 earns a + b; Year 3 earns a + 2b + c — add all 3 years and you get 3a + 3b + c! Notice 3a is always SI, and (3b + c) is always (CI − SI).',
       whenToUse:
         'Exact 2Y/3Y CI totals, (CI − SI) differences, and awkward rates like 12.5% or 16.67%.',
       quickSteps: [
-        'For 3Y: compute a = R% of P → b = R% of a → c = R% of b.',
-        'CI = 3a + 3b + c  |  SI = 3a  |  (CI − SI) = 3b + c.',
-        'For fraction rates like 1/n, assume P = n² (2Y) or n³ (3Y) to keep zero decimals!',
+        'Find three tiny numbers: a = R% of P, then b = R% of a, then c = R% of b.',
+        'For 2 years: CI = 2a + b (SI = 2a, gap = b).',
+        'For 3 years: CI = 3a + 3b + c (SI = 3a, gap = 3b + c).',
       ],
     },
     comparison: {
-      samplePrompt: 'Find 3-year Compound Interest on ₹10,000 at 10% p.a. (and CI − SI).',
+      samplePrompt: 'Find 3-year Compound Interest on ₹10,000 at 10% p.a. (and the CI − SI gap).',
       normalSec: '~55s',
       normalWay: [
         'Writes A = 10,000 × (11/10)³ = 10,000 × 1,331/1,000 = ₹13,310.',
         'Subtracts 13,310 − 10,000 = ₹3,310.',
-        'Separately computes SI = (10,000×10×3)/100 = 3,000 → diff = ₹310.',
+        'Separately computes SI = (10,000 × 10 × 3) ÷ 100 = 3,000 → gap = ₹310.',
       ],
       smartSec: '~8s',
+      smartLabel: 'Smart Way (Step-by-Step)',
       smartWay: [
-        'a = 10% of 10,000 = 1,000 | b = 10% of 1,000 = 100 | c = 10% of 100 = 10.',
-        'Apply 3:3:1 → 3(1,000) + 3(100) + 1(10) = ₹3,310.',
-        'Tail gives CI − SI directly: 3(100) + 10 = ₹310!',
+        'Take 10% three times in a chain: a = 10% of 10,000 = ₹1,000 → b = 10% of 1,000 = ₹100 → c = 10% of 100 = ₹10.',
+        'See where 3 : 3 : 1 comes from: Year 1 earns ₹1,000 (a); Year 2 earns ₹1,000 + ₹100 (a + b); Year 3 earns ₹1,000 + ₹200 + ₹10 (a + 2b + c).',
+        'Add all 3 years together: 3(1,000) + 3(100) + 1(10) = 3,000 + 300 + 10 = ₹3,310.',
+        'Read CI − SI straight off the tail: The first part (₹3,000) is Simple Interest, so the extra compound tail is 3(100) + 10 = ₹310!',
       ],
       answer: 'CI = ₹3,310  |  CI − SI = ₹310',
-      whyFaster: 'Pascal’s 3:3:1 hands you SI, CI, and (CI − SI) simultaneously from three trivial 10% steps.',
+      whyFaster:
+        'The 3:3:1 pattern hands you SI, CI, and (CI − SI) at the exact same time from three effortless 10% steps!',
     },
     mentalBlueprint: [
       { label: 'Check Compounding', hint: 'Half-yearly: R÷2, T×2 · Qtr: R÷4, T×4' },
       { label: 'Pick Best Weapon', hint: 'Clean % → Eff % · 3Y/diff → 3:3:1' },
-      { label: 'Fraction Rate Hack', hint: 'R = 1/n ⇒ 2Y diff 1 : n² · 3Y (3n+1) : n³' },
+      { label: 'Fraction Rate Hack', hint: 'R = 1/n → 2Y diff 1 : n² · 3Y (3n+1) : n³' },
       { label: 'Extract R Fast', hint: 'R% = (CI₂ − SI₂) ÷ (SI₂ ÷ 2) × 100' },
     ],
   },
@@ -95,11 +103,11 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
       coreTrick:
         'For 2 or more successive percentage steps (especially fractional ones like +12.5%, +16.67%, −20%), stack tiny Initial → Final integer columns and multiply vertically (cancelling cross-wise between the two columns!).',
       whenToUse:
-        '2-step constant-product flips (use AB rule), or 3+ successive steps (use Initial:Final columns).',
+        '2-step constant-product flips (use AB rule), or 3+ successive steps (use Initial : Final columns).',
       quickSteps: [
-        'Constant Product: +x/y ⇒ −x/(y+x)  |  −x/y ⇒ +x/(y−x).',
-        '3+ steps: write Old:New per line, cancel diagonals across Old & New, multiply.',
-        'Same +x% and −x% always nets a LOSS of −(x²/100)%.',
+        'Constant product: if A rises by +x/y (from y to y+x), B must drop by −x/(y+x) back to y.',
+        'If A drops by −x/y (from y to y−x), B must rise by +x/(y−x) back to y.',
+        '3+ steps: write Old : New per line, cancel diagonals, and multiply down both columns.',
       ],
     },
     comparison: {
@@ -111,17 +119,19 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
         'Drop = (100 − 80) ÷ 100 × 100 = 20%.',
       ],
       smartSec: '~3s',
+      smartLabel: 'Smart Way (Step-by-Step)',
       smartWay: [
-        'Price rises +25% = +1/4 (goes from 4 parts → 5 parts).',
-        'To keep bill constant, Qty flips 5 → 4 (drop of 1 out of 5 = −1/5).',
-        'Usage drop = 1/5 = 20%.',
+        'Write +25% as a fraction: +25% = +1/4, so Price rises from 4 parts to 5 parts.',
+        'Flip the parts for usage: To keep Price × Usage identical (4 × 5 = 5 × 4 = 20!), Usage must go from 5 parts down to 4 parts.',
+        'Turn the drop into %: Going from 5 to 4 drops 1 part out of the 5 we started with → 1/5 = 20%.',
       ],
       answer: '20% drop',
-      whyFaster: 'Adding numerator to denominator replaces the entire 100-table calculation in 2 seconds.',
+      whyFaster:
+        'Flipping 4 → 5 into 5 → 4 keeps the product identical at 20 — zero 10,000 division needed!',
     },
     mentalBlueprint: [
       { label: 'Spot A × B = Const', hint: 'Price×Qty, Speed×Time, L×B = Area' },
-      { label: 'Freeze Numerator', hint: 'Up: add top to bottom · Down: subtract' },
+      { label: 'Keep Top Number', hint: 'Up: add top to bottom · Down: subtract' },
       { label: 'Chain 3+ Steps', hint: 'Multiply fraction columns & cross-cancel' },
       { label: 'Same ±x% Shortcut', hint: 'Always net −(x² ÷ 100)% decrease' },
     ],
@@ -133,31 +143,34 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Efficiency Ratio & Chain Rule (MDH/W)',
       coreTrick:
-        'When days aren’t given (e.g. "A is 40% more efficient than B"), skip LCM and start directly with Efficiency Ratio (A:B = 7:5), then Total Work = Combined Eff × Days. For crew questions ("12 men 8 hrs 15 days"), use M₁D₁H₁ ÷ W₁ = M₂D₂H₂ ÷ W₂.',
+        'When days aren’t given (e.g. "A is 40% more efficient than B"), skip LCM and start directly with Efficiency Ratio (A : B = 7 : 5), then Total Work = Combined Eff × Days. For crew questions ("12 men, 8 hrs, 15 days"), use M₁D₁H₁ ÷ W₁ = M₂D₂H₂ ÷ W₂.',
       whenToUse:
         'Efficiency % comparisons, Men-Women-Boys swaps, and multi-shift MDH word problems.',
       quickSteps: [
-        'Days given → Total Work = LCM(days), get daily bricks.',
+        'Days given → pick Total Work = LCM(days), then find bricks per day for each person.',
         'Efficiency % given → lock integer ratio first, multiply by known days for Total Work.',
-        'Left X days BEFORE finish → ADD X days of their bricks back and divide by ALL.',
+        'Left X days BEFORE finish → pretend they stayed (ADD X days of their bricks) and divide by ALL workers.',
       ],
     },
     comparison: {
-      samplePrompt: 'A finishes in 10d, B in 15d. Both start, A leaves 2 days before finish. Total days?',
+      samplePrompt: 'A finishes a job in 10 days, B in 15 days. Both start, A leaves 2 days before finish. Total days?',
       normalSec: '~58s',
       normalWay: [
-        'Lets total days = T. Writes (T − 2)/10 + T/15 = 1.',
+        'Lets total days = T and writes (T − 2)/10 + T/15 = 1.',
         'Takes LCM 30: 3(T − 2) + 2T = 30 → 5T − 6 = 30.',
-        '5T = 36 → T = 7.2 days.',
+        'Solves 5T = 36 → T = 7.2 days.',
       ],
       smartSec: '~8s',
+      smartLabel: 'Smart Way (Step-by-Step)',
       smartWay: [
-        'Total Work = LCM(10, 15) = 30 bricks → A = 3/d, B = 2/d.',
-        'Pretend A stayed those last 2 days (+6 bricks) → 30 + 6 = 36 bricks.',
-        'Divide by both (3 + 2 = 5/d) → 36 ÷ 5 = 7.2 days!',
+        'Turn the job into bricks: Pick Total Work = LCM(10, 15) = 30 bricks.',
+        'Find daily speeds: A lays 30 ÷ 10 = 3 bricks/day; B lays 30 ÷ 15 = 2 bricks/day.',
+        'Pretend A did NOT leave early: In those last 2 days, A would have laid 2 × 3 = 6 extra bricks. Add them in: 30 + 6 = 36 bricks total.',
+        'Now both work every single day: Together they lay 3 + 2 = 5 bricks/day → 36 ÷ 5 = 7.2 days!',
       ],
       answer: '7.2 days',
-      whyFaster: 'Adding the early leaver’s missing bricks keeps everyone working the full clock — zero T equations.',
+      whyFaster:
+        'Adding the early leaver’s missing bricks keeps everyone on the same clock from Day 1 to finish — zero algebra!',
     },
     mentalBlueprint: [
       { label: 'Bricks Not Fractions', hint: 'Days → LCM · Eff% → Ratio' },
@@ -173,35 +186,38 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Stoppage Formula & Meet-After-Crossing',
       coreTrick:
-        'Convert Speed Ratio directly into Time Ratio (S₁:S₂ = 4:5 ⇒ T₁:T₂ = 5:4) so 1 unit equals the minutes late/early! Memorize two exam-gold 1-liners: Stoppage min/hr = [(S_fast − S_avg) ÷ S_fast] × 60, and Meeting time after two travelers cross = √(t₁ × t₂).',
+        'Convert Speed Ratio directly into Time Ratio (S₁ : S₂ = 4 : 5 → T₁ : T₂ = 5 : 4) so 1 unit equals the minutes late/early! Two classic 1-liners: Stoppage min/hr = [(S_fast − S_avg) ÷ S_fast] × 60, and Meeting time after two travelers cross = √(t₁ × t₂).',
       whenToUse:
         'Late/early office problems, bus stoppage questions, and two trains meeting after passing.',
       quickSteps: [
-        'Always align units first (km/h → m/s multiply ×5/18; reverse ×18/5).',
-        'Constant D → flip Speed ratio to Time ratio; gap = late + early minutes.',
-        'Train crossing platform/train → add lengths (L₁ + L₂); opposite +S, same −S.',
+        'Match units first: km/h → m/s multiply × 5/18; m/s → km/h multiply × 18/5.',
+        'Same distance → flip Speed ratio to Time ratio; the gap equals (late + early) minutes.',
+        'Trains crossing: always add lengths (L₁ + L₂); opposite direction adds speeds, same direction subtracts.',
       ],
     },
     comparison: {
-      samplePrompt: 'A bus averages 60 km/h excl. stoppages and 45 km/h incl. stoppages. Minutes stopped/hr?',
+      samplePrompt: 'A bus averages 60 km/h without stoppages and 45 km/h with stoppages. How many minutes does it stop per hour?',
       normalSec: '~45s',
       normalWay: [
-        'Takes distance = 180 km (LCM). Nonstop time = 3 hr; stopping time = 4 hr.',
-        'Total stop time = 1 hr over 4 hrs of total journey.',
-        'Divides 60 min ÷ 4 = 15 min/hr.',
+        'Assumes a distance of 180 km (LCM). Nonstop takes 3 hrs; stopping takes 4 hrs.',
+        'Finds total stopping time = 1 hr across a 4-hr journey.',
+        'Divides 60 minutes ÷ 4 = 15 minutes per hour.',
       ],
       smartSec: '~4s',
+      smartLabel: 'Smart Way (Step-by-Step)',
       smartWay: [
-        'Speed gap = 60 − 45 = 15 km/h.',
-        'Divide by NONSTOP speed (60): 15/60 = 1/4 of an hour.',
-        '1/4 × 60 = 15 min/hr!',
+        'Compare 1 hour of travel: Nonstop, the bus goes 60 km. With stops, it only goes 45 km.',
+        'Find the missing distance: The bus fell short by 60 − 45 = 15 km because it stood still at stops!',
+        'Ask how long 15 km takes at cruising speed (60 km/h): Time = 15 ÷ 60 = 1/4 of an hour.',
+        'Convert to minutes: (1/4) × 60 = 15 minutes stopped every hour!',
       ],
       answer: '15 min/hr',
-      whyFaster: 'Dividing lost speed straight by nonstop speed skips inventing a distance completely.',
+      whyFaster:
+        'Thinking "missed km ÷ cruising speed" skips inventing a 180 km route and works in one glance!',
     },
     mentalBlueprint: [
       { label: 'Match Units First', hint: 'Smaller m/s gets 5/18 · Larger gets 18/5' },
-      { label: 'Flip Ratio (Const D)', hint: 'S₁:S₂ ⇒ T₂:T₁ (gap = late+early)' },
+      { label: 'Flip Ratio (Const D)', hint: 'S₁:S₂ → T₂:T₁ (gap = late+early)' },
       { label: 'Relative Speed Rule', hint: 'Opposite: S₁+S₂ · Same: |S₁−S₂|' },
       { label: 'Add Train Lengths', hint: 'Pole/man = L₁ · Platform/train = L₁+L₂' },
     ],
@@ -213,30 +229,33 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
       badge: 'Kaushik Mohanty Style',
       methodName: '2B / 2S Denominator Match & d = a×b',
       coreTrick:
-        'Look at the round-trip time T BEFORE doing algebra! If downstream + upstream = total time (like d/15 + d/12 = 27), distance equals 15 × 12 = 180 km immediately. Also remember: round-trip average speed is (B² − S²) ÷ B — ALWAYS slower than still-water B.',
+        'Look at the round-trip time T BEFORE doing algebra! If downstream speed + upstream speed equals total time (like d/15 + d/12 = 27), then distance equals 15 × 12 = 180 km instantly because (15 + 12) cancels on both sides! Also remember round-trip avg speed is (B² − S²) ÷ B — ALWAYS slower than still-water B.',
       whenToUse:
         'Every round-trip distance, upstream/downstream ratio, and river-time gap question.',
       quickSteps: [
-        'Write B = (D+U)/2 and S = (D−U)/2 in one glance.',
-        'Round-trip total T = (2Bd) ÷ (B²−S²)  |  Time gap ΔT = (2Sd) ÷ (B²−S²).',
-        'Check if D + U = T (or a clean factor of T) to spot d = D×U instantly.',
+        'Write B = (D + U)/2 and S = (D − U)/2 right away.',
+        'Round-trip total time T = (2Bd) ÷ (B² − S²); time gap ΔT = (2Sd) ÷ (B² − S²).',
+        'Before taking LCM, check if D + U equals total time T — if yes, d = D × U immediately!',
       ],
     },
     comparison: {
-      samplePrompt: 'Boat goes downstream at 15 km/h, returns upstream at 12 km/h. Total time = 27 hrs. Find d.',
+      samplePrompt: 'A boat goes downstream at 15 km/h and returns upstream at 12 km/h. Total round-trip time = 27 hrs. Find distance d.',
       normalSec: '~40s',
       normalWay: [
-        'Sets d/15 + d/12 = 27.',
-        'Takes LCM 60: (4d + 5d)/60 = 27 → 9d = 1,620.',
+        'Sets up d/15 + d/12 = 27.',
+        'Takes LCM 60: (4d + 5d) ÷ 60 = 27 → 9d = 1,620.',
         'Divides d = 1,620 ÷ 9 = 180 km.',
       ],
       smartSec: '~3s',
+      smartLabel: 'Smart Way (Step-by-Step)',
       smartWay: [
-        'Check D + U: 15 + 12 = 27 — exact match with Total Time T = 27!',
-        'Instant answer: d = D × U = 15 × 12 = 180 km.',
+        'Look at the equation d/15 + d/12 = 27: Combining the left side gives d × (12 + 15) ÷ (15 × 12) = 27.',
+        'Spot the exact match: 15 + 12 = 27 — it matches the total time 27 on the right!',
+        'Cancel 27 from both sides: d ÷ (15 × 12) = 1 → d = 15 × 12 = 180 km! (Quick check: 180/15 + 180/12 = 12 + 15 = 27 hrs ✓)',
       ],
       answer: '180 km',
-      whyFaster: 'When d/a + d/b = a + b, d is identically a × b — zero LCM work!',
+      whyFaster:
+        'Any time d/a + d/b = a + b, the sum (a + b) cancels right out — leaving d = a × b with zero LCM work!',
     },
     mentalBlueprint: [
       { label: 'Lock D, U, B, S', hint: 'D=B+S · U=B−S · B=(D+U)/2 · S=(D−U)/2' },
@@ -256,27 +275,31 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
       whenToUse:
         'All Ages ratio shifts, group-sum shifts, late-joiner partnerships, and active-partner salary splits.',
       quickSteps: [
-        'Ages: equalize (A − B) across both ratios → vertical jump = years elapsed.',
-        'Partnership: slash trailing zeros & divide months by GCD first.',
-        '"Joins after 3 months" in 1 yr = 9 ACTIVE months; deduct salary BEFORE splitting.',
+        'Ages: equalize (A − B) across both ratios → the jump in parts equals the years elapsed.',
+        'Partnership: profit share = (Money × Active Months) — cancel matching zeros and divide months by GCD first.',
+        '"Joins after 3 months" in a 1-year deal means 12 − 3 = 9 active months; deduct any salary BEFORE splitting.',
       ],
     },
     comparison: {
-      samplePrompt: 'A invests ₹40,000 for 12m; B joins after 3m with ₹60,000. Split ₹34,000 profit.',
+      samplePrompt: 'A invests ₹40,000 for 12 months; B joins after 3 months with ₹60,000. Split ₹34,000 profit.',
       normalSec: '~45s',
       normalWay: [
         'Multiplies 40,000 × 12 = 480,000 and 60,000 × 9 = 540,000.',
-        'Reduces 480,000 : 540,000 → 48:54 → 8:9.',
-        'Splits ₹34,000 in 8:9 → ₹16,000 & ₹18,000.',
+        'Reduces 480,000 : 540,000 → 48 : 54 → 8 : 9.',
+        'Splits ₹34,000 in 8 : 9 → ₹16,000 and ₹18,000.',
       ],
       smartSec: '~8s',
+      smartLabel: 'Smart Way (Step-by-Step)',
       smartWay: [
-        'Slash 4 zeros (4:6 = 2:3) and divide months by 3 (12:9 = 4:3).',
-        'Multiply tiny numbers: A = 2×4 = 8, B = 3×3 = 9 (total 17).',
-        '1 part = ₹34,000 ÷ 17 = ₹2,000 → ₹16,000 & ₹18,000!',
+        'Profit share = Money × Active Months: B joined AFTER 3 months, so B stayed 12 − 3 = 9 months (not 3!).',
+        'Simplify the money first: Drop 4 zeros from ₹40,000 : ₹60,000 → 4 : 6 → divide by 2 → 2 : 3.',
+        'Simplify the months too: Divide 12 : 9 by 3 → 4 : 3.',
+        'Multiply the tiny numbers: A = 2 × 4 = 8 parts, B = 3 × 3 = 9 parts (total = 8 + 9 = 17 parts).',
+        'Split ₹34,000: 1 part = ₹34,000 ÷ 17 = ₹2,000 → A gets 8 × 2,000 = ₹16,000, B gets 9 × 2,000 = ₹18,000.',
       ],
       answer: 'A = ₹16,000, B = ₹18,000',
-      whyFaster: 'Cancelling common zeros and GCD of months keeps products under 10.',
+      whyFaster:
+        'Shrinking both the money and the months BEFORE multiplying keeps every number under 10 — zero 6-digit ratios!',
     },
     mentalBlueprint: [
       { label: 'Ages: Freeze Gap', hint: 'Equalize (A−B) across both ratios' },
@@ -296,33 +319,36 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
       whenToUse:
         'Adding/evaporating a single liquid in mixtures, plus vessel-merge LCM ratio balancing.',
       quickSteps: [
-        'Mixing 2 rates → Alligation: (High−Mean):(Mean−Low) on identical basis (all CP!).',
-        'Adding only water/milk → lock the UNCHANGED component’s liters.',
-        'Repeated replacement → Pure = V × (1 − x/V)ⁿ ("3 more times" ⇒ n = 4!).',
+        'Mixing 2 rates → Alligation: (High − Mean) : (Mean − Low), all on the SAME basis (all CP!).',
+        'Adding only water or only milk → lock the liters of the liquid that did NOT change.',
+        'Repeated replacement → Pure left = V × (1 − x/V)ⁿ ("repeated 3 more times" means 1 + 3 = 4 cycles!).',
       ],
     },
     comparison: {
-      samplePrompt: '40 L mix has 25% water. How much water must be added to make water 40%?',
+      samplePrompt: 'A 40 L mix has 25% water. How much water must be added to make water 40%?',
       normalSec: '~46s',
       normalWay: [
-        'Finds water = 10 L, milk = 30 L.',
-        'Sets (10 + x) ÷ (40 + x) = 40/100 = 2/5.',
+        'Finds starting water = 10 L and milk = 30 L.',
+        'Sets up (10 + x) ÷ (40 + x) = 40/100 = 2/5.',
         'Cross-multiplies: 50 + 5x = 80 + 2x → 3x = 30 → x = 10 L.',
       ],
       smartSec: '~6s',
+      smartLabel: 'Smart Way (Step-by-Step)',
       smartWay: [
-        'Milk didn’t change! Initial milk = 75% of 40 = 30 L.',
-        'New milk share = 60% of New Total → New Total = 30 ÷ 0.6 = 50 L.',
-        'Water added = 50 − 40 = 10 L!',
+        'Focus on the MILK (it never changes!): Since water is 25%, milk is 75% of 40 L = 30 L of pure milk.',
+        'Find milk’s NEW percentage: After adding water, water becomes 40%, so milk is now 100% − 40% = 60% of the new total.',
+        'Find the new total volume: Since 60% = 30 L (notice 30 is half of 60!), 100% = 30 ÷ 0.60 = 50 L.',
+        'Subtract to find water added: 50 L − 40 L = 10 L of water added!',
       ],
       answer: '10 L water',
-      whyFaster: 'Tracking the untouched liquid bypasses setting up and solving a fraction equation.',
+      whyFaster:
+        'Tracking the untouched liquid lets you dodge setting up (10 + x)/(40 + x) = 2/5 completely.',
     },
     mentalBlueprint: [
       { label: 'Same-Basis Check', hint: 'All CP (never mix CP & SP in Alligation!)' },
-      { label: 'Check Output Unit', hint: 'Ratio matches denominator (kg, CP, Time, P)' },
+      { label: 'Check Output Unit', hint: 'Ratio matches bottom unit (kg, CP, Time, P)' },
       { label: 'Lock Unchanged', hint: 'Adding water? Equate milk liters directly' },
-      { label: 'Count Cycles Twice', hint: '"Repeated 3 MORE times" = n = 4!' },
+      { label: 'Count Cycles Twice', hint: '"Repeated 3 MORE times" = n = 4 cycles' },
     ],
   },
   'q-pnc-probability': {
@@ -336,27 +362,31 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
       whenToUse:
         'Digits/passwords, vowels-together words, "at least one" draws, and card/ball probability.',
       quickSteps: [
-        'Group pick → ⁿCᵣ (= ⁿCₙ₋ᵣ).  Ordered line → draw slots & multiply choices.',
-        '"At least one" → compute 1 − P(none) in one single step.',
-        'Different-colour pair without replacement (1B, 1G) → remember ×2 orders (BG + GB)!',
+        'Group pick → ⁿCᵣ (= ⁿCₙ₋ᵣ). Ordered line → draw slots & multiply choices.',
+        '"At least one" → always compute 1 − P(none) in one quick step.',
+        'Different-color pair without replacement (1 Blue, 1 Green) → count BOTH orders (BG + GB, so ×2!).',
       ],
     },
     comparison: {
-      samplePrompt: 'From 4 Red & 3 Blue balls, draw 2 without replacement. Probability at least 1 is Red?',
+      samplePrompt: 'From 4 Red & 3 Blue balls, draw 2 without putting them back. Probability at least 1 is Red?',
       normalSec: '~55s',
       normalWay: [
-        'Lists 2 cases: (1R + 1B) + (2R).',
-        '1R+1B = (⁴C₁×³C₁)/⁷C₂ = 12/21  |  2R = ⁴C₂/⁷C₂ = 6/21.',
+        'Splits into two cases: (1 Red + 1 Blue) OR (2 Red).',
+        'Calculates (⁴C₁ × ³C₁) ÷ ⁷C₂ = 12/21 and ⁴C₂ ÷ ⁷C₂ = 6/21.',
         'Adds 12/21 + 6/21 = 18/21 = 6/7.',
       ],
       smartSec: '~6s',
+      smartLabel: 'Smart Way (Step-by-Step)',
       smartWay: [
-        'Flip "at least 1 Red" → 1 − P(ZERO Red = both Blue).',
-        'P(both Blue) = (3/7) × (2/6) = 6/42 = 1/7.',
-        '1 − 1/7 = 6/7!',
+        'Flip the question: The ONLY way to fail "at least 1 Red" is getting ZERO Red — meaning BOTH balls are Blue!',
+        '1st ball Blue: 3 Blue out of 7 total balls → probability = 3/7.',
+        '2nd ball Blue (without putting the 1st back): Now 2 Blue left out of 6 balls → probability = 2/6.',
+        'Multiply ("AND" means ×): P(both Blue) = (3/7) × (2/6) = 6/42 = 1/7.',
+        'Subtract from 1: 1 − 1/7 = 6/7!',
       ],
       answer: '6/7',
-      whyFaster: 'Subtracting the single "none" case replaces splitting and adding multiple combinations.',
+      whyFaster:
+        'Subtracting the single "no Red" case is way faster than adding separate combination cases.',
     },
     mentalBlueprint: [
       { label: 'Order Check', hint: 'Group = C · Ranks/words/codes = P' },
@@ -376,9 +406,9 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
       whenToUse:
         'Pie charts, bar/line graphs, missing/variable DI tables, Banking CD/GNPA sets & caselets.',
       quickSteps: [
-        'Read Title, Units (₹ Lakhs vs Thousands), and Notes BEFORE touching a number.',
-        'Ratio or "% more/less" from same pool → cancel total immediately!',
-        'Sold − Unsold = 2×Sold − Total  |  GNPA ₹ = GNPA% × Advances (not Deposits).',
+        'Read Title, Units (₹ Lakhs vs Thousands), and Notes BEFORE touching a single number.',
+        'Ratio or "% more/less" inside the same pie/total → ignore the giant ₹ total!',
+        'Sold − Unsold = 2×Sold − Total · GNPA ₹ = GNPA% × Advances (not Deposits).',
       ],
     },
     comparison: {
@@ -390,13 +420,15 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
         'Divides (243.65 ÷ 974.60) × 100 ≈ 25%.',
       ],
       smartSec: '~4s',
+      smartLabel: 'Smart Way (Step-by-Step)',
       smartWay: [
-        'Both live in the SAME pie → delete ₹4,873 Cr completely!',
-        'A : B = 90° : 72° = 5 : 4.',
-        '(5 − 4) ÷ 4 = 1/4 = 25% more!',
+        'Drop ₹4,873 Cr: Both slices come from the EXACT same pie, so the ₹4,873 Cr cancels in any ratio or % comparison!',
+        'Simplify the angles: Divide 90° and 72° both by 18° → A : B = 5 : 4.',
+        'Find "% more than B": A is 1 part bigger than B (4 parts — B is the base after "than") → 1 ÷ 4 = 25% more!',
       ],
       answer: '25% more',
-      whyFaster: 'Cancelling the shared ₹4,873 Cr base removes three messy decimal calculations.',
+      whyFaster:
+        'Cancelling the shared ₹4,873 Cr removes three messy decimal calculations with zero loss of accuracy.',
     },
     mentalBlueprint: [
       { label: '20s Header Scan', hint: 'Title, units (Lakh/Cr) & footnote base' },
@@ -417,8 +449,8 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
         'Circle/cylinder/cone/sphere MCQs, melting recasts, and scaling percentage-change geometry.',
       quickSteps: [
         'Halve diameter immediately (r = d ÷ 2) and match all units (cm vs m).',
-        'Melting / recasting → V_big = N × V_small (cancel π on both sides first).',
-        'π = 22/7 integer MCQs → test 11-divisibility (alt digit sum diff = 0 or 11).',
+        'Melting / recasting → V_big = N × V_small (cancel π and 1/3 before plugging numbers).',
+        'If 22/7 stays uncancelled in an integer MCQ → test options for ÷11 (odd-pos sum − even-pos sum = 0 or 11).',
       ],
     },
     comparison: {
@@ -430,12 +462,16 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
         'Divides 905.14 ÷ 37.71 ≈ 24.',
       ],
       smartSec: '~6s',
+      smartLabel: 'Smart Way (Step-by-Step)',
       smartWay: [
-        'Equate volumes, cancel π and 1/3 immediately: 4 × R³ = N × r² × h.',
-        '4 × 6 × 6 × 6 = N × 9 × 4 → cancel 4 on both sides; cancel 9 against (6×6 = 36) leaving 4 → N = 4 × 6 = 24!',
+        'Set volumes equal: Sphere = N × Cone → (4/3)πR³ = N × (1/3)πr²h.',
+        'Cancel matching pieces first: Drop π and 1/3 from both sides → 4 × R³ = N × r² × h.',
+        'Plug in the numbers (keep 6³ expanded!): 4 × 6 × 6 × 6 = N × (3 × 3) × 4.',
+        'Cancel cleanly: Drop 4 from both sides, and divide (6 × 6 = 36) by (3 × 3 = 9) = 4 → N = 4 × 6 = 24 cones!',
       ],
       answer: '24 cones',
-      whyFaster: 'Cancelling π and 1/3 before multiplying turns ugly decimal division into 4 × 6.',
+      whyFaster:
+        'Cancelling π, 1/3, and common factors before multiplying turns ugly decimal division into 4 × 6.',
     },
     mentalBlueprint: [
       { label: 'Fence / Paint / Water', hint: '1D=m · 2D=m² (CSA vs TSA) · 3D=m³' },
@@ -456,25 +492,28 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
         'AP/GP terms & sums, heights & distances, and SSC/Mains triangle/circle angle hunts.',
       quickSteps: [
         'Check Pythagoras triplets first (3-4-5, 5-12-13, 7-24-25, 8-15-17, 9-40-41).',
-        'AP/GP nth term ALWAYS uses (n − 1) jumps, not n.',
-        'For heights & distances, draw the triangle and label ratio sides (1 : √3 : 2 or 1 : 1 : √2).',
+        'AP/GP nth term ALWAYS uses (n − 1) jumps from the 1st term, not n.',
+        'For heights & distances, draw the triangle and mark side ratios (30° → 1 : √3, 45° → 1 : 1, 60° → √3 : 1).',
       ],
     },
     comparison: {
-      samplePrompt: 'A tower casts a 15 m shadow when sun elevation is 45°. What if elevation becomes 60°?',
+      samplePrompt: 'A tower casts a 15 m shadow when sun elevation is 45°. What shadow if elevation becomes 60°?',
       normalSec: '~45s',
       normalWay: [
         'Writes tan 45° = h/15 → h = 15 m.',
         'Writes tan 60° = 15/x → √3 = 15/x → x = 15/√3.',
-        'Rationalizes 15√3 / 3 = 5√3 m.',
+        'Rationalizes 15√3 ÷ 3 = 5√3 m.',
       ],
       smartSec: '~6s',
+      smartLabel: 'Smart Way (Step-by-Step)',
       smartWay: [
-        '45° triangle is 1 : 1 → tower height h = shadow = 15 m.',
-        '60° triangle has (Height : Base) = √3 : 1 → Base = 15 ÷ √3 = 5√3 m!',
+        'Find tower height using 45°: A 45° triangle has Height : Shadow = 1 : 1 (equal sides!), so tower height h = 15 m.',
+        'Switch to 60° ratio: Because tan 60° = √3, a 60° triangle has Height : Shadow = √3 : 1 (steeper sun = shorter shadow).',
+        'Divide height by √3: Shadow = 15 ÷ √3. Rewrite 15 as (5 × 3) = (5 × √3 × √3) so one √3 cancels → 5√3 m!',
       ],
       answer: 'h = 15 m, shadow at 60° = 5√3 m',
-      whyFaster: 'Ratio templates (1:1 and √3:1) solve heights & distances purely visually.',
+      whyFaster:
+        'Ratio templates (1 : 1 and √3 : 1) turn trigonometry into quick picture reading — and splitting 15 = 5 × √3 × √3 cancels the root cleanly!',
     },
     mentalBlueprint: [
       { label: 'Spot Triplets', hint: '3-4-5 · 5-12-13 · 7-24-25 · 8-15-17' },

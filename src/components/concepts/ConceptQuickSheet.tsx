@@ -11,6 +11,8 @@ import { REASONING_RULE_EXAMPLES } from '../../../shared/ruleExamplesReasoning';
 import { RuleQuickExample } from '../../../shared/ruleExamplesTypes';
 import { Colors, Radii } from '../../theme/colors';
 import { makeRuleKey } from '../../utils/conceptStorage';
+import { cleanRuleHeading } from '../../../shared/readableText';
+import RichMathText from './RichMathText';
 import { splitRuleBlocks } from './conceptThemes';
 
 const ALL_RULE_EXAMPLES: Record<string, RuleQuickExample> = {
@@ -258,13 +260,36 @@ function ConceptQuickSheet({
                   {t.useWhen}
                 </Text>
                 <View style={styles.quickExBox}>
-                  <Text style={styles.quickExPrompt}>{t.examplePrompt}</Text>
-                  {t.steps.map((s, sIdx) => (
-                    <Text key={sIdx} style={styles.quickExStep}>
-                      {sIdx + 1}. {s}
-                    </Text>
-                  ))}
-                  <Text style={styles.quickExAns}>Answer: {t.answer}</Text>
+                  <RichMathText
+                    text={t.examplePrompt}
+                    baseSize={14}
+                    style={styles.quickExPrompt}
+                  />
+                  <View style={styles.quickExStepList}>
+                    {t.steps.map((s, sIdx) => (
+                      <View key={sIdx} style={styles.quickExStepRow}>
+                        <View style={styles.quickExStepNum}>
+                          <Text style={styles.quickExStepNumTxt}>{sIdx + 1}</Text>
+                        </View>
+                        <RichMathText
+                          text={s}
+                          baseSize={13.8}
+                          highlightLead
+                          leadColor="#14532D"
+                          style={styles.quickExStep}
+                        />
+                      </View>
+                    ))}
+                  </View>
+                  <View style={styles.quickExAnsBox}>
+                    <RichMathText
+                      text={`Answer: ${t.answer}`}
+                      baseSize={13.8}
+                      highlightLead
+                      leadColor="#14532D"
+                      style={styles.quickExAns}
+                    />
+                  </View>
                 </View>
                 <View style={styles.trapBand}>
                   <AlertTriangle size={12} color="#991B1B" style={{ marginTop: 2 }} />
@@ -345,29 +370,26 @@ function ConceptQuickSheet({
                   />
                 </Pressable>
               </View>
-              <Text style={styles.ruleHeading}>{item.heading}</Text>
-              <View style={{ gap: 6 }}>
+              <Text style={styles.ruleHeading}>{cleanRuleHeading(item.heading)}</Text>
+              <View style={{ gap: 8 }}>
                 {blocks.map((blk, bIdx) =>
                   blk.mode === 'chips' ? (
                     <View key={bIdx} style={styles.chipWrap}>
                       {blk.parts.map((p, i) => (
                         <View key={i} style={styles.chip}>
-                          <Text style={styles.chipTxt}>{p}</Text>
+                          <RichMathText text={p} baseSize={13.5} style={styles.chipTxt} />
                         </View>
                       ))}
                     </View>
-                  ) : blk.mode === 'lines' ? (
-                    <View key={bIdx} style={{ gap: 4 }}>
-                      {blk.parts.map((p, i) => (
-                        <Text key={i} style={styles.ruleDetail}>
-                          • {p}
-                        </Text>
-                      ))}
-                    </View>
                   ) : (
-                    <Text key={bIdx} style={styles.ruleDetail}>
-                      {blk.parts[0]}
-                    </Text>
+                    <RichMathText
+                      key={bIdx}
+                      text={blk.parts[0]}
+                      baseSize={14.5}
+                      highlightLead
+                      leadColor={Colors.navyDeep}
+                      style={styles.ruleDetail}
+                    />
                   )
                 )}
               </View>
@@ -376,15 +398,44 @@ function ConceptQuickSheet({
                   <Text style={styles.quickExKicker}>
                     EXAMPLE{quickEx.title ? ` · ${quickEx.title.toUpperCase()}` : ''}
                   </Text>
-                  <Text style={styles.quickExPrompt}>{quickEx.prompt}</Text>
-                  {quickEx.steps.map((s, sIdx) => (
-                    <Text key={sIdx} style={styles.quickExStep}>
-                      {sIdx + 1}. {s}
-                    </Text>
-                  ))}
-                  <Text style={styles.quickExAns}>Answer: {quickEx.answer}</Text>
+                  <RichMathText
+                    text={quickEx.prompt}
+                    baseSize={14}
+                    style={styles.quickExPrompt}
+                  />
+                  <View style={styles.quickExStepList}>
+                    {quickEx.steps.map((s, sIdx) => (
+                      <View key={sIdx} style={styles.quickExStepRow}>
+                        <View style={styles.quickExStepNum}>
+                          <Text style={styles.quickExStepNumTxt}>{sIdx + 1}</Text>
+                        </View>
+                        <RichMathText
+                          text={s}
+                          baseSize={13.8}
+                          highlightLead
+                          leadColor="#14532D"
+                          style={styles.quickExStep}
+                        />
+                      </View>
+                    ))}
+                  </View>
+                  <View style={styles.quickExAnsBox}>
+                    <RichMathText
+                      text={`Answer: ${quickEx.answer}`}
+                      baseSize={13.8}
+                      highlightLead
+                      leadColor="#14532D"
+                      style={styles.quickExAns}
+                    />
+                  </View>
                   {quickEx.takeaway ? (
-                    <Text style={styles.quickExTakeaway}>Key check: {quickEx.takeaway}</Text>
+                    <RichMathText
+                      text={`Key check: ${quickEx.takeaway}`}
+                      baseSize={13.2}
+                      highlightLead
+                      leadColor="#1A1F26"
+                      style={styles.quickExTakeaway}
+                    />
                   ) : null}
                 </View>
               ) : null}
@@ -643,9 +694,9 @@ const styles = StyleSheet.create({
     backgroundColor: '#F1F9F5',
     borderWidth: 1,
     borderColor: '#CBE8DA',
-    borderRadius: 10,
-    padding: 12,
-    gap: 6,
+    borderRadius: 12,
+    padding: 14,
+    gap: 10,
   },
   quickExKicker: {
     color: '#14532D',
@@ -655,26 +706,59 @@ const styles = StyleSheet.create({
   },
   quickExPrompt: {
     color: '#1A1F26',
-    fontSize: 14,
+    fontSize: 14.2,
     fontWeight: '700',
-    lineHeight: 20.5,
+    lineHeight: 21,
+  },
+  quickExStepList: {
+    gap: 8,
+  },
+  quickExStepRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 9,
+  },
+  quickExStepNum: {
+    width: 21,
+    height: 21,
+    borderRadius: 99,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#CBE8DA',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 1,
+  },
+  quickExStepNumTxt: {
+    color: '#14532D',
+    fontSize: 11.5,
+    fontWeight: '800',
+    fontVariant: ['tabular-nums'],
   },
   quickExStep: {
+    flex: 1,
     color: '#1F2937',
-    fontSize: 13.5,
-    fontWeight: '500',
-    lineHeight: 19.5,
+    fontSize: 13.8,
+    fontWeight: '400',
+    lineHeight: 20.5,
+  },
+  quickExAnsBox: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#CBE8DA',
+    borderRadius: 9,
+    paddingHorizontal: 11,
+    paddingVertical: 8,
   },
   quickExAns: {
     color: '#14532D',
-    fontSize: 13.5,
-    fontWeight: '800',
-    marginTop: 2,
+    fontSize: 13.8,
+    fontWeight: '700',
   },
   quickExTakeaway: {
     color: '#334155',
-    fontSize: 13,
-    fontWeight: '500',
-    lineHeight: 18.5,
+    fontSize: 13.2,
+    fontWeight: '400',
+    lineHeight: 19.5,
   },
 });

@@ -614,7 +614,7 @@ export function LibraryView({
                   <ol>
                     {activeGuide.comparison.normalWay.map((step, i) => (
                       <li key={i}>
-                        <MathText text={normalizeReadableText(step)} />
+                        <MathText text={normalizeReadableText(step)} highlightLead />
                       </li>
                     ))}
                   </ol>
@@ -622,13 +622,13 @@ export function LibraryView({
 
                 <div className="cmp-panel is-fast">
                   <div className="cmp-panel-head">
-                    <strong>{activeGuide.comparison.smartLabel ?? 'Topper Shortcut Way'}</strong>
+                    <strong>{activeGuide.comparison.smartLabel ?? 'Smart Way (Step-by-Step)'}</strong>
                     <span className="cmp-time is-fast tabular">{activeGuide.comparison.smartSec}</span>
                   </div>
                   <ol>
                     {activeGuide.comparison.smartWay.map((step, i) => (
                       <li key={i}>
-                        <MathText text={normalizeReadableText(step)} />
+                        <MathText text={normalizeReadableText(step)} highlightLead />
                       </li>
                     ))}
                   </ol>
@@ -639,7 +639,7 @@ export function LibraryView({
               </div>
 
               <p className="cmp-why">
-                <strong>Why it is faster:</strong>{' '}
+                <strong>Why this works:</strong>{' '}
                 <MathText text={normalizeReadableText(activeGuide.comparison.whyFaster)} />
               </p>
             </section>
@@ -743,7 +743,7 @@ export function LibraryView({
                               <ol className="nv-bd-steps">
                                 {bd.steps.map((st, sIdx) => (
                                   <li key={sIdx}>
-                                    <MathText text={normalizeReadableText(st)} />
+                                    <MathText text={normalizeReadableText(st)} highlightLead />
                                   </li>
                                 ))}
                               </ol>
@@ -847,7 +847,7 @@ export function LibraryView({
                             <ol className="concept-ex-step-list">
                               {quickEx.steps.map((step, sIdx) => (
                                 <li key={sIdx}>
-                                  <MathText text={normalizeReadableText(step)} />
+                                  <MathText text={normalizeReadableText(step)} highlightLead />
                                 </li>
                               ))}
                             </ol>
@@ -907,7 +907,7 @@ export function LibraryView({
                       <ol className="ex-steps">
                         {ex.steps.slice(0, stepsVisible).map((s, i) => (
                           <li key={i}>
-                            <MathText text={normalizeReadableText(s)} />
+                            <MathText text={normalizeReadableText(s)} highlightLead />
                           </li>
                         ))}
                       </ol>

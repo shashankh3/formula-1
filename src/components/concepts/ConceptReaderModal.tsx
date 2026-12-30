@@ -54,6 +54,8 @@ import ConceptVisualDiagram from '../ConceptVisualDiagram';
 import FormulaTouchLab from '../FormulaTouchLab';
 import InteractiveDILab from '../InteractiveDILab';
 import ConceptChapterCheck from './ConceptChapterCheck';
+import RichMathText from './RichMathText';
+import { cleanRuleHeading } from '../../../shared/readableText';
 import {
   CHAPTER_LAB_MAP,
   estimateReadMin,
@@ -231,11 +233,11 @@ function ConceptReaderModal({
   const jumpChips = useMemo<{ id: SectionId; label: string }[]>(() => {
     if (!lesson) return [];
     const list: { id: SectionId; label: string }[] = [{ id: 'idea', label: 'Idea' }];
-    if (guide) list.push({ id: 'compare', label: 'Compare' });
+    if (guide) list.push({ id: 'compare', label: 'Slow vs Fast' });
     if (tip || guide || navneetTip) list.push({ id: 'tricks', label: 'Tricks' });
-    list.push({ id: 'visual', label: 'Visual' });
+    list.push({ id: 'visual', label: 'Diagram' });
     if (labConfig) list.push({ id: 'lab', label: 'Lab' });
-    list.push({ id: 'rules', label: 'Rules' });
+    list.push({ id: 'rules', label: 'Concepts' });
     list.push({ id: 'examples', label: 'Examples' });
     list.push({ id: 'traps', label: 'Traps' });
     list.push({ id: 'quiz', label: 'Quiz' });
@@ -563,18 +565,19 @@ function ConceptReaderModal({
                     Why this matters in the exam
                   </Text>
                 </View>
-                <Text
+                <RichMathText
+                  text={lesson.whyItMatters}
+                  baseSize={fs.body}
+                  isDark={theme.isDark}
                   style={[styles.prose, { color: theme.ink, fontSize: fs.body, lineHeight: fs.line }]}
-                >
-                  {lesson.whyItMatters}
-                </Text>
+                />
               </View>
             ) : null}
 
             {/* 1. Think Like This Hook + Understand It Simply */}
             <View
               onLayout={(e) => recordSectionY('idea', e.nativeEvent.layout.y)}
-              style={{ gap: 12 }}
+              style={{ gap: 14 }}
             >
               {guide ? (
                 <View
@@ -589,21 +592,22 @@ function ConceptReaderModal({
                       Think like this (10-second picture)
                     </Text>
                   </View>
-                  <Text
+                  <RichMathText
+                    text={guide.intuitiveHook}
+                    baseSize={fs.body}
+                    isDark={theme.isDark}
                     style={[
                       styles.prose,
-                      { color: theme.ink, fontSize: fs.body, lineHeight: fs.line },
+                      { color: theme.ink, fontSize: fs.body, lineHeight: fs.line + 0.5 },
                     ]}
-                  >
-                    {guide.intuitiveHook}
-                  </Text>
+                  />
                 </View>
               ) : null}
 
               <View
                 style={[
                   styles.ideaBookBlock,
-                  { backgroundColor: theme.blueBg, borderLeftColor: theme.blueAccent },
+                  { backgroundColor: theme.blueBg, borderColor: theme.blueBorder },
                 ]}
               >
                 <View style={styles.secHeadRow}>
@@ -614,21 +618,24 @@ function ConceptReaderModal({
                 </View>
                 <View style={{ gap: 13 }}>
                   {lesson.simpleIdea.split('\n\n').map((para, pIdx) => (
-                    <Text
+                    <RichMathText
                       key={pIdx}
+                      text={para}
+                      baseSize={fs.body}
+                      isDark={theme.isDark}
+                      highlightLead
+                      leadColor={theme.accentText}
                       style={[
                         styles.prose,
-                        { color: theme.ink, fontSize: fs.body, lineHeight: fs.line },
+                        { color: theme.ink, fontSize: fs.body, lineHeight: fs.line + 0.5 },
                       ]}
-                    >
-                      {para}
-                    </Text>
+                    />
                   ))}
                 </View>
               </View>
             </View>
 
-            {/* 1B. Textbook Way vs Topper Shortcut Way */}
+            {/* 1B. Textbook Way vs Smart Step-by-Step Way */}
             {guide ? (
               <View
                 onLayout={(e) => recordSectionY('compare', e.nativeEvent.layout.y)}
@@ -637,25 +644,41 @@ function ConceptReaderModal({
                   { backgroundColor: theme.surface, borderColor: theme.border },
                 ]}
               >
-                <View style={styles.rulesHeadRow}>
-                  <Text style={[styles.secHeadingLarge, { color: theme.ink }]}>
-                    Slow vs topper way
-                  </Text>
-                  <View style={[styles.cmpSpeedBadge, { backgroundColor: theme.sageBg }]}>
-                    <Text style={[styles.cmpSpeedTxt, { color: theme.sageInk }]}>
-                      {guide.comparison.normalSec} → {guide.comparison.smartSec}
+                <View style={{ gap: 4 }}>
+                  <View style={styles.rulesHeadRow}>
+                    <Text style={[styles.secHeadingLarge, { color: theme.ink }]}>
+                      Slow vs smart way
                     </Text>
+                    <View style={[styles.cmpSpeedBadge, { backgroundColor: theme.sageBg, borderColor: theme.sageBorder }]}>
+                      <Text style={[styles.cmpSpeedTxt, { color: theme.sageInk }]}>
+                        {guide.comparison.normalSec} → {guide.comparison.smartSec}
+                      </Text>
+                    </View>
                   </View>
+                  <Text style={[styles.cmpIntro, { color: theme.muted }]}>
+                    Compare the slow way against the smart way — every step is explained clearly.
+                  </Text>
                 </View>
 
-                <Text
+                <View
                   style={[
-                    styles.cmpPrompt,
-                    { color: theme.ink, backgroundColor: theme.surfaceAlt, fontSize: fs.body - 0.2 },
+                    styles.cmpPromptBox,
+                    { backgroundColor: theme.surfaceAlt, borderColor: theme.border },
                   ]}
                 >
-                  {guide.comparison.samplePrompt}
-                </Text>
+                  <Text style={[styles.cmpPromptLbl, { color: theme.muted }]}>
+                    TRY THIS QUESTION
+                  </Text>
+                  <RichMathText
+                    text={guide.comparison.samplePrompt}
+                    baseSize={fs.body}
+                    isDark={theme.isDark}
+                    style={[
+                      styles.cmpPromptTxt,
+                      { color: theme.ink, fontSize: fs.body, lineHeight: fs.line - 0.5 },
+                    ]}
+                  />
+                </View>
 
                 <View
                   style={[
@@ -667,21 +690,47 @@ function ConceptReaderModal({
                     <Text style={[styles.cmpBoxTitle, { color: theme.roseInk }]}>
                       {guide.comparison.normalLabel ?? 'Usual Textbook Way'}
                     </Text>
-                    <Text style={[styles.cmpBoxTime, { color: theme.roseInk }]}>
-                      {guide.comparison.normalSec}
-                    </Text>
+                    <View style={[styles.cmpTimePill, { backgroundColor: theme.isDark ? 'rgba(252,165,165,0.16)' : 'rgba(153,27,27,0.1)' }]}>
+                      <Text style={[styles.cmpBoxTime, { color: theme.roseInk }]}>
+                        {guide.comparison.normalSec}
+                      </Text>
+                    </View>
                   </View>
-                  {guide.comparison.normalWay.map((st, i) => (
-                    <Text
-                      key={i}
-                      style={[
-                        styles.prose,
-                        { color: theme.roseInk, fontSize: fs.body - 0.5, lineHeight: fs.line - 1.5 },
-                      ]}
-                    >
-                      {i + 1}. {st}
-                    </Text>
-                  ))}
+                  <View style={styles.cmpStepList}>
+                    {guide.comparison.normalWay.map((st, i) => (
+                      <View key={i} style={styles.cmpStepRow}>
+                        <View
+                          style={[
+                            styles.cmpStepNum,
+                            {
+                              backgroundColor: theme.surface,
+                              borderColor: theme.roseBorder,
+                            },
+                          ]}
+                        >
+                          <Text style={[styles.cmpStepNumTxt, { color: theme.roseInk }]}>
+                            {i + 1}
+                          </Text>
+                        </View>
+                        <RichMathText
+                          text={st}
+                          baseSize={fs.body - 0.2}
+                          isDark={theme.isDark}
+                          highlightLead
+                          leadColor={theme.roseInk}
+                          style={[
+                            styles.prose,
+                            {
+                              color: theme.roseInk,
+                              flex: 1,
+                              fontSize: fs.body - 0.2,
+                              lineHeight: fs.line + 0.5,
+                            },
+                          ]}
+                        />
+                      </View>
+                    ))}
+                  </View>
                 </View>
 
                 <View
@@ -692,32 +741,106 @@ function ConceptReaderModal({
                 >
                   <View style={styles.rulesHeadRow}>
                     <Text style={[styles.cmpBoxTitle, { color: theme.sageInk }]}>
-                      {guide.comparison.smartLabel ?? 'Topper Shortcut Way'}
+                      {guide.comparison.smartLabel ?? 'Smart Way (Step-by-Step)'}
                     </Text>
-                    <Text style={[styles.cmpBoxTime, { color: theme.sageInk }]}>
-                      {guide.comparison.smartSec}
-                    </Text>
+                    <View style={[styles.cmpTimePill, { backgroundColor: theme.isDark ? 'rgba(134,239,172,0.18)' : 'rgba(20,83,45,0.11)' }]}>
+                      <Text style={[styles.cmpBoxTime, { color: theme.sageInk }]}>
+                        {guide.comparison.smartSec}
+                      </Text>
+                    </View>
                   </View>
-                  {guide.comparison.smartWay.map((st, i) => (
-                    <Text
-                      key={i}
+                  <View style={styles.cmpSmartStepList}>
+                    {guide.comparison.smartWay.map((st, i) => (
+                      <View
+                        key={i}
+                        style={[
+                          styles.cmpStepRow,
+                          i > 0 && {
+                            borderTopWidth: 1,
+                            borderTopColor: theme.isDark
+                              ? 'rgba(134,239,172,0.18)'
+                              : 'rgba(20,83,45,0.12)',
+                            paddingTop: 11,
+                          },
+                        ]}
+                      >
+                        <View
+                          style={[
+                            styles.cmpStepNum,
+                            {
+                              backgroundColor: theme.isDark ? 'rgba(134,239,172,0.18)' : '#FFFFFF',
+                              borderColor: theme.sageBorder,
+                            },
+                          ]}
+                        >
+                          <Text style={[styles.cmpStepNumTxt, { color: theme.sageInk }]}>
+                            {i + 1}
+                          </Text>
+                        </View>
+                        <RichMathText
+                          text={st}
+                          baseSize={fs.body - 0.1}
+                          isDark={theme.isDark}
+                          highlightLead
+                          leadColor={theme.sageInk}
+                          style={[
+                            styles.prose,
+                            {
+                              color: theme.ink,
+                              flex: 1,
+                              fontSize: fs.body - 0.1,
+                              lineHeight: fs.line + 1,
+                            },
+                          ]}
+                        />
+                      </View>
+                    ))}
+                  </View>
+                  <View
+                    style={[
+                      styles.cmpAnsBox,
+                      { backgroundColor: theme.surface, borderColor: theme.sageBorder },
+                    ]}
+                  >
+                    <CheckCircle2 size={16} color={theme.sageInk} strokeWidth={2.5} />
+                    <RichMathText
+                      text={`Answer: ${guide.comparison.answer}`}
+                      baseSize={fs.body}
+                      isDark={theme.isDark}
+                      highlightLead
+                      leadColor={theme.sageInk}
                       style={[
-                        styles.prose,
-                        { color: theme.sageInk, fontSize: fs.body - 0.5, lineHeight: fs.line - 1.5 },
+                        styles.cmpAns,
+                        { color: theme.sageInk, fontSize: fs.body - 0.2, lineHeight: fs.line - 1 },
                       ]}
-                    >
-                      {i + 1}. {st}
-                    </Text>
-                  ))}
-                  <Text style={[styles.cmpAns, { color: theme.sageInk }]}>
-                    Answer: {guide.comparison.answer}
-                  </Text>
+                    />
+                  </View>
                 </View>
 
-                <Text style={[styles.cmpWhy, { color: theme.muted }]}>
-                  <Text style={{ fontWeight: '800', color: theme.ink }}>Why faster: </Text>
-                  {guide.comparison.whyFaster}
-                </Text>
+                <View
+                  style={[
+                    styles.cmpWhyBox,
+                    { backgroundColor: theme.blueBg, borderColor: theme.blueBorder },
+                  ]}
+                >
+                  <Lightbulb size={15} color={theme.blueAccent} strokeWidth={2.3} style={{ marginTop: 2 }} />
+                  <RichMathText
+                    text={`Why this works: ${guide.comparison.whyFaster}`}
+                    baseSize={fs.body - 0.4}
+                    isDark={theme.isDark}
+                    highlightLead
+                    leadColor={theme.blueAccent}
+                    style={[
+                      styles.cmpWhy,
+                      {
+                        color: theme.ink,
+                        flex: 1,
+                        fontSize: fs.body - 0.4,
+                        lineHeight: fs.line - 0.5,
+                      },
+                    ]}
+                  />
+                </View>
               </View>
             ) : null}
 
@@ -825,8 +948,7 @@ function ConceptReaderModal({
                       styles.ashishCard,
                       {
                         backgroundColor: theme.isDark ? 'rgba(6,182,212,0.14)' : '#ECFEFF',
-                        borderColor: theme.isDark ? 'rgba(103,232,249,0.32)' : '#A5F3FC',
-                        borderLeftColor: '#0E7490',
+                        borderColor: theme.isDark ? 'rgba(103,232,249,0.3)' : '#A5F3FC',
                       },
                     ]}
                   >
@@ -841,30 +963,34 @@ function ConceptReaderModal({
                     <Text style={[styles.ashishMethod, { color: theme.ink }]}>
                       {navneetTip.methodName}
                     </Text>
-                    <Text
+                    <RichMathText
+                      text={navneetTip.coreTrick}
+                      baseSize={fs.body - 0.1}
+                      isDark={theme.isDark}
                       style={[
                         styles.prose,
-                        { color: theme.ink, fontSize: fs.body - 0.3, lineHeight: fs.line - 0.5 },
+                        { color: theme.ink, fontSize: fs.body - 0.1, lineHeight: fs.line + 0.5 },
                       ]}
-                    >
-                      {navneetTip.coreTrick}
-                    </Text>
+                    />
                     <View style={styles.ashishBullets}>
                       {navneetTip.speedHabits.map((h, i) => (
                         <View key={i} style={styles.ashishBulletRow}>
                           <View style={[styles.ashishDot, { backgroundColor: '#0E7490' }]} />
-                          <Text
+                          <RichMathText
+                            text={h}
+                            baseSize={fs.body - 0.3}
+                            isDark={theme.isDark}
+                            highlightLead
+                            leadColor={theme.isDark ? '#A5F3FC' : '#0E4F63'}
                             style={[
                               styles.ashishBulletTxt,
                               {
                                 color: theme.isDark ? '#CFFAFE' : '#164E63',
-                                fontSize: fs.body - 0.5,
-                                lineHeight: fs.line - 1.5,
+                                fontSize: fs.body - 0.3,
+                                lineHeight: fs.line,
                               },
                             ]}
-                          >
-                            {h}
-                          </Text>
+                          />
                         </View>
                       ))}
                     </View>
@@ -875,7 +1001,7 @@ function ConceptReaderModal({
                           {
                             borderTopColor: theme.isDark
                               ? 'rgba(103,232,249,0.28)'
-                              : 'rgba(14,116,144,0.26)',
+                              : 'rgba(14,116,144,0.24)',
                           },
                         ]}
                       >
@@ -885,7 +1011,7 @@ function ConceptReaderModal({
                             { color: theme.isDark ? '#67E8F9' : '#0E7490' },
                           ]}
                         >
-                          WHY IT WORKS · STEP-BY-STEP
+                          Why it works — step by step
                         </Text>
                         {navneetTip.breakdowns.map((bd, i) => (
                           <View
@@ -894,8 +1020,8 @@ function ConceptReaderModal({
                               styles.nvBdCard,
                               {
                                 backgroundColor: theme.isDark
-                                  ? 'rgba(8,47,73,0.46)'
-                                  : 'rgba(255,255,255,0.88)',
+                                  ? 'rgba(8,47,73,0.5)'
+                                  : 'rgba(255,255,255,0.92)',
                                 borderColor: theme.isDark
                                   ? 'rgba(103,232,249,0.24)'
                                   : 'rgba(14,116,144,0.22)',
@@ -917,7 +1043,7 @@ function ConceptReaderModal({
                                   {
                                     backgroundColor: theme.isDark
                                       ? 'rgba(103,232,249,0.18)'
-                                      : 'rgba(14,116,144,0.13)',
+                                      : 'rgba(14,116,144,0.12)',
                                   },
                                 ]}
                               >
@@ -941,60 +1067,94 @@ function ConceptReaderModal({
                                 },
                               ]}
                             >
-                              <Text
+                              <RichMathText
+                                text={`Example: ${bd.example}`}
+                                baseSize={fs.body - 0.5}
+                                isDark={theme.isDark}
+                                highlightLead
+                                leadColor={theme.isDark ? '#67E8F9' : '#0E7490'}
                                 style={[
                                   styles.nvBdExTxt,
-                                  { color: theme.isDark ? '#E0F7FA' : '#0F3A4A' },
+                                  {
+                                    color: theme.isDark ? '#E0F7FA' : '#0F3A4A',
+                                    fontSize: fs.body - 0.5,
+                                    lineHeight: fs.line - 1.5,
+                                  },
                                 ]}
-                              >
-                                <Text
-                                  style={{
-                                    fontWeight: '900',
-                                    color: theme.isDark ? '#67E8F9' : '#0E7490',
-                                  }}
-                                >
-                                  EXAMPLE:{' '}
-                                </Text>
-                                {bd.example}
-                              </Text>
+                              />
                             </View>
-                            <View style={{ gap: 4 }}>
+                            <View style={styles.nvBdStepList}>
                               {bd.steps.map((st, sIdx) => (
-                                <Text
-                                  key={sIdx}
-                                  style={[
-                                    styles.nvBdStepTxt,
-                                    {
-                                      color: theme.isDark ? '#CFFAFE' : '#164E63',
-                                      fontSize: fs.body - 1,
-                                      lineHeight: fs.line - 2,
-                                    },
-                                  ]}
-                                >
-                                  {sIdx + 1}. {st}
-                                </Text>
+                                <View key={sIdx} style={styles.cmpStepRow}>
+                                  <View
+                                    style={[
+                                      styles.nvBdStepNum,
+                                      {
+                                        backgroundColor: theme.isDark
+                                          ? 'rgba(103,232,249,0.14)'
+                                          : '#ECFEFF',
+                                        borderColor: theme.isDark
+                                          ? 'rgba(103,232,249,0.32)'
+                                          : '#A5F3FC',
+                                      },
+                                    ]}
+                                  >
+                                    <Text
+                                      style={[
+                                        styles.nvBdStepNumTxt,
+                                        { color: theme.isDark ? '#A5F3FC' : '#0E7490' },
+                                      ]}
+                                    >
+                                      {sIdx + 1}
+                                    </Text>
+                                  </View>
+                                  <RichMathText
+                                    text={st}
+                                    baseSize={fs.body - 0.3}
+                                    isDark={theme.isDark}
+                                    highlightLead
+                                    leadColor={theme.isDark ? '#A5F3FC' : '#0C5D73'}
+                                    style={[
+                                      styles.nvBdStepTxt,
+                                      {
+                                        color: theme.isDark ? '#E0F7FA' : '#164E63',
+                                        flex: 1,
+                                        fontSize: fs.body - 0.3,
+                                        lineHeight: fs.line,
+                                      },
+                                    ]}
+                                  />
+                                </View>
                               ))}
                             </View>
                             <View
                               style={[
                                 styles.nvBdWhyBox,
                                 {
-                                  borderLeftColor: theme.isDark ? '#22D3EE' : '#0E7490',
+                                  borderColor: theme.isDark
+                                    ? 'rgba(103,232,249,0.28)'
+                                    : '#A5F3FC',
                                   backgroundColor: theme.isDark
                                     ? 'rgba(6,182,212,0.16)'
                                     : '#ECFEFF',
                                 },
                               ]}
                             >
-                              <Text
+                              <RichMathText
+                                text={`Why: ${bd.why}`}
+                                baseSize={fs.body - 0.5}
+                                isDark={theme.isDark}
+                                highlightLead
+                                leadColor={theme.isDark ? '#67E8F9' : '#0E7490'}
                                 style={[
                                   styles.nvBdWhyTxt,
-                                  { color: theme.isDark ? '#ECFEFF' : '#0F3A4A' },
+                                  {
+                                    color: theme.isDark ? '#ECFEFF' : '#0F3A4A',
+                                    fontSize: fs.body - 0.5,
+                                    lineHeight: fs.line - 1.5,
+                                  },
                                 ]}
-                              >
-                                <Text style={{ fontWeight: '900' }}>Why: </Text>
-                                {bd.why}
-                              </Text>
+                              />
                             </View>
                             {bd.watchOut ? (
                               <View
@@ -1010,15 +1170,21 @@ function ConceptReaderModal({
                                   },
                                 ]}
                               >
-                                <Text
+                                <RichMathText
+                                  text={`Watch out: ${bd.watchOut}`}
+                                  baseSize={fs.body - 0.7}
+                                  isDark={theme.isDark}
+                                  highlightLead
+                                  leadColor={theme.isDark ? '#FCD34D' : '#92400E'}
                                   style={[
                                     styles.nvBdWatchTxt,
-                                    { color: theme.isDark ? '#FEF3C7' : '#78350F' },
+                                    {
+                                      color: theme.isDark ? '#FEF3C7' : '#78350F',
+                                      fontSize: fs.body - 0.7,
+                                      lineHeight: fs.line - 2,
+                                    },
                                   ]}
-                                >
-                                  <Text style={{ fontWeight: '900' }}>Watch out: </Text>
-                                  {bd.watchOut}
-                                </Text>
+                                />
                               </View>
                             ) : null}
                           </View>
@@ -1031,16 +1197,19 @@ function ConceptReaderModal({
                         {
                           backgroundColor: theme.isDark
                             ? 'rgba(255,255,255,0.06)'
-                            : 'rgba(255,255,255,0.78)',
+                            : 'rgba(255,255,255,0.82)',
                         },
                       ]}
                     >
                       <Text style={[styles.ashishDrillLbl, { color: theme.isDark ? '#67E8F9' : '#0E7490' }]}>
                         SPEED DRILL
                       </Text>
-                      <Text style={[styles.ashishDrillTxt, { color: theme.ink }]}>
-                        {navneetTip.dailyDrill}
-                      </Text>
+                      <RichMathText
+                        text={navneetTip.dailyDrill}
+                        baseSize={fs.body - 0.6}
+                        isDark={theme.isDark}
+                        style={[styles.ashishDrillTxt, { color: theme.ink }]}
+                      />
                     </View>
                   </View>
                 ) : methodTab === 'companion' && guide ? (
@@ -1050,7 +1219,6 @@ function ConceptReaderModal({
                       {
                         backgroundColor: theme.blueBg,
                         borderColor: theme.blueBorder,
-                        borderLeftColor: theme.blueAccent,
                       },
                     ]}
                   >
@@ -1065,30 +1233,43 @@ function ConceptReaderModal({
                     <Text style={[styles.ashishMethod, { color: theme.ink }]}>
                       {guide.companionMethod.methodName}
                     </Text>
-                    <Text
+                    <RichMathText
+                      text={guide.companionMethod.coreTrick}
+                      baseSize={fs.body - 0.1}
+                      isDark={theme.isDark}
                       style={[
                         styles.prose,
-                        { color: theme.ink, fontSize: fs.body - 0.3, lineHeight: fs.line - 0.5 },
+                        { color: theme.ink, fontSize: fs.body - 0.1, lineHeight: fs.line + 0.5 },
                       ]}
-                    >
-                      {guide.companionMethod.coreTrick}
-                    </Text>
-                    <View style={styles.ashishBullets}>
+                    />
+                    <View style={styles.ashishStepList}>
                       {guide.companionMethod.quickSteps.map((h, i) => (
-                        <View key={i} style={styles.ashishBulletRow}>
-                          <View style={[styles.ashishDot, { backgroundColor: theme.blueAccent }]} />
-                          <Text
+                        <View key={i} style={styles.cmpStepRow}>
+                          <View
+                            style={[
+                              styles.cmpStepNum,
+                              { backgroundColor: theme.surface, borderColor: theme.blueBorder },
+                            ]}
+                          >
+                            <Text style={[styles.cmpStepNumTxt, { color: theme.blueAccent }]}>
+                              {i + 1}
+                            </Text>
+                          </View>
+                          <RichMathText
+                            text={h}
+                            baseSize={fs.body - 0.3}
+                            isDark={theme.isDark}
+                            highlightLead
+                            leadColor={theme.blueAccent}
                             style={[
                               styles.ashishBulletTxt,
                               {
                                 color: theme.ink,
-                                fontSize: fs.body - 0.5,
-                                lineHeight: fs.line - 1.5,
+                                fontSize: fs.body - 0.3,
+                                lineHeight: fs.line,
                               },
                             ]}
-                          >
-                            {h}
-                          </Text>
+                          />
                         </View>
                       ))}
                     </View>
@@ -1098,16 +1279,19 @@ function ConceptReaderModal({
                         {
                           backgroundColor: theme.isDark
                             ? 'rgba(255,255,255,0.06)'
-                            : 'rgba(255,255,255,0.78)',
+                            : 'rgba(255,255,255,0.82)',
                         },
                       ]}
                     >
                       <Text style={[styles.ashishDrillLbl, { color: theme.blueAccent }]}>
                         BEST WHEN
                       </Text>
-                      <Text style={[styles.ashishDrillTxt, { color: theme.ink }]}>
-                        {guide.companionMethod.whenToUse}
-                      </Text>
+                      <RichMathText
+                        text={guide.companionMethod.whenToUse}
+                        baseSize={fs.body - 0.6}
+                        isDark={theme.isDark}
+                        style={[styles.ashishDrillTxt, { color: theme.ink }]}
+                      />
                     </View>
                   </View>
                 ) : tip ? (
@@ -1117,7 +1301,6 @@ function ConceptReaderModal({
                       {
                         backgroundColor: theme.amberBg,
                         borderColor: theme.amberBorder,
-                        borderLeftColor: theme.amberAccent,
                       },
                     ]}
                   >
@@ -1137,30 +1320,34 @@ function ConceptReaderModal({
                     <Text style={[styles.ashishMethod, { color: theme.amberInk }]}>
                       {tip.methodName}
                     </Text>
-                    <Text
+                    <RichMathText
+                      text={tip.coreTrick}
+                      baseSize={fs.body - 0.1}
+                      isDark={theme.isDark}
                       style={[
                         styles.prose,
-                        { color: theme.ink, fontSize: fs.body - 0.3, lineHeight: fs.line - 0.5 },
+                        { color: theme.ink, fontSize: fs.body - 0.1, lineHeight: fs.line + 0.5 },
                       ]}
-                    >
-                      {tip.coreTrick}
-                    </Text>
+                    />
                     <View style={styles.ashishBullets}>
                       {tip.speedHabits.map((h, i) => (
                         <View key={i} style={styles.ashishBulletRow}>
                           <View style={[styles.ashishDot, { backgroundColor: theme.amberAccent }]} />
-                          <Text
+                          <RichMathText
+                            text={h}
+                            baseSize={fs.body - 0.3}
+                            isDark={theme.isDark}
+                            highlightLead
+                            leadColor={theme.amberAccent}
                             style={[
                               styles.ashishBulletTxt,
                               {
                                 color: theme.amberInk,
-                                fontSize: fs.body - 0.5,
-                                lineHeight: fs.line - 1.5,
+                                fontSize: fs.body - 0.3,
+                                lineHeight: fs.line,
                               },
                             ]}
-                          >
-                            {h}
-                          </Text>
+                          />
                         </View>
                       ))}
                     </View>
@@ -1170,16 +1357,19 @@ function ConceptReaderModal({
                         {
                           backgroundColor: theme.isDark
                             ? 'rgba(255,255,255,0.06)'
-                            : 'rgba(255,255,255,0.75)',
+                            : 'rgba(255,255,255,0.8)',
                         },
                       ]}
                     >
                       <Text style={[styles.ashishDrillLbl, { color: theme.amberAccent }]}>
                         DAILY HABIT
                       </Text>
-                      <Text style={[styles.ashishDrillTxt, { color: theme.amberInk }]}>
-                        {tip.dailyDrill}
-                      </Text>
+                      <RichMathText
+                        text={tip.dailyDrill}
+                        baseSize={fs.body - 0.6}
+                        isDark={theme.isDark}
+                        style={[styles.ashishDrillTxt, { color: theme.amberInk }]}
+                      />
                     </View>
                   </View>
                 ) : null}
@@ -1284,13 +1474,23 @@ function ConceptReaderModal({
                     >
                       <View style={styles.ruleMainPad}>
                         <View style={styles.ruleTitleRow}>
+                          <View
+                            style={[
+                              styles.ruleNumBadge,
+                              { backgroundColor: theme.blueBg, borderColor: theme.blueBorder },
+                            ]}
+                          >
+                            <Text style={[styles.ruleNumBadgeTxt, { color: theme.blueAccent }]}>
+                              {String(idx + 1).padStart(2, '0')}
+                            </Text>
+                          </View>
                           <Text
                             style={[
                               styles.ruleHeading,
-                              { color: theme.accentText, fontSize: fs.body, flex: 1 },
+                              { color: theme.accentText, fontSize: fs.body + 0.3, flex: 1 },
                             ]}
                           >
-                            {rule.heading}
+                            {cleanRuleHeading(rule.heading)}
                           </Text>
                           <Pressable
                             onPress={() => {
@@ -1310,7 +1510,7 @@ function ConceptReaderModal({
                           </Pressable>
                         </View>
 
-                        <View style={{ gap: 8 }}>
+                        <View style={{ gap: 10 }}>
                           {blocks.map((formatted, bIdx) =>
                             formatted.mode === 'chips' ? (
                               <View key={bIdx} style={styles.formulaChipWrap}>
@@ -1322,54 +1522,37 @@ function ConceptReaderModal({
                                       { backgroundColor: theme.surfaceAlt, borderColor: theme.border },
                                     ]}
                                   >
-                                    <Text
+                                    <RichMathText
+                                      text={part}
+                                      baseSize={Math.max(14, fs.body - 0.8)}
+                                      isDark={theme.isDark}
+                                      highlightLead
+                                      leadColor={theme.accentText}
                                       style={[
                                         styles.formulaChipTxt,
                                         { color: theme.ink, fontSize: Math.max(14, fs.body - 0.8) },
                                       ]}
-                                    >
-                                      {part}
-                                    </Text>
-                                  </View>
-                                ))}
-                              </View>
-                            ) : formatted.mode === 'lines' ? (
-                              <View key={bIdx} style={{ gap: 6, marginTop: 1 }}>
-                                {formatted.parts.map((part, pIdx) => (
-                                  <View key={pIdx} style={styles.ruleSubLine}>
-                                    <View
-                                      style={[styles.ruleSubDot, { backgroundColor: theme.blueAccent }]}
                                     />
-                                    <Text
-                                      style={[
-                                        styles.prose,
-                                        {
-                                          color: theme.ink,
-                                          fontSize: fs.body - 0.5,
-                                          lineHeight: fs.line - 1.5,
-                                          flex: 1,
-                                        },
-                                      ]}
-                                    >
-                                      {part}
-                                    </Text>
                                   </View>
                                 ))}
                               </View>
                             ) : (
-                              <Text
+                              <RichMathText
                                 key={bIdx}
+                                text={formatted.parts[0]}
+                                baseSize={fs.body - 0.1}
+                                isDark={theme.isDark}
+                                highlightLead
+                                leadColor={theme.accentText}
                                 style={[
                                   styles.prose,
                                   {
                                     color: theme.ink,
-                                    fontSize: fs.body - 0.3,
-                                    lineHeight: fs.line - 1,
+                                    fontSize: fs.body - 0.1,
+                                    lineHeight: fs.line + 0.5,
                                   },
                                 ]}
-                              >
-                                {formatted.parts[0]}
-                              </Text>
+                              />
                             )
                           )}
                         </View>
@@ -1406,18 +1589,19 @@ function ConceptReaderModal({
                             ) : null}
                           </View>
 
-                          <Text
+                          <RichMathText
+                            text={quickEx.prompt}
+                            baseSize={fs.body - 0.3}
+                            isDark={theme.isDark}
                             style={[
                               styles.ruleExPrompt,
                               {
                                 color: theme.ink,
-                                fontSize: fs.body - 0.6,
-                                lineHeight: fs.line - 2,
+                                fontSize: fs.body - 0.3,
+                                lineHeight: fs.line - 0.5,
                               },
                             ]}
-                          >
-                            {quickEx.prompt}
-                          </Text>
+                          />
 
                           {quickEx.steps.length > 0 ? (
                             <View style={styles.ruleExStepList}>
@@ -1433,19 +1617,22 @@ function ConceptReaderModal({
                                       {sIdx + 1}
                                     </Text>
                                   </View>
-                                  <Text
+                                  <RichMathText
+                                    text={step}
+                                    baseSize={fs.body - 0.2}
+                                    isDark={theme.isDark}
+                                    highlightLead
+                                    leadColor={theme.sageInk}
                                     style={[
                                       styles.prose,
                                       {
                                         color: theme.ink,
                                         flex: 1,
-                                        fontSize: fs.body - 0.3,
-                                        lineHeight: fs.line - 1.2,
+                                        fontSize: fs.body - 0.2,
+                                        lineHeight: fs.line + 0.2,
                                       },
                                     ]}
-                                  >
-                                    {step}
-                                  </Text>
+                                  />
                                 </View>
                               ))}
                             </View>
@@ -1457,33 +1644,36 @@ function ConceptReaderModal({
                               { backgroundColor: theme.surface, borderColor: theme.sageBorder },
                             ]}
                           >
-                            <CheckCircle2 size={14} color={theme.sageInk} strokeWidth={2.5} />
-                            <Text
+                            <CheckCircle2 size={15} color={theme.sageInk} strokeWidth={2.5} />
+                            <RichMathText
+                              text={`Answer: ${quickEx.answer}`}
+                              baseSize={fs.body - 0.2}
+                              isDark={theme.isDark}
+                              highlightLead
+                              leadColor={theme.sageInk}
                               style={[
                                 styles.ruleExAnsTxt,
-                                { color: theme.sageInk, fontSize: fs.body - 0.3 },
+                                { color: theme.sageInk, fontSize: fs.body - 0.2 },
                               ]}
-                            >
-                              Answer: {quickEx.answer}
-                            </Text>
+                            />
                           </View>
 
                           {quickEx.takeaway ? (
-                            <Text
+                            <RichMathText
+                              text={`Key check: ${quickEx.takeaway}`}
+                              baseSize={Math.max(13.5, fs.body - 0.8)}
+                              isDark={theme.isDark}
+                              highlightLead
+                              leadColor={theme.ink}
                               style={[
                                 styles.ruleExTakeaway,
                                 {
                                   color: theme.muted,
-                                  fontSize: Math.max(13.5, fs.body - 1),
-                                  lineHeight: Math.max(20, fs.line - 2.5),
+                                  fontSize: Math.max(13.5, fs.body - 0.8),
+                                  lineHeight: Math.max(20, fs.line - 1.5),
                                 },
                               ]}
-                            >
-                              <Text style={{ fontWeight: '700', color: theme.ink }}>
-                                Key check:{' '}
-                              </Text>
-                              {quickEx.takeaway}
-                            </Text>
+                            />
                           ) : null}
                         </View>
                       ) : null}
@@ -1551,42 +1741,56 @@ function ConceptReaderModal({
                         {ex.label ?? `Example ${exIdx + 1}`}
                       </Text>
                     </View>
-                    <Text
+                    <RichMathText
+                      text={ex.problem}
+                      baseSize={fs.body - 0.1}
+                      isDark={theme.isDark}
                       style={[
                         styles.exProblem,
                         {
                           color: theme.ink,
                           backgroundColor: theme.surfaceAlt,
-                          fontSize: fs.body - 0.2,
-                          lineHeight: fs.line - 1,
+                          fontSize: fs.body - 0.1,
+                          lineHeight: fs.line,
                         },
                       ]}
-                    >
-                      {ex.problem}
-                    </Text>
+                    />
 
                     {stepsVisible > 0 ? (
                       <View style={styles.exSteps}>
                         {ex.steps.slice(0, stepsVisible).map((st, idx) => (
-                          <View key={idx} style={styles.exStepRow}>
+                          <View
+                            key={idx}
+                            style={[
+                              styles.exStepRow,
+                              idx > 0 && {
+                                borderTopWidth: 1,
+                                borderTopColor: theme.divider,
+                                paddingTop: 10,
+                              },
+                            ]}
+                          >
                             <View style={[styles.exStepNum, { backgroundColor: theme.chipBg }]}>
                               <Text style={[styles.exStepNumTxt, { color: theme.accentText }]}>
                                 {idx + 1}
                               </Text>
                             </View>
-                            <Text
+                            <RichMathText
+                              text={st}
+                              baseSize={fs.body - 0.2}
+                              isDark={theme.isDark}
+                              highlightLead
+                              leadColor={theme.accentText}
                               style={[
                                 styles.prose,
                                 {
                                   color: theme.ink,
                                   flex: 1,
-                                  fontSize: fs.body - 0.5,
-                                  lineHeight: fs.line - 1.5,
+                                  fontSize: fs.body - 0.2,
+                                  lineHeight: fs.line + 0.5,
                                 },
                               ]}
-                            >
-                              {st}
-                            </Text>
+                            />
                           </View>
                         ))}
                       </View>
@@ -1600,14 +1804,15 @@ function ConceptReaderModal({
                         ]}
                       >
                         <CheckCircle2 size={16} color={theme.sageInk} strokeWidth={2.5} />
-                        <Text
+                        <RichMathText
+                          text={ex.answer}
+                          baseSize={fs.body - 0.2}
+                          isDark={theme.isDark}
                           style={[
                             styles.exAnswerTxt,
-                            { color: theme.sageInk, fontSize: fs.body - 0.5 },
+                            { color: theme.sageInk, fontSize: fs.body - 0.2 },
                           ]}
-                        >
-                          {ex.answer}
-                        </Text>
+                        />
                       </View>
                     ) : null}
 
@@ -1685,14 +1890,17 @@ function ConceptReaderModal({
                     Fast Exam Shortcut
                   </Text>
                 </View>
-                <Text
+                <RichMathText
+                  text={lesson.shortcut}
+                  baseSize={fs.body - 0.2}
+                  isDark={theme.isDark}
+                  highlightLead
+                  leadColor={theme.sageInk}
                   style={[
                     styles.takeawayTxt,
-                    { color: theme.sageInk, fontSize: fs.body - 0.5, lineHeight: fs.line - 1.5 },
+                    { color: theme.sageInk, fontSize: fs.body - 0.2, lineHeight: fs.line },
                   ]}
-                >
-                  {lesson.shortcut}
-                </Text>
+                />
               </View>
 
               <View
@@ -1707,14 +1915,17 @@ function ConceptReaderModal({
                     Watch Out — Common Mistake
                   </Text>
                 </View>
-                <Text
+                <RichMathText
+                  text={lesson.commonTrap}
+                  baseSize={fs.body - 0.2}
+                  isDark={theme.isDark}
+                  highlightLead
+                  leadColor={theme.roseInk}
                   style={[
                     styles.takeawayTxt,
-                    { color: theme.roseInk, fontSize: fs.body - 0.5, lineHeight: fs.line - 1.5 },
+                    { color: theme.roseInk, fontSize: fs.body - 0.2, lineHeight: fs.line },
                   ]}
-                >
-                  {lesson.commonTrap}
-                </Text>
+                />
               </View>
 
               {lesson.whenToSkip ? (
@@ -1730,27 +1941,29 @@ function ConceptReaderModal({
                       When to Skip (Save Your Clock)
                     </Text>
                   </View>
-                  <Text
+                  <RichMathText
+                    text={lesson.whenToSkip}
+                    baseSize={fs.body - 0.2}
+                    isDark={theme.isDark}
                     style={[
                       styles.takeawayTxt,
-                      { color: theme.amberInk, fontSize: fs.body - 0.5, lineHeight: fs.line - 1.5 },
+                      { color: theme.amberInk, fontSize: fs.body - 0.2, lineHeight: fs.line },
                     ]}
-                  >
-                    {lesson.whenToSkip}
-                  </Text>
+                  />
                 </View>
               ) : null}
 
               <View style={[styles.rememberBox, { backgroundColor: theme.rememberBg }]}>
                 <Text style={styles.rememberLabel}>One line to remember</Text>
-                <Text
+                <RichMathText
+                  text={lesson.remember}
+                  baseSize={fs.body}
+                  isDark
                   style={[
                     styles.rememberTxt,
-                    { color: theme.rememberInk, fontSize: fs.body, lineHeight: fs.line - 1 },
+                    { color: theme.rememberInk, fontSize: fs.body, lineHeight: fs.line },
                   ]}
-                >
-                  {lesson.remember}
-                </Text>
+                />
               </View>
             </View>
 
@@ -2000,7 +2213,7 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 680,
     alignSelf: 'center',
-    gap: 22,
+    gap: 26,
   },
   chapterHero: {
     gap: 10,
@@ -2082,18 +2295,17 @@ const styles = StyleSheet.create({
     fontVariant: ['tabular-nums'],
   },
   ideaBookBlock: {
-    borderLeftWidth: 3.5,
-    borderRadius: 12,
-    paddingHorizontal: 17,
-    paddingVertical: 15,
-    gap: 10,
+    borderWidth: 1,
+    borderRadius: 14,
+    paddingHorizontal: 18,
+    paddingVertical: 16,
+    gap: 11,
   },
   ashishCard: {
     borderWidth: 1,
-    borderLeftWidth: 4,
-    borderRadius: 14,
-    padding: 17,
-    gap: 11,
+    borderRadius: 15,
+    padding: 18,
+    gap: 13,
   },
   ashishTopRow: {
     flexDirection: 'row',
@@ -2121,7 +2333,10 @@ const styles = StyleSheet.create({
     lineHeight: 23,
   },
   ashishBullets: {
-    gap: 7,
+    gap: 10,
+  },
+  ashishStepList: {
+    gap: 11,
   },
   ashishBulletRow: {
     flexDirection: 'row',
@@ -2167,9 +2382,9 @@ const styles = StyleSheet.create({
   },
   nvBdCard: {
     borderWidth: 1,
-    borderRadius: 12,
-    padding: 12,
-    gap: 8,
+    borderRadius: 13,
+    padding: 14,
+    gap: 10,
   },
   nvBdHead: {
     flexDirection: 'row',
@@ -2180,9 +2395,9 @@ const styles = StyleSheet.create({
   },
   nvBdTitle: {
     flexShrink: 1,
-    fontSize: 14.5,
+    fontSize: 15,
     fontWeight: '800',
-    lineHeight: 20,
+    lineHeight: 21,
   },
   nvBdResultPill: {
     borderRadius: 999,
@@ -2194,39 +2409,56 @@ const styles = StyleSheet.create({
     fontWeight: '800',
   },
   nvBdExBox: {
-    borderRadius: 8,
-    paddingHorizontal: 9,
-    paddingVertical: 6,
+    borderRadius: 9,
+    paddingHorizontal: 11,
+    paddingVertical: 8,
   },
   nvBdExTxt: {
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: '600',
-    lineHeight: 18.5,
+    lineHeight: 20,
+  },
+  nvBdStepList: {
+    gap: 9,
+  },
+  nvBdStepNum: {
+    width: 22,
+    height: 22,
+    borderRadius: 99,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 1,
+  },
+  nvBdStepNumTxt: {
+    fontSize: 11.5,
+    fontWeight: '800',
+    fontVariant: ['tabular-nums'],
   },
   nvBdStepTxt: {
-    fontWeight: '500',
+    fontWeight: '400',
   },
   nvBdWhyBox: {
-    borderLeftWidth: 3,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    paddingVertical: 7,
+    borderWidth: 1,
+    borderRadius: 9,
+    paddingHorizontal: 11,
+    paddingVertical: 9,
   },
   nvBdWhyTxt: {
-    fontSize: 13,
-    fontWeight: '600',
-    lineHeight: 18.5,
+    fontSize: 14,
+    fontWeight: '500',
+    lineHeight: 20.5,
   },
   nvBdWatchBox: {
     borderWidth: 1,
-    borderRadius: 8,
-    paddingHorizontal: 10,
-    paddingVertical: 6.5,
+    borderRadius: 9,
+    paddingHorizontal: 11,
+    paddingVertical: 8.5,
   },
   nvBdWatchTxt: {
-    fontSize: 12.5,
-    fontWeight: '600',
-    lineHeight: 18,
+    fontSize: 13.5,
+    fontWeight: '500',
+    lineHeight: 19.5,
   },
   labSub: {
     fontSize: 14,
@@ -2257,15 +2489,28 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   ruleMainPad: {
-    paddingHorizontal: 15,
-    paddingVertical: 14,
-    gap: 8,
+    paddingHorizontal: 17,
+    paddingVertical: 16,
+    gap: 11,
+  },
+  ruleNumBadge: {
+    width: 26,
+    height: 26,
+    borderRadius: 8,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  ruleNumBadgeTxt: {
+    fontSize: 11.5,
+    fontWeight: '800',
+    fontVariant: ['tabular-nums'],
   },
   ruleExWrap: {
     borderTopWidth: 1,
-    paddingHorizontal: 15,
-    paddingVertical: 13,
-    gap: 9,
+    paddingHorizontal: 17,
+    paddingVertical: 15,
+    gap: 11,
   },
   ruleExHeadRow: {
     flexDirection: 'row',
@@ -2600,13 +2845,19 @@ const styles = StyleSheet.create({
   },
   cmpWrap: {
     borderWidth: 1,
-    borderRadius: 14,
-    padding: 15,
-    gap: 11,
+    borderRadius: 15,
+    padding: 16,
+    gap: 14,
+  },
+  cmpIntro: {
+    fontSize: 13.5,
+    lineHeight: 19.5,
+    fontWeight: '500',
   },
   cmpSpeedBadge: {
+    borderWidth: 1,
     borderRadius: Radii.pill,
-    paddingHorizontal: 9,
+    paddingHorizontal: 10,
     paddingVertical: 4,
   },
   cmpSpeedTxt: {
@@ -2614,36 +2865,92 @@ const styles = StyleSheet.create({
     fontWeight: '800',
     fontVariant: ['tabular-nums'],
   },
-  cmpPrompt: {
-    borderRadius: 10,
-    paddingHorizontal: 11,
-    paddingVertical: 9,
+  cmpPromptBox: {
+    borderWidth: 1,
+    borderRadius: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
+    gap: 5,
+  },
+  cmpPromptLbl: {
+    fontSize: 10.5,
+    fontWeight: '800',
+    letterSpacing: 0.7,
+  },
+  cmpPromptTxt: {
     fontWeight: '700',
-    lineHeight: 20,
   },
   cmpBox: {
     borderWidth: 1,
-    borderRadius: 11,
-    padding: 12,
-    gap: 6,
+    borderRadius: 13,
+    padding: 15,
+    gap: 12,
   },
   cmpBoxTitle: {
-    fontSize: 12.5,
+    fontSize: 13.5,
     fontWeight: '800',
+  },
+  cmpTimePill: {
+    borderRadius: Radii.pill,
+    paddingHorizontal: 9,
+    paddingVertical: 3,
   },
   cmpBoxTime: {
     fontSize: 11.5,
     fontWeight: '800',
     fontVariant: ['tabular-nums'],
   },
-  cmpAns: {
-    fontSize: 14,
-    fontWeight: '800',
+  cmpStepList: {
+    gap: 10,
+  },
+  cmpSmartStepList: {
+    gap: 12,
+  },
+  cmpStepRow: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 10,
+  },
+  cmpStepNum: {
+    width: 23,
+    height: 23,
+    borderRadius: 99,
+    borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
     marginTop: 2,
   },
+  cmpStepNumTxt: {
+    fontSize: 11.5,
+    fontWeight: '800',
+    fontVariant: ['tabular-nums'],
+  },
+  cmpAnsBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    borderWidth: 1,
+    borderRadius: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    marginTop: 2,
+  },
+  cmpAns: {
+    flex: 1,
+    fontWeight: '700',
+    fontVariant: ['tabular-nums'],
+  },
+  cmpWhyBox: {
+    flexDirection: 'row',
+    alignItems: 'flex-start',
+    gap: 9,
+    borderWidth: 1,
+    borderRadius: 11,
+    paddingHorizontal: 13,
+    paddingVertical: 11,
+  },
   cmpWhy: {
-    fontSize: 13.5,
-    lineHeight: 19.5,
+    fontWeight: '400',
   },
   dualToggle: {
     flexDirection: 'row',
