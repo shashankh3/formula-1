@@ -110,7 +110,7 @@ export const STUDIFIED_PLAYBOOK_CARDS: DojoCardItem[] = [
     primary: 'Unit = |Cross-Prod of Savings| ÷ |Cross-Prod of Ratios|',
     secondary: 'Income A:B, Exp C:D, Savings S₁, S₂ → |A·D − B·C| units = |C·S₂ − D·S₁|',
     detail: 'Replaces 2 simultaneous linear equations in Income-Exp, Ages & Mixture Qs.',
-    trap: 'Always put the cross-multiplied unit difference against the INITIAL ratio (top row)!',
+    trap: 'Always plug the solved 1 unit back into the INITIAL ratio (top row)!',
   },
   {
     id: 'st-lcm-work',
@@ -143,8 +143,8 @@ export const STUDIFIED_PLAYBOOK_CARDS: DojoCardItem[] = [
     id: 'st-quad-cross',
     category: 'Series & Quad',
     front: 'Quadratic Sign Chart & Cross-Multiply Coeff',
-    primary: 'Signs right→left: (+,+→−,−) · (−,+→+,+) · (both c<0 → CND)',
-    secondary: 'Avoid dividing by a₁, a₂ — multiply roots of I by a₂ & roots of II by a₁!',
+    primary: 'Signs right→left (a > 0): (+,+→−,−) · (−,+→+,+) · (both c<0 → CND)',
+    secondary: 'Avoid dividing by a₁, a₂ (> 0) — multiply raw split factors of I by a₂ & II by a₁!',
     detail: 'Keeps comparisons integer-only with zero decimal rounding slips.',
     trap: 'Check "x² = 16" (±4) vs "y = √16" (+4 only) — classic PO trap!',
   },
@@ -313,7 +313,7 @@ export function getStudifiedTipForTopic(
   if (trapTag === 'quadratic_coeff_trap' || trapTag === 'quadratic_cnd_trap') {
     return {
       methodName: 'Sign Chart + Cross-Multiply a',
-      tip: 'Check signs right-to-left first (both c<0 = CND). Cross-multiply leading coeffs instead of dividing!',
+      tip: 'Check signs right-to-left first (with a > 0, both c<0 = CND). Cross-multiply raw split factors by opposite leading coeffs instead of dividing!',
       kind: 'quad_cross',
     };
   }
@@ -385,7 +385,7 @@ export function getStudifiedTipForTopic(
     case 'quadratic':
       return {
         methodName: 'Sign First, Cross-Multiply a',
-        tip: 'Compare signs before factoring. Multiply roots by the opposite leading number to avoid fractions.',
+        tip: 'Compare signs before factoring (a > 0). Multiply raw split factors (before ÷a) by the opposite leading number to avoid fractions.',
         kind: 'quad_cross',
       };
     case 'data-interpretation':
@@ -453,7 +453,7 @@ export const STUDIFIED_APPLIED_QUESTIONS: Omit<QuestionSpec, 'selectionReason'>[
     cardId: 'st-base-split',
     cardLabel: 'Base Split: 37% = 40% − 3%',
     skillType: 'calculation',
-    trapTag: 'approx_rounding_trap',
+    trapTag: null,
     difficulty: 1,
     targetMs: 7000,
     prompt: 'Without pen (Base Split): What is 37% of 600?',
@@ -469,7 +469,7 @@ export const STUDIFIED_APPLIED_QUESTIONS: Omit<QuestionSpec, 'selectionReason'>[
     cardId: 'st-digital-sum',
     cardLabel: 'Digital Sum (Exact Only)',
     skillType: 'trap',
-    trapTag: 'approx_rounding_trap',
+    trapTag: null,
     difficulty: 2,
     targetMs: 8500,
     prompt: 'Exact Simplification (use Digital Sum!): 342 × 18 = ?',
@@ -517,7 +517,7 @@ export const STUDIFIED_APPLIED_QUESTIONS: Omit<QuestionSpec, 'selectionReason'>[
     cardId: 'st-lcm-work',
     cardLabel: 'LCM: Leaves X days before',
     skillType: 'calculation',
-    trapTag: 'mixture_replacement_trap',
+    trapTag: null,
     difficulty: 3,
     targetMs: 12000,
     prompt: 'A finishes in 10d, B in 15d. Both start, A leaves 2 days before finish. Total days taken?',

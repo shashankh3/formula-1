@@ -307,7 +307,7 @@ export const CONCEPT_MASTERY_QUANT_1: Record<string, ConceptMasteryGuide> = {
       { label: 'Judge Slope First', hint: 'Gentle = +/− · Steep = × · Dip = ×0.5' },
       { label: 'Scan Right → Left', hint: 'Biggest numbers expose the multiplier' },
       { label: 'Check 2 Broken Links', hint: 'Middle wrong term breaks both (1 if end)' },
-      { label: '40-Second Skip Cap', hint: 'Never let 1 series eat 2 Prelims mins' },
+      { label: '35-Second Skip Cap', hint: 'Never let 1 series eat 2 Prelims mins' },
     ],
   },
   'q-quadratic': {

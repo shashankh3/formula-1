@@ -59,7 +59,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
       {
         heading: '8. Exact Questions Only Rule',
         detail:
-          'Digital Sum only works when the answer is EXACT. Even a tiny rounding change like 0.01 breaks the remainder when dividing by 9, making the check give the wrong result.\n\nUse Digital Sum ONLY on exact Simplification questions — NEVER on Approximation questions ("find the approximate value"). If an exact question prints a rounded % like 33.33%, rewrite it as its exact fraction (1/3) first before using Digital Sum.',
+          'Digital Sum only works when the answer is EXACT. Even a tiny rounding change like 0.01 breaks the remainder when dividing by 9, making the check give the wrong result.\n\nUse Digital Sum ONLY on exact Simplification questions — NEVER on Approximation questions ("find the approximate value"). If an exact question prints a rounded % like 33.33%, rewrite it as its exact fraction (1/3) and cancel the 3 against the numerator/base (Rule 6) before running Digital Sum.',
       },
     ],
     workedExample: {
@@ -166,7 +166,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
     },
     extraExamples: [
       {
-        label: 'Example 2 · Tight Opposite Rounding in Multiplication',
+        label: 'Example 2 · Fraction-Snap Percentages',
         problem: 'Approximate: 33.31% of 899.7 + 14.27% of 349.8',
         steps: [
           'Recognize fractions: 33.31% ≈ 1/3 and 14.27% ≈ 1/7.',
@@ -216,7 +216,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
       {
         heading: '2. Sibling Multiples of 1/7 & 1/8',
         detail:
-          'Once you know the base unit fraction, multiply the numerator to catch every disguise exams throw at you. For the 1/7 family (exact × 14.2857%, often printed using 14.28 multiples): 1/7 = 14.29% (14.28), 2/7 = 28.57% (28.56), 3/7 = 42.86% (42.84), 4/7 = 57.14% (57.12), 5/7 = 71.43% (71.40), 6/7 = 85.71% (85.68).\n\n1/8 family (exact .5 decimals): 1/8 = 12.5%, 3/8 = 37.5%, 5/8 = 62.5%, 7/8 = 87.5%. 1/6 family: 1/6 = 16.67%, 5/6 = 83.33%. Recognizing 57.12% = 4/7 saves 30 seconds in a single pie chart step.',
+          'Once you know the base unit fraction, multiply the numerator to catch every disguise exams throw at you. For the 1/7 family (≈ multiples of 14.2857%…, often printed using 14.28 multiples): 1/7 = 14.29% (14.28), 2/7 = 28.57% (28.56), 3/7 = 42.86% (42.84), 4/7 = 57.14% (57.12), 5/7 = 71.43% (71.40), 6/7 = 85.71% (85.68).\n\n1/8 family (exact .5 decimals): 1/8 = 12.5%, 3/8 = 37.5%, 5/8 = 62.5%, 7/8 = 87.5%. 1/6 family: 1/6 = 16.67%, 5/6 = 83.33%. Recognizing 57.12% = 4/7 saves 30 seconds in a single pie chart step.',
       },
       {
         heading: '3. Splitting > 100% Improper Fractions',
@@ -226,7 +226,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
       {
         heading: '4. The 1/24 = 4.166% Mains Signature',
         detail:
-          'Since 1/12 = 8.33% (8.3333%), dividing by 2 gives 1/24 = 4.17% (exact 4.1667%, often truncated as 4.166% in Indian banking papers). SBI PO Mains and RBI Grade A love planting this figure in salary, markup, and income-ratio caselets to spook students who only memorized up to 1/16.\n\nShortcut multipliers: "4.1667% more" = ×(25/24), and "4.1667% less" = ×(23/24). Whenever you see decimals ending in ".166%" / ".167%" or ".833%" (since 5/6 = 83.33% and 1/12 = 8.33%), test multiples of 1/24 or 1/12 immediately!',
+          'Since 1/12 = 8.33% (8.3333%), dividing by 2 gives 1/24 = 4.17% (4⅙% = 4.1666…%, often truncated as 4.166% in Indian banking papers). SBI PO Mains and RBI Grade A love planting this figure in salary, markup, and income-ratio caselets to spook students who only memorized up to 1/16.\n\nShortcut multipliers: "4.1667% more" = ×(25/24), and "4.1667% less" = ×(23/24). Whenever you see decimals ending in ".166%" / ".167%" or ".833%" (since 5/6 = 83.33% and 1/12 = 8.33%), test multiples of 1/24 or 1/12 immediately!',
       },
       {
         heading: '5. Base Splitting (Friendly Blocks)',
@@ -262,10 +262,10 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
     },
     extraExamples: [
       {
-        label: 'Example 2 · Mains 4.166% (= 1/24) Application',
-        problem: 'Q’s income is 4.166% more than P’s income of ₹14,400. Find Q’s income.',
+        label: 'Example 2 · Mains 4.166% (≈ 1/24) Application',
+        problem: 'Q’s income is 4⅙% (written 4.166% in exams) more than P’s income of ₹14,400. Find Q’s income.',
         steps: [
-          'Recognize 4.166% = 1/24 (half of 1/12 = 8.33%).',
+          'Recognize 4⅙% (≈ 4.166%) = 1/24 (half of 1/12 = 8⅓%).',
           '"More by 1/24" means multiply by (1 + 1/24) = 25/24.',
           'Divide first: 14,400 ÷ 24 = 600.',
           'Multiply: 600 × 25 = ₹15,000!',
@@ -324,7 +324,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
       {
         heading: '5. Square Root End-Digit Filter',
         detail:
-          'First, an instant disqualifier: NO perfect square EVER ends in 2, 3, 7, or 8 — useful for eliminating fake options in SSC CGL and Number System! For valid perfect squares, the end digit narrows choices to a pair summing to 10: 1→(1,9), 4→(2,8), 5→5, 6→(4,6), 9→(3,7).\n\nProcedure: hide the last 2 digits; take the largest n with n² ≤ left part as the tens digit. To pick the smaller vs larger unit candidate, compare left part against n × (n + 1): if left < n(n+1), pick SMALLER; if left ≥ n(n+1), pick LARGER. Always verify the candidate is a true square first!',
+          'First, an instant disqualifier: NO perfect square EVER ends in 2, 3, 7, or 8 — useful for eliminating fake options in SSC CGL and Number System! For valid perfect squares, the end digit narrows choices to: 0→0, 5→5, or a pair summing to 10 — 1→(1,9), 4→(2,8), 6→(4,6), 9→(3,7).\n\nProcedure (for perfect squares ≥ 100, so n ≥ 1): hide the last 2 digits; take the largest n with n² ≤ left part as the tens digit. To pick the smaller vs larger unit candidate, compare left part against n × (n + 1): if left < n(n+1), pick SMALLER; if left ≥ n(n+1), pick LARGER. Always verify the candidate is a true square first!',
       },
       {
         heading: '6. High-Yield Power Bank',
@@ -398,7 +398,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
       {
         heading: '2. Divisibility Rules',
         detail:
-          'Use these quick digit checks instead of long division:\n\n÷2: last digit is even (0, 2, 4, 6, 8) | ÷3: sum of digits divides by 3 | ÷4: last 2 digits divide by 4 (because 100 divides by 4!) | ÷5: ends in 0 or 5 | ÷9: sum of digits divides by 9 | ÷25: last 2 digits are 00, 25, 50, or 75.\n\n÷8 (super useful rule): check the last 3 digits, because 1,000 divides evenly by 8! Even faster trick — first check if the last 2 digits divide by 4 (every multiple of 8 must also divide by 4; if not, stop right away!). Then look at the 3rd-last digit (the hundreds digit): since 100 ÷ 8 leaves remainder 4, if the hundreds digit is EVEN, the last 2 digits alone must divide by 8 (e.g., 488 → 88 ÷ 8 = 11 ✓). If the hundreds digit is ODD, add 4 to the last 2 digits and check ÷8 (e.g., 384 → 84 + 4 = 88, and 88 ÷ 8 = 11 ✓).\n\n÷11: add digits in odd positions, add digits in even positions, then subtract — the result must be 0 or a multiple of 11 (11, 22, 33…).\n\nFor big divisors, split into two factors that share NO common factor other than 1 (coprime): test ÷6 with (2 & 3), ÷12 with (3 & 4), ÷36 with (4 & 9), ÷72 with (8 & 9), and ÷88 with (8 & 11). Never test ÷12 with (2 & 6), because 2 and 6 share the factor 2 — 18 passes both 2 and 6, yet 18 does not divide by 12!',
+          'Use these quick digit checks instead of long division:\n\n÷2: last digit is even (0, 2, 4, 6, 8) | ÷3: sum of digits divides by 3 | ÷4: last 2 digits divide by 4 (because 100 divides by 4!) | ÷5: ends in 0 or 5 | ÷9: sum of digits divides by 9 | ÷25: last 2 digits are 00, 25, 50, or 75.\n\n÷8 (super useful rule): check the last 3 digits, because 1,000 divides evenly by 8! Even faster trick — first check if the last 2 digits divide by 4 (every multiple of 8 must also divide by 4; if not, stop right away!). Then look at the 3rd-last digit (the hundreds digit): since 100 ÷ 8 leaves remainder 4, if the hundreds digit is EVEN, the last 2 digits alone must divide by 8 (e.g., 488 → 88 ÷ 8 = 11 ✓). If the hundreds digit is ODD, add 4 to the last 2 digits and check ÷8 (e.g., 384 → 84 + 4 = 88, and 88 ÷ 8 = 11 ✓).\n\n÷11: add digits in odd positions, add digits in even positions, then take |difference| — the result must be 0 or a multiple of 11 (11, 22, 33…; e.g., for 2,915: |(2+1) − (9+5)| = |−11| = 11 ✓).\n\nFor big divisors, split into two factors that share NO common factor other than 1 (coprime): test ÷6 with (2 & 3), ÷12 with (3 & 4), ÷36 with (4 & 9), ÷72 with (8 & 9), and ÷88 with (8 & 11). Never test ÷12 with (2 & 6), because 2 and 6 share the factor 2 — 18 passes both 2 and 6, yet 18 does not divide by 12!',
       },
       {
         heading: '3. Proper Mixed Fraction Rule',
@@ -446,7 +446,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
         answer: 'max O = 34, max Q = 86, max P = 60',
       },
     ],
-    shortcut: 'Whenever an answer option asks for a multiple of 7, 9, or 11 (common in Pie DI & Mensuration), run divisibility checks on the 4 options BEFORE solving the whole equation!',
+    shortcut: 'Whenever a formula forces an integer multiple of 7, 9, or 11 (e.g., π = 22/7 forces ÷11 when uncancelled in Pie DI & Mensuration), run divisibility checks on the 4 options BEFORE solving the whole equation!',
     commonTrap: 'Forgetting that 1 is NOT prime, 9 and 91 (=7×13) are NOT prime, or picking (P=61, Q=61) when strict "<" requires P=60, Q=62.',
     whenToSkip: 'Skip abstract multi-variable Number System riddles in Round 1 if they exceed 45 seconds without locking a factor pair — return after clearing DI and Series.',
     remember: 'Even prime = 2. 1 is NOT prime. Maximize one = minimize all others.',
@@ -627,7 +627,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
     whyItMatters:
       'Quadratic Equations is the fastest 5-mark gift in RBI Grade A and SBI PO Prelims — a trained candidate clears all 5 in under 60–90 seconds! And in Mains, quadratic root properties (Vieta’s formulas) feed straight into DI and Number Series.',
     simpleIdea:
-      'For ax² + bx + c = 0, find two numbers that multiply to (a × c) and add up to b, then flip their signs to get the roots. Because the signs of b and c tell you the signs of both roots right away, check signs BEFORE doing any math.\n\nIf one equation has two positive roots (+, +) and the other has two negative roots (−, −), then x > y immediately.\n\nIf BOTH equations end with a negative constant (c < 0, with a > 0), each equation has one + root and one − root. Since each positive root beats the other’s negative root, the answer is always CND (No relation).',
+      'For ax² + bx + c = 0 (a ≠ 0), find two numbers that multiply to (a × c) and add up to b, flip their signs, and divide both by a to get the roots. Because the signs of b and c tell you the signs of both roots right away, check signs BEFORE doing any math.\n\nIf one equation has two positive roots (+, +) and the other has two negative roots (−, −), then x > y immediately.\n\nIf BOTH equations end with a negative constant (c < 0, with a > 0), each equation has one + root and one − root. Since each positive root beats the other’s negative root, the answer is always CND (No relation).',
     rules: [
       {
         heading: '1. Complete 4-Row Sign Table (Equation → Roots)',
@@ -767,7 +767,7 @@ export const QUANT_CONCEPTS_PART_1: ConceptLesson[] = [
     extraExamples: [
       {
         label: 'Example 2 · 3-Statement Mains DS (Redundant Statement Trap)',
-        problem: 'Total amount repaid on a bank loan?  I. Loan = ₹7,000 at 5% p.a. SI.  II. Plans to repay over 5 years.  III. Paid ₹3,000 after 3 yrs, cleared balance 2 yrs later.',
+        problem: 'Total amount repaid on a bank loan?  I. Loan = ₹7,000 at 5% p.a. SI.  II. Plans to repay over 5 years.  III. Paid ₹3,000 toward principal after 3 yrs, cleared balance 2 yrs later.',
         steps: [
           'Test I alone: has P & R, missing time/payments → NO.',
           'Test II alone: no P, no R → NO. Test III alone: missing P & R → NO.',

@@ -181,7 +181,7 @@ const TOPIC_PLAIN_GUIDE: Record<
       calc: '(−, +) always gives (+, +) roots  |  (+, +) always gives (−, −) roots',
       result: 'Every + beats every − → x > y!',
     },
-    hook: 'If BOTH equations end with a minus constant (c < 0), pick CND immediately!',
+    hook: 'If BOTH equations end with a minus constant (c < 0, in standard form with a > 0), pick CND immediately!',
   },
   'bank-arithmetic': {
     plain:
@@ -233,7 +233,7 @@ const TRAP_PLAIN_HOOK: Record<string, ConceptGuide> = {
   },
   sp_profit_base_trap: {
     plain:
-      'Profit or loss % normally sits on Cost Price (CP). If profit/loss is measured on Selling Price of K items out of N sold, adjust the CP base to (N − K) for gain or (N + K) for loss.',
+      'Profit or loss % normally sits on Cost Price (CP). If profit/loss equals the Selling Price of K items out of N sold, adjust the CP base to (N − K) for gain or (N + K) for loss.',
     hook: 'CP of X = SP of Y → swap numbers (CP/SP = Y/X). Gain = K/(N−K).',
   },
   sign_confusion: {
@@ -298,12 +298,12 @@ const TRAP_PLAIN_HOOK: Record<string, ConceptGuide> = {
   },
   quadratic_cnd_trap: {
     plain:
-      'If both quadratic equations end with a negative constant (c < 0), each gives one + and one − root so their ranges overlap → instant CND.',
-    hook: 'Both c < 0 → instant CND.  x² = k vs y = √k → x ≤ y.',
+      'If both quadratic equations (in standard form, a > 0) end with a negative constant (c < 0), each gives one + and one − root so their ranges overlap → instant CND.',
+    hook: 'Both c < 0 (a > 0) → instant CND.  x² = k vs y = √k → x ≤ y.',
   },
   quadratic_coeff_trap: {
     plain:
-      'Read equation signs right-to-left first. When leading coefficients differ (like 2x² vs 3y²), cross-multiply the roots to compare integers cleanly.',
+      'Read equation signs right-to-left first (a > 0). When leading coefficients a₁, a₂ > 0 differ (like 2x² vs 3y²), cross-multiply the raw split factors (before dividing by a) to compare integers cleanly.',
     hook: '(−,+) → (+,+)  •  (+,+) → (−,−)  •  Check overlapping equal roots (≥ / ≤)!',
   },
   mixture_replacement_trap: {
@@ -493,14 +493,14 @@ function resolveQuestionGuide(params: SimpleExplanationInput): ConceptGuide | nu
   if (cardId === 'qd-cnd-rule' || key.includes('cnd-both-neg')) {
     return {
       plain:
-        'Whenever a quadratic ends in a negative constant (c < 0), its two roots have opposite signs (one + and one −). When both equations have c < 0, their intervals overlap → instant CND.',
-      hook: 'Both c < 0 → instant CND (zero factoring needed)!',
+        'Whenever a quadratic in standard form (a > 0) ends in a negative constant (c < 0), its two roots have opposite signs (one + and one −). When both equations have c < 0 (and a > 0), their intervals overlap → instant CND.',
+      hook: 'Both c < 0 (with a > 0) → instant CND (zero factoring needed)!',
     };
   }
   if (cardId === 'qd-minus-plus' || key.includes('sign-instant') || key.includes('overlap-geq')) {
     return {
       plain:
-        'Read the equation signs right-to-left: (−, +) always produces two positive roots, and (+, +) produces two negative roots. Compare EVERY root of x against EVERY root of y to catch "=" overlaps (≥ / ≤).',
+        'Read the equation signs right-to-left (standard form, a > 0): (−, +) always produces two positive roots, and (+, +) produces two negative roots. Compare EVERY root of x against EVERY root of y to catch "=" overlaps (≥ / ≤).',
       hook: '(−,+) → (+,+)  •  (+,+) → (−,−)  •  Shared boundary root turns > into ≥ (or < into ≤)!',
     };
   }

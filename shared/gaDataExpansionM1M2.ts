@@ -463,9 +463,9 @@ export const GA_M1M2_EXPANSION_CAPSULES: GaCapsule[] = [
     tagline: 'EV Outlay ₹11,900 Cr (to Mar 2028) • Green H₂ ₹19,744 Cr (SIGHT ₹17,490 Cr)',
     priority: 'very-high',
     sourceKind: 'current',
-    monthBucket: 'Aug 2026',
+    monthBucket: 'Oct 2026',
     verifiedAsOf: '23 Dec 2026',
-    sourceLabel: 'heavyindustries.gov.in / mnre.gov.in',
+    sourceLabel: 'heavyindustries.gov.in / mnre.gov.in / pib.gov.in (10 Aug notif.; 1 Oct PIB)',
     schemeCard: {
       name: 'PM E-DRIVE Scheme',
       launchYear: 'Oct 2024 (succeeded FAME-II; extended to Mar 2028)',
@@ -1047,9 +1047,9 @@ export const GA_M1M2_EXPANSION_QUESTIONS: GaQuestion[] = [
     recencyWindow: 'rolling_6_months',
     format: 'number-limit',
     sourceKind: 'current',
-    monthBucket: 'Aug 2026',
+    monthBucket: 'Oct 2026',
     difficulty: 2,
-    prompt: 'What is the enhanced total outlay and extended end-date of the PM E-DRIVE scheme (implemented by the Ministry of Heavy Industries)?',
+    prompt: 'What is the enhanced total outlay and extended end-date of the PM E-DRIVE scheme (implemented by the Ministry of Heavy Industries; notified 10 Aug 2026, PIB 1 Oct 2026)?',
     options: [
       '₹10,000 Cr · March 2026',
       '₹10,900 Cr · March 2027',

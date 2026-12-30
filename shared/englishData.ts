@@ -110,7 +110,7 @@ export function countWords(text: string): number {
 }
 
 // ============================================================================
-// PAPER I — OBJECTIVE ENGLISH (10 High-Yield Rules + 10 Verified MCQs)
+// PAPER I — OBJECTIVE ENGLISH (10 High-Yield Rules + 35 Verified MCQs)
 // ============================================================================
 
 export const OBJECTIVE_ENGLISH_RULES: EnglishGrammarRule[] = [
@@ -166,7 +166,7 @@ export const OBJECTIVE_ENGLISH_RULES: EnglishGrammarRule[] = [
     id: 'eng-r7',
     order: 7,
     title: 'Prefer / Senior / Junior / Superior / Prior',
-    rule: 'These Latin comparatives always take "TO", never "than".',
+    rule: 'These Latin -ior comparatives (plus the verb "prefer" with nouns/gerunds) always take "TO", never "than" (with infinitives, use "prefer to X rather than Y").',
     example: 'Complete KYC verification prior TO onboarding new merchants.',
     trap: 'Never write "prior than" or "prefer equity than bonds".',
   },
@@ -240,7 +240,7 @@ export const OBJECTIVE_ENGLISH_QUESTIONS: EnglishMcq[] = [
   {
     questionKey: 'eng:fill:1',
     subtopic: 'Single Filler',
-    prompt: 'Regulators must remain _____ to emerging cyber risks as digital payment volumes scale rapidly.',
+    prompt: 'Regulators must remain _____ against emerging cyber risks as digital payment volumes scale rapidly.',
     options: ['vigilant', 'negligent', 'redundant', 'complacent'],
     correctOption: 'vigilant',
     explanation: '"Vigilant" (watchful/alert) fits regulatory oversight; the other three imply carelessness or excess.',
@@ -278,10 +278,10 @@ export const OBJECTIVE_ENGLISH_QUESTIONS: EnglishMcq[] = [
     questionKey: 'eng:pj:1',
     subtopic: 'Para-Jumble',
     prompt:
-      'Arrange into a coherent paragraph:\n(P) Consequently, banks have invested heavily in AI-based fraud detection.\n(Q) India’s retail digital payments have expanded at an unprecedented pace.\n(R) However, this rapid growth has also attracted sophisticated cyber scams.\n(S) Together, these steps aim to preserve public trust in digital rails.',
+      'Arrange into a coherent paragraph:\n(P) Consequently, banks have invested heavily in AI-based fraud detection.\n(Q) India’s retail digital payments have expanded at an unprecedented pace.\n(R) However, this rapid growth has also attracted sophisticated cyber scams.\n(S) This step aims to preserve public trust in digital rails.',
     options: ['Q-R-P-S', 'Q-P-R-S', 'R-Q-P-S', 'P-Q-R-S'],
     correctOption: 'Q-R-P-S',
-    explanation: 'Q introduces digital growth → R contrasts ("However", scams) → P gives response ("Consequently", AI) → S concludes ("Together").',
+    explanation: 'Q introduces digital growth → R contrasts ("However", scams) → P gives response ("Consequently", AI) → S concludes ("This step").',
   },
   // ── ELITE PACK: 25 VERIFIED OBJECTIVE ENGLISH MCQs (RC, Cloze, PJ, Error, Vocab) ──
   {
@@ -502,7 +502,7 @@ export const OBJECTIVE_ENGLISH_QUESTIONS: EnglishMcq[] = [
     questionKey: 'eng:err:e6',
     subtopic: 'Sentence Improvement',
     prompt:
-      'Choose the best replacement for the bracketed phrase:\n“Scarcely [the central bank had released] the circular than market liquidity tightened.”',
+      'Choose the best replacement for the bracketed parts:\n“Scarcely [the central bank had released] the circular [than] market liquidity tightened.”',
     options: [
       'had the central bank released … when',
       'the central bank released … than',
@@ -516,7 +516,7 @@ export const OBJECTIVE_ENGLISH_QUESTIONS: EnglishMcq[] = [
     questionKey: 'eng:voc:e1',
     subtopic: 'Word Swap',
     prompt:
-      'Which pair of bolded words must be SWAPPED?\n“To (A)curb inflation without (B)stifling growth, policymakers must (C)vulnerable credit flows to (D)protect MSMEs.”',
+      'Which pair of tagged words must be SWAPPED?\n“To (A)curb inflation without (B)stifling growth, policymakers must (C)vulnerable credit flows to (D)protect MSMEs.”',
     options: ['C and D', 'A and B', 'B and C', 'A and D'],
     correctOption: 'C and D',
     explanation: 'Swapping C and D produces: “…must PROTECT credit flows to VULNERABLE MSMEs.”',
@@ -525,7 +525,7 @@ export const OBJECTIVE_ENGLISH_QUESTIONS: EnglishMcq[] = [
     questionKey: 'eng:voc:e2',
     subtopic: 'Word Swap',
     prompt:
-      'Which pair of bolded words must be SWAPPED?\n“A (A)credible climate taxonomy helps (B)greenwashing private capital while preventing (C)mobilise across (D)hard-to-abate sectors.”',
+      'Which pair of tagged words must be SWAPPED?\n“A (A)credible climate taxonomy helps (B)greenwashing private capital while preventing (C)mobilise across (D)hard-to-abate sectors.”',
     options: ['B and C', 'A and B', 'C and D', 'A and D'],
     correctOption: 'B and C',
     explanation:
@@ -549,7 +549,7 @@ export const OBJECTIVE_ENGLISH_QUESTIONS: EnglishMcq[] = [
     questionKey: 'eng:voc:e4',
     subtopic: 'Double Filler',
     prompt:
-      'Choose the best pair of words:\n“Decoupling risk-officers’ pay from quarterly profit targets is essential to ______ conflicts of interest and strengthen institutional ______.”',
+      'Choose the best pair of words:\n“Decoupling risk officers’ pay from quarterly profit targets is essential to ______ conflicts of interest and strengthen institutional ______.”',
     options: [
       'mitigate … oversight',
       'encourage … complacency',
@@ -907,7 +907,7 @@ export const PAPER2_MODEL_PRECIS: Paper2ModelPrecis[] = [
     label: 'Model Précis 1 · Digital Lending',
     originalPassage:
       'Over the past five years, digital lending platforms have dramatically lowered the cost of credit origination for small businesses and salaried borrowers in India. By replacing branch visits and physical paperwork with automated underwriting and instant bank-account verification, fintech Lending Service Providers (LSPs) enabled banks and non-banking financial companies to serve thin-file customers who were previously excluded from formal credit. However, rapid growth without uniform guardrails soon exposed serious consumer-protection gaps. Unregulated lending apps lured desperate borrowers with opaque processing charges, hidden penal interest, and misleading repayment terms. In several widely reported cases, third-party agents resorted to abusive recovery tactics and unauthorised harvesting of personal mobile data, undermining confidence in digital finance. In response, the Reserve Bank of India introduced comprehensive Digital Lending Directions designed to separate technological innovation from regulatory arbitrage. All loan disbursals and repayments must flow directly between the regulated lender and the borrower without passing through third-party pool accounts. Lenders must provide a standardised Key Fact Statement displaying the all-in Annual Percentage Rate before loan execution, while Default Loss Guarantees offered by fintech partners are capped at 5 percent of the loan portfolio. Furthermore, a public directory of verified Digital Lending Apps helps consumers distinguish legitimate platforms from fraudulent ones. Together, these measures demonstrate that sustainable fintech expansion depends not on laissez-faire speed, but on transparent pricing, accountable data practices, and clear institutional responsibility.',
-    precisTitle: 'Balancing Innovation and Borrower Protection in Digital Lending',
+    precisTitle: 'Balancing Innovation and Protection in Digital Lending',
     precisBody:
       'Digital lending platforms expanded formal credit to underserved Indian borrowers by streamlining underwriting, but rapid, weakly guarded growth triggered hidden charges, data misuse, and abusive recovery practices. To curb these risks without halting innovation, the RBI mandated direct lender-to-borrower fund flows, upfront Key Fact Statements showing the Annual Percentage Rate, a 5 percent cap on Default Loss Guarantees, and a public directory of verified apps. Sustainable digital credit therefore requires transparent pricing, data protection, and clear regulatory accountability.',
     whatWasCut:
@@ -915,7 +915,7 @@ export const PAPER2_MODEL_PRECIS: Paper2ModelPrecis[] = [
     whatWasPreserved:
       'All 4 structural pillars of the author’s logic — Benefit → Harm → 4 RBI Safeguards → Core Conclusion.',
     rulesObeyed:
-      'Crisp 8-word title; single paragraph; third-person objective voice; zero outside facts added; ~⅓ length.',
+      'Crisp 7-word title; single paragraph; third-person objective voice; zero outside facts added; ~⅓ length.',
   },
   {
     id: 'precis-trade-strategy',
@@ -963,7 +963,7 @@ export const PAPER2_MODEL_PRECIS: Paper2ModelPrecis[] = [
     whatWasPreserved:
       'UPI-led scale → cyber/mule fraud risk → pivot to systemic resilience → 3 core safeguards.',
     rulesObeyed:
-      'Crisp 6-word title; single cohesive paragraph; neutral third-person voice; ~⅓ exact compression.',
+      'Crisp 6-word title; single cohesive paragraph; neutral third-person voice; within ±5 words of ⅓ (49/135 = 36.3%).',
   },
 ];
 

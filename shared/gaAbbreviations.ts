@@ -231,7 +231,7 @@ export const GA_ABBREVIATIONS: Record<string, string> = {
   GIFT: 'Gujarat International Finance Tec-City',
   STT: 'Securities Transaction Tax',
   ULIP: 'Unit Linked Insurance Plan',
-  RESIDEX: 'National Housing Bank Residential Index',
+  RESIDEX: 'Residential Index (by National Housing Bank)',
   HPI: 'Housing Price Index',
   RDG: 'Retail Direct Gilt',
 
@@ -288,6 +288,7 @@ export const GA_ABBREVIATIONS: Record<string, string> = {
   PMJJBY: 'Pradhan Mantri Jeevan Jyoti Bima Yojana',
   PMSBY: 'Pradhan Mantri Suraksha Bima Yojana',
   APY: 'Atal Pension Yojana',
+  APMC: 'Agricultural Produce Market Committee',
   NPS: 'National Pension System',
   PMMY: 'Pradhan Mantri Mudra Yojana',
   MUDRA: 'Micro Units Development and Refinance Agency',

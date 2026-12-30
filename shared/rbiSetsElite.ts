@@ -446,7 +446,7 @@ export const RBI_ELITE_DI_AND_PUZZLE_SETS: MultiQuestionDISet[] = [
     title: 'Machine Input–Output Set 1: 2-End Word & Number Sort (Auto-Skip Trap!)',
     examTag: 'RBI Gr-A / SBI Mains • −⅓',
     kind: 'input_output',
-    description: 'Words lock A→Z from left while smallest numbers lock descending on the right. Watch Step IV auto-complete!',
+    description: 'Words lock A→Z from left while smallest numbers lock descending on the right. Watch Step III auto-complete the final pair (3 steps total in the Exam Input)!',
     targetTotalSec: 210,
     negativePenalty: 1 / 3,
     ioIllustration: [

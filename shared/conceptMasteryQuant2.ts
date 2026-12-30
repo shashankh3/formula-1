@@ -186,7 +186,7 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
       badge: 'Kaushik Mohanty Style',
       methodName: 'Stoppage Formula & Meet-After-Crossing',
       coreTrick:
-        'Convert Speed Ratio directly into Time Ratio (S₁ : S₂ = 4 : 5 → T₁ : T₂ = 5 : 4) so 1 unit equals the minutes late/early! Two classic 1-liners: Stoppage min/hr = [(S_fast − S_avg) ÷ S_fast] × 60, and Meeting time after two travelers cross = √(t₁ × t₂).',
+        'Convert Speed Ratio directly into Time Ratio (S₁ : S₂ = 4 : 5 → T₁ : T₂ = 5 : 4) so 1 unit equals the minutes late/early! Two classic 1-liners: Stoppage min/hr = [(S_fast − S_avg) ÷ S_fast] × 60, and if two travelers start together and take t₁ and t₂ after crossing to reach each other’s starting points, their time to meet from the start is √(t₁ × t₂).',
       whenToUse:
         'Late/early office problems, bus stoppage questions, and two trains meeting after passing.',
       quickSteps: [
@@ -261,7 +261,7 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
       { label: 'Lock D, U, B, S', hint: 'D=B+S · U=B−S · B=(D+U)/2 · S=(D−U)/2' },
       { label: 'Test d = D × U', hint: 'Check if D + U matches total time T!' },
       { label: 'Pick 2B vs 2S', hint: 'Total T → 2B · Gap ΔT → 2S underneath' },
-      { label: 'Avg Speed Check', hint: 'Round-trip avg = (B²−S²)/B < B' },
+      { label: 'Avg Speed Check', hint: 'Round-trip avg = (B²−S²)/B < B (for S > 0)' },
     ],
   },
   'q-ages-partnership': {
@@ -450,7 +450,7 @@ export const CONCEPT_MASTERY_QUANT_2: Record<string, ConceptMasteryGuide> = {
       quickSteps: [
         'Halve diameter immediately (r = d ÷ 2) and match all units (cm vs m).',
         'Melting / recasting → V_big = N × V_small (cancel π and 1/3 before plugging numbers).',
-        'If 22/7 stays uncancelled in an integer MCQ → test options for ÷11 (odd-pos sum − even-pos sum = 0 or 11).',
+        'If 22/7 stays uncancelled in an integer MCQ → test options for ÷11 (|odd-pos sum − even-pos sum| = 0 or a multiple of 11, e.g. 11, 22).',
       ],
     },
     comparison: {

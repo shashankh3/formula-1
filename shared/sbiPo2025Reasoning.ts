@@ -37,7 +37,7 @@ export const SBI_PO_2025_REASONING: Omit<QuestionSpec, 'selectionReason'>[] = [
         'Check Conclusion II ("Some Publish being Demand is a possibility"): no negative wall stops Publish from touching Demand. TRUE!',
         'Therefore ONLY Conclusion II follows.',
       ],
-      memoryLine: 'No "No" wall between two circles? Definite "No" = FALSE, Possibility = TRUE.',
+      memoryLine: 'No "No", "Only", or "Only a few" block between two circles? Definite "No" = FALSE, and an uncertain "Some … possibility" = TRUE (unless already definite!).',
       sourceLabel: 'SBI PO Pre · 4 Aug 2025 S1',
     },
   },
@@ -527,7 +527,7 @@ export const SBI_PO_2025_REASONING: Omit<QuestionSpec, 'selectionReason'>[] = [
   },
 
   // ===========================================================================
-  // LETTER-PAIR COUNTS, DIGIT OPS, WORDS, ODD-ONE-OUT & ORDER/RANKING (13 Qs)
+  // LETTER-PAIR COUNTS, DIGIT OPS, CODING, WORDS, ODD-ONE-OUT, BLOOD & ORDER/RANKING (24 Qs)
   // ===========================================================================
   {
     questionKey: 'sbi25:a5:q79',

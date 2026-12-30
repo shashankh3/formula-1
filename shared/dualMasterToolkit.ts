@@ -225,11 +225,11 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
     masterLabel: 'Ashish & Kaushik Core',
     category: 'Arithmetic',
     title: 'CP:MP Bridge & Multiplier Chain',
-    oneLineFormula: 'CP/MP = (100−D)/(100+P)  |  Chain SP/CP = Markup × Disc × (Claimed/Actual)',
+    oneLineFormula: 'CP/MP = (100−D)/(100+P) [use 100−L on loss]  |  Chain SP/CP = Markup × Disc × (Claimed/Actual)',
     useWhen: 'Markup + discount + faulty weight combined in one Profit & Loss prompt.',
     examplePrompt: 'Markup +50%, discount 20%, uses 900g for 1 kg. Find net profit %.',
     steps: [
-      'Markup +50% → SP/MP base = 3/2  |  Discount −20% → 4/5.',
+      'Markup +50% → MP/CP = 3/2  |  Discount −20% → SP/MP = 4/5.',
       'Faulty weight: actually gives 900g (real cost) while charging for 1,000g (money collected) → factor = 1,000/900 = 10/9.',
       'Multiply all three factors: (3/2) × (4/5) × (10/9) = 120/90 = 4/3.',
       '4/3 = +1/3 over CP → +33.33% profit.',
@@ -321,7 +321,7 @@ export const DUAL_MASTER_TOOLKIT: DualMasterTool[] = [
     masterLabel: 'Ashish Arora Style',
     category: 'Series & Quad',
     title: 'Sign Table + Cross-Multiply Coeffs',
-    oneLineFormula: 'Both c < 0 ⇒ CND  |  Scale x roots by a₂, y roots by a₁',
+    oneLineFormula: 'Both c < 0 (a > 0) ⇒ CND  |  Scale raw x factors by a₂, raw y factors by a₁ (before ÷a, a₁,a₂ > 0)',
     useWhen: 'Quadratic comparisons where a₁ ≠ a₂ and decimals would slow you down.',
     examplePrompt: 'I. 2x² − 7x + 6 = 0   |   II. 3y² − 11y + 6 = 0',
     steps: [

@@ -94,7 +94,7 @@ export const TRAP_METADATA: Record<string, { title: string; description: string 
   },
   quadratic_cnd_trap: {
     title: 'Quadratic CND & √x Principal Root Trap',
-    description: 'Factoring needlessly when both c < 0 (instant CND), or treating √16 as ±4 instead of +4.',
+    description: 'Factoring needlessly when both c < 0 (with a > 0 in standard form — instant CND), or treating √16 as ±4 instead of +4.',
   },
   quadratic_coeff_trap: {
     title: 'Quadratic Sign or Leading Coefficient Trap',
@@ -1020,7 +1020,8 @@ function inferTrapTag(levelId: string, card: DojoCardItem): string | null {
     if (card.id.includes('dishonest') || card.id.includes('cheater')) return 'faulty_weight_base_trap';
     if (card.id.includes('free')) return 'free_items_denominator_trap';
     if (card.id.includes('equal')) return 'equal_cp_vs_sp_trap';
-    return 'sp_profit_base_trap';
+    if (card.id === 'pl-cp-x-sp-y' || card.id === 'pl-gain-sp-k') return 'sp_profit_base_trap';
+    return null;
   }
   if (levelId === 'mains-ds-qty') {
     if (card.category === 'Data Suff.') return 'ds_non_unique_trap';

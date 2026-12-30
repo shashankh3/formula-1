@@ -1039,7 +1039,7 @@ export const SBI_PO_2025_QUANT: Omit<QuestionSpec, 'selectionReason'>[] = [
     prompt: 'Stream is 20% of downstream speed. Boat goes 180 km upstream in 6 hrs. If (D−5) km down + (D+60) km up takes 5.9 hrs, find D.',
     options: ['75', '70', '80', '65'],
     correctOption: '75',
-    explanation: 'D=5a, S=a, B=4a, U=3a=180/6=30 → a=10 (D=50, U=30). Try D=75: 70/50 (1.4h) + 135/30 (4.5h) = 5.9 hrs!',
+    explanation: 'Down=5a, S=a, B=4a, U=3a=180/6=30 → a=10 (Down=50, U=30). Try D=75: 70/50 (1.4h) + 135/30 (4.5h) = 5.9 hrs!',
     richExplanation: {
       simpleIdea:
         'Turn "Stream = 20% of Downstream" into the clean ratio 1 : 5! Once you find D = 50 and U = 30, just test the friendly option 75.',
@@ -2251,7 +2251,7 @@ export const SBI_PO_2025_QUANT: Omit<QuestionSpec, 'selectionReason'>[] = [
     prompt: 'Present ages A:B:C = 4:5:3. After x yrs A:B = 5:6; y yrs ago B:C = 3:1. If y = x + 5, find sum of present ages.',
     options: ['60', '48', '72', '84'],
     correctOption: '60',
-    explanation: 'A:B gap stays 1 (4:5 → 5:6), so x = +1k! B:C gap stays 2 (5:3 → 3:1), so y = −2k! y−x = k = 5 → sum = 12×5 = 60!',
+    explanation: 'A:B gap stays 1 (4:5 → 5:6), so x = +1k! B:C gap stays 2 (5:3 → 3:1), so y = 2k (shift −2k)! y−x = k = 5 → sum = 12×5 = 60!',
     richExplanation: {
       simpleIdea:
         'Look at the ratio gaps — they are ALREADY equal! Zero algebra required!',
@@ -2618,7 +2618,7 @@ export const SBI_PO_2025_QUANT: Omit<QuestionSpec, 'selectionReason'>[] = [
     explanation: 'Spend % unchanged means savings grow by the exact same % as income! A = 9k×1.5 = ₹13,500. B = 10k×1.4 = ₹14,000. Gap = ₹500!',
     richExplanation: {
       simpleIdea:
-        'Big hidden shortcut! Because spending PERCENTAGE stayed the exact same, saving percentage stayed the exact same — so ignore 25% and 33⅓% completely!',
+        'Big hidden shortcut! Because spending PERCENTAGE stayed the exact same, saving percentage stayed the exact same — so you don’t even need their original spending % or incomes!',
       steps: [
         'When income grows +50% and you keep saving the same %, your savings also grow +50%!',
         'New saving of A = ₹9,000 + 50% (₹4,500) = ₹13,500.',

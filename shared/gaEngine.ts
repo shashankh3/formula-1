@@ -231,7 +231,7 @@ export function seededShuffle<T>(items: T[], seed: number): T[] {
 }
 
 const UNSHUFFLABLE_OPTION_RE =
-  /\b(?:above|below|both|neither|either|none|all\b|only\s+(?:i|ii|iii|iv|1|2|3|4)\b|\([a-e]\))/i;
+  /\b(?:above|below|both|neither|either|none|all\b|only\s+(?:i|ii|iii|iv|1|2|3|4)\b)|(?:^|\s)\([a-e]\)/i;
 
 /**
  * Deterministically shuffles answer options on a session copy when all options

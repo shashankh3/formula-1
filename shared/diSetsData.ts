@@ -119,7 +119,7 @@ export const MULTI_Q_DI_SETS: MultiQuestionDISet[] = [
   },
   {
     id: 'di-set-bank-table',
-    title: 'Missing-Data Loans Table (Mains)',
+    title: 'Bank Loans & GNPA Table (Mains)',
     examTag: 'SBI PO Mains • −¼',
     kind: 'table',
     description: 'Deposits, Advances, Ratios & GNPA % across 4 branches. Practice Kaushik Sir’s ratio/cancel-base shortcuts.',

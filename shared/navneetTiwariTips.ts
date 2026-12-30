@@ -737,7 +737,7 @@ export const NAVNEET_TIWARI_TIPS: Record<string, NavneetTiwariChapterTip> = {
       'Skip expanding (1 + R/100)³: read SI, CI, and (CI − SI) simultaneously from Year-by-Year interest slabs, use 2-step successive merge for clean % rates, and raise (P:A) to power T for fractional rates like 14.28% (= 1/7).',
     speedHabits: [
       'Slab Approach: list Year-1 SI on every row, then add interest earned on previous years’ interest underneath.',
-      '1-Year SI Rate Lock: Rate % = (1-year SI ÷ Principal) × 100 (subtract Amounts only at equal years!).',
+      '1-Year SI Rate Lock: Rate % = (1-year SI ÷ Principal) × 100 (subtract Amounts at consecutive years, or divide the gap by ΔT years!).',
       'Effective Rate (2-step merge): apply a + b + ab/100 once for 2Y CI, then merge that result with R again for 3Y CI.',
       'Fraction / Ratio Power: if R = 1/n, ₹n becomes ₹(n+1) each year → over T years, P : A = nᵀ : (n+1)ᵀ.',
     ],

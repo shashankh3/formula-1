@@ -1941,7 +1941,7 @@ export const GA_MISSING_MATRIX_QUESTIONS: GaQuestion[] = [
       '₹5 Cr threshold · ₹20,000 penalty',
     ],
     correctIndex: 2,
-    explanation: 'The 57th GST Council recommended omitting Section 69 (arrests), raising Section 132 prosecution threshold from ₹1 Cr to ₹5 Cr, and lowering Section 125 general penalty from ₹25,000 to ₹10,000. Linked CGST/IGST/UTGST (Amendment) Bills passed Lok Sabha on 24 Dec 2026 (pending Rajya Sabha & assent as of 27 Dec).',
+    explanation: 'The 57th GST Council recommended omitting Section 69 (arrests), raising Section 132 prosecution threshold to ₹5 Cr (up from ₹2 Cr general / ₹1 Cr fake invoices under s.132(1)(b) post-Finance Act 2023), and lowering Section 125 general penalty from ₹25,000 to ₹10,000. Linked CGST/IGST/UTGST (Amendment) Bills passed Lok Sabha on 24 Dec 2026 (pending Rajya Sabha & assent as of 27 Dec).',
     trapNote: 'Passed Lok Sabha (24 Dec 2026), NOT yet enacted law as of 27 Dec 2026.',
     sourceLabel: 'pib.gov.in (PRID 2320934)',
     verifiedAsOf: '24 Dec 2026',

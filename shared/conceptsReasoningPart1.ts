@@ -47,7 +47,7 @@ export const REASONING_CONCEPTS_PART_1: ConceptLesson[] = [
       {
         heading: '6. Same-Element Restatements',
         detail:
-          'First, watch pure positive chains ("All" and "Some" only): because they contain ZERO "No" walls, you can legally overlap every circle on top of one another. Therefore, purely positive statements can NEVER yield a definite negative conclusion ("No A is C" or "Some A are not C") — though a negative possibility can still hold if not blocked.\n\nSecond, watch word-for-word restatements ("Some A are B" repeated verbatim). While "All A are B" → "Some A are B" is a valid derived conversion, check exact exam wording carefully before treating a verbatim repeat as a new conclusion.',
+          'First, watch pure positive chains ("All" and "Some" only): because they contain ZERO "No" walls, you can legally overlap every circle on top of one another. Therefore, purely positive statements can NEVER yield a definite negative conclusion ("No A is C" or "Some A are not C") — though a negative possibility can still hold if not blocked.\n\nSecond, watch word-for-word restatements ("Some A are B" repeated verbatim). While "All A are B" → "Some A are B" is a valid derived subalternation (and "Some B are A" is its valid conversion), check exact exam wording carefully before treating a verbatim repeat as a new conclusion.',
       },
       {
         heading: '7. Reversed Coded Syllogisms (SBI PO Mains!)',
@@ -57,7 +57,7 @@ export const REASONING_CONCEPTS_PART_1: ConceptLesson[] = [
       {
         heading: '8. Reverse Syllogism Elimination Hack',
         detail:
-          'In Reverse Syllogism, conclusions are given on top and you must pick which set of 4–5 statements proves them. Drawing every option wastes 3 minutes — eliminate first instead!\n\nThree fast filters: (1) if a target demands a definite negative ("No X is Y" / "All X can never be Y"), delete every option lacking "No", "Some not", or "Only a few"; (2) if a target needs a possibility between X and Y, delete options placing a "No" wall between X and Y (or sealing X inside a circle blocked from Y); (3) draw only the 1–2 surviving options to verify every conclusion.',
+          'In Reverse Syllogism, conclusions are given on top and you must pick which set of 4–5 statements proves them. Drawing every option wastes 3 minutes — eliminate first instead!\n\nThree fast filters: (1) if a target demands a definite negative ("No X is Y" / "All X can never be Y"), delete every option lacking "No", "Some not", "Only a few", or "Only" (purely positive options); (2) if a target needs a possibility between X and Y, delete options placing a "No" wall between X and Y (or sealing X inside a circle blocked from Y); (3) draw only the 1–2 surviving options to verify every conclusion.',
       },
     ],
     workedExample: {
@@ -82,7 +82,7 @@ export const REASONING_CONCEPTS_PART_1: ConceptLesson[] = [
         answer: 'Only B',
       },
     ],
-    shortcut: 'Whenever a Reverse Syllogism demands a negative conclusion ("All X can never be Y"), delete every option lacking "No" or "Only a few" in 1 second!',
+    shortcut: 'Whenever a Reverse Syllogism demands a negative conclusion ("All X can never be Y"), delete every purely positive option (lacking "No", "Some not", "Only a few", or "Only") in 1 second!',
     commonTrap: 'Thinking "Only a few A are B" blocks "All B can be A" (it only blocks All A!), or reading reversed coded symbols forward.',
     whenToSkip: 'Prelims Syllogism: ALWAYS clear in Round 1 (15–20s per Q). Mains 4-symbol reversed coded: decode carefully once (~40s) and bank the mark.',
     remember: '"Only a few A are B" caps A, NOT B.  "All + No" is NEVER Either–Or.',
@@ -358,7 +358,7 @@ export const REASONING_CONCEPTS_PART_1: ConceptLesson[] = [
       {
         heading: '6. Digit Operations',
         detail:
-          'Easy 1-liner Banking Prelims questions test reading discipline more than math: transform digits first (e.g. "add 1 to odd digits, subtract 1 from even digits"), then arrange in ascending or descending order, then pick a specific rank or compute a sum/difference.\n\nTop 3 speed traps: (1) confusing "ascending" (low→high) with "descending" (high→low); (2) counting "2nd from left" instead of "2nd from right"; (3) checking the prompt’s edge instruction for digit 9 (+1) or 0 (−1) — some exams treat 0 as even or specify "replace 10 with 0" rather than keeping two digits.',
+          'Easy 1-liner Banking Prelims questions test reading discipline more than math: transform digits first (e.g. "add 1 to odd digits, subtract 1 from even digits"), then arrange in ascending or descending order, then pick a specific rank or compute a sum/difference.\n\nTop 3 speed traps: (1) confusing "ascending" (low→high) with "descending" (high→low); (2) counting "2nd from left" instead of "2nd from right"; (3) checking the prompt’s edge instruction for digit 9 (+1 → 10 vs 0) or 0 (−1 → ignore/9; note 0 is always even!).',
       },
     ],
     workedExample: {

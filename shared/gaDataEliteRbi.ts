@@ -117,7 +117,7 @@ export const GA_ELITE_QUESTIONS: GaQuestion[] = [
     prompt: 'Under Section 12(2) of the Banking Regulation Act, 1949, voting rights of any single shareholder in a private sector bank are capped by RBI at what maximum percentage?',
     options: ['10%', '15%', '20%', '26%', '49%'],
     correctIndex: 3,
-    explanation: 'Section 12(2) of the BR Act, 1949 allows RBI to cap voting rights of any single shareholder in a private sector bank at 26% (applicable even when equity stake is higher, as in Emirates NBD’s 60% stake in RBL Bank).',
+    explanation: 'Section 12(2) of the BR Act, 1949 sets a 10% default cap on single-shareholder voting rights and empowers RBI to raise it up to 26% (currently fixed at 26% for private sector banks; applicable even when equity stake is higher, as in Emirates NBD’s 60% stake in RBL Bank).',
     sourceLabel: 'Banking Regulation Act, 1949',
     verifiedAsOf: '27 Dec 2026',
     capsuleId: 'banking-npa-sma-dicgc',
@@ -155,7 +155,7 @@ export const GA_ELITE_QUESTIONS: GaQuestion[] = [
     sourceKind: 'static',
     monthBucket: 'Static Core',
     difficulty: 2,
-    negativeStem: true,
+    negativeStem: false,
     prompt: 'In India’s Balance of Payments (BoP) accounting, which of the following is recorded under the CAPITAL Account rather than the CURRENT Account?',
     options: [
       'Merchandise goods exports and imports',

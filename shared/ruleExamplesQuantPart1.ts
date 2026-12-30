@@ -65,7 +65,7 @@ export const QUANT_RULE_EXAMPLES_PART_1: Record<string, RuleQuickExample> = {
       'Only digits 3 and 8 remain: add them → 3 + 8 = 11.',
       'Reduce to a single digit: 1 + 1 = 2. (Check full sum: 7+4+5+2+9+3+8 = 38 → 3+8 = 11 → 2 ✓.)',
     ],
-    answer: 'DS = 2  (note: if all digits cancel to 0, DS = 9)',
+    answer: 'DS = 2  (note: if all digits cancel to 0, DS = 0, equivalent to 9 mod 9)',
     takeaway: 'Crossing out 9s and 9-pairs reduces a 7-digit number to 1 digit in under 2 seconds.',
   },
   'q-vbodmas-digitalsum:5': {
@@ -232,10 +232,10 @@ export const QUANT_RULE_EXAMPLES_PART_1: Record<string, RuleQuickExample> = {
     takeaway: 'Peeling off 100% or 200% turns intimidating 3-digit percentages into simple improper fractions.',
   },
   'q-pct-fractions:3': {
-    title: 'Mains 4.166% (= 1/24) Jump',
-    prompt: 'A company’s monthly revenue of ₹96,000 increases by 4.166%. Find the new revenue.',
+    title: 'Mains 4⅙% (≈ 4.166% = 1/24) Jump',
+    prompt: 'A company’s monthly revenue of ₹96,000 increases by 4⅙% (often printed as 4.166%). Find the new revenue.',
     steps: [
-      'Spot the Mains signature: 4.166% = half of 8.333% (1/12) = 1/24.',
+      'Spot the Mains signature: 4⅙% (≈ 4.166%) = half of 8⅓% (1/12) = 1/24.',
       '"Increases BY 1/24" means new value = (1 + 1/24) × old = (25/24) × ₹96,000.',
       'Divide first: 96,000 ÷ 24 = ₹4,000 (the exact increase amount!).',
       'Multiply: 25 × 4,000 = ₹1,00,000 (check: 96,000 + 4,000 = 1,00,000 ✓).',

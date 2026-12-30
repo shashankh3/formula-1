@@ -360,7 +360,7 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
       {
         heading: '1. AB Constant Product Rule',
         detail:
-          'Whenever A × B stays fixed (Price × Qty = Budget, Speed × Time = Distance, Length × Breadth = Area), any increase in A must be offset by a smaller-percentage drop in B because B’s denominator becomes the new larger value.\n\nIf A rises by +x/y, B must drop by −x/(y + x). If A drops by −x/y, B must rise by +x/(y − x). Notice the numerator x never changes — only add x to y when rising, or subtract x from y when falling. Also works verbatim for "If A is +x/y more than B, how much % is B less than A?"',
+          'Whenever A × B stays fixed (Price × Qty = Budget, Speed × Time = Distance, Length × Breadth = Area), any increase in A must be offset by a smaller-percentage drop in B because B’s denominator becomes the new larger value.\n\nIf A rises by +x/y, B must drop by −x/(y + x). If A drops by −x/y (for 0 < x < y), B must rise by +x/(y − x). Notice the numerator x never changes — only add x to y when rising, or subtract x from y when falling. Also works verbatim for "If A is +x/y more than B, how much % is B less than A?"',
       },
       {
         heading: '2. Quick Benchmark Pairs',
@@ -530,7 +530,7 @@ export const QUANT_CONCEPTS_PART_2: ConceptLesson[] = [
       {
         heading: '5. Average Speed',
         detail:
-          'Average speed is ALWAYS Total Distance ÷ Total Time — never a plain average of speeds, because you spend far MORE time creeping at the slower speed than zooming at the faster speed!\n\nSpecial case (two equal distance segments, e.g., round trip): Avg Speed = 2S₁S₂ ÷ (S₁ + S₂), which is ALWAYS strictly less than (S₁ + S₂) ÷ 2. Three equal segments: 3S₁S₂S₃ ÷ (S₁S₂ + S₂S₃ + S₃S₁). If distances are unequal (or equal TIMES are given), go straight back to Total Distance ÷ Total Time.',
+          'Average speed is ALWAYS Total Distance ÷ Total Time — never a plain average of speeds, because you spend far MORE time creeping at the slower speed than zooming at the faster speed!\n\nSpecial case (two equal distance segments, e.g., round trip): Avg Speed = 2S₁S₂ ÷ (S₁ + S₂), which is ALWAYS strictly less than (S₁ + S₂) ÷ 2 whenever S₁ ≠ S₂ (equal if S₁ = S₂). Three equal segments: 3S₁S₂S₃ ÷ (S₁S₂ + S₂S₃ + S₃S₁). If distances are unequal (or equal TIMES are given), go straight back to Total Distance ÷ Total Time.',
       },
       {
         heading: '6. Speed-to-Minutes Mental Table',

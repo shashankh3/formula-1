@@ -614,7 +614,7 @@ const SICI_LEVEL: DojoLevelData = {
     { left: 'CI 3-Yr Multipliers', right: '3 : 3 : 1' },
     { left: 'Half-Yearly CI', right: 'Rate ÷ 2, Time × 2' },
     { left: 'Quarterly CI', right: 'Rate ÷ 4, Time × 4' },
-    { left: 'Rate from 2Y CI, SI', right: '(CI−SI) / (SI/2)' },
+    { left: 'Rate from 2Y CI, SI', right: '[(CI−SI)/(SI/2)]×100' },
     { left: '10% CI for 3 yrs', right: '33.1%' },
     { left: '10% 2Y CI−SI (1k)', right: '₹10' },
   ],

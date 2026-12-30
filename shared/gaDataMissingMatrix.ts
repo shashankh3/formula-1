@@ -15,7 +15,7 @@ import {
  *  - Aug/Oct/Dec 2026 MPC voting splits & quarterly paths, RBI penalties 2026 & foreign central bank MoUs
  *  - CMBs, e-RUPI, MoSJE flagship schemes & RBI FAQs core norms
  *  - News-linked Tiger Reserves, Airports, Hydro Projects, H2 2026 Defence Exercises & Important Days WITH Themes
- *  - 100 Rapid-Fire General CA One-Liners (GA_ONELINER_FACTS)
+ *  - 110 Rapid-Fire General CA One-Liners (GA_ONELINER_FACTS)
  */
 
 export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
@@ -127,7 +127,7 @@ export const GA_MISSING_MATRIX_CAPSULES: GaCapsule[] = [
     },
     keyFacts: [
       'NITI Fiscal Health Index (FHI): 5 pillars (Quality of Expenditure, Revenue Mobilisation, Fiscal Prudence, Debt Index, Debt Sustainability). 1st ed. 2025 (18 major states): Odisha #1 (67.8), Chhattisgarh #2 (55.2), Goa #3 (53.6). 2nd ed. Mar 2026 (FY 2023–24; 18 major + 10 NE/Himalayan states): Major Achievers = #1 Odisha, #2 Goa, #3 Jharkhand (Chhattisgarh moved to #6, Front-Runner); NE/Himalayan #1 = Arunachal Pradesh.',
-      'Other NITI Aayog Indices: SDG India Index 2023–24 (4th ed., national avg 71 vs 66): Kerala & Uttarakhand tied #1 (79), TN #3 (78). Export Preparedness Index 2024 (4th ed., rel. Jan 2026): Maharashtra #1 large (TN, GJ next); Uttarakhand #1 Small States, North-Eastern States & UTs. India Innovation Index (3rd ed., 2021 ed. rel. Jul 2022): Karnataka #1 major (18.01), Manipur #1 NE/Hill, Chandigarh #1 UT/City.',
+      'Other NITI Aayog Indices: SDG India Index 2023–24 (4th ed., national avg 71 vs 66): Kerala & Uttarakhand tied #1 (79), TN #3 (78). Export Preparedness Index 2024 (4th ed., rel. Jan 2026): Maharashtra #1 large (TN, GJ next); Uttarakhand #1 in combined Small States, North-Eastern States & UTs category. India Innovation Index (3rd ed., 2021 ed. rel. Jul 2022): Karnataka #1 major (18.01), Manipur #1 NE/Hill, Chandigarh #1 UT/City.',
       'IMF World Economic Outlook (Oct 2026 — “Resilience Under Strain, Urgent Choices”): Global GDP 3.1% (2026) → 3.4% (2027); global headline CPI 4.7% (2026) → 4.1% (2027); India FY27 forecast 7.0%.',
       'IMF Global Financial Stability Report (Oct 2026 — “Resilience, Risk, and Transformation”): Warns of 3 near-term risks — (1) AI-driven market correction, (2) sovereign bond yield surges, (3) systemic cyber threats.',
       'World Bank Reports: Global Economic Prospects (Jun 2026): global growth slowing to 2.5% in 2026 (weakest non-recession pace in ~20 yrs; India FY27 6.6% — later revised UP to 7.1% in the Oct 2026 India Development Update!). Global Findex 2025: India adult account ownership jumped to 89% (women 89.2%, rural 89.9%; up from 77.5% in 2021 / 35% in 2011), though ~16% inactive & ~31% digitally enabled. WDR 2025: “Standards for Development”. WDR 2026: “The Promise of Artificial Intelligence” (“adopt, adapt, and advance” small-AI framework).',
@@ -348,7 +348,7 @@ export const GA_MISSING_MATRIX_REPORT_MATRIX: GaReportMatrixRow[] = [
 ];
 
 /**
- * 100 rapid-fire General CA one-liners covering every pillar for pre-exam revision
+ * 110 rapid-fire General CA one-liners covering every pillar for pre-exam revision
  * and self-test masking across both Web and Mobile Rapid Sheets.
  */
 export const GA_ONELINER_FACTS: GaOneLinerFact[] = [
@@ -392,7 +392,7 @@ export const GA_ONELINER_FACTS: GaOneLinerFact[] = [
   { id: 'ol-35', category: 'Banking & Markets', prompt: 'DICGC deposit insurance cap & TReDS/CGTMSE MSE cover?', answer: 'DICGC ₹5 lakh · CGTMSE up to ₹10 crore', monthTag: 'Static', priority: 'very-high' },
 
   // Schemes & PIB (18)
-  { id: 'ol-36', category: 'Schemes & PIB', prompt: 'PM E-DRIVE revised outlay & end date (1 Oct 2026)?', answer: '₹11,900 crore · runs to March 2028', monthTag: 'Oct 2026', priority: 'very-high' },
+  { id: 'ol-36', category: 'Schemes & PIB', prompt: 'PM E-DRIVE revised outlay & end date (notified 10 Aug 2026; PIB 1 Oct 2026)?', answer: '₹11,900 crore · runs to March 2028', monthTag: 'Oct 2026', priority: 'very-high' },
   { id: 'ol-37', category: 'Schemes & PIB', prompt: 'NSAP renamed & outlay (14 Oct 2026)?', answer: 'PM Samajik Sahayata Yojana · ₹53,428 Cr', monthTag: 'Oct 2026', priority: 'very-high' },
   { id: 'ol-38', category: 'Schemes & PIB', prompt: 'PM Viksit Gram Swaraj Yojana outlay (28 Oct 2026)?', answer: '₹7,395.55 Cr (Min. of Panchayati Raj)', monthTag: 'Oct 2026', priority: 'high' },
   { id: 'ol-39', category: 'Schemes & PIB', prompt: 'PM-KISAN 24th instalment (30 Oct 2026)?', answer: '₹18,690 Cr to 9.34 Cr farmers (5-yr ext. ₹3.15L Cr)', monthTag: 'Oct 2026', priority: 'high' },
@@ -401,7 +401,7 @@ export const GA_ONELINER_FACTS: GaOneLinerFact[] = [
   { id: 'ol-42', category: 'Schemes & PIB', prompt: 'Grid-scale storage VGF approved (4 Nov 2026)?', answer: '₹14,500 Cr for 92 GWh (Min. of Power)', monthTag: 'Nov 2026', priority: 'high' },
   { id: 'ol-43', category: 'Schemes & PIB', prompt: 'Critical mineral lithium/nickel processing capex (4 Nov 26)?', answer: '₹2,814 Cr (Min. of Mines)', monthTag: 'Nov 2026', priority: 'high' },
   { id: 'ol-44', category: 'Schemes & PIB', prompt: 'NIPU-2026 & CIE manufacturing scheme (25 Nov 2026)?', answer: 'NIPU ₹54,000 Cr (6 urea plants) · CIE ₹11,000 Cr', monthTag: 'Nov 2026', priority: 'high' },
-  { id: 'ol-45', category: 'Schemes & PIB', prompt: 'MDoNER package & PM-DevINE 2.0 (9 Dec 2026)?', answer: '₹30,000 Cr package', monthTag: 'Dec 2026', priority: 'very-high' },
+  { id: 'ol-45', category: 'Schemes & PIB', prompt: 'MDoNER package incl. PM-DevINE 2.0 (9 Dec 2026)?', answer: '₹30,000 Cr total (PM-DevINE 2.0 + SoNEC + SDPs)', monthTag: 'Dec 2026', priority: 'very-high' },
   { id: 'ol-46', category: 'Schemes & PIB', prompt: 'Semicon 2.0 & MPMS Cabinet outlays?', answer: 'Semicon 2.0 ₹1,27,500 Cr · MPMS ₹62,500 Cr', monthTag: 'Dec 2026', priority: 'very-high' },
   { id: 'ol-47', category: 'Schemes & PIB', prompt: 'NOES “Samudra Manthan” outlay?', answer: '₹84,084 Cr up to FY 2030–31', monthTag: 'Dec 2026', priority: 'high' },
   { id: 'ol-48', category: 'Schemes & PIB', prompt: 'Modified UDAN / Viksit UDAN (4 Jul 2026)?', answer: '₹28,840 Cr (FY27–36) · 100 airports + 200 helipads', monthTag: 'Jul 2026', priority: 'high' },

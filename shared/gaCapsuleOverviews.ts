@@ -1,5 +1,5 @@
 /**
- * Plain-English "What it is / About this topic" background explanations for ALL 76 GA capsules.
+ * Plain-English "What it is / About this topic" background explanations for ALL 78 GA capsules.
  * Rendered at the top of each capsule (before numbers, updates, and exam traps) on both
  * web and mobile so learners always understand the core scheme, policy, or framework first.
  */
@@ -39,7 +39,7 @@ export const GA_CAPSULE_OVERVIEWS: Record<string, string> = {
   'sixteenth-finance-commission':
     'The Finance Commission (Article 280) is a constitutional body set up every five years to decide how central tax revenues are shared between the Union and State governments (vertical devolution), how states’ share is divided among them (horizontal devolution), and what local-body/disaster grants apply.',
   'scheme-nps-vatsalya':
-    'NPS Vatsalya is a voluntary pension-savings scheme that lets parents or guardians open a long-term retirement account in the name of a minor child (under 18), building compounding wealth that automatically converts into a regular National Pension System account at adulthood.',
+    'NPS Vatsalya is a voluntary pension-savings scheme that lets parents or guardians open a long-term retirement account in the name of a minor child (under 18), building compounding wealth that at age 18 (with fresh KYC) can continue until age 21, exit under specified norms, or shift into a regular National Pension System Tier-I account (auto-shifting if no choice is made by age 21).',
   'scheme-pm-surya-ghar':
     'PM–Surya Ghar is a residential rooftop solar subsidy scheme encouraging Indian households to install solar panels on their roofs to cut electricity bills, earn income from surplus power sold back to the grid, and expand clean energy adoption.',
   'scheme-pmay-g-u':

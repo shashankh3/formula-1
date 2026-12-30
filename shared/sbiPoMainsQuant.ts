@@ -156,7 +156,7 @@ export const SBI_PO_MAINS_QUANT: Omit<QuestionSpec, 'selectionReason'>[] = [
       steps: [
         'Old gap: S (400) − Q (200) = 200.',
         'Q grows by 20% of 140 = +28 (new Q = 228).',
-        'S shrinks by 15% of 220 = 22 + 11 = −33 (new S = 367).',
+        'S shrinks by 15% of 220 (= 22 + 11 = 33) → change = −33 (new S = 367).',
         'New gap = 367 − 228 = 139 (check: 200 − 28 − 33 = 139 ✓!).',
       ],
       shortcut: 'New gap = Old gap (200) − Q’s gain (28) − S’s loss (33) = 139!',
@@ -359,7 +359,7 @@ export const SBI_PO_MAINS_QUANT: Omit<QuestionSpec, 'selectionReason'>[] = [
         'Compute 63 ÷ 103 × 100: notice 6300 ÷ 103 = 61 remainder 17 → 17/103 ≈ 0.165.',
         'Result ≈ 61.17%!',
       ],
-      shortcut: '103 ≈ 100 + 3%: drop 63 by 3% (≈1.83) → 61.17%!',
+      shortcut: '103 ≈ 100 + 3%: drop 63 by ~3% (≈1.89) → ~61.1% (exact: 63 ÷ 103 ≈ 61.17%)!',
       memoryLine: 'Notice options sit far apart — quick % drop spots 61.17% in 2 seconds.',
       sourceLabel: 'SBI PO Mains · 13 Sep 2025',
     },

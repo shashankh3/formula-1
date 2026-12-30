@@ -816,15 +816,15 @@ export const GA_PIB_MONTHS: GaPibMonth[] = [
         ministry: 'Ministry of Finance / GST Council',
         category: 'Economy & Finance',
         headline:
-          'The 57th GST Council meeting on 8 October 2026 recommended removing arrest provisions (omitting Section 69), raising the prosecution threshold from ₹1 crore to ₹5 crore, and cutting the general penalty from ₹25,000 to ₹10,000.',
+          'The 57th GST Council meeting on 8 October 2026 recommended removing arrest provisions (omitting Section 69), raising the prosecution threshold to ₹5 crore (from ₹2 crore general / ₹1 crore fake invoices under s.132(1)(b)), and cutting the general penalty from ₹25,000 to ₹10,000.',
         keyPoints: [
-          'Recommended removing arrest provisions (omitting Section 69) and raising the prosecution threshold (Section 132) from ₹1 crore to ₹5 crore.',
+          'Recommended removing arrest provisions (omitting Section 69) and raising the prosecution threshold (Section 132) to ₹5 crore (up from ₹2 crore general / ₹1 crore fake invoices under s.132(1)(b) post-Finance Act 2023).',
           'Recommended reducing the general penalty (Section 125) from ₹25,000 to ₹10,000.',
           'Wider input tax credit (ITC), smoother refunds and simplified registration norms were also recommended.',
           'Statutory changes (Secs 69, 132, 125) require parliamentary/state legislative amendments — the CGST, IGST and UTGST (Amendment) Bills, 2026 were introduced on 21 Dec 2026 and PASSED by the Lok Sabha on 24 Dec 2026 (proposed eff. 1 Apr 2027 for CGST/UTGST, 1 Jan 2027 for IGST); interim CBIC instructions (02/2026-GST) restricted field arrests.',
         ],
         examAngle:
-          'Council + numbers: 57th GST Council (Oct 2026) — recommended Sec 69 omitted, Sec 132 prosecution ₹1 cr → ₹5 cr, Sec 125 general penalty ₹25,000 → ₹10,000.',
+          'Council + numbers: 57th GST Council (Oct 2026) — recommended Sec 69 omitted, Sec 132 prosecution ₹2 cr general / ₹1 cr fake invoices → ₹5 cr, Sec 125 general penalty ₹25,000 → ₹10,000.',
         trap:
           'Passed by Lok Sabha on 24 Dec 2026, but pending Rajya Sabha and Presidential assent — NOT yet law as of 27 Dec 2026 (CGST/UTGST eff. 1 Apr 2027; IGST eff. 1 Jan 2027).',
         sourceLabel: 'PIB · PRID 2320934',

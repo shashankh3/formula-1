@@ -77,7 +77,7 @@ export const GA_REPORTS_CA_CAPSULES: GaCapsule[] = [
       'Corruption Perceptions Index 2025 (Transparency International): India 91st / 182 (score 39/100; up from 96th).',
       'Human Development Index 2026 (UNDP, released Dec 2026): India jumped to 127th / 193 with score 0.700 — entering the “High Human Development” tier (0.700–0.799) for the FIRST time! (2025 ed. was 130th / 0.685.)',
       'Global Gender Gap Index 2026 (WEF): India 131st / 145 (score 64.5%). Top 3: #1 Iceland (17th straight yr, ~93%), #2 Finland (87.2%), #3 Norway (85.7%).',
-      'Global Hunger Index 2026 (Welthungerhilfe, Helvetas & IFHV): India 100th / 122 (score 24.1, “Serious” category; child wasting ~19%, stunting 29.3%, undernourishment 9.8%).',
+      'Global Hunger Index 2026 (Concern Worldwide, Welthungerhilfe, Helvetas & IFHV): India 100th / 122 (score 24.1, “Serious” category; child wasting ~19%, stunting 29.3%, undernourishment 9.8%).',
       'World Happiness Report 2026: India 116th / 147. Henley Passport Index (Q4 / Oct 2026): 84th (55 visa-free/VOA destinations; Jul 2026 was 81st). Global Firepower 2026: 4th / 145.',
     ],
     recallPairs: [
@@ -184,7 +184,7 @@ export const GA_REPORTS_CA_QUESTIONS: GaQuestion[] = [
     prompt: 'As per RBI’s Financial Stability Report (June 2026), Scheduled Commercial Banks’ (SCBs) Gross NPA ratio reached what multi-decadal low in March 2026?',
     options: ['2.8%', '2.3%', '1.8%', '1.2%', '3.1%'],
     correctIndex: 2,
-    explanation: 'SCBs’ GNPA ratio fell to 1.8% in March 2026 (down from 2.3% in the June 2025 FSR; later revised to 2.2% in TPBI 2024–25). NBFCs reported GNPA 2.4%, NNPA 0.8%, and CRAR 24.6%.',
+    explanation: 'SCBs’ GNPA ratio fell to 1.8% in March 2026 (down from March 2025’s 2.3% in the June 2025 FSR, later reported as 2.2% in TPBI 2024–25). NBFCs reported GNPA 2.4%, NNPA 0.8%, and CRAR 24.6%.',
     sourceLabel: 'rbi.org.in (FSR June 2026)',
     verifiedAsOf: '30 Jun 2026',
     capsuleId: 'report-rbi-fsr-june-2026',

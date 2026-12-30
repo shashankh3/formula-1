@@ -179,7 +179,7 @@ export const GA_ECONOMY_CAPSULES: GaCapsule[] = [
       recentUpdate: 'Extended targets: 2 crore additional rural houses + 1 crore urban houses under PMAY-U 2.0.',
     },
     keyFacts: [
-      'PMAY-G funding split: 60:40 Centre:State (plains); 90:10 (NE, Himalayan states & UTs with legislature such as J&K); 100% Centre (UTs without legislature).',
+      'PMAY-G funding split: 60:40 Centre:State (plains); 90:10 (NE, Himalayan states & UT of J&K); 100% Centre (UTs without legislature).',
       'PMAY-G minimum unit area of 25 sq.m was asked in BOTH LIC HFL & NABARD DA 2026!',
     ],
     memoryHook: 'PMAY-G = MoRD · 25 sq.m · ₹1.2L/₹1.3L. PMAY-U 2.0 = MoHUA · 1 Cr homes.',

@@ -41,7 +41,7 @@ export const ASHISH_ARORA_TIPS: Record<string, AshishAroraChapterTip> = {
       'Never multiply percentages column-by-column! Split awkward % into friendly 50%, 25%, 10%, 5%, and 1% chunks (37% = 40% − 3%), and memorize the full 1/2 to 1/20 reciprocal table plus >100% splits (137.5% = 11/8).',
     speedHabits: [
       'Use Swap Trick whenever the right number is friendlier: 16% of 75 = 75% of 16 = 12.',
-      'Spotting cyclic .29/.57/.86/.14/.43/.71 (or truncated .28/.56/.84)? Think 1/7 family! Spotting .166/.167? Think 1/24!',
+      'Spotting cyclic .29/.57/.86/.14/.43/.71 (or 14.28%-multiple .28/.56/.84/.85)? Think 1/7 family! Spotting .166/.167? Think 1/24!',
       'Read the word right after "than" or "of" — that ALWAYS sits in the denominator.',
     ],
     dailyDrill: 'Spend 3 minutes reciting 1/6 to 1/20 and sibling multiples (3/8, 5/8, 5/6, 2/7, 4/7) aloud daily.',
@@ -75,7 +75,7 @@ export const ASHISH_ARORA_TIPS: Record<string, AshishAroraChapterTip> = {
     speedHabits: [
       'Remember 37 × 3 = 111: any 3-digit repeat number (222, 333, 666, 999) divides evenly by 37.',
       'Check ratio + HCF fast: LCM = HCF × a × b (never multiply by HCF twice!).',
-      'For fraction HCF/LCM, keep the asked word (HCF or LCM) strictly in the numerator.',
+      'For fraction HCF/LCM (after reducing fractions to lowest terms), keep the asked word (HCF or LCM) strictly in the numerator.',
     ],
     dailyDrill: 'Run 1 quick Cards sprint on Level 4 Prime Tables before starting DI sets.',
   },
@@ -93,9 +93,9 @@ export const ASHISH_ARORA_TIPS: Record<string, AshishAroraChapterTip> = {
   'q-quadratic': {
     methodName: 'Sign First & Cross-Multiply Leading Coeffs',
     coreTrick:
-      'Read signs RIGHT-TO-LEFT before touching a pencil! If both constants c < 0, mark CND in 1 second. When leading coefficients a₁ and a₂ differ, cross-multiply the raw roots (a₂ × x vs a₁ × y) to stay in clean integers with zero decimals!',
+      'Read signs RIGHT-TO-LEFT first (standard form with a > 0)! If both constants c < 0, mark CND in 1 second. When leading coefficients a₁, a₂ > 0 differ, cross-multiply the raw split factors (a₂ × raw x vs a₁ × raw y, before dividing by a) to stay in clean integers with zero decimals!',
     speedHabits: [
-      'Lock sign table cold: (+,+→−,−), (−,+→+,+), (+,−→−big,+small), (−,−→+big,−small).',
+      'Lock sign table cold (a > 0): (+,+→−,−), (−,+→+,+), (+,−→−big,+small), (−,−→+big,−small).',
       'Compare ALL 4 pairs (x₁ vs y₁, x₁ vs y₂, x₂ vs y₁, x₂ vs y₂) so a tied root turns > into ≥.',
       'On Mains quadratics, jump straight to Vieta: Sum = −b/a, Product = c/a.',
     ],
@@ -148,7 +148,7 @@ export const ASHISH_ARORA_TIPS: Record<string, AshishAroraChapterTip> = {
   'q-profit-loss': {
     methodName: 'Golden CP–MP Bridge & Multiplier Chains',
     coreTrick:
-      'Never write "let CP = x"! Use CP/MP = (100 − D%) / (100 + P%) directly, and chain markups + discounts + faulty weights as ONE single fraction product (SP/CP)!',
+      'Never write "let CP = x"! Use CP/MP = (100 − D%) / (100 + P%) [or 100 − L% on loss] directly, and chain markups + discounts + faulty weights as ONE single fraction product (SP/CP)!',
     speedHabits: [
       'Same unit CP & SP across two shops? Multiply profit-per-unit directly without computing SP!',
       'Buy X Get Y Free: discount = Y free ÷ TOTAL (X + Y) items taken home. Faulty weight divides profit by ACTUAL grams given (your true cost!).',
@@ -239,7 +239,7 @@ export const ASHISH_ARORA_TIPS: Record<string, AshishAroraChapterTip> = {
       'The second you read "at least one", flip it to 1 − P(none)! And in algebraic ball-transfer questions where options are small integers (1, 2, 3, 4), plug the option straight in instead of solving a quadratic.',
     speedHabits: [
       'AND = ×, OR = +.  Without replacement lowers bottom by 1 on draw 2.',
-      'Different-colour pair (x blue, y green) = 2 orders (BG + GB) → multiply by 2!',
+      'Different-colour pair (x blue, y green) in sequential draws = 2 orders (BG + GB) → multiply by 2! (Not when using nCr, which already counts both orders.)',
       'Fixed-numerator jump: probability ×3/2 means total jar shrank to 2/3!',
     ],
     dailyDrill: 'Practice 3 short ball/card probability Qs twice a week so complements become reflex.',

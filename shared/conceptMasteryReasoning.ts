@@ -11,7 +11,7 @@ export const CONCEPT_MASTERY_REASONING: Record<string, ConceptMasteryGuide> = {
       '"Only a few A are B" means TWO things: some A are B, AND some A are definitely NOT B. So all of A can never fit inside B — though all of B can still fit inside A.',
     companionMethod: {
       badge: 'Zero-Error Logic',
-      methodName: '100-50 Fast Sanity Cross-Check',
+      methodName: 'Venn + No-Wall Sanity Cross-Check',
       coreTrick:
         'After sketching your simplest Venn circles, sanity-check any definite negative conclusion with the "No-wall" rule: if two circles connect ONLY through positive statements ("All" / "Some") with zero "No" wall, NO definite negative conclusion can ever survive!',
       whenToUse:

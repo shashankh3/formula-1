@@ -264,15 +264,15 @@ export const QUANT_RULE_EXAMPLES_PART_3: Record<string, RuleQuickExample> = {
   },
   'q-data-interpretation:2': {
     title: 'Cancel-Base Ratio With Ugly Total',
-    prompt: 'Out of 48,750 applicants, City A receives 36% (75% pass screening) and City B receives 24% (80% pass screening). Find the ratio of screened-in A to screened-in B.',
+    prompt: 'Out of 97,500 applicants, City A receives 36% (75% pass screening) and City B receives 24% (80% pass screening). Find the ratio of screened-in A to screened-in B.',
     steps: [
-      'Both cities draw from the exact same 48,750 pool — drop 48,750 completely!',
+      'Both cities draw from the exact same 97,500 pool — drop 97,500 completely!',
       'City A screened-in % = 75% of 36% = (3/4) × 36 = 27%.',
       'City B screened-in % = 80% of 24% = 0.8 × 24 = 19.2%.',
       'Clear decimal (×10) and simplify: 270 : 192 → divide both by 6 → 45 : 32.',
     ],
     answer: '45 : 32',
-    takeaway: 'Never compute absolute values like 13,162.5 and 9,360 when both sides share one common base.',
+    takeaway: 'Never compute absolute values like 26,325 and 18,720 when both sides share one common base.',
   },
   'q-data-interpretation:3': {
     title: 'Reconstruct Made & Unsold From %',

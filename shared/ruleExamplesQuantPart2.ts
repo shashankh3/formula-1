@@ -558,7 +558,7 @@ export const QUANT_RULE_EXAMPLES_PART_2: Record<string, RuleQuickExample> = {
       'Result = 48 km/h (strictly below the plain average 50 km/h!).',
     ],
     answer: '48 km/h (check on 120 km one-way: 240 ÷ (3 + 2) = 48 km/h)',
-    takeaway: 'For equal distances, average speed is always lower than (S₁ + S₂) ÷ 2 because you spend more time at the slower speed.',
+    takeaway: 'For equal distances with different speeds (S₁ ≠ S₂), average speed is always lower than (S₁ + S₂) ÷ 2 because you spend more time at the slower speed.',
   },
   'q-tsd-trains:5': {
     title: 'Minutes-Per-km Multi-Leg Clock',

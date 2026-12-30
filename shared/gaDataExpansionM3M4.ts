@@ -62,7 +62,7 @@ export const GA_M3M4_EXPANSION_CAPSULES: GaCapsule[] = [
     sourceLabel: 'rbi.org.in / globalhungerindex.org / WEF',
     reportCard: {
       name: '2026 Survey & Global Index Supplements',
-      publisher: 'RBI / Welthungerhilfe / WEF',
+      publisher: 'RBI / Concern Worldwide & Welthungerhilfe / WEF',
       frequency: 'Quarterly (OBICUS) / Annual (Indices)',
       themeOrScope: 'Tracks manufacturing capacity utilisation & global equity/hunger benchmarks.',
       indiaRankOrKeyStat: 'GHI 2026: 100th/122 (score 24.1, Serious) · GGI 2026: 131st/145 (64.5%)',
@@ -174,7 +174,7 @@ export const GA_M3M4_EXPANSION_CAPSULES: GaCapsule[] = [
       '21st G20 Summit (Miami, USA — Doral Declaration): Theme “Unleashing Prosperity, Delivering Real Results” (note: Brazil declined to sign declaration).',
       '18th BRICS Summit (New Delhi, Bharat Mandapam): Theme “Building for Resilience, Innovation, Cooperation and Sustainability”; New Delhi Declaration adopted unanimously.',
       '26th SCO Summit (Bishkek, Kyrgyzstan): Marked 25th anniversary; added ENGLISH as official working language alongside Russian & Chinese; handed 2026–27 chair to Pakistan.',
-      '49th ASEAN Summit (Manila, Philippines, 14 Nov 2026): Signed ASEAN Digital Economy Framework Agreement (DEFA); note 48th Summit was Cebu, May 2026. 7th QUAD Summit (Manila): India to host inaugural Quad Business Leaders’ Forum in Mumbai.',
+      '49th ASEAN Summit (Manila, Philippines, 15–17 Nov 2026): Signed ASEAN Digital Economy Framework Agreement (DEFA); note 48th Summit was Cebu, May 2026. 7th QUAD Summit (Manila): India to host inaugural Quad Business Leaders’ Forum in Mumbai.',
       'COP31 (UNFCCC, Antalya, Türkiye; Australia negotiation presidency): Split presidency; no consensus on overall Cover Decision text, progress on Just Transition & transparency.',
       'ISRO / Space (Jul–Dec 2026): (1) Skyroot Vikram-1 (18 Jul 2026) — India’s FIRST private orbital rocket launch; (2) GSLV-F17 / EOS-05 (4 Sep 2026); (3) GSLV-F18 / NVS-03 (30 Oct 2026, operationalised Dec 2026, strengthens NavIC).',
       'Defence Exercises (H2 2026): Yudh Abhyas 22nd ed. (India–US, Sep 2026, Auli/Mahajan); AustraHind (India–Australia, Oct–Nov 2026); Mountain Guardian (India–UAE, Oct 2026, Chaubattia); inaugural BIMSTEC Maritime Security Exercise.',
